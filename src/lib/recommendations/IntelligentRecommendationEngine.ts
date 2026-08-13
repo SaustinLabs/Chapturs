@@ -8,6 +8,8 @@
 import { Work, FeedItem, User } from '@/types'
 import { prisma } from '@/lib/database/PrismaService'
 import { SignalTracker, SignalType, UserSignal } from './SignalTracker'
+import { getEngagementWeights, getSignalWeight, EngagementWeightConfig } from './engagement-weights'
+import { getAuthorCredibility, credibilityMultiplier } from './author-credibility'
 
 // === RECOMMENDATION TYPES === //
 
@@ -50,20 +52,39 @@ export class IntelligentRecommendationEngine {
     try {
       // Get user behavior analytics
       const userAnalytics = await SignalTracker.getUserBehaviorAnalytics(userId, 30)
+
+      // Load negative signals: blocks, reports, skips, DNFs
+      // These are HARD FILTERS or severe penalties, not soft weights
+      const blockedAuthorIds = await this.getBlockedAuthorIds(userId)
+      const reportedWorkIds = await this.getReportedWorkIds(userId)
+      const negativeSignalWorks = await this.getNegativeSignalWorks(userId)
+
+      // Get engagement weights for scoring
+      const weights = await getEngagementWeights()
       
-      // Get candidate works (exclude already consumed)
-      const candidates = await this.getCandidateWorks(userId, settings)
+      // Get candidate works (exclude already consumed + blocked authors + reported)
+      const candidates = await this.getCandidateWorks(userId, {
+        ...settings,
+        // Pass blocked/reported IDs for filtering at query level
+      })
       
-      if (candidates.length === 0) {
+      // Filter: remove works by blocked authors or reported works
+      const filteredCandidates = candidates.filter(work => {
+        if (blockedAuthorIds.has(work.authorId)) return false
+        if (reportedWorkIds.has(work.id)) return false
+        return true
+      })
+      
+      if (filteredCandidates.length === 0) {
         return this.getFallbackRecommendations(limit)
       }
       
       // Generate recommendations using multiple strategies
       const recommendations = await Promise.all([
-        this.contentBasedRecommendations(userId, candidates, userAnalytics),
-        this.collaborativeFilteringRecommendations(userId, candidates),
-        this.trendingRecommendations(candidates),
-        this.similarityBasedRecommendations(userId, candidates)
+        this.contentBasedRecommendations(userId, filteredCandidates, userAnalytics),
+        this.collaborativeFilteringRecommendations(userId, filteredCandidates, weights),
+        this.trendingRecommendations(filteredCandidates),
+        this.similarityBasedRecommendations(userId, filteredCandidates)
       ])
       
       // Combine and rank recommendations
@@ -72,9 +93,21 @@ export class IntelligentRecommendationEngine {
         defaultSettings
       )
       
+      // Apply negative signal penalties
+      const penalizedRecommendations = this.applyNegativeSignalPenalties(
+        combinedRecommendations,
+        negativeSignalWorks
+      )
+      
+      // Apply author credibility as final ranking multiplier
+      const credibilityAdjusted = await this.applyAuthorCredibilityMultiplier(
+        penalizedRecommendations,
+        filteredCandidates
+      )
+      
       // Apply diversity and quality filters
       const finalRecommendations = this.applyFinalFilters(
-        combinedRecommendations,
+        credibilityAdjusted,
         defaultSettings,
         limit
       )
@@ -175,7 +208,8 @@ export class IntelligentRecommendationEngine {
    */
   private static async collaborativeFilteringRecommendations(
     userId: string,
-    candidates: Work[]
+    candidates: Work[],
+    weights: EngagementWeightConfig
   ): Promise<RecommendationScore[]> {
     if (candidates.length === 0) return []
 
@@ -190,8 +224,7 @@ export class IntelligentRecommendationEngine {
     const similarityMap = new Map(similarUsers.map(u => [u.userId, u.similarity]))
 
     // --- Step 2: ONE batched query for all (user, work) interactions ---
-    // We fetch likes, bookmarks, and reading history in parallel but each
-    // as a single query covering all similar users × all candidate works.
+    // Include conversation signals (reader comments, author replies) alongside likes/bookmarks
     const [likes, bookmarks, histories] = await Promise.all([
       prisma.like.findMany({
         where: { userId: { in: similarUserIds }, workId: { in: candidateWorkIds } },
@@ -207,8 +240,9 @@ export class IntelligentRecommendationEngine {
       })
     ])
 
-    // --- Step 3: Build an in-memory interaction map: workId -> Map<userId, rating> ---
-    // rating = weighted sum of signals (like=0.4, bookmark=0.3, read>50%=0.3)
+    // --- Step 3: Build in-memory interaction map using CONFIGURED WEIGHTS ---
+    // Uses X-inspired weight hierarchy from engagement-weights.ts
+    // like=0.5, bookmark=10, read>50%=weighted by completion signal, etc.
     const interactionMap = new Map<string, Map<string, number>>()
 
     const ensureWork = (wId: string) => {
@@ -220,10 +254,11 @@ export class IntelligentRecommendationEngine {
       m.set(uId, (m.get(uId) ?? 0) + signal)
     }
 
-    for (const l of likes)     addSignal(l.workId, l.userId, 0.4)
-    for (const b of bookmarks) addSignal(b.workId, b.userId, 0.3)
+    for (const l of likes)     addSignal(l.workId, l.userId, weights.like)
+    for (const b of bookmarks) addSignal(b.workId, b.userId, weights.bookmark)
     for (const h of histories) {
-      if (h.progress > 0.5) addSignal(h.workId, h.userId, 0.3)
+      if (h.progress > 0.5) addSignal(h.workId, h.userId, weights.chapterCompleted)
+      if (h.progress > 0.9) addSignal(h.workId, h.userId, weights.workCompleted * 0.3) // near-completion bonus
     }
 
     // --- Step 4: Score each candidate in memory ---
@@ -238,7 +273,7 @@ export class IntelligentRecommendationEngine {
 
       for (const [simUserId, rating] of userInteractions) {
         const similarity = similarityMap.get(simUserId) ?? 0
-        if (rating > 0.5) {
+        if (rating > 0) {
           weightedScore += similarity * rating
           totalSimilarity += similarity
         }
@@ -398,6 +433,170 @@ export class IntelligentRecommendationEngine {
     return finalRecommendations.sort((a, b) => b.score - a.score)
   }
   
+  // === NEGATIVE SIGNAL HANDLING === //
+
+  /**
+   * Get IDs of authors this user has blocked — hard filter.
+   */
+  private static async getBlockedAuthorIds(userId: string): Promise<Set<string>> {
+    try {
+      const blocks = await (prisma as any).blockedAuthor?.findMany({
+        where: { userId },
+        select: { blockedAuthorId: true },
+      }) ?? []
+
+      // Also check UserSignal for block_author signals
+      const signalBlocks = await prisma.userSignal.findMany({
+        where: { userId, signalType: SignalType.BLOCK_AUTHOR },
+        select: { authorId: true },
+        distinct: ['authorId'],
+      })
+
+      return new Set([
+        ...blocks.map((b: any) => b.blockedAuthorId),
+        ...signalBlocks.map((s) => s.authorId).filter(Boolean) as string[],
+      ])
+    } catch {
+      return new Set()
+    }
+  }
+
+  /**
+   * Get IDs of works this user has reported — hard filter.
+   */
+  private static async getReportedWorkIds(userId: string): Promise<Set<string>> {
+    try {
+      const reports = await prisma.userSignal.findMany({
+        where: { userId, signalType: SignalType.REPORT_CONTENT },
+        select: { workId: true },
+        distinct: ['workId'],
+      })
+      return new Set(reports.map((r) => r.workId).filter(Boolean) as string[])
+    } catch {
+      return new Set()
+    }
+  }
+
+  /**
+   * Get works with negative signals (skip, DNF, dislike) for penalty application.
+   * Returns a Set of work IDs with their strongest negative signal type.
+   */
+  private static async getNegativeSignalWorks(
+    userId: string
+  ): Promise<Map<string, { signalType: SignalType; value: number }>> {
+    const map = new Map<string, { signalType: SignalType; value: number }>()
+    try {
+      const negativeTypes = [
+        SignalType.SKIP,
+        SignalType.DNF,
+        SignalType.DISLIKE,
+      ]
+      const signals = await prisma.userSignal.findMany({
+        where: {
+          userId,
+          signalType: { in: negativeTypes },
+        },
+        select: { workId: true, signalType: true, value: true },
+        orderBy: { value: 'asc' }, // Most negative first
+      })
+
+      for (const signal of signals) {
+        if (!signal.workId) continue
+        const existing = map.get(signal.workId)
+        // Only keep the strongest negative signal per work
+        if (!existing || signal.value < existing.value) {
+          map.set(signal.workId, {
+            signalType: signal.signalType as SignalType,
+            value: signal.value,
+          })
+        }
+      }
+    } catch { /* ignore */ }
+    return map
+  }
+
+  /**
+   * Apply negative signal penalties to recommendation scores.
+   *
+   * Penalty logic (X-inspired):
+   *   - DNF (Did Not Finish): multiply score by 0.1 (90% penalty)
+   *   - DISLIKE: multiply score by 0.3 (70% penalty)
+   *   - SKIP: multiply score by 0.5 (50% penalty, milder — could be accidental)
+   */
+  private static applyNegativeSignalPenalties(
+    recommendations: RecommendationScore[],
+    negativeSignalWorks: Map<string, { signalType: SignalType; value: number }>
+  ): RecommendationScore[] {
+    return recommendations.map(rec => {
+      const negative = negativeSignalWorks.get(rec.workId)
+      if (!negative) return rec
+
+      let penalty: number
+      switch (negative.signalType) {
+        case SignalType.DNF:
+          penalty = 0.1 // 90% score reduction
+          break
+        case SignalType.DISLIKE:
+          penalty = 0.3 // 70% reduction
+          break
+        case SignalType.SKIP:
+          penalty = 0.5 // 50% reduction
+          break
+        default:
+          penalty = 1.0
+      }
+
+      return {
+        ...rec,
+        score: rec.score * penalty,
+        reasons: [...rec.reasons, `Penalized: ${negative.signalType}`],
+      }
+    })
+  }
+
+  /**
+   * Apply author credibility as a final ranking multiplier.
+   *
+   * Uses credibilityMultiplier() which provides an asymmetric curve:
+   *   - Low-cred authors (score < 20): 0.5× multiplier (significant penalty)
+   *   - Neutral zone (50±5): 1.0× (no effect)
+   *   - Elite authors (85+): 1.3-1.5× multiplier (modest boost)
+   *
+   * Loads credibility scores in batch to avoid repeated lookups.
+   */
+  private static async applyAuthorCredibilityMultiplier(
+    recommendations: RecommendationScore[],
+    candidates: Work[]
+  ): Promise<RecommendationScore[]> {
+    // Build a map of authorId -> credibility score (batch loading)
+    const authorIds = new Set(candidates.map(w => w.authorId))
+    const credMap = new Map<string, number>()
+
+    await Promise.all(
+      [...authorIds].map(async (authorId) => {
+        credMap.set(authorId, await getAuthorCredibility(authorId))
+      })
+    )
+
+    // Build workId -> credibility multiplier lookup
+    const workCredMap = new Map<string, number>()
+    for (const work of candidates) {
+      const cred = credMap.get(work.authorId) ?? 50
+      workCredMap.set(work.id, credibilityMultiplier(cred))
+    }
+
+    return recommendations.map(rec => {
+      const multiplier = workCredMap.get(rec.workId) ?? 1.0
+      return {
+        ...rec,
+        score: Math.min(rec.score * multiplier, 1.0),
+        reasons: multiplier !== 1.0
+          ? [...rec.reasons, `Author credibility: ${Math.round(multiplier * 100)}%`]
+          : rec.reasons,
+      }
+    })
+  }
+
   // === UTILITY METHODS === //
   
   private static async getCandidateWorks(

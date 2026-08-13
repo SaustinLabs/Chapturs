@@ -41,9 +41,17 @@ export enum SignalType {
   AUTHOR_PROFILE_VIEW = 'author_profile_view', // User views author profile
   SIMILAR_CONTENT_VIEW = 'similar_content',    // User explores similar content
   
+  // Conversation Signals (comment engagement — strongest ranking signal)
+  READER_COMMENT = 'reader_comment',         // User left a comment on a work/chapter
+  AUTHOR_REPLY = 'author_reply',             // Author replied to a reader's comment
+  COMMENT_THREAD_DEPTH = 'comment_thread',   // Thread depth milestone (3+, 5+, 10+ replies)
+  COMMENT_LIKE = 'comment_like',             // User liked another user's comment
+  CHAPTER_REACTION = 'chapter_reaction',     // User reacted to a chapter
+
   // Negative Signals
   SKIP = 'skip',                       // User skips recommended content
   DISLIKE = 'dislike',                 // User actively dislikes
+  DNF = 'dnf',                         // Did Not Finish — abandoned mid-work
   BLOCK_AUTHOR = 'block_author',       // User blocks author
   REPORT_CONTENT = 'report_content'    // User reports inappropriate content
 }
@@ -287,6 +295,117 @@ export class SignalTracker {
       timestamp: interaction.timestamp
     })
   }
+
+  /**
+   * Track comment engagement — the single strongest ranking signal.
+   * 
+   * Conversation depth is weighted heavily per X's algorithm design:
+   *   - Author replies to reader comment: strongest positive signal (150× like)
+   *   - Reader comment: strong (27× like)
+   *   - Thread depth 3+: bonus signal (40× like per depth level beyond 2)
+   *   - Comment like: medium (6× like)
+   *
+   * Call this from comment creation hooks in the comment API routes.
+   */
+  static async trackCommentEngagement(comment: {
+    commentId: string
+    workId: string
+    sectionId?: string | null
+    userId: string          // The commenter
+    authorId: string        // The work's author
+    isReply: boolean        // Is this a reply to another comment?
+    parentAuthorId?: string // If reply, who wrote the parent comment?
+    threadDepth: number     // Total replies in this thread (including this one)
+    timestamp: Date
+  }): Promise<void> {
+    const signals: UserSignal[] = []
+
+    // 1. Reader comment signal
+    const isAuthorCommenting = comment.userId === comment.authorId
+
+    if (!isAuthorCommenting) {
+      // A reader left a comment — score for the reader (engagement)
+      // AND as a work-level signal (this work generates conversation)
+      signals.push({
+        userId: comment.userId,
+        workId: comment.workId,
+        signalType: SignalType.READER_COMMENT,
+        value: 1,
+        metadata: {
+          commentId: comment.commentId,
+          sectionId: comment.sectionId || undefined,
+          threadDepth: comment.threadDepth,
+          isReply: comment.isReply,
+        },
+        timestamp: comment.timestamp,
+      })
+    }
+
+    // 2. Author reply signal — the crown jewel
+    if (isAuthorCommenting && comment.isReply && comment.parentAuthorId) {
+      // Author is replying to a reader's comment
+      signals.push({
+        userId: comment.userId, // The author
+        workId: comment.workId,
+        authorId: comment.authorId,
+        signalType: SignalType.AUTHOR_REPLY,
+        value: 1,
+        metadata: {
+          commentId: comment.commentId,
+          repliedToUserId: comment.parentAuthorId,
+          sectionId: comment.sectionId || undefined,
+        },
+        timestamp: comment.timestamp,
+      })
+    }
+
+    // 3. Thread depth milestones
+    // Fire a signal when thread hits depth milestones: 3, 5, 10
+    const depthMilestones = [3, 5, 10]
+    if (depthMilestones.includes(comment.threadDepth)) {
+      signals.push({
+        userId: comment.userId,
+        workId: comment.workId,
+        signalType: SignalType.COMMENT_THREAD_DEPTH,
+        value: comment.threadDepth / 10, // Normalize: 3→0.3, 5→0.5, 10→1.0
+        metadata: {
+          depth: comment.threadDepth,
+          commentId: comment.commentId,
+        },
+        timestamp: comment.timestamp,
+      })
+    }
+
+    if (signals.length > 0) {
+      await this.trackSignals(signals)
+    }
+  }
+
+  /**
+   * Track explicit Did Not Finish (DNF) — reader abandoned a work.
+   * Strong negative signal: -30× like in the weight hierarchy.
+   */
+  static async trackDNF(interaction: {
+    userId: string
+    workId: string
+    chapterAbandoned: number
+    totalChapters: number
+    percentRead: number      // 0-1
+    timestamp: Date
+  }): Promise<void> {
+    await this.trackSignal({
+      userId: interaction.userId,
+      workId: interaction.workId,
+      signalType: SignalType.DNF,
+      value: -1, // Always negative
+      metadata: {
+        chapterAbandoned: interaction.chapterAbandoned,
+        totalChapters: interaction.totalChapters,
+        percentRead: interaction.percentRead,
+      },
+      timestamp: interaction.timestamp,
+    })
+  }
   
   // === USER ANALYTICS === //
   
@@ -372,8 +491,13 @@ export class SignalTracker {
       SignalType.SUBSCRIBE,
       SignalType.COMPLETION_RATE,
       SignalType.VIEW_DURATION,
+      SignalType.READER_COMMENT,
+      SignalType.AUTHOR_REPLY,
+      SignalType.COMMENT_THREAD_DEPTH,
       SignalType.DISLIKE,
-      SignalType.BLOCK_AUTHOR
+      SignalType.DNF,
+      SignalType.BLOCK_AUTHOR,
+      SignalType.REPORT_CONTENT,
     ].includes(signal.signalType) && Math.abs(signal.value) > 0.1
   }
   
