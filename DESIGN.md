@@ -369,3 +369,15 @@ use `bg-white/10 rounded-lg px-3 py-2`.
   appear in decorative contexts.
 - Don't suppress the `dark:` prefix by wrapping components in a light-only container
   unless it's a specific design decision (e.g. print preview).
+- Don't ship light-grey text (`text-gray-300`/`text-gray-400`) without a `dark:` variant on a light surface — it renders near-invisible. Plain `text-gray-400` body copy should be `text-gray-500 dark:text-gray-400` or darker.
+- Don't hardcode `bg-white` on a modal/panel without `dark:bg-gray-800` (or `dark:bg-gray-900`) — the app root (`<html class="... dark ...">`) is permanently dark, so an un-darkened white panel is a glaring white box with light text on it.
+- Don't repeat a field label twice in a modal (outer `<label>` + upload component's own label) — pick one.
+
+## Contrast & surfaces (dark-first app)
+
+`src/app/layout.tsx` renders `<html className="... dark ...">` at all times; `AppLayout` wraps the app in `bg-gray-950`, and `html.dark body` is dark (`#030712`). Every colour-bearing class therefore needs a working `dark:` variant; the un-prefixed colour is effectively unused inside the app.
+
+- Minimum contrast: 4.5:1 for body text, 3:1 for large/bold text. `text-gray-400` on `bg-gray-800` is ~3.9:1 — use `dark:text-gray-300` for small copy on gray-800/700 surfaces; `dark:text-gray-400` is fine on gray-900/950.
+- Modal/panel surface in dark mode: `bg-gray-800`, border `border-gray-600`/`border-gray-700`, text `text-gray-100`; inputs `bg-gray-900 border-gray-600`.
+- `ImageUpload` is theme-aware: default (`variant="auto"`) = light surface with `dark:` variants; pass `variant="dark"` inside always-dark pages/cards (profile editor, FanContentHub, test-upload).
+
