@@ -118,3 +118,23 @@ Deployed and verified live (run 50732847573 / d9e7860):
 - `/creator/quality`, `/creator/activity` are redirects, not real pages.
 - QA fixtures left on prod: work `cmxwq6cm800016q4nudrafbhy` ("QA-TEST Import Bench (delete me)") with ~59 sections (incl. earlier QA imports); R2 test objects under `covers/2026/12` & `profile/2026/12` deleted, bucket otherwise untouched.
 - Chapter page bundling note: the reader uses `FanTranslation` records; `TranslationSuggestion` rows created by QA suggest flow remain pending (`translation_suggestions`).
+
+
+## QA loop pass 2 (2026-12-21, build bb9f1fb)
+
+Re-crawl after fixes: 16 routes 0 console errors / 0 page errors / 0 failed requests / 0 4xx-5xx; plus creator extras (/creator/analytics, /creator/monetization, /creator/fanart, /creator/work/[id]/chapters, /creator/works/[id]/import, /search?q=pride, /profile/sam) clean after the fanart fix.
+
+### Found & fixed in pass 2
+- **Fanart submissions API 500** (`GET /api/creator/fanart?status=pending`): raw SQL interpolated a `$queryRawUnsafe()` Promise inside `$queryRaw` (syntax error at `$2`) and referenced non-existent columns `ims."submittedBy"` (is `userId`) and `u.name` (User has `displayName`/`username`). Now uses `Prisma.sql`/`Prisma.empty` + `COALESCE(u."displayName", u.username)`; verified against prod DB and live endpoint → 200, page has 0 errors.
+- **"Suggest Translation" selection action unreachable**: gated on `work.languages.length > 1`, but `Work.languages` is never written by any API/editor (always `[]`) — action hidden on every work. Gate removed; selecting text → toolbar → Suggest Translation opens the reader panel (verified: heading, quoted passage, textarea, submit, stars; duplicate-suggestion returns 429 with the server message shown).
+- **Star rating had no visual feedback** until reload (banner never updated `translationRating`) and **no confirmation after suggestion submit**. `ChapterTranslationBanner` now keeps optimistic local rating (reverts on failure) and shows a "Thanks — your suggestion was sent for review." line.
+- **Bulk-import missed Prologue/Epilogue/named chapters** ("Chapter Alpha: First Wind" produced 1 chapter). Added `Prologue|Epilogue|Interlude|Afterword|Preface|Prelude|Introduction|Author's Note` headings (optional `: subtitle`) and a narrow "Chapter <Name>" pattern (short, Title-case, no sentence punctuation). Verified splitter: prologue fixture → 3; named fixture → 2; prose line containing "Chapter one of the best…" stays 1.
+- **Optimistic Subscribe stayed "Subscribed" on server rejection** (own work → 400 "Cannot subscribe to yourself"). Chapter page and ContinuousScrollReader now revert on `!res.ok`.
+- **BUG-12 mobile overflow** fixed: `/translations` 96px overflow (header row + filter tabs + card) → 0 at 375px; reader sticky progress bar `-mx-6` → `-mx-3 sm:-mx-4 md:mx-0` → document overflow 0.
+- **UX/behaviour verified working in browser**: reader language switch (EN→ES translates title+body, banner + Show original), reaction/bookmark/like/comment (201, visible), library shows bookmark, search returns results, PDF upload via editor (parse-document 200 → 2 chapters created), bulk import UI (Process Text → success banner), skip-to-panel flows.
+
+### Known remaining (low priority)
+- `/profile` and `/reader` bare routes 404 — nothing links to them (real routes are `/profile/[username]`, `/reader/stats`, `/reader/settings`). Could add redirects if desired.
+- Draft works: public `/story/[id]` shows "Chapters (0)/No chapters yet" for draft-status works even when draft sections exist (reader-facing filter; creator should preview via /creator/work/[id]/chapters).
+- `Work.languages` is dead data — never populated; translation UI should treat source language as 'en' or be set via editor later.
+- QA-TEST work `cmxwq6cm800016q4nudrafbhy` now has 62 sections, 1 test comment, bookmark, subscription rows; delete via DB when QA is finished.
