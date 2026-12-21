@@ -324,6 +324,12 @@ export default function FeaturesPage() {
             description="Readers submit artwork tagged to your characters. You can review and feature fan art on your creator profile. Artists get credited and linked back to their social profiles."
           />
           <FeatureCard
+            icon={<UsersIcon className="w-5 h-5" />}
+            title="Translator Profiles & Leaderboard"
+            description="Every community translator gets a public profile with their languages, quality ratings and badges (first translation, prolific, polyglot, top rated). The translator leaderboard celebrates the people bringing stories to new languages."
+            badge="New"
+          />
+          <FeatureCard
             icon={<StarIcon className="w-5 h-5" />}
             title="Community Ratings"
             description="Readers rate stories across multiple dimensions — overall, writing quality, plot, and world-building. Aggregate scores display on the story page and factor into discovery recommendations."

@@ -216,9 +216,9 @@ Schema (`WorkCollaborator`, `CollaborationActivity`) is in the DB. Only the UI a
 
 | # | Task | Status | Notes |
 |---|------|--------|-------|
-| 70 | `/features` page — update screenshots/copy to reflect current state | 🔶 | Copy/status sync pass started; continue tightening claims as features go live |
-| 109 | Keep `/about/roadmap` + `/features` synced with `TASKS.md` on every shipped/started feature | 🔶 | Workflow now enforced in agent instructions; continue updating copy/status in same commit as feature work |
-| 71 | Landing page (`/`) — review copy for current feature set | ⬜ | |
+| 70 | `/features` page — update screenshots/copy to reflect current state | ✅ | Added Translator Profiles & Leaderboard card; copy audited against shipped features Dec 2026 |
+| 109 | Keep `/about/roadmap` + `/features` synced with `TASKS.md` on every shipped/started feature | ✅ | Roadmap refreshed Dec 2026: Gutenberg seed content, notifications+digest, discovery extensions, notification centre marked live; founding program and monetization hardening marked in progress |
+| 71 | Landing page (`/`) — review copy for current feature set | ✅ | Hero copy verified against live features; added Explore features / About CTAs alongside Google sign-in |
 | 72 | Empty states: new user sees an onboarding prompt instead of a blank feed | ✅ | Authenticated empty feed now launches TasteProfileSurvey modal; guests get genre quick-pick buttons |
 | 73 | Mobile layout audit across all main flows (feed, reader, editor) | 🔶 | Fixed major blockers and added Playwright mobile smoke suite; remaining work is deeper manual QA for authenticated reader chapters on real device datasets |
 | 74 | Error boundary messaging — make user-facing errors friendlier | ✅ | Global `error.tsx` and `ErrorBoundary` component already had good UI; fixed `StoryPageClient` to use a static friendly message instead of raw `err.message` (prevents "Failed to fetch" showing to readers) |

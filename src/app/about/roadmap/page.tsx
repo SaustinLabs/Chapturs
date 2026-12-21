@@ -12,7 +12,7 @@ export default function RoadmapPage() {
             Transparent status of what is live, what is in progress, and what is next.
           </p>
           <div className="mt-4 inline-block px-4 py-2 bg-blue-100 text-blue-800 rounded-full font-semibold">
-            Public Beta - Last updated: April 2026
+            Public Beta - Last updated: December 2026
           </div>
           <p className="mt-3 text-sm text-gray-500">
             This page is synced with TASKS tracking and the public features guide.
@@ -89,24 +89,24 @@ export default function RoadmapPage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Circle className="w-5 h-5 text-gray-400 mt-0.5 flex-shrink-0" />
+              <Clock className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
               <div>
                 <h3 className="font-semibold text-gray-900">Founding Creator Program</h3>
-                <p className="text-sm text-gray-600">Cohort/badges design and points framework are in active planning.</p>
+                <p className="text-sm text-gray-600">Badge awarding and the public program page are live; founding cohort outreach is underway.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Circle className="w-5 h-5 text-gray-400 mt-0.5 flex-shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
               <div>
                 <h3 className="font-semibold text-gray-900">Public Domain Seed Content</h3>
-                <p className="text-sm text-gray-600">Import Gutenberg works with glossary and character profile enrichment.</p>
+                <p className="text-sm text-gray-600">Live: Gutenberg classics import with AI glossary, character profiles, and chapter-level enrichment.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Circle className="w-5 h-5 text-gray-400 mt-0.5 flex-shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
               <div>
                 <h3 className="font-semibold text-gray-900">Notifications Expansion</h3>
-                <p className="text-sm text-gray-600">In-app center is partially wired; digest and push are upcoming.</p>
+                <p className="text-sm text-gray-600">Live: in-app notification centre plus opt-in weekly email digest. Web push is planned later.</p>
               </div>
             </div>
           </div>
@@ -187,17 +187,17 @@ export default function RoadmapPage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Circle className="w-5 h-5 text-gray-400 mt-0.5 flex-shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
               <div>
                 <h3 className="font-semibold text-gray-900">Discovery Extensions</h3>
-                <p className="text-sm text-gray-600">Dedicated trending page and stronger recommendation surfaces.</p>
+                <p className="text-sm text-gray-600">Live: dedicated trending page, personalised feed signals, and collaborative-filtering recommendations.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Circle className="w-5 h-5 text-gray-400 mt-0.5 flex-shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
               <div>
                 <h3 className="font-semibold text-gray-900">Notification Center</h3>
-                <p className="text-sm text-gray-600">Complete bell center UX plus digest and push coverage.</p>
+                <p className="text-sm text-gray-600">Live: bell centre with per-item read state, unread count, and weekly email digest.</p>
               </div>
             </div>
           </div>
@@ -229,7 +229,7 @@ export default function RoadmapPage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Circle className="w-5 h-5 text-gray-400 mt-0.5 flex-shrink-0" />
+              <Clock className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
               <div>
                 <h3 className="font-semibold text-gray-900">Monetization Hardening</h3>
                 <p className="text-sm text-gray-600">In progress: webhook idempotency and event audit logs are live, creator payout requests and admin payout ops UI are live, and staging verification/ops hardening is underway.</p>

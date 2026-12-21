@@ -194,3 +194,15 @@ Re-crawl after fixes: 16 routes 0 console errors / 0 page errors / 0 failed requ
 
 - **TASKS #94 shipped.** `src/lib/translators.ts` computes a live leaderboard from `FanTranslation` (grouped by translatorId) with languages, avg quality, rating count, trust level (community → trusted ≥5 & 4.0 → expert ≥20 → official ≥50 & 4.5) and badges (first-translation, prolific, polyglot, top-rated). `POST /api/translations/submit` now upserts `TranslatorProfile` (non-blocking). New API: `GET /api/translators`, `GET /api/translators/[username]`. New pages: `/translations/translators` (leaderboard) and `/translations/translators/[username]` (profile with recent translations linking to `?lang=`). Link added on Translation Hub.
 - Verified live end-to-end: opened P&P chapter → More options → Submit Translation form → POST 200 (TIER_3_PROFESSIONAL). `/api/translators` then returned Sam with `translationCount:1`, badge `first-translation`; leaderboard & profile pages rendered with zero console/4xx errors; `TranslatorProfile` row created with `languages:["es"]`. Test translation + profile deleted afterwards.
+
+
+## QA loop pass 8 — post-schema-normalization audit (2026-12-21, after engineer passes 1–4)
+
+Head engineer rewrote chunks of the schema (composite FKs on sections pairs, merged edit_suggestions/creator_profiles/contributor_profiles, dropped 8 dead tables + block_comments, dropped edit_suggestions.username, renamed FanTranslation/FanAudiobook relations to `section`). Reviewed their docs (`docs/source/database/erd/*`), checked the deploy (all green) and swept the app for breakage:
+
+- **`GET /api/translations` + `GET /api/translations/[id]` returned 500** after the FanTranslation.`chapter`→`section` relation rename (missed because those routes cast prisma to `any`, so tsc didn't catch it). Fixed to include `section` (+ `.work`); Translation Hub and review page now 200 with real data.
+- **Admin role case bug:** 3 routes compared `role !== 'ADMIN'` while DB roles are lowercase (`'admin'`) → always denied admins. Fixed `/api/admin/ad-revenue`, `/api/test-db`, `/api/upload/debug`. `GET /api/admin/ad-revenue` now returns data for admins (401 anon).
+- **Reader ignored `?lang=`** — language only came from profile preference/browser locale, so translator-profile links and shared translated links opened English. Now `?lang=xx` takes priority. Verified: Jane Eyre Ch.2 `?lang=fr` renders French content with the "Translated from English to French" banner.
+- Smoke-tested authenticated write paths post-migration: reaction toggle, comment create+delete, reading-progress upsert, bookmark toggle, subscribe toggle, reading-session track, edit-suggestions queue — all 2xx, test rows cleaned up.
+- 23-page crawl post-engineer: clean except the two issues above (fixed).
+- Copy sync (TASKS #70/#71/#109): roadmap refreshed (Dec 2026) — Gutenberg seed content, notifications center + digest, discovery extensions marked live; founding program + monetization hardening marked in progress. Features page gained Translator Profiles & Leaderboard card. Landing hero now links Explore features + About Chapturs.

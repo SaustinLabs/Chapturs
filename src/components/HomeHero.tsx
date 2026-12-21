@@ -34,10 +34,16 @@ export default function HomeHero() {
           Sign in with Google
         </button>
         <a
+          href="/features"
+          className="px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-medium rounded-lg transition-colors"
+        >
+          Explore features
+        </a>
+        <a
           href="/about"
           className="px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-medium rounded-lg transition-colors"
         >
-          Learn more
+          About Chapturs
         </a>
       </div>
     </div>
