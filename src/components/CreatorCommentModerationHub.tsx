@@ -133,7 +133,7 @@ export default function CreatorCommentModerationHub() {
     <div className="max-w-7xl mx-auto p-6 space-y-6">
       <div>
         <h1 className="text-3xl font-bold text-white">Comment Moderation</h1>
-        <p className="mt-2 text-gray-400">
+        <p className="mt-2 text-gray-500 dark:text-gray-400">
           Review flagged comments across your published and draft works.
         </p>
       </div>
@@ -174,7 +174,7 @@ export default function CreatorCommentModerationHub() {
                     <span className="rounded-full border border-red-500/20 bg-red-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-red-300">
                       {report.reason}
                     </span>
-                    <span className="text-sm text-gray-400">
+                    <span className="text-sm text-gray-500 dark:text-gray-400">
                       {new Date(report.createdAt).toLocaleString()}
                     </span>
                   </div>
@@ -183,21 +183,21 @@ export default function CreatorCommentModerationHub() {
                     <p className="text-base text-white">{report.comment.content}</p>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-3 text-sm text-gray-400 md:grid-cols-2 xl:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-3 text-sm text-gray-500 md:grid-cols-2 xl:grid-cols-4 dark:text-gray-400">
                     <div>
-                      <span className="block text-xs uppercase tracking-wide text-gray-500">
+                      <span className="block text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                         Author
                       </span>
                       <span className="text-white">{report.comment.user.username}</span>
                     </div>
                     <div>
-                      <span className="block text-xs uppercase tracking-wide text-gray-500">
+                      <span className="block text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                         Work
                       </span>
                       <span className="text-white">{report.comment.work.title}</span>
                     </div>
                     <div>
-                      <span className="block text-xs uppercase tracking-wide text-gray-500">
+                      <span className="block text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                         Chapter
                       </span>
                       <span className="text-white">
@@ -205,7 +205,7 @@ export default function CreatorCommentModerationHub() {
                       </span>
                     </div>
                     <div>
-                      <span className="block text-xs uppercase tracking-wide text-gray-500">
+                      <span className="block text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                         Timestamp
                       </span>
                       <span className="text-white">
@@ -292,7 +292,7 @@ function EmptyState({
     <div className="rounded-2xl border border-gray-700 bg-gray-800 py-16 text-center">
       <div className="text-4xl">{emoji}</div>
       <h3 className="mt-4 text-xl font-semibold text-white">{title}</h3>
-      <p className="mt-2 text-sm text-gray-400">{description}</p>
+      <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{description}</p>
     </div>
   )
 }

@@ -16,7 +16,7 @@ export default function ConfirmMatureModal({ open, suggestedRating, validationDe
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
       <div className="bg-white dark:bg-gray-800 rounded-lg p-6 w-full max-w-xl">
         <h2 className="text-xl font-semibold mb-2">Confirm Mature Content</h2>
-        <p className="text-sm text-gray-600 mb-4">Our automated check suggests this work is rated <strong>{suggestedRating}</strong>. Please confirm you want to publish with this maturity rating.</p>
+        <p className="text-sm text-gray-600 mb-4 dark:text-gray-400">Our automated check suggests this work is rated <strong>{suggestedRating}</strong>. Please confirm you want to publish with this maturity rating.</p>
 
         <div className="mb-3">
           <h3 className="font-medium">Validation Highlights</h3>

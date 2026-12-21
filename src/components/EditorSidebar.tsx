@@ -129,7 +129,7 @@ export default function EditorSidebar({
   const renderPreview = () => {
     if (!document || !document.content) {
       return (
-        <div className="text-center text-gray-500 py-8">
+        <div className="text-center text-gray-500 py-8 dark:text-gray-400">
           <Eye size={48} className="mx-auto mb-4 opacity-50" />
           <p>No content to preview</p>
         </div>
@@ -247,7 +247,7 @@ export default function EditorSidebar({
               {activeTab === 'chapters' && (
                 <div className="space-y-2">
                   {chapters.length === 0 ? (
-                    <div className="text-center text-gray-500 py-8">
+                    <div className="text-center text-gray-500 py-8 dark:text-gray-400">
                       <FileText size={48} className="mx-auto mb-4 opacity-50" />
                       <p>No chapters yet</p>
                     </div>
@@ -281,7 +281,7 @@ export default function EditorSidebar({
                               {chapter.wordCount.toLocaleString()} words
                             </p>
                           </div>
-                          <ChevronRight size={16} className="text-gray-400 mt-1" />
+                          <ChevronRight size={16} className="text-gray-500 mt-1 dark:text-gray-400" />
                         </div>
                       </div>
                     ))
@@ -305,7 +305,7 @@ export default function EditorSidebar({
                   </button>
                   
                   {glossaryEntries.length === 0 ? (
-                    <div className="text-center text-gray-500 py-8">
+                    <div className="text-center text-gray-500 py-8 dark:text-gray-400">
                       <BookOpen size={48} className="mx-auto mb-4 opacity-50" />
                       <p>No glossary entries yet</p>
                       <p className="text-sm mt-2">Add terms to help readers understand your world</p>
@@ -328,7 +328,7 @@ export default function EditorSidebar({
                           {entry.definition}
                         </p>
                         {entry.chapterIntroduced && (
-                          <p className="text-xs text-gray-500 dark:text-gray-500 mt-2">
+                          <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
                             Introduced in Chapter {entry.chapterIntroduced}
                           </p>
                         )}
@@ -349,7 +349,7 @@ export default function EditorSidebar({
                     </FeatureHint>
                   </div>
                   {propCharacters.length === 0 ? (
-                    <div className="text-center text-gray-500 py-8">
+                    <div className="text-center text-gray-500 py-8 dark:text-gray-400">
                       <Users size={48} className="mx-auto mb-4 opacity-50" />
                       <p>No characters yet</p>
                       <p className="text-sm mt-2">Select a character name in the editor and click &quot;Character&quot; to add a profile</p>
@@ -366,7 +366,7 @@ export default function EditorSidebar({
                             />
                           ) : (
                             <div className="w-12 h-12 rounded-lg bg-gray-200 dark:bg-gray-600 flex items-center justify-center flex-shrink-0">
-                              <Users size={24} className="text-gray-400 dark:text-gray-500" />
+                              <Users size={24} className="text-gray-400 dark:text-gray-400" />
                             </div>
                           )}
                           <div className="flex-1 min-w-0">
@@ -379,7 +379,7 @@ export default function EditorSidebar({
                               </div>
                             )}
                             {character.firstAppearance && (
-                              <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">
+                              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                                 First appeared: Ch. {character.firstAppearance}
                               </p>
                             )}

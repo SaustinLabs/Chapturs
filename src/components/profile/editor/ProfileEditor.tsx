@@ -392,7 +392,7 @@ export default function ProfileEditor() {
             <button
               onClick={() => handleSave(false)}
               disabled={!hasUnsavedChanges || isSaving}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 disabled:text-gray-500 rounded-lg text-sm font-medium transition-colors"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 disabled:text-gray-500 rounded-lg text-sm font-medium transition-colors dark:text-gray-400"
             >
               {isSaving ? 'Saving...' : 'Save Draft'}
             </button>
@@ -471,7 +471,7 @@ export default function ProfileEditor() {
                     {activeTab === 'blocks' && '🧩 Add Content Blocks'}
                     {activeTab === 'style' && '🎨 Customize Your Style'}
                   </h3>
-                  <p className="text-sm text-gray-400">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     {activeTab === 'basic' && 'Use the panel on the left to edit your profile picture, display name, and bio.'}
                     {activeTab === 'blocks' && 'Click blocks from the left panel to add them to your profile. Blocks can be expanded in one direction.'}
                     {activeTab === 'style' && 'Choose your accent color, font style, and background to match your brand.'}
@@ -484,7 +484,7 @@ export default function ProfileEditor() {
                     <h4 className="font-semibold text-gray-200">Your Blocks ({profileData.blocks.length})</h4>
                     {profileData.blocks.length === 0 ? (
                       <div className="bg-gray-800 border border-gray-700 rounded-lg p-8 text-center">
-                        <p className="text-gray-400">
+                        <p className="text-gray-500 dark:text-gray-400">
                           No blocks yet. Add some from the left panel!
                         </p>
                       </div>
@@ -498,7 +498,7 @@ export default function ProfileEditor() {
                             <h5 className="font-medium text-gray-100">
                               Block {index + 1}: {block.type}
                             </h5>
-                            <p className="text-xs text-gray-400">
+                            <p className="text-xs text-gray-500 dark:text-gray-400">
                               Size: {block.width}×{block.height} | Position: ({block.gridX}, {block.gridY})
                             </p>
                           </div>

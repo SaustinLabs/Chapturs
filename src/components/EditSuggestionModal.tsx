@@ -138,12 +138,12 @@ export default function EditSuggestionModal({
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <Edit3 size={18} className="text-blue-600" />
+          <Edit3 size={18} className="text-blue-600 dark:text-blue-400" />
           <h4 className="font-semibold text-gray-900 dark:text-gray-100">Suggest Edit</h4>
         </div>
         <button
           onClick={onClose}
-          className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded"
+          className="p-1 text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 rounded dark:text-gray-400"
         >
           <X size={18} />
         </button>

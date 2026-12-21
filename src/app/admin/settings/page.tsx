@@ -88,13 +88,13 @@ export default function AdminSettingsPage() {
     <AppLayout>
       <div className="max-w-4xl mx-auto p-6">
         <div className="flex items-center gap-3 mb-8">
-          <Cog6ToothIcon className="w-8 h-8 text-gray-500" />
+          <Cog6ToothIcon className="w-8 h-8 text-gray-500 dark:text-gray-400" />
           <div>
             <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Site Settings</h1>
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
               Runtime config — changes take effect immediately, no redeploy needed.
               For secrets (API keys, DB passwords) use{' '}
-              <a href="https://github.com/SaustinLabs/Chapturs/settings/secrets/actions" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">GitHub Secrets</a>.
+              <a href="https://github.com/SaustinLabs/Chapturs/settings/secrets/actions" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline dark:text-blue-400">GitHub Secrets</a>.
             </p>
           </div>
         </div>
@@ -203,7 +203,7 @@ function SettingRow({
             className={`flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
               isDirty
                 ? 'bg-gray-900 text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200'
-                : 'bg-gray-100 text-gray-400 dark:bg-gray-700 dark:text-gray-500 cursor-default'
+                : 'bg-gray-100 text-gray-400 dark:bg-gray-700 dark:text-gray-400 cursor-default'
             }`}
           >
             {isSaving ? (

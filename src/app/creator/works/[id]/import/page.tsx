@@ -59,7 +59,7 @@ export default function BulkImportPage() {
         ) : (
           <div className="space-y-6">
             <div className="bg-white dark:bg-gray-800 rounded-[2rem] border border-gray-100 dark:border-gray-700 p-8 shadow-xl">
-              <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-4">Paste Manuscript Below</label>
+              <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-4 dark:text-gray-400">Paste Manuscript Below</label>
               <textarea
                 className="w-full h-96 p-6 bg-gray-50 dark:bg-gray-900 rounded-2xl border-none focus:ring-2 focus:ring-blue-600 transition-all text-gray-900 dark:text-white font-serif text-lg leading-relaxed shadow-inner"
                 placeholder="Chapter 1: The Beginning... [rest of text] ... Chapter 2: The Journey..."
@@ -72,7 +72,7 @@ export default function BulkImportPage() {
                 </div>
               )}
               <div className="mt-6 flex items-center justify-between">
-                <div className="text-xs text-gray-400 font-bold">
+                <div className="text-xs text-gray-500 font-bold dark:text-gray-400">
                   Pro-tip: Start each chapter with "Chapter [Number]" or "Section [Number]" for best results.
                 </div>
                 <button

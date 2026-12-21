@@ -3,9 +3,9 @@ import Link from 'next/link'
 export default function NotFound() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-900 text-center px-6">
-      <p className="text-8xl font-black text-gray-700 select-none">404</p>
+      <p className="text-8xl font-black text-gray-700 select-none dark:text-gray-300">404</p>
       <svg
-        className="w-16 h-16 text-gray-600 mx-auto my-6"
+        className="w-16 h-16 text-gray-600 mx-auto my-6 dark:text-gray-400"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -19,7 +19,7 @@ export default function NotFound() {
         />
       </svg>
       <h1 className="text-2xl font-bold text-white mb-3">Page Not Found</h1>
-      <p className="text-gray-400 mb-8 max-w-sm">
+      <p className="text-gray-500 mb-8 max-w-sm dark:text-gray-400">
         We couldn&apos;t find the page you were looking for. It may have moved or no longer exists.
       </p>
       <Link

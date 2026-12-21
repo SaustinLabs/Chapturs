@@ -156,11 +156,11 @@ export default function DefaultAdConfigManager({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-gray-900 flex items-center space-x-2">
+          <h3 className="text-lg font-semibold text-gray-900 flex items-center space-x-2 dark:text-gray-100">
             <Settings size={20} />
             <span>Default Ad Settings</span>
           </h3>
-          <p className="text-sm text-gray-600 mt-1">
+          <p className="text-sm text-gray-600 mt-1 dark:text-gray-400">
             {hasCustomPlacements 
               ? "Custom placements override these defaults"
               : "These settings apply since no custom ad placements are configured"}
@@ -168,20 +168,20 @@ export default function DefaultAdConfigManager({
         </div>
         
         <div className="text-right">
-          <div className="text-2xl font-bold text-green-600">
+          <div className="text-2xl font-bold text-green-600 dark:text-green-400">
             ${estimateMonthlyRevenue().toFixed(0)}
           </div>
-          <div className="text-sm text-gray-500">Est. monthly revenue</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">Est. monthly revenue</div>
         </div>
       </div>
 
       {/* Status Alert */}
       {!hasCustomPlacements && (
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-start space-x-3">
-          <AlertCircle className="text-blue-600 flex-shrink-0 mt-0.5" size={18} />
+          <AlertCircle className="text-blue-600 flex-shrink-0 mt-0.5 dark:text-blue-400" size={18} />
           <div>
             <h4 className="font-medium text-blue-900">Using Default Ad Placements</h4>
-            <p className="text-sm text-blue-800 mt-1">
+            <p className="text-sm text-blue-800 mt-1 dark:text-blue-200">
               Since you haven't set up custom ad placements, we're using these default settings to ensure 
               your content is monetized. You can customize placements in the Ads tab for more control.
             </p>
@@ -191,24 +191,24 @@ export default function DefaultAdConfigManager({
 
       {/* Platform Revenue Policy */}
       <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-        <h4 className="font-medium text-gray-900 mb-3 flex items-center space-x-2">
+        <h4 className="font-medium text-gray-900 mb-3 flex items-center space-x-2 dark:text-gray-100">
           <DollarSign size={18} />
           <span>Revenue Sharing</span>
         </h4>
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-gray-700">Your share:</span>
-            <span className="font-semibold text-green-600">
+            <span className="text-sm text-gray-700 dark:text-gray-300">Your share:</span>
+            <span className="font-semibold text-green-600 dark:text-green-400">
               {Math.round(config.creatorRevenueShare * 100)}%
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-sm text-gray-700">Platform share:</span>
-            <span className="font-semibold text-gray-600">
+            <span className="text-sm text-gray-700 dark:text-gray-300">Platform share:</span>
+            <span className="font-semibold text-gray-600 dark:text-gray-400">
               {Math.round(config.platformRevenueShare * 100)}%
             </span>
           </div>
-          <div className="text-xs text-gray-500">
+          <div className="text-xs text-gray-500 dark:text-gray-400">
             Revenue sharing covers platform maintenance, hosting, and payment processing.
           </div>
         </div>
@@ -216,7 +216,7 @@ export default function DefaultAdConfigManager({
 
       {/* Default Placements */}
       <div>
-        <h4 className="font-medium text-gray-900 mb-4 flex items-center space-x-2">
+        <h4 className="font-medium text-gray-900 mb-4 flex items-center space-x-2 dark:text-gray-100">
           <Target size={18} />
           <span>Default Ad Placements</span>
         </h4>
@@ -231,17 +231,17 @@ export default function DefaultAdConfigManager({
                     className="flex-shrink-0"
                   >
                     {enabled ? (
-                      <ToggleRight className="text-green-600" size={24} />
+                      <ToggleRight className="text-green-600 dark:text-green-400" size={24} />
                     ) : (
-                      <ToggleLeft className="text-gray-400" size={24} />
+                      <ToggleLeft className="text-gray-500 dark:text-gray-400" size={24} />
                     )}
                   </button>
                   
                   <div>
-                    <h5 className="font-medium text-gray-900 capitalize">
+                    <h5 className="font-medium text-gray-900 capitalize dark:text-gray-100">
                       {placement.replace(/([A-Z])/g, ' $1').toLowerCase()}
                     </h5>
-                    <p className="text-sm text-gray-600 mt-1">
+                    <p className="text-sm text-gray-600 mt-1 dark:text-gray-400">
                       {getPlacementDescription(placement as keyof typeof config.defaultPlacements)}
                     </p>
                   </div>
@@ -249,10 +249,10 @@ export default function DefaultAdConfigManager({
               </div>
               
               <div className="text-right ml-4">
-                <div className="text-sm font-medium text-gray-900">
+                <div className="text-sm font-medium text-gray-900 dark:text-gray-100">
                   ${enabled ? '15' : '0'}/month
                 </div>
-                <div className="text-xs text-gray-500">estimated</div>
+                <div className="text-xs text-gray-500 dark:text-gray-400">estimated</div>
               </div>
             </div>
           ))}
@@ -261,7 +261,7 @@ export default function DefaultAdConfigManager({
 
       {/* Ad Content Settings */}
       <div>
-        <h4 className="font-medium text-gray-900 mb-4 flex items-center space-x-2">
+        <h4 className="font-medium text-gray-900 mb-4 flex items-center space-x-2 dark:text-gray-100">
           <Eye size={18} />
           <span>Content Preferences</span>
         </h4>
@@ -269,48 +269,48 @@ export default function DefaultAdConfigManager({
         <div className="space-y-3">
           <label className="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
             <div>
-              <span className="font-medium text-gray-900">External Advertiser Ads</span>
-              <p className="text-sm text-gray-600">Third-party advertisements from external companies</p>
+              <span className="font-medium text-gray-900 dark:text-gray-100">External Advertiser Ads</span>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Third-party advertisements from external companies</p>
             </div>
             <button
               onClick={() => updateSetting('allowExternalAds', !config.allowExternalAds)}
             >
               {config.allowExternalAds ? (
-                <ToggleRight className="text-green-600" size={24} />
+                <ToggleRight className="text-green-600 dark:text-green-400" size={24} />
               ) : (
-                <ToggleLeft className="text-gray-400" size={24} />
+                <ToggleLeft className="text-gray-500 dark:text-gray-400" size={24} />
               )}
             </button>
           </label>
           
           <label className="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
             <div>
-              <span className="font-medium text-gray-900">Creator Recommendations</span>
-              <p className="text-sm text-gray-600">Story recommendations from fellow creators</p>
+              <span className="font-medium text-gray-900 dark:text-gray-100">Creator Recommendations</span>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Story recommendations from fellow creators</p>
             </div>
             <button
               onClick={() => updateSetting('allowCreatorRecommendations', !config.allowCreatorRecommendations)}
             >
               {config.allowCreatorRecommendations ? (
-                <ToggleRight className="text-green-600" size={24} />
+                <ToggleRight className="text-green-600 dark:text-green-400" size={24} />
               ) : (
-                <ToggleLeft className="text-gray-400" size={24} />
+                <ToggleLeft className="text-gray-500 dark:text-gray-400" size={24} />
               )}
             </button>
           </label>
           
           <label className="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
             <div>
-              <span className="font-medium text-gray-900">Platform Promoted Content</span>
-              <p className="text-sm text-gray-600">Platform-curated story recommendations and features</p>
+              <span className="font-medium text-gray-900 dark:text-gray-100">Platform Promoted Content</span>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Platform-curated story recommendations and features</p>
             </div>
             <button
               onClick={() => updateSetting('allowPlatformAds', !config.allowPlatformAds)}
             >
               {config.allowPlatformAds ? (
-                <ToggleRight className="text-green-600" size={24} />
+                <ToggleRight className="text-green-600 dark:text-green-400" size={24} />
               ) : (
-                <ToggleLeft className="text-gray-400" size={24} />
+                <ToggleLeft className="text-gray-500 dark:text-gray-400" size={24} />
               )}
             </button>
           </label>
@@ -326,27 +326,27 @@ export default function DefaultAdConfigManager({
         
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
           <div className="text-center">
-            <div className="font-semibold text-green-800">
+            <div className="font-semibold text-green-800 dark:text-green-200">
               {Object.values(config.defaultPlacements).filter(Boolean).length}
             </div>
-            <div className="text-green-600">Active placements</div>
+            <div className="text-green-600 dark:text-green-400">Active placements</div>
           </div>
           
           <div className="text-center">
-            <div className="font-semibold text-green-800">~2,000</div>
-            <div className="text-green-600">Monthly impressions</div>
+            <div className="font-semibold text-green-800 dark:text-green-200">~2,000</div>
+            <div className="text-green-600 dark:text-green-400">Monthly impressions</div>
           </div>
           
           <div className="text-center">
-            <div className="font-semibold text-green-800">~4%</div>
-            <div className="text-green-600">Expected CTR</div>
+            <div className="font-semibold text-green-800 dark:text-green-200">~4%</div>
+            <div className="text-green-600 dark:text-green-400">Expected CTR</div>
           </div>
           
           <div className="text-center">
-            <div className="font-semibold text-green-800">
+            <div className="font-semibold text-green-800 dark:text-green-200">
               ${estimateMonthlyRevenue().toFixed(0)}
             </div>
-            <div className="text-green-600">Monthly revenue</div>
+            <div className="text-green-600 dark:text-green-400">Monthly revenue</div>
           </div>
         </div>
       </div>
@@ -373,7 +373,7 @@ export default function DefaultAdConfigManager({
       </div>
 
       {/* Info Footer */}
-      <div className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3">
+      <div className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3 dark:text-gray-400">
         <Clock size={14} className="inline mr-1" />
         All content on Chapturs includes ads to support creators and platform operations. 
         Creators enrolled in our monetization program receive revenue share from ads on their content.

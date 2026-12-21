@@ -247,7 +247,7 @@ export default function FanContentHub() {
             {ART_EMOJI}
           </div>
           <h1 className="mt-6 text-3xl font-bold text-white">Fan Content</h1>
-          <p className="mt-3 text-gray-400">
+          <p className="mt-3 text-gray-500 dark:text-gray-400">
             Sign in to browse approved fan art and submit your own creations.
           </p>
           <button
@@ -267,7 +267,7 @@ export default function FanContentHub() {
     <div className="max-w-7xl mx-auto p-6 space-y-6">
       <div>
         <h1 className="text-3xl font-bold text-white">Fan Content</h1>
-        <p className="mt-2 text-gray-400">
+        <p className="mt-2 text-gray-500 dark:text-gray-400">
           Browse approved fan art and submit new pieces for your favorite characters.
         </p>
       </div>
@@ -324,13 +324,13 @@ export default function FanContentHub() {
                   <div className="space-y-3 p-5">
                     <div>
                       <h2 className="text-lg font-semibold text-white">{card.characterName}</h2>
-                      <p className="mt-1 text-sm text-gray-400">{card.workTitle}</p>
+                      <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{card.workTitle}</p>
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-400">
+                    <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
                       <UserCircleIcon className="h-4 w-4" />
                       {card.artistName}
                     </div>
-                    <p className="text-xs uppercase tracking-wide text-gray-500">
+                    <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
                       {new Date(card.createdAt).toLocaleString()}
                     </p>
                   </div>
@@ -343,7 +343,7 @@ export default function FanContentHub() {
         <div className="rounded-3xl border border-gray-700 bg-gray-800 p-6">
           <div className="mb-6">
             <h2 className="text-xl font-semibold text-white">Submit Fan Art</h2>
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
               The existing API accepts a work-scoped submission, so choose a work or paste its ID.
             </p>
           </div>
@@ -382,7 +382,7 @@ export default function FanContentHub() {
                   value={workIdInput}
                   onChange={(event) => setWorkIdInput(event.target.value)}
                   placeholder="Paste the parent work ID"
-                  className="w-full rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none"
+                  className="w-full rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none dark:text-gray-400"
                 />
               </div>
             </div>
@@ -390,7 +390,7 @@ export default function FanContentHub() {
             {selectedWork && (
               <div className="rounded-2xl border border-gray-700 bg-gray-900 p-4">
                 <div className="text-sm font-semibold text-white">{selectedWork.title}</div>
-                <p className="mt-2 text-sm text-gray-400">
+                <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
                   {selectedWork.description || 'No description available for this work.'}
                 </p>
               </div>
@@ -430,7 +430,7 @@ export default function FanContentHub() {
                 onChange={(event) => setNotes(event.target.value)}
                 rows={4}
                 placeholder="Add context or a short note for the creator."
-                className="w-full rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none dark:text-gray-400"
               />
             </div>
 
@@ -475,7 +475,7 @@ function Field({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none"
+        className="w-full rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none dark:text-gray-400"
       />
     </div>
   )
@@ -494,7 +494,7 @@ function EmptyState({
     <div className="rounded-3xl border border-gray-700 bg-gray-800 py-16 text-center">
       <div className="text-4xl">{emoji}</div>
       <h3 className="mt-4 text-xl font-semibold text-white">{title}</h3>
-      <p className="mt-2 text-sm text-gray-400">{description}</p>
+      <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{description}</p>
     </div>
   )
 }

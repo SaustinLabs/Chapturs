@@ -219,7 +219,7 @@ export default function WorldbuildingMode({ data, onChange, preview }: Worldbuil
             {getAllTags().length > 0 && (
               <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
                 <div className="flex items-center mb-3">
-                  <TagIcon className="w-4 h-4 mr-2 text-gray-500" />
+                  <TagIcon className="w-4 h-4 mr-2 text-gray-500 dark:text-gray-400" />
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Filter by tags:</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -304,7 +304,7 @@ export default function WorldbuildingMode({ data, onChange, preview }: Worldbuil
                               {tag}
                               <button
                                 onClick={() => removeTag(event.id, tag)}
-                                className="ml-1 text-blue-600 hover:text-blue-800"
+                                className="ml-1 text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:text-blue-200"
                               >
                                 <XMarkIcon className="w-3 h-3" />
                               </button>
@@ -327,7 +327,7 @@ export default function WorldbuildingMode({ data, onChange, preview }: Worldbuil
 
                     <button
                       onClick={() => removeEvent(event.id)}
-                      className="ml-4 text-red-500 hover:text-red-700"
+                      className="ml-4 text-red-500 hover:text-red-700 dark:text-red-300"
                     >
                       <XMarkIcon className="w-5 h-5" />
                     </button>

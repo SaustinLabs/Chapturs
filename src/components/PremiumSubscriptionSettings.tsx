@@ -98,7 +98,7 @@ const PremiumSubscriptionSettings: React.FC = () => {
           >
             {processing ? 'Redirecting to checkout…' : 'Become a Member'}
           </button>
-          <p className="text-xs text-center text-gray-400">
+          <p className="text-xs text-center text-gray-500 dark:text-gray-400">
             Secure checkout powered by Stripe. Cancel any time.
           </p>
         </div>

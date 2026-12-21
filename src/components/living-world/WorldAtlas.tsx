@@ -24,7 +24,7 @@ export default function WorldAtlas({ world, works }: Props) {
     return (
       <section>
         <h2 className="text-xl font-bold text-white mb-6">Stories in this World</h2>
-        <p className="text-gray-500 text-sm">No stories have been added to this world yet.</p>
+        <p className="text-gray-500 text-sm dark:text-gray-400">No stories have been added to this world yet.</p>
       </section>
     )
   }
@@ -33,7 +33,7 @@ export default function WorldAtlas({ world, works }: Props) {
     <section>
       <h2 className="text-xl font-bold text-white mb-6">
         Stories in {world.title}
-        <span className="ml-2 text-sm font-normal text-gray-400">({works.length})</span>
+        <span className="ml-2 text-sm font-normal text-gray-500 dark:text-gray-400">({works.length})</span>
       </h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
         {works.map((work) => {
@@ -72,13 +72,13 @@ export default function WorldAtlas({ world, works }: Props) {
                 <p className="text-sm font-medium text-gray-100 line-clamp-2 group-hover:text-white">
                   {work.title}
                 </p>
-                <p className="text-xs text-gray-500 mt-1 line-clamp-1">
+                <p className="text-xs text-gray-500 mt-1 line-clamp-1 dark:text-gray-400">
                   {work.author.user.displayName ?? work.author.user.username}
                 </p>
                 {genres.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1">
                     {genres.slice(0, 2).map((g) => (
-                      <span key={g} className="rounded-full bg-gray-800 px-1.5 py-0.5 text-xs text-gray-400">
+                      <span key={g} className="rounded-full bg-gray-800 px-1.5 py-0.5 text-xs text-gray-500 dark:text-gray-400">
                         {g}
                       </span>
                     ))}

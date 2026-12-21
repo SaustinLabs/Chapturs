@@ -41,7 +41,7 @@ export default function SubscriptionsPage() {
       <AppLayout>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center py-12">
-            <BookOpenIcon className="mx-auto h-12 w-12 text-gray-400" />
+            <BookOpenIcon className="mx-auto h-12 w-12 text-gray-500 dark:text-gray-400" />
             <h1 className="mt-4 text-3xl font-bold text-gray-900 dark:text-white">
               Your Subscriptions
             </h1>
@@ -59,10 +59,10 @@ export default function SubscriptionsPage() {
             <div className="mt-6 text-sm text-gray-500 dark:text-gray-400">
               <p>Browse stories without signing in:</p>
               <div className="mt-2 space-x-4">
-                <a href="/browse" className="text-blue-600 hover:text-blue-800">
+                <a href="/browse" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:text-blue-200">
                   Discover Stories
                 </a>
-                <a href="/" className="text-blue-600 hover:text-blue-800">
+                <a href="/" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:text-blue-200">
                   Reading Feed
                 </a>
               </div>
@@ -277,7 +277,7 @@ function AuthenticatedSubscriptionsView() {
         )}
 
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-sm">
+          <div className="rounded-lg border border-red-200 bg-red-50 text-red-700 px-4 py-3 text-sm dark:text-red-300">
             {error}
           </div>
         )}
@@ -300,7 +300,7 @@ function AuthenticatedSubscriptionsView() {
                     {/* Story Cover/Thumbnail */}
                     <div className="flex-shrink-0">
                       <div className="w-16 h-20 bg-gray-200 dark:bg-gray-700 rounded-md flex items-center justify-center">
-                        <BookOpenIcon className="w-8 h-8 text-gray-400" />
+                        <BookOpenIcon className="w-8 h-8 text-gray-500 dark:text-gray-400" />
                       </div>
                     </div>
 
@@ -372,7 +372,7 @@ function AuthenticatedSubscriptionsView() {
                           
                           <button
                             onClick={() => unsubscribe(subscription.author.id)}
-                            className="px-3 py-1.5 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                            className="px-3 py-1.5 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors dark:text-red-400"
                           >
                             Unsubscribe
                           </button>

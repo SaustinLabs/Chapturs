@@ -143,7 +143,7 @@ export default function AudiobookSubmissionForm({
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+            className="text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 dark:text-gray-400"
           >
             <XMarkIcon className="w-6 h-6" />
           </button>
@@ -177,7 +177,7 @@ export default function AudiobookSubmissionForm({
                 onChange={handleFileSelect}
                 className="hidden"
               />
-              <CloudArrowUpIcon className="w-12 h-12 mx-auto text-gray-400 mb-4" />
+              <CloudArrowUpIcon className="w-12 h-12 mx-auto text-gray-500 mb-4 dark:text-gray-400" />
               {audioFile ? (
                 <div>
                   <p className="text-sm font-medium text-gray-900 dark:text-white mb-1">
@@ -193,7 +193,7 @@ export default function AudiobookSubmissionForm({
                       setAudioFile(null)
                       setDurationSeconds(0)
                     }}
-                    className="mt-2 text-xs text-red-500 hover:text-red-600"
+                    className="mt-2 text-xs text-red-500 hover:text-red-600 dark:text-red-400"
                   >
                     Remove file
                   </button>

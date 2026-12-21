@@ -45,12 +45,12 @@ export default function FeaturedSpace({
           onClick={onSelect}
           className="flex flex-col items-center gap-4 p-8 bg-gray-800/50 border-2 border-dashed border-gray-700 rounded-lg hover:border-blue-500 hover:bg-gray-800 transition-all group"
         >
-          <BookOpenIcon className="w-16 h-16 text-gray-600 group-hover:text-blue-500 transition-colors" />
+          <BookOpenIcon className="w-16 h-16 text-gray-600 group-hover:text-blue-500 transition-colors dark:text-gray-400" />
           <div className="text-center">
             <p className="text-lg font-medium text-gray-300 mb-1">
               No Featured Content
             </p>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
               Click to select a work or block to feature
             </p>
           </div>
@@ -63,7 +63,7 @@ export default function FeaturedSpace({
   if (type === 'none') {
     return (
       <div className="h-full min-h-[500px] flex items-center justify-center">
-        <div className="text-center text-gray-500">
+        <div className="text-center text-gray-500 dark:text-gray-400">
           <BookOpenIcon className="w-16 h-16 mx-auto mb-3 opacity-30" />
           <p>No featured content</p>
         </div>
@@ -85,7 +85,7 @@ export default function FeaturedSpace({
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
-              <BookOpenIcon className="w-24 h-24 text-gray-600" />
+              <BookOpenIcon className="w-24 h-24 text-gray-600 dark:text-gray-400" />
             </div>
           )}
         </div>
@@ -149,7 +149,7 @@ export default function FeaturedSpace({
     if (!BlockComponent) {
       return (
         <div className="h-full min-h-[500px] flex items-center justify-center">
-          <p className="text-gray-500">Unknown block type: {blockData.type}</p>
+          <p className="text-gray-500 dark:text-gray-400">Unknown block type: {blockData.type}</p>
         </div>
       )
     }

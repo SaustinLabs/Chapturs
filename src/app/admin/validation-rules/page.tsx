@@ -104,10 +104,10 @@ export default function ValidationRulesAdmin() {
             {rules.map(r => (
               <div key={r.id} className="p-3 border rounded flex justify-between items-center">
                 <div>
-                  <div className="font-medium">{r.name} <span className="text-sm text-gray-500">({r.type})</span></div>
-                  <div className="text-sm text-gray-600">{r.config}</div>
+                  <div className="font-medium">{r.name} <span className="text-sm text-gray-500 dark:text-gray-400">({r.type})</span></div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">{r.config}</div>
                 </div>
-                <div className="text-sm text-gray-700">{r.isActive ? 'Active' : 'Disabled'} · {r.severity}</div>
+                <div className="text-sm text-gray-700 dark:text-gray-300">{r.isActive ? 'Active' : 'Disabled'} · {r.severity}</div>
               </div>
             ))}
           </div>

@@ -1189,9 +1189,9 @@ export default function ChapterPage() {
     return (
       <AppLayout>
         <div className="flex flex-col items-center justify-center h-64 text-center px-4">
-          <BookOpen className="w-12 h-12 text-gray-600 mb-3" />
+          <BookOpen className="w-12 h-12 text-gray-600 mb-3 dark:text-gray-400" />
           <h2 className="text-lg font-semibold text-white mb-1">Chapter not found</h2>
-          <p className="text-sm text-gray-400 mb-4">
+          <p className="text-sm text-gray-500 mb-4 dark:text-gray-400">
             This chapter may have been removed or the link is incorrect.
           </p>
           <Link
@@ -1453,7 +1453,7 @@ export default function ChapterPage() {
               <div className="text-sm text-gray-500 dark:text-gray-400">
                 Chapter {currentSectionIndex + 1} of {allSections.length}
               </div>
-              <div className="text-xs text-gray-400 dark:text-gray-500 mt-1">
+              <div className="text-xs text-gray-400 dark:text-gray-400 mt-1">
                 {section.wordCount} words
               </div>
             </div>
@@ -1616,7 +1616,7 @@ export default function ChapterPage() {
                   </button>
                   <button
                     onClick={() => setShowTranslationPanel(false)}
-                    className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                    className="p-1 text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 dark:text-gray-400"
                   >
                     <span aria-hidden>✕</span>
                   </button>
@@ -1654,7 +1654,7 @@ export default function ChapterPage() {
             />
             <div className="mt-1 text-[11px] text-gray-600 dark:text-gray-400">{quickCommentText.length}/5000</div>
             {quickCommentError && (
-              <div className="mt-1 text-xs text-red-600">{quickCommentError}</div>
+              <div className="mt-1 text-xs text-red-600 dark:text-red-400">{quickCommentError}</div>
             )}
             <div className="mt-2 flex items-center justify-end gap-2">
               <button

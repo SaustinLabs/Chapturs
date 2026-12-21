@@ -98,7 +98,7 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
             >
               {type === 'all' ? 'All' : TYPE_LABELS[type]}
               {type !== 'all' && (
-                <span className="ml-1.5 text-gray-400">
+                <span className="ml-1.5 text-gray-500 dark:text-gray-400">
                   {entries.filter((e) => e.entryType === type).length}
                 </span>
               )}
@@ -134,7 +134,7 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
           <h3 className="text-sm font-semibold text-indigo-300">New Canon Entry</h3>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs text-gray-400 mb-1">Type</label>
+              <label className="block text-xs text-gray-500 mb-1 dark:text-gray-400">Type</label>
               <select
                 value={addForm.entryType}
                 onChange={(e) => setAddForm((f) => ({ ...f, entryType: e.target.value as typeof ENTRY_TYPES[number] }))}
@@ -146,7 +146,7 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
               </select>
             </div>
             <div>
-              <label className="block text-xs text-gray-400 mb-1">Source Work ID (optional)</label>
+              <label className="block text-xs text-gray-500 mb-1 dark:text-gray-400">Source Work ID (optional)</label>
               <input
                 type="text"
                 value={addForm.sourceWorkId}
@@ -157,7 +157,7 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
             </div>
           </div>
           <div>
-            <label className="block text-xs text-gray-400 mb-1">Title</label>
+            <label className="block text-xs text-gray-500 mb-1 dark:text-gray-400">Title</label>
             <input
               type="text"
               value={addForm.title}
@@ -167,7 +167,7 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
             />
           </div>
           <div>
-            <label className="block text-xs text-gray-400 mb-1">Content</label>
+            <label className="block text-xs text-gray-500 mb-1 dark:text-gray-400">Content</label>
             <textarea
               value={addForm.content}
               onChange={(e) => setAddForm((f) => ({ ...f, content: e.target.value }))}
@@ -186,7 +186,7 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
             </button>
             <button
               onClick={() => setShowAddForm(false)}
-              className="text-sm text-gray-400 hover:text-gray-200 px-2"
+              className="text-sm text-gray-500 hover:text-gray-200 px-2 dark:text-gray-400"
             >
               Cancel
             </button>
@@ -196,7 +196,7 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
 
       {/* Canon entries — grouped by type */}
       {filtered.length === 0 ? (
-        <p className="text-gray-500 text-center py-12 text-sm">No canon entries yet.</p>
+        <p className="text-gray-500 text-center py-12 text-sm dark:text-gray-400">No canon entries yet.</p>
       ) : filter === 'all' ? (
         <div className="space-y-8">
           {ENTRY_TYPES.map((type) => {
@@ -204,7 +204,7 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
             if (!items || items.length === 0) return null
             return (
               <section key={type}>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3 dark:text-gray-400">
                   {TYPE_LABELS[type]}
                 </h3>
                 <CanonEntryList entries={items} expanded={expanded} onExpand={setExpanded} />
@@ -245,13 +245,13 @@ function CanonEntryList({
               {entry.status}
             </span>
             <span className="flex-1 text-sm font-medium text-gray-100">{entry.title}</span>
-            <span className="text-gray-500 text-xs ml-2">{expanded === entry.id ? '▲' : '▼'}</span>
+            <span className="text-gray-500 text-xs ml-2 dark:text-gray-400">{expanded === entry.id ? '▲' : '▼'}</span>
           </button>
           {expanded === entry.id && (
             <div className="px-4 pb-4 text-sm text-gray-300 border-t border-gray-800 pt-3">
               <p className="leading-relaxed">{entry.content}</p>
               {entry.sourceWorkId && (
-                <p className="mt-2 text-xs text-gray-500">Source work: {entry.sourceWorkId}</p>
+                <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">Source work: {entry.sourceWorkId}</p>
               )}
             </div>
           )}

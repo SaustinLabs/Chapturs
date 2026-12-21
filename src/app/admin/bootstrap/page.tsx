@@ -85,7 +85,7 @@ export default function AdminBootstrapPage() {
             <ShieldCheckIcon className="w-8 h-8 text-green-400" />
           </div>
           <h1 className="text-2xl font-black text-white mb-2">Admin access granted</h1>
-          <p className="text-gray-400 text-sm mb-8">
+          <p className="text-gray-500 text-sm mb-8 dark:text-gray-400">
             Your account has been elevated. Sign out and back in to activate the new role — your session needs to refresh.
           </p>
           <button
@@ -109,10 +109,10 @@ export default function AdminBootstrapPage() {
       <div className="relative w-full max-w-sm">
         <div className="text-center mb-8">
           <div className="w-14 h-14 bg-gray-800 border border-gray-700 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <LockClosedIcon className="w-7 h-7 text-gray-400" />
+            <LockClosedIcon className="w-7 h-7 text-gray-500 dark:text-gray-400" />
           </div>
           <h1 className="text-2xl font-black text-white tracking-tight">Admin access</h1>
-          <p className="text-gray-500 text-sm mt-1">
+          <p className="text-gray-500 text-sm mt-1 dark:text-gray-400">
             Enter your 4-digit admin PIN to continue.
           </p>
         </div>
@@ -164,7 +164,7 @@ export default function AdminBootstrapPage() {
             )}
           </button>
 
-          <p className="text-center text-xs text-gray-600 mt-5">
+          <p className="text-center text-xs text-gray-600 mt-5 dark:text-gray-400">
             This page is only useful if you are the site owner.<br />
             Unauthorised attempts are logged.
           </p>

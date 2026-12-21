@@ -94,7 +94,7 @@ export default async function SeriesPage({ params }: Props) {
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center gap-2 text-sm text-gray-400 mb-4">
+          <div className="flex items-center gap-2 text-sm text-gray-500 mb-4 dark:text-gray-400">
             <Link href={`/author/${series.author.userId}`} className="hover:text-white transition">
               {authorName}
             </Link>
@@ -123,7 +123,7 @@ export default async function SeriesPage({ params }: Props) {
               <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">{series.title}</h1>
               <Link
                 href={`/author/${series.author.userId}`}
-                className="text-sm text-gray-400 hover:text-white transition"
+                className="text-sm text-gray-500 hover:text-white transition dark:text-gray-400"
               >
                 by {authorName}
               </Link>
@@ -134,18 +134,18 @@ export default async function SeriesPage({ params }: Props) {
                 >
                   {series.status.charAt(0).toUpperCase() + series.status.slice(1)}
                 </span>
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-gray-500 dark:text-gray-400">
                   {series._count.works} work{series._count.works !== 1 ? 's' : ''}
                 </span>
                 {series.volumes.length > 0 && (
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
                     {series.volumes.length} volume{series.volumes.length !== 1 ? 's' : ''}
                   </span>
                 )}
               </div>
 
               {series.description && (
-                <p className="mt-3 text-gray-400 text-sm leading-relaxed">{series.description}</p>
+                <p className="mt-3 text-gray-500 text-sm leading-relaxed dark:text-gray-400">{series.description}</p>
               )}
 
               <div className="mt-4">
@@ -197,7 +197,7 @@ export default async function SeriesPage({ params }: Props) {
           })()}
 
           {series._count.works === 0 && (
-            <p className="text-gray-500 text-sm text-center py-12">No works in this series yet.</p>
+            <p className="text-gray-500 text-sm text-center py-12 dark:text-gray-400">No works in this series yet.</p>
           )}
         </div>
       </div>
@@ -240,7 +240,7 @@ function WorkCard({
       href={`/story/${work.id}`}
       className="flex items-start gap-4 p-4 bg-gray-800/40 hover:bg-gray-800/70 rounded-xl border border-gray-700/40 hover:border-gray-600/60 transition group"
     >
-      <div className="flex-shrink-0 w-6 text-gray-500 text-sm text-center pt-1">{index + 1}</div>
+      <div className="flex-shrink-0 w-6 text-gray-500 text-sm text-center pt-1 dark:text-gray-400">{index + 1}</div>
 
       {coverSrc ? (
         <div className="relative w-12 h-16 flex-shrink-0 rounded overflow-hidden">
@@ -255,16 +255,16 @@ function WorkCard({
       <div className="flex-1 min-w-0">
         <p className="text-white font-semibold group-hover:text-blue-300 transition truncate">{work.title}</p>
         {work.description && (
-          <p className="text-gray-400 text-xs mt-0.5 line-clamp-2">{work.description}</p>
+          <p className="text-gray-500 text-xs mt-0.5 line-clamp-2 dark:text-gray-400">{work.description}</p>
         )}
         <div className="flex items-center gap-2 mt-1 flex-wrap">
           {genres.slice(0, 3).map((g) => (
-            <span key={g} className="text-xs text-gray-500 bg-gray-700/50 px-1.5 py-0.5 rounded">
+            <span key={g} className="text-xs text-gray-500 bg-gray-700/50 px-1.5 py-0.5 rounded dark:text-gray-400">
               {g}
             </span>
           ))}
           {stats.chapters != null && (
-            <span className="text-xs text-gray-500">{stats.chapters} ch.</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">{stats.chapters} ch.</span>
           )}
         </div>
       </div>

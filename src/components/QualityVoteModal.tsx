@@ -116,7 +116,7 @@ export default function QualityVoteModal({
             </div>
             <button
               onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+              className="text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 dark:text-gray-400"
             >
               <svg
                 className="w-6 h-6"

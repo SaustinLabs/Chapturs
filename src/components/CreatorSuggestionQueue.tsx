@@ -116,7 +116,7 @@ export default function CreatorSuggestionQueue() {
     <div className="mx-auto max-w-7xl space-y-6 p-6">
       <div>
         <h1 className="text-3xl font-bold text-white">Suggestion Queue</h1>
-        <p className="mt-2 text-gray-400">
+        <p className="mt-2 text-gray-500 dark:text-gray-400">
           Review reader-submitted edits grouped by chapter.
         </p>
       </div>
@@ -153,7 +153,7 @@ export default function CreatorSuggestionQueue() {
                   <h2 className="text-lg font-semibold text-white">
                     {group.chapterNumber ? `Chapter ${group.chapterNumber}` : 'Chapter'}: {group.sectionTitle}
                   </h2>
-                  <p className="text-xs text-gray-400">{group.count} suggestion(s)</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">{group.count} suggestion(s)</p>
                 </div>
               </div>
 
@@ -164,8 +164,8 @@ export default function CreatorSuggestionQueue() {
                       <span className="rounded-full border border-gray-700 bg-gray-900 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gray-300">
                         {suggestion.type}
                       </span>
-                      <span className="text-sm text-gray-400">{suggestion.username}</span>
-                      <span className="text-sm text-gray-500">
+                      <span className="text-sm text-gray-500 dark:text-gray-400">{suggestion.username}</span>
+                      <span className="text-sm text-gray-500 dark:text-gray-400">
                         {new Date(suggestion.createdAt).toLocaleString()}
                       </span>
                     </div>
@@ -231,7 +231,7 @@ function EmptyState({
     <div className="rounded-2xl border border-gray-700 bg-gray-800 py-16 text-center">
       <div className="text-4xl">{emoji}</div>
       <h3 className="mt-4 text-xl font-semibold text-white">{title}</h3>
-      <p className="mt-2 text-sm text-gray-400">{description}</p>
+      <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{description}</p>
     </div>
   )
 }

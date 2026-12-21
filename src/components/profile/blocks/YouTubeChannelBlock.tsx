@@ -140,7 +140,7 @@ export default function YouTubeChannelBlock({
                 />
               ) : (
                 <div className="w-16 h-16 rounded-full border-4 border-gray-900 bg-gray-800 flex items-center justify-center">
-                  <UserIcon className="w-8 h-8 text-gray-500" />
+                  <UserIcon className="w-8 h-8 text-gray-500 dark:text-gray-400" />
                 </div>
               )}
             </div>
@@ -150,7 +150,7 @@ export default function YouTubeChannelBlock({
               <h3 className="font-bold text-base truncate text-gray-100">
                 {data.channelName}
               </h3>
-              <div className="flex items-center gap-2 text-xs text-gray-400 mb-2">
+              <div className="flex items-center gap-2 text-xs text-gray-500 mb-2 dark:text-gray-400">
                 {data.channelHandle && (
                   <span>@{data.channelHandle}</span>
                 )}
@@ -162,12 +162,12 @@ export default function YouTubeChannelBlock({
                 )}
               </div>
               {(desc || data.description) && height >= 2 && (
-                <p className="text-xs text-gray-400 line-clamp-2">
+                <p className="text-xs text-gray-500 line-clamp-2 dark:text-gray-400">
                   {desc || data.description}
                 </p>
               )}
               {loading && (
-                <div className="text-[10px] text-gray-500">Loading channel stats…</div>
+                <div className="text-[10px] text-gray-500 dark:text-gray-400">Loading channel stats…</div>
               )}
               {error && (
                 <div className="text-[10px] text-yellow-200/80">{error}</div>

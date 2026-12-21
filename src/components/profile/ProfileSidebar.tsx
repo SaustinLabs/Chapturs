@@ -45,7 +45,7 @@ export default function ProfileSidebar({
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
-              <span className="text-6xl text-gray-600">
+              <span className="text-6xl text-gray-600 dark:text-gray-400">
                 {displayName.charAt(0).toUpperCase()}
               </span>
             </div>
@@ -69,7 +69,7 @@ export default function ProfileSidebar({
           {displayName}
         </h1>
         <div className="flex items-center gap-2">
-          <p className="text-sm text-gray-400">@{username}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">@{username}</p>
           {isPremium && (
             <span className="inline-flex items-center gap-1 text-xs bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 px-1.5 py-0.5 rounded-full font-medium">
               ✦ Premium
@@ -90,7 +90,7 @@ export default function ProfileSidebar({
             <ReactMarkdown>{bio}</ReactMarkdown>
           </div>
         ) : isOwner ? (
-          <div className="text-sm text-gray-500 italic">
+          <div className="text-sm text-gray-500 italic dark:text-gray-400">
             No bio yet. Click edit to add one.
           </div>
         ) : null}

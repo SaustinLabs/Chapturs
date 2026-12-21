@@ -189,7 +189,7 @@ export default function CreatorMonetizationHub() {
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-3xl font-bold text-white">Monetization</h1>
-          <p className="mt-2 text-gray-400">
+          <p className="mt-2 text-gray-500 dark:text-gray-400">
             Track earnings, payout progress, and recent payout history.
           </p>
         </div>
@@ -225,7 +225,7 @@ export default function CreatorMonetizationHub() {
       <div className="rounded-2xl border border-gray-700 bg-gray-800 p-4 md:p-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="text-sm font-semibold text-white">Payout Requests</p>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             Minimum request amount is {currencyFormatter.format(10)}. Open requests are processed by admins.
           </p>
           {requestMessage && <p className="mt-2 text-sm text-blue-300">{requestMessage}</p>}
@@ -244,11 +244,11 @@ export default function CreatorMonetizationHub() {
         <div className="flex flex-col gap-3 border-b border-gray-700 px-6 py-5 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-xl font-semibold text-white">Payout History</h2>
-            <p className="mt-1 text-sm text-gray-400">
+            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
               Recent payout activity across your creator account.
             </p>
           </div>
-          <div className="text-sm text-gray-400">
+          <div className="text-sm text-gray-500 dark:text-gray-400">
             {payoutRows.length} total {payoutRows.length === 1 ? 'entry' : 'entries'}
           </div>
         </div>
@@ -265,16 +265,16 @@ export default function CreatorMonetizationHub() {
               <table className="min-w-full divide-y divide-gray-700">
                 <thead className="bg-gray-900/60">
                   <tr>
-                    <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                       Date
                     </th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                       Type
                     </th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                       Amount
                     </th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                       Status
                     </th>
                   </tr>
@@ -309,7 +309,7 @@ export default function CreatorMonetizationHub() {
             </div>
 
             <div className="flex items-center justify-between border-t border-gray-700 px-6 py-4">
-              <div className="text-sm text-gray-400">
+              <div className="text-sm text-gray-500 dark:text-gray-400">
                 Page {page} of {pageCount}
               </div>
               <div className="flex items-center gap-2">
@@ -353,9 +353,9 @@ function MetricCard({
     <div className="rounded-2xl border border-gray-700 bg-gray-800 p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-gray-400">{title}</p>
+          <p className="text-sm font-medium text-gray-500 dark:text-gray-400">{title}</p>
           <p className="mt-3 text-3xl font-bold text-white">{value}</p>
-          <p className="mt-2 text-sm text-gray-400">{hint}</p>
+          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{hint}</p>
         </div>
         <div className="rounded-xl border border-gray-700 bg-gray-900 p-3">{icon}</div>
       </div>
@@ -394,7 +394,7 @@ function EmptyState({
     <div className="py-16 text-center">
       <div className="text-4xl">{emoji}</div>
       <h3 className="mt-4 text-xl font-semibold text-white">{title}</h3>
-      <p className="mt-2 text-sm text-gray-400">{description}</p>
+      <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{description}</p>
     </div>
   )
 }

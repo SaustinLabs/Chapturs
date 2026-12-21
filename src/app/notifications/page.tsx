@@ -84,7 +84,7 @@ function NotificationsPage() {
   if (status === 'unauthenticated') {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
-        <BellIcon className="w-12 h-12 text-gray-600 mx-auto mb-4" />
+        <BellIcon className="w-12 h-12 text-gray-600 mx-auto mb-4 dark:text-gray-400" />
         <p className="text-gray-300 font-medium mb-2">Sign in to see your notifications</p>
         <a
           href="/auth/signin?callbackUrl=/notifications"
@@ -113,7 +113,7 @@ function NotificationsPage() {
         <div className="flex items-center gap-3">
           {unreadCount > 0
             ? <BellAlertIcon className="w-6 h-6 text-blue-400" />
-            : <BellIcon className="w-6 h-6 text-gray-400" />
+            : <BellIcon className="w-6 h-6 text-gray-500 dark:text-gray-400" />
           }
           <h1 className="text-xl font-bold text-white">Notifications</h1>
           {unreadCount > 0 && (
@@ -137,9 +137,9 @@ function NotificationsPage() {
       {/* List */}
       {notifications.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
-          <BellIcon className="w-12 h-12 text-gray-600 mb-4" />
-          <p className="text-gray-400 font-medium">No notifications yet</p>
-          <p className="text-gray-600 text-sm mt-1">
+          <BellIcon className="w-12 h-12 text-gray-600 mb-4 dark:text-gray-400" />
+          <p className="text-gray-500 font-medium dark:text-gray-400">No notifications yet</p>
+          <p className="text-gray-600 text-sm mt-1 dark:text-gray-400">
             You'll see new subscribers, comments, likes, and chapter alerts here.
           </p>
         </div>
@@ -162,8 +162,8 @@ function NotificationsPage() {
                 <p className={`text-sm font-semibold ${!n.isRead ? 'text-white' : 'text-gray-300'}`}>
                   {n.title}
                 </p>
-                <p className="text-sm text-gray-400 mt-0.5 line-clamp-2">{n.message}</p>
-                <p className="text-xs text-gray-600 mt-1">{timeAgo(n.createdAt)}</p>
+                <p className="text-sm text-gray-500 mt-0.5 line-clamp-2 dark:text-gray-400">{n.message}</p>
+                <p className="text-xs text-gray-600 mt-1 dark:text-gray-400">{timeAgo(n.createdAt)}</p>
               </div>
               {!n.isRead && (
                 <div className="w-2 h-2 rounded-full bg-blue-400 flex-shrink-0 mt-2" />

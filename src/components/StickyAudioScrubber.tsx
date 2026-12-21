@@ -240,7 +240,7 @@ export default function StickyAudioScrubber({
             </div>
 
             {/* Time Display */}
-            <div className="text-sm text-gray-400">
+            <div className="text-sm text-gray-500 dark:text-gray-400">
               {formatTime(currentTime)} / {formatTime(duration)}
             </div>
           </div>
@@ -310,7 +310,7 @@ export default function StickyAudioScrubber({
         )}
 
         {/* Keyboard Shortcuts Hint */}
-        <div className="text-xs text-gray-500 mt-2 text-center">
+        <div className="text-xs text-gray-500 mt-2 text-center dark:text-gray-400">
           Shortcuts: Space (play/pause) • ← → (skip) • N (next) • P (previous) • M (minimize)
         </div>
       </div>

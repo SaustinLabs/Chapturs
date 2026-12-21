@@ -110,7 +110,7 @@ export default function TranslationPanel({
     <div className="h-full flex flex-col bg-white dark:bg-gray-900">
       <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Edit3 size={18} className="text-blue-600" />
+          <Edit3 size={18} className="text-blue-600 dark:text-blue-400" />
           <h3 className="font-semibold text-gray-900 dark:text-gray-100">Suggest a translation correction</h3>
         </div>
         <button
@@ -143,7 +143,7 @@ export default function TranslationPanel({
           <>
             {initialHighlightedText && (
               <div className="text-xs text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-3">
-                <span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">
+                <span className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1 dark:text-gray-400">
                   Selected passage
                 </span>
                 “{initialHighlightedText}”

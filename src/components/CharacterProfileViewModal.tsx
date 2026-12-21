@@ -98,7 +98,7 @@ function FirstSeenChip({ character }: { character: Character }) {
             className="z-[9999] w-80 p-3 rounded-xl text-sm bg-gray-900/97 backdrop-blur-md border border-gray-700/60 shadow-2xl shadow-black/50 pointer-events-none"
           >
             {snippetLoading ? (
-              <span className="text-gray-400 italic">Loading excerpt…</span>
+              <span className="text-gray-500 italic dark:text-gray-400">Loading excerpt…</span>
             ) : snippet?.text ? (
               <>
                 {snippet.chapterTitle && (
@@ -107,7 +107,7 @@ function FirstSeenChip({ character }: { character: Character }) {
                 <p className="text-gray-200 leading-relaxed">&ldquo;{snippet.text}&rdquo;</p>
               </>
             ) : (
-              <span className="text-gray-400 italic">No excerpt available</span>
+              <span className="text-gray-500 italic dark:text-gray-400">No excerpt available</span>
             )}
           </div>
         </FloatingPortal>

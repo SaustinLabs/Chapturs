@@ -335,7 +335,7 @@ export default function CreatorDashboardNew({
       {/* Content Management Tools */}
       <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
         <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-          <Settings className="text-gray-500" size={20} />
+          <Settings className="text-gray-500 dark:text-gray-400" size={20} />
           Content Management Tools
         </h2>
 
@@ -408,7 +408,7 @@ function StatCard({
       <p className="text-2xl font-bold text-gray-900 dark:text-white">{value}</p>
       <p className="text-sm text-gray-600 dark:text-gray-400">{label}</p>
       {subtitle && (
-        <p className="text-xs text-gray-500 dark:text-gray-500 mt-1">{subtitle}</p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{subtitle}</p>
       )}
     </div>
   )

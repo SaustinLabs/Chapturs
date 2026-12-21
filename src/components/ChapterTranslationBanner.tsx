@@ -76,7 +76,7 @@ export default function ChapterTranslationBanner({
         </span>
         <button
           onClick={onRevertToOriginal}
-          className="underline underline-offset-2 hover:text-gray-900 dark:hover:text-white transition-colors"
+          className="underline underline-offset-2 hover:text-gray-900 dark:hover:text-white transition-colors dark:text-gray-100"
         >
           Show original
         </button>
@@ -120,7 +120,7 @@ export default function ChapterTranslationBanner({
 
           <button
             onClick={() => setShowSuggestForm(!showSuggestForm)}
-            className="text-xs text-blue-500 hover:text-blue-600 underline underline-offset-2"
+            className="text-xs text-blue-500 hover:text-blue-600 underline underline-offset-2 dark:text-blue-400"
           >
             <Send className="w-3 h-3 inline mr-1" />
             Suggest improvement
@@ -155,7 +155,7 @@ export default function ChapterTranslationBanner({
           <div className="flex justify-end gap-2 mt-2">
             <button
               onClick={() => setShowSuggestForm(false)}
-              className="px-3 py-1 text-xs text-gray-500 hover:text-gray-700"
+              className="px-3 py-1 text-xs text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:text-gray-300"
             >
               Cancel
             </button>

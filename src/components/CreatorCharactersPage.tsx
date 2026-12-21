@@ -55,7 +55,7 @@ export default function CreatorCharactersPage() {
     return (
       <div className="max-w-7xl mx-auto p-6">
         <div className="flex items-center justify-center min-h-[400px]">
-          <Loader2 className="animate-spin text-blue-600" size={32} />
+          <Loader2 className="animate-spin text-blue-600 dark:text-blue-400" size={32} />
         </div>
       </div>
     )
@@ -65,7 +65,7 @@ export default function CreatorCharactersPage() {
     return (
       <div className="max-w-7xl mx-auto p-6">
         <div className="text-center py-12">
-          <Users className="mx-auto mb-4 text-gray-400" size={48} />
+          <Users className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Unauthorized</h2>
           <p className="text-gray-600 dark:text-gray-400">Please sign in to manage character profiles.</p>
         </div>
@@ -88,7 +88,7 @@ export default function CreatorCharactersPage() {
       {/* Search */}
       <div className="mb-6">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400" size={20} />
           <input
             type="text"
             placeholder="Search your stories..."
@@ -104,7 +104,7 @@ export default function CreatorCharactersPage() {
         <div className="bg-white dark:bg-gray-800 rounded-lg p-12 text-center border border-gray-200 dark:border-gray-700">
           {works.length === 0 ? (
             <>
-              <BookOpen className="mx-auto mb-4 text-gray-400" size={48} />
+              <BookOpen className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                 No Stories Yet
               </h3>
@@ -121,7 +121,7 @@ export default function CreatorCharactersPage() {
             </>
           ) : (
             <>
-              <Search className="mx-auto mb-4 text-gray-400" size={48} />
+              <Search className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                 No Results Found
               </h3>

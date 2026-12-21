@@ -112,7 +112,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             onClick={onClose}
             className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
           >
-            <X size={20} className="text-gray-500" />
+            <X size={20} className="text-gray-500 dark:text-gray-400" />
           </button>
         </div>
 
@@ -148,7 +148,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
               {/* Role */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Role <span className="text-gray-500 text-xs">(optional)</span>
+                  Role <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
                 </label>
                 <input
                   type="text"
@@ -163,7 +163,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Aliases */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Aliases / Other Names <span className="text-gray-500 text-xs">(optional)</span>
+                Aliases / Other Names <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <input
                 type="text"
@@ -177,7 +177,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Image URL */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Character Image URL <span className="text-gray-500 text-xs">(optional)</span>
+                Character Image URL <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <input
                 type="url"
@@ -194,7 +194,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* First Appearance */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                First Appearance (Chapter) <span className="text-gray-500 text-xs">(optional)</span>
+                First Appearance (Chapter) <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <input
                 type="number"
@@ -214,7 +214,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Quick Glance */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Quick Glance <span className="text-gray-500 text-xs">(max 500 chars)</span>
+                Quick Glance <span className="text-gray-500 text-xs dark:text-gray-400">(max 500 chars)</span>
               </label>
               <textarea
                 value={formData.quickGlance}
@@ -232,7 +232,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Physical Description */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Physical Description <span className="text-gray-500 text-xs">(optional)</span>
+                Physical Description <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <textarea
                 value={formData.physicalDescription}
@@ -246,7 +246,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Personality */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Personality <span className="text-gray-500 text-xs">(optional)</span>
+                Personality <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <textarea
                 value={formData.personality}
@@ -260,7 +260,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Backstory */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Backstory <span className="text-gray-500 text-xs">(optional)</span>
+                Backstory <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <textarea
                 value={formData.backstory}
@@ -274,7 +274,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Motivations */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Motivations <span className="text-gray-500 text-xs">(optional)</span>
+                Motivations <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <textarea
                 value={formData.motivations}
@@ -288,7 +288,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Character Arc */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Character Arc <span className="text-gray-500 text-xs">(optional)</span>
+                Character Arc <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <textarea
                 value={formData.characterArc}
@@ -308,7 +308,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
                 type="checkbox"
                 checked={formData.allowUserSubmissions}
                 onChange={(e) => setFormData({ ...formData, allowUserSubmissions: e.target.checked })}
-                className="mt-1 w-4 h-4 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
+                className="mt-1 w-4 h-4 text-blue-600 rounded focus:ring-2 focus:ring-blue-500 dark:text-blue-400"
               />
               <div>
                 <span className="text-sm font-medium text-gray-700 dark:text-gray-300">

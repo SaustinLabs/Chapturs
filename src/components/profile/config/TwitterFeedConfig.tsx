@@ -68,12 +68,12 @@ export default function TwitterFeedConfig({
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
             Twitter/X Handle *
-            <span className="text-xs text-gray-500 ml-2">
+            <span className="text-xs text-gray-500 ml-2 dark:text-gray-400">
               (without @)
             </span>
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">@</span>
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400">@</span>
             <input
               type="text"
               value={twitterHandle}
@@ -130,7 +130,7 @@ export default function TwitterFeedConfig({
             placeholder="A short bio..."
             maxLength={160}
           />
-          <p className="text-xs text-gray-500 text-right">{bio.length}/160</p>
+          <p className="text-xs text-gray-500 text-right dark:text-gray-400">{bio.length}/160</p>
         </div>
 
         {/* Note about live data */}
@@ -158,14 +158,14 @@ export default function TwitterFeedConfig({
                 <div className="flex items-center gap-1">
                   <h4 className="font-bold text-sm truncate">{displayName || twitterHandle || 'Display Name'}</h4>
                 </div>
-                <p className="text-sm text-gray-500">@{twitterHandle || 'username'}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">@{twitterHandle || 'username'}</p>
               </div>
             </div>
             {bio && (
               <p className="text-sm text-gray-300 mb-3">{bio}</p>
             )}
             <div className="pt-3 border-t border-gray-800 text-center">
-              <p className="text-xs text-gray-500">Recent tweets will appear here</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Recent tweets will appear here</p>
             </div>
             <div className="flex items-center justify-between pt-3 mt-3 border-t border-gray-800 text-sm text-blue-400">
               <span>Follow on X</span>

@@ -294,11 +294,11 @@ export default function OnboardingForm() {
         {step === 1 && (
           <div>
             <h1 className="text-2xl font-bold text-white mb-2">Choose your username</h1>
-            <p className="text-gray-400 text-sm mb-6">
+            <p className="text-gray-500 text-sm mb-6 dark:text-gray-400">
               This is how you&apos;ll appear to other readers and creators.
             </p>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 select-none">@</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 select-none dark:text-gray-400">@</span>
               <input
                 className="w-full bg-gray-800 border border-gray-700 rounded-lg pl-8 pr-10 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors"
                 placeholder="yourname"
@@ -317,7 +317,7 @@ export default function OnboardingForm() {
             </div>
             {usernameError && <p className="text-red-400 text-sm mt-2">{usernameError}</p>}
             {usernameState === 'available' && !usernameError && <p className="text-green-400 text-sm mt-2">✓ Available!</p>}
-            <p className="text-gray-600 text-xs mt-2">3–20 characters, letters, numbers and underscores only.</p>
+            <p className="text-gray-600 text-xs mt-2 dark:text-gray-400">3–20 characters, letters, numbers and underscores only.</p>
             <button
               onClick={handleNext}
               disabled={!username || usernameState === 'taken' || usernameState === 'invalid' || usernameState === 'checking'}
@@ -325,7 +325,7 @@ export default function OnboardingForm() {
             >
               Continue →
             </button>
-            <button onClick={skipAll} className="w-full mt-3 text-gray-600 hover:text-gray-400 text-sm py-2 transition-colors">
+            <button onClick={skipAll} className="w-full mt-3 text-gray-600 hover:text-gray-500 text-sm py-2 transition-colors dark:text-gray-400">
               Skip for now
             </button>
           </div>
@@ -335,7 +335,7 @@ export default function OnboardingForm() {
         {step === 2 && (
           <div>
             <h1 className="text-2xl font-bold text-white mb-2">What do you love?</h1>
-            <p className="text-gray-400 text-sm mb-5">
+            <p className="text-gray-500 text-sm mb-5 dark:text-gray-400">
               Type a book, series, or trope — we&apos;ll tune your feed around it. Books you search will automatically add their genres and related tropes.
             </p>
 
@@ -365,7 +365,7 @@ export default function OnboardingForm() {
                   {/* Genre/trope tag matches */}
                   {matchingTags.length > 0 && (
                     <div className="p-2">
-                      <p className="text-xs text-gray-500 uppercase tracking-wider font-medium px-1 mb-1.5">Genres &amp; Tropes</p>
+                      <p className="text-xs text-gray-500 uppercase tracking-wider font-medium px-1 mb-1.5 dark:text-gray-400">Genres &amp; Tropes</p>
                       <div className="flex flex-wrap gap-1.5">
                         {matchingTags.map(tag => (
                           <button
@@ -388,7 +388,7 @@ export default function OnboardingForm() {
                   {/* Book results */}
                   {bookResults.length > 0 && (
                     <div>
-                      <p className="text-xs text-gray-500 uppercase tracking-wider font-medium px-3 pt-2 pb-1">Books &amp; Series</p>
+                      <p className="text-xs text-gray-500 uppercase tracking-wider font-medium px-3 pt-2 pb-1 dark:text-gray-400">Books &amp; Series</p>
                       {bookResults.map(book => {
                         const preview = [...new Set([...book.genres, ...getTropesForTitle(book.title)])]
                         return (
@@ -402,20 +402,20 @@ export default function OnboardingForm() {
                               <img src={book.cover} alt="" className="rounded flex-shrink-0 object-cover w-9 h-[52px]" />
                             ) : (
                               <div className="w-9 h-[52px] bg-gray-700 rounded flex-shrink-0 flex items-center justify-center">
-                                <span className="text-gray-500 text-xs">?</span>
+                                <span className="text-gray-500 text-xs dark:text-gray-400">?</span>
                               </div>
                             )}
                             <div className="min-w-0 flex-1">
                               <p className="text-white text-sm font-medium leading-tight truncate">{book.title}</p>
                               {book.authors.length > 0 && (
-                                <p className="text-gray-400 text-xs truncate mt-0.5">{book.authors.slice(0, 2).join(', ')}</p>
+                                <p className="text-gray-500 text-xs truncate mt-0.5 dark:text-gray-400">{book.authors.slice(0, 2).join(', ')}</p>
                               )}
                               {preview.length > 0 && (
                                 <div className="flex gap-1 mt-1 flex-wrap">
                                   {preview.slice(0, 4).map(g => (
                                     <span key={g} className="text-xs text-blue-400 bg-blue-950/60 px-1.5 py-0.5 rounded">{g}</span>
                                   ))}
-                                  {preview.length > 4 && <span className="text-xs text-gray-500">+{preview.length - 4}</span>}
+                                  {preview.length > 4 && <span className="text-xs text-gray-500 dark:text-gray-400">+{preview.length - 4}</span>}
                                 </div>
                               )}
                             </div>
@@ -428,12 +428,12 @@ export default function OnboardingForm() {
 
                   {/* Loading state when no results yet */}
                   {isSearching && bookResults.length === 0 && matchingTags.length === 0 && (
-                    <p className="px-4 py-4 text-gray-500 text-sm text-center">Searching books…</p>
+                    <p className="px-4 py-4 text-gray-500 text-sm text-center dark:text-gray-400">Searching books…</p>
                   )}
 
                   {/* No results state */}
                   {!isSearching && bookResults.length === 0 && matchingTags.length === 0 && (
-                    <p className="px-4 py-4 text-gray-500 text-sm text-center">No matches — try a different search</p>
+                    <p className="px-4 py-4 text-gray-500 text-sm text-center dark:text-gray-400">No matches — try a different search</p>
                   )}
                 </div>
               )}
@@ -442,7 +442,7 @@ export default function OnboardingForm() {
             {/* Selected tags */}
             {selectedTags.size > 0 ? (
               <div className="mb-6">
-                <p className="text-xs text-gray-500 uppercase tracking-wider font-medium mb-2">Your interests</p>
+                <p className="text-xs text-gray-500 uppercase tracking-wider font-medium mb-2 dark:text-gray-400">Your interests</p>
                 <div className="flex flex-wrap gap-2">
                   {[...selectedTags].map(tag => (
                     <div key={tag} className="flex items-center gap-1 bg-blue-900/30 border border-blue-700/50 rounded-full pl-3 pr-2 py-1">
@@ -458,12 +458,12 @@ export default function OnboardingForm() {
               </div>
             ) : (
               <div className="mb-6">
-                <p className="text-gray-600 text-sm">
+                <p className="text-gray-600 text-sm dark:text-gray-400">
                   Try:{' '}
                   {['Fantasy', 'Isekai', 'LitRPG', 'Vampires', 'Cyberpunk'].map((t, i) => (
                     <span key={t}>
-                      {i > 0 && <span className="text-gray-700">, </span>}
-                      <button onClick={() => addTag(t)} className="text-gray-500 hover:text-gray-300 underline">{t}</button>
+                      {i > 0 && <span className="text-gray-700 dark:text-gray-300">, </span>}
+                      <button onClick={() => addTag(t)} className="text-gray-500 hover:text-gray-300 underline dark:text-gray-400">{t}</button>
                     </span>
                   ))}
                 </p>
@@ -480,7 +480,7 @@ export default function OnboardingForm() {
 
             <button
               onClick={skipAll}
-              className="w-full mt-3 text-gray-600 hover:text-gray-400 text-sm py-2 transition-colors"
+              className="w-full mt-3 text-gray-600 hover:text-gray-500 text-sm py-2 transition-colors dark:text-gray-400"
             >
               Skip, show me everything
             </button>

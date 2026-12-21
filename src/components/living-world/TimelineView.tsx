@@ -25,7 +25,7 @@ export default function TimelineView({ entries }: Props) {
     return (
       <section>
         <h2 className="text-xl font-bold text-white mb-4">Timeline</h2>
-        <p className="text-gray-500 text-sm">No events have been added to the timeline yet.</p>
+        <p className="text-gray-500 text-sm dark:text-gray-400">No events have been added to the timeline yet.</p>
       </section>
     )
   }
@@ -34,7 +34,7 @@ export default function TimelineView({ entries }: Props) {
     <section>
       <h2 className="text-xl font-bold text-white mb-6">
         Timeline
-        <span className="ml-2 text-sm font-normal text-gray-400">({entries.length} events)</span>
+        <span className="ml-2 text-sm font-normal text-gray-500 dark:text-gray-400">({entries.length} events)</span>
       </h2>
 
       <div className="relative">
@@ -63,7 +63,7 @@ export default function TimelineView({ entries }: Props) {
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs text-gray-500 font-mono">#{idx + 1}</span>
+                      <span className="text-xs text-gray-500 font-mono dark:text-gray-400">#{idx + 1}</span>
                       {entry.status === 'canon' && (
                         <span className="text-xs text-indigo-400 font-medium">Canon</span>
                       )}
@@ -92,7 +92,7 @@ export default function TimelineView({ entries }: Props) {
         </div>
       </div>
 
-      <p className="mt-6 text-xs text-gray-600 text-center">
+      <p className="mt-6 text-xs text-gray-600 text-center dark:text-gray-400">
         Events are listed in the order they were added to canon, not necessarily chronological world order.
       </p>
     </section>

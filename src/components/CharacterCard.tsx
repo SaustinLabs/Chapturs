@@ -36,7 +36,7 @@ export default function CharacterCard({
           />
         ) : (
           <div className="w-12 h-12 rounded-lg bg-gray-200 dark:bg-gray-600 flex items-center justify-center flex-shrink-0">
-            <User size={24} className="text-gray-400 dark:text-gray-500" />
+            <User size={24} className="text-gray-400 dark:text-gray-400" />
           </div>
         )}
         
@@ -91,7 +91,7 @@ export default function CharacterCard({
           />
         ) : (
           <div className="w-24 h-24 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center flex-shrink-0">
-            <User size={40} className="text-gray-400 dark:text-gray-500" />
+            <User size={40} className="text-gray-400 dark:text-gray-400" />
           </div>
         )}
         

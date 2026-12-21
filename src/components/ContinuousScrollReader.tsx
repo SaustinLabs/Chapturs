@@ -301,13 +301,13 @@ export default function ContinuousScrollReader({
       {/* Content */}
       <div className="max-w-4xl mx-auto px-4">
         {/* Mode toggle */}
-        <div className="flex items-center justify-between py-3 text-xs text-gray-400">
+        <div className="flex items-center justify-between py-3 text-xs text-gray-500 dark:text-gray-400">
           <span className="flex items-center gap-1">
             📜 Continuous scroll
           </span>
           <button
             onClick={onTogglePaginated}
-            className="text-blue-500 hover:text-blue-600 underline"
+            className="text-blue-500 hover:text-blue-600 underline dark:text-blue-400"
           >
             Switch to paginated
           </button>
@@ -322,7 +322,7 @@ export default function ContinuousScrollReader({
               {/* Chapter separator */}
               <div className="py-6 border-t border-gray-200 dark:border-gray-700">
                 <div className="text-center">
-                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">
+                  <span className="text-xs font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400">
                     Chapter {sec.chapterNumber || index + 1}
                   </span>
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white mt-1">
@@ -340,7 +340,7 @@ export default function ContinuousScrollReader({
                         <ChapterBlockRenderer {...({key: bi, block, glossaryTerms: initialGlossary, characters: initialCharacters} as any)} />
                       ))
                     ) : (
-                      <p className="text-gray-500 italic">This chapter has no content yet.</p>
+                      <p className="text-gray-500 italic dark:text-gray-400">This chapter has no content yet.</p>
                     )}
                   </div>
                 ) : (
@@ -370,7 +370,7 @@ export default function ContinuousScrollReader({
         {/* End of story */}
         {allLoaded && (
           <div className="text-center py-12 border-t border-gray-200 dark:border-gray-700">
-            <p className="text-gray-400 text-sm mb-2">You&apos;ve reached the end</p>
+            <p className="text-gray-500 text-sm mb-2 dark:text-gray-400">You&apos;ve reached the end</p>
             <ChapterReactionBar {...({workId: storyId, chapterId: allSections[allSections.length - 1]?.id || initialChapterId} as any)} />
           </div>
         )}
@@ -379,7 +379,7 @@ export default function ContinuousScrollReader({
         <div className="mt-8 mb-16">
           <button
             onClick={() => setShowComments(!showComments)}
-            className="text-sm text-blue-500 hover:text-blue-600 underline mb-4"
+            className="text-sm text-blue-500 hover:text-blue-600 underline mb-4 dark:text-blue-400"
           >
             {showComments ? 'Hide Comments' : 'Show Comments'}
           </button>

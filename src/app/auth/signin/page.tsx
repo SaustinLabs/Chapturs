@@ -59,7 +59,7 @@ function SignInContent() {
             <button
               onClick={handleGoogleSignIn}
               disabled={isLoading}
-              className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200 border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
+              className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200 border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-md dark:text-gray-300"
             >
               <span className="absolute left-0 inset-y-0 flex items-center pl-3">
                 {isLoading ? (

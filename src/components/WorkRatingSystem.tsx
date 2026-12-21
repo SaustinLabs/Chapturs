@@ -42,7 +42,7 @@ export default function WorkRatingSystem({ workId, initialRating = 0, onRatingSu
     <div className="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 p-8 shadow-xl">
       <div className="text-center mb-6">
         <h3 className="text-xl font-black text-gray-900 dark:text-white mb-1">Enjoying this story?</h3>
-        <p className="text-sm text-gray-500 underline decoration-blue-500/30">Leave a rating to support the author</p>
+        <p className="text-sm text-gray-500 underline decoration-blue-500/30 dark:text-gray-400">Leave a rating to support the author</p>
       </div>
 
       <div className="flex justify-center items-center space-x-2 mb-4">

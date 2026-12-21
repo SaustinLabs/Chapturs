@@ -70,7 +70,7 @@ export default function Modal({
                     onClick={onClose}
                     className="p-1 rounded-lg hover:bg-gray-700 transition-colors"
                   >
-                    <XMarkIcon className="w-5 h-5 text-gray-400" />
+                    <XMarkIcon className="w-5 h-5 text-gray-500 dark:text-gray-400" />
                   </button>
                 </Dialog.Title>
 

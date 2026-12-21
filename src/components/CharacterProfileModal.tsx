@@ -253,7 +253,7 @@ export default function CharacterProfileModal({
                       className="inline-flex items-center gap-1 px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-sm"
                     >
                       {alias}
-                      <button onClick={() => removeAlias(alias)} className="hover:text-blue-600">
+                      <button onClick={() => removeAlias(alias)} className="hover:text-blue-600 dark:text-blue-400">
                         <X size={14} />
                       </button>
                     </span>
@@ -404,7 +404,7 @@ export default function CharacterProfileModal({
                       className="inline-flex items-center gap-1 px-2 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded text-sm"
                     >
                       {trait}
-                      <button onClick={() => removeTrait(trait)} className="hover:text-purple-600">
+                      <button onClick={() => removeTrait(trait)} className="hover:text-purple-600 dark:text-purple-400">
                         <X size={14} />
                       </button>
                     </span>

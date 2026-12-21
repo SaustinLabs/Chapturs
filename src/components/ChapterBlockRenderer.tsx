@@ -167,7 +167,7 @@ function ChatBlock({ messages }: { messages: Array<{ sender: string; text: strin
               {message.sender}
             </span>
             {message.timestamp && (
-              <span className="text-xs text-gray-400">
+              <span className="text-xs text-gray-500 dark:text-gray-400">
                 {message.timestamp}
               </span>
             )}
@@ -267,7 +267,7 @@ function PromotedStoryCard({ workId, blurb }: { workId: string; blurb: string })
             <img src={coverUrl} alt={work.title} className="w-12 h-18 rounded object-cover flex-shrink-0" />
           ) : (
             <div className="w-12 h-18 bg-gray-200 dark:bg-gray-700 rounded flex-shrink-0 flex items-center justify-center">
-              <span className="text-gray-400 text-xs">📖</span>
+              <span className="text-gray-500 text-xs dark:text-gray-400">📖</span>
             </div>
           )}
           <div className="flex-1 min-w-0">

@@ -187,7 +187,7 @@ export default function ChapterTopBar({
               {isBookmarked ? (
                 <BookmarkSolid className="w-5 h-5 text-blue-500" />
               ) : (
-                <BookmarkOutline className="w-5 h-5 text-gray-400" />
+                <BookmarkOutline className="w-5 h-5 text-gray-500 dark:text-gray-400" />
               )}
             </button>
             </Tooltip>
@@ -202,7 +202,7 @@ export default function ChapterTopBar({
               {isLiked ? (
                 <HeartSolid className="w-5 h-5 text-red-500" />
               ) : (
-                <HeartOutline className="w-5 h-5 text-gray-400" />
+                <HeartOutline className="w-5 h-5 text-gray-500 dark:text-gray-400" />
               )}
             </button>
             </Tooltip>
@@ -218,7 +218,7 @@ export default function ChapterTopBar({
                 className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                 title="More options"
               >
-                <EllipsisHorizontalIcon className="w-5 h-5 text-gray-400" />
+                <EllipsisHorizontalIcon className="w-5 h-5 text-gray-500 dark:text-gray-400" />
               </button>
 
               {showMoreMenu && (

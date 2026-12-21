@@ -369,7 +369,7 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                       {isBookmarked ? (
                         <BookmarkSolid className="w-6 h-6 text-blue-500" />
                       ) : (
-                        <BookmarkOutline className="w-6 h-6 text-gray-400" />
+                        <BookmarkOutline className="w-6 h-6 text-gray-500 dark:text-gray-400" />
                       )}
                     </button>
                     <button
@@ -379,7 +379,7 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                       {isLiked ? (
                         <HeartSolid className="w-6 h-6 text-red-500" />
                       ) : (
-                        <HeartOutline className="w-6 h-6 text-gray-400" />
+                        <HeartOutline className="w-6 h-6 text-gray-500 dark:text-gray-400" />
                       )}
                     </button>
                   </div>
@@ -395,7 +395,7 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                   {story.description.length > 200 && (
                     <button
                       onClick={() => setShowFullDescription(!showFullDescription)}
-                      className="text-blue-500 hover:text-blue-600 text-sm mt-2"
+                      className="text-blue-500 hover:text-blue-600 text-sm mt-2 dark:text-blue-400"
                     >
                       {showFullDescription ? 'Show less' : 'Show more'}
                     </button>
@@ -408,7 +408,7 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                     <p className="text-sm text-gray-600 dark:text-gray-300 italic leading-relaxed">
                       {aiReview}
                     </p>
-                    <p className="mt-1.5 text-xs text-gray-400 dark:text-gray-500">AI summary</p>
+                    <p className="mt-1.5 text-xs text-gray-400 dark:text-gray-400">AI summary</p>
                   </div>
                 )}
 
@@ -438,12 +438,12 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                           <div className="flex items-center gap-1 shrink-0">
                             <button
                               onClick={() => setFeaturedIdx(i => (i - 1 + featuredComments.length) % featuredComments.length)}
-                              className="p-1 rounded hover:bg-amber-100 dark:hover:bg-amber-800/30 text-amber-600"
+                              className="p-1 rounded hover:bg-amber-100 dark:hover:bg-amber-800/30 text-amber-600 dark:text-amber-400"
                               aria-label="Previous featured comment"
                             >‹</button>
                             <button
                               onClick={() => setFeaturedIdx(i => (i + 1) % featuredComments.length)}
-                              className="p-1 rounded hover:bg-amber-100 dark:hover:bg-amber-800/30 text-amber-600"
+                              className="p-1 rounded hover:bg-amber-100 dark:hover:bg-amber-800/30 text-amber-600 dark:text-amber-400"
                               aria-label="Next featured comment"
                             >›</button>
                           </div>

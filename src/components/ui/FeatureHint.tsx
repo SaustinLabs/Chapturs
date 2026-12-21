@@ -57,7 +57,7 @@ export function FeatureHint({ title, children, iconClassName, side = 'right' }: 
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="shrink-0 p-0.5 rounded text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+              className="shrink-0 p-0.5 rounded text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 transition-colors dark:text-gray-400 dark:text-gray-300"
               aria-label="Close"
             >
               <X className="w-3.5 h-3.5" />

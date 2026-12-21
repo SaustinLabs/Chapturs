@@ -85,7 +85,7 @@ export default async function ReadingListPage({ params }: Props) {
     <AppLayout>
       <div className="max-w-5xl mx-auto px-4 py-8">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-sm text-gray-400 mb-4">
+        <div className="flex items-center gap-2 text-sm text-gray-500 mb-4 dark:text-gray-400">
           <Link
             href={list.user.username ? `/profile/${list.user.username}` : '/'}
             className="hover:text-white transition"
@@ -104,7 +104,7 @@ export default async function ReadingListPage({ params }: Props) {
 
           <Link
             href={list.user.username ? `/profile/${list.user.username}` : '/'}
-            className="text-sm text-gray-400 hover:text-white transition inline-flex items-center gap-2"
+            className="text-sm text-gray-500 hover:text-white transition inline-flex items-center gap-2 dark:text-gray-400"
           >
             {list.user.avatar ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -121,7 +121,7 @@ export default async function ReadingListPage({ params }: Props) {
             by {creatorName}
           </Link>
 
-          <div className="flex items-center gap-3 mt-3 flex-wrap text-xs text-gray-400">
+          <div className="flex items-center gap-3 mt-3 flex-wrap text-xs text-gray-500 dark:text-gray-400">
             <span>{list._count.items} work{list._count.items !== 1 ? 's' : ''}</span>
             <span>·</span>
             <span>Created {createdAt}</span>
@@ -196,7 +196,7 @@ export default async function ReadingListPage({ params }: Props) {
                     </p>
                   )}
                   {item.note && (
-                    <p className="text-xs text-gray-500 dark:text-gray-500 mt-1 line-clamp-2 italic">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2 italic">
                       “{item.note}”
                     </p>
                   )}

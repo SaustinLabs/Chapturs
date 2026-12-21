@@ -73,7 +73,7 @@ export default function AdPreview({
               <div>
                 <h3 className="font-bold text-lg">Epic Fantasy Adventure</h3>
                 <p className="text-sm opacity-90">Discover new realms in this immersive experience</p>
-                <button className="mt-2 bg-white text-blue-600 px-4 py-1 rounded text-sm font-medium hover:bg-blue-50">
+                <button className="mt-2 bg-white text-blue-600 px-4 py-1 rounded text-sm font-medium hover:bg-blue-50 dark:text-blue-400">
                   Learn More
                 </button>
               </div>
@@ -89,8 +89,8 @@ export default function AdPreview({
             onClick={handleClick}
           >
             <div className="text-6xl mb-4">📱</div>
-            <h3 className="font-bold text-lg text-gray-900 mb-2">Reading App Pro</h3>
-            <p className="text-sm text-gray-600 mb-3">Enhanced reading experience with premium features</p>
+            <h3 className="font-bold text-lg text-gray-900 mb-2 dark:text-gray-100">Reading App Pro</h3>
+            <p className="text-sm text-gray-600 mb-3 dark:text-gray-400">Enhanced reading experience with premium features</p>
             <button className="bg-blue-600 text-white px-4 py-2 rounded font-medium hover:bg-blue-700">
               Download Now
             </button>
@@ -109,17 +109,17 @@ export default function AdPreview({
               </div>
               <div className="flex-1">
                 <div className="flex items-center space-x-2 mb-1">
-                  <h3 className="font-medium text-gray-900">Sponsored Story</h3>
-                  <span className="text-xs text-gray-500 bg-gray-200 px-2 py-1 rounded">Ad</span>
+                  <h3 className="font-medium text-gray-900 dark:text-gray-100">Sponsored Story</h3>
+                  <span className="text-xs text-gray-500 bg-gray-200 px-2 py-1 rounded dark:text-gray-400">Ad</span>
                 </div>
-                <p className="text-sm text-gray-700 mb-2">
+                <p className="text-sm text-gray-700 mb-2 dark:text-gray-300">
                   "The Chronicles of Aetheria" - A captivating tale that readers can&apos;t put down. 
                   Join thousands discovering this epic series.
                 </p>
-                <div className="flex items-center space-x-4 text-xs text-gray-500">
+                <div className="flex items-center space-x-4 text-xs text-gray-500 dark:text-gray-400">
                   <span>⭐ 4.8/5 rating</span>
                   <span>👥 50K+ readers</span>
-                  <span className="text-blue-600 hover:underline">Read Chapter 1</span>
+                  <span className="text-blue-600 hover:underline dark:text-blue-400">Read Chapter 1</span>
                 </div>
               </div>
             </div>
@@ -208,11 +208,11 @@ export default function AdPreview({
                 <h3 className="font-medium text-blue-900 mb-1">
                   📖 Looking for your next great read?
                 </h3>
-                <p className="text-sm text-blue-800">
+                <p className="text-sm text-blue-800 dark:text-blue-200">
                   Discover personalized recommendations based on your reading history. 
                   Join our community of passionate readers today.
                 </p>
-                <span className="inline-block mt-2 text-xs text-blue-600 hover:underline">
+                <span className="inline-block mt-2 text-xs text-blue-600 hover:underline dark:text-blue-400">
                   Explore recommendations →
                 </span>
               </div>
@@ -229,7 +229,7 @@ export default function AdPreview({
             className="bg-gray-100 border-2 border-dashed border-gray-300 p-8 rounded-lg text-center cursor-pointer hover:border-gray-400 transition-colors"
             onClick={handleClick}
           >
-            <div className="text-gray-500">
+            <div className="text-gray-500 dark:text-gray-400">
               <div className="text-2xl mb-2">📢</div>
               <p className="font-medium">Advertisement</p>
               <p className="text-sm mt-1">Ad content would appear here</p>
@@ -282,8 +282,8 @@ export default function AdPreview({
 
         {/* Ad indicator */}
         <div className="absolute top-2 left-2 flex items-center space-x-1">
-          <Eye size={12} className="text-gray-500" />
-          <span className="text-xs text-gray-500 bg-white bg-opacity-80 px-1 rounded">
+          <Eye size={12} className="text-gray-500 dark:text-gray-400" />
+          <span className="text-xs text-gray-500 bg-white bg-opacity-80 px-1 rounded dark:text-gray-400">
             Ad
           </span>
         </div>
@@ -350,15 +350,15 @@ export function AdPlacementDemo() {
   return (
     <div className="space-y-8 p-6 max-w-4xl mx-auto">
       <div className="text-center">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Ad Placement Preview</h2>
-        <p className="text-gray-600">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2 dark:text-gray-100">Ad Placement Preview</h2>
+        <p className="text-gray-600 dark:text-gray-400">
           This demonstrates how different ad formats and placements appear to readers
         </p>
       </div>
 
       <div className="space-y-6">
         <div>
-          <h3 className="text-lg font-medium text-gray-900 mb-3">Sample Content with Ads</h3>
+          <h3 className="text-lg font-medium text-gray-900 mb-3 dark:text-gray-100">Sample Content with Ads</h3>
           
           <div className="prose prose-gray max-w-none">
             <p>
@@ -402,7 +402,7 @@ export function AdPlacementDemo() {
         )}
 
         <div className="mt-8 p-4 bg-gray-50 rounded-lg">
-          <h4 className="font-medium text-gray-900 mb-2">Demo Controls</h4>
+          <h4 className="font-medium text-gray-900 mb-2 dark:text-gray-100">Demo Controls</h4>
           <div className="flex space-x-3">
             <button
               onClick={() => setVisibleAds(['demo-1', 'demo-2'])}

@@ -38,7 +38,7 @@ export default function ChapterHeader({
         <div className="flex items-center space-x-3">
           <button
             onClick={onBack}
-            className="text-blue-500 hover:text-blue-600 text-sm font-medium"
+            className="text-blue-500 hover:text-blue-600 text-sm font-medium dark:text-blue-400"
           >
             ← Back
           </button>

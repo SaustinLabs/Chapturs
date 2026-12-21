@@ -79,7 +79,7 @@ export default function AdminHubPage() {
                   <div className={`${card.bg} ${card.color} w-10 h-10 rounded-2xl flex items-center justify-center mb-4`}>
                     <card.icon className="w-6 h-6" />
                   </div>
-                  <p className="text-sm font-bold text-gray-400 uppercase tracking-widest leading-none mb-2">{card.name}</p>
+                  <p className="text-sm font-bold text-gray-500 uppercase tracking-widest leading-none mb-2 dark:text-gray-400">{card.name}</p>
                   <p className="text-2xl font-black text-gray-900 dark:text-white leading-none">{card.value}</p>
                 </div>
               ))}
@@ -93,7 +93,7 @@ export default function AdminHubPage() {
                   href={tool.link}
                   className="group bg-white dark:bg-gray-800 p-8 rounded-[2rem] border border-gray-100 dark:border-gray-700 hover:border-gray-900 dark:hover:border-white transition-all duration-300 shadow-xl hover:shadow-2xl"
                 >
-                  <tool.icon className="w-10 h-10 text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white mb-6 transition-colors" />
+                  <tool.icon className="w-10 h-10 text-gray-500 group-hover:text-gray-900 dark:group-hover:text-white mb-6 transition-colors dark:text-gray-400" />
                   <h3 className="text-xl font-black text-gray-900 dark:text-white mb-2">{tool.title}</h3>
                   <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed">{tool.desc}</p>
                 </a>

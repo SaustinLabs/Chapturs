@@ -71,7 +71,7 @@ export default function DiscordInviteConfig({
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
             Invite Code *
-            <span className="text-xs text-gray-500 ml-2">
+            <span className="text-xs text-gray-500 ml-2 dark:text-gray-400">
               (e.g., "abcd1234" from discord.gg/abcd1234)
             </span>
           </label>

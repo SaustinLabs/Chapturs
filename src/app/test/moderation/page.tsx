@@ -104,7 +104,7 @@ export default function TestModerationPage() {
               {result.validation?.details?.suggestedRating && (
                 <div>
                   <span className="font-medium">Suggested Rating:</span>
-                  <span className="ml-2 px-2 py-1 bg-yellow-100 text-yellow-800 text-sm rounded">
+                  <span className="ml-2 px-2 py-1 bg-yellow-100 text-yellow-800 text-sm rounded dark:text-yellow-200">
                     {result.validation.details.suggestedRating}
                   </span>
                 </div>
@@ -121,7 +121,7 @@ export default function TestModerationPage() {
                   <span className="font-medium">Flags:</span>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {result.validation.flags.map((flag: string, index: number) => (
-                      <span key={index} className="px-2 py-1 bg-red-100 text-red-800 text-sm rounded">
+                      <span key={index} className="px-2 py-1 bg-red-100 text-red-800 text-sm rounded dark:text-red-200">
                         {flag}
                       </span>
                     ))}

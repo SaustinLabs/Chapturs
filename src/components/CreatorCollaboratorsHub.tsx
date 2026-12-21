@@ -353,7 +353,7 @@ export default function CreatorCollaboratorsHub() {
         <>
           <div>
             <h1 className="text-3xl font-bold text-white">Collaborators</h1>
-            <p className="mt-2 text-gray-400">
+            <p className="mt-2 text-gray-500 dark:text-gray-400">
               Invite collaborators by username and assign an editor or contributor role.
             </p>
           </div>
@@ -366,7 +366,7 @@ export default function CreatorCollaboratorsHub() {
                 value={username}
                 onChange={(event) => setUsername(event.target.value)}
                 placeholder="Enter username (e.g. stonecoldsam)"
-                className="rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none"
+                className="rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none dark:text-gray-400"
                 required
               />
               <select
@@ -424,7 +424,7 @@ export default function CreatorCollaboratorsHub() {
                           <div className="text-base font-semibold text-white">
                             {collaborator.user.displayName || collaborator.user.username}
                           </div>
-                          <div className="text-sm text-gray-400">@{collaborator.user.username}</div>
+                          <div className="text-sm text-gray-500 dark:text-gray-400">@{collaborator.user.username}</div>
                         </div>
                       </div>
 
@@ -451,7 +451,7 @@ export default function CreatorCollaboratorsHub() {
                               className="w-20 rounded-xl border border-gray-700 bg-gray-900 px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
                               disabled={isRowLoading}
                             />
-                            <span className="text-gray-400">%</span>
+                            <span className="text-gray-500 dark:text-gray-400">%</span>
                             <button
                               type="button"
                               className="rounded-xl bg-blue-600 px-3 py-2 text-white font-semibold hover:bg-blue-500 disabled:opacity-50"
@@ -568,14 +568,14 @@ export default function CreatorCollaboratorsHub() {
                           <span className="font-semibold text-white">
                             {event.actor.displayName || event.actor.username}
                           </span>
-                          <span className="text-gray-400 text-xs">@{event.actor.username}</span>
-                          <span className="text-gray-500 text-xs">• {formatActionLabel(event.action)}</span>
+                          <span className="text-gray-500 text-xs dark:text-gray-400">@{event.actor.username}</span>
+                          <span className="text-gray-500 text-xs dark:text-gray-400">• {formatActionLabel(event.action)}</span>
                         </div>
                         {event.summary && (
                           <div className="text-gray-300 text-sm mt-1 line-clamp-2">{event.summary}</div>
                         )}
                       </div>
-                      <div className="text-xs text-gray-400 whitespace-nowrap ml-2">{formatDateTime(event.createdAt)}</div>
+                      <div className="text-xs text-gray-500 whitespace-nowrap ml-2 dark:text-gray-400">{formatDateTime(event.createdAt)}</div>
                     </li>
                   ))}
                 </ul>
@@ -587,7 +587,7 @@ export default function CreatorCollaboratorsHub() {
         <>
           <div>
             <h1 className="text-3xl font-bold text-white">Suggestion Review</h1>
-            <p className="mt-2 text-gray-400">
+            <p className="mt-2 text-gray-500 dark:text-gray-400">
               Review collaborator suggestions chapter by chapter and accept them only when you are ready to apply the change.
             </p>
           </div>
@@ -613,10 +613,10 @@ export default function CreatorCollaboratorsHub() {
                   ))
                 )}
               </select>
-              <ChevronDownIcon className="pointer-events-none absolute right-3 top-3.5 h-5 w-5 text-gray-400" />
+              <ChevronDownIcon className="pointer-events-none absolute right-3 top-3.5 h-5 w-5 text-gray-500 dark:text-gray-400" />
             </div>
             {sectionsError && <div className="mt-3 text-sm text-red-400">{sectionsError}</div>}
-            <p className="mt-3 text-sm text-gray-400">
+            <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
               Accepting a suggestion still requires holding the chapter lock, so editors cannot overwrite active work in progress.
             </p>
           </div>
@@ -728,7 +728,7 @@ function EmptyState({
     <div className="py-16 text-center">
       <div className="text-4xl">{emoji}</div>
       <h3 className="mt-4 text-xl font-semibold text-white">{title}</h3>
-      <p className="mt-2 text-sm text-gray-400">{description}</p>
+      <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{description}</p>
     </div>
   )
 }

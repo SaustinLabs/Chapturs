@@ -33,7 +33,7 @@ export default function BlockPicker({ onAddBlock, availableWorks = [], onQuickAd
     <div className="w-full max-h-[70vh] overflow-y-auto p-4">
       <div className="mb-4">
         <h2 className="text-lg font-bold text-gray-100">Add to Profile</h2>
-        <p className="text-xs text-gray-400 mt-1">Choose a block or quickly add one of your works</p>
+        <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">Choose a block or quickly add one of your works</p>
       </div>
 
       {/* Quick Add: Your Works */}
@@ -55,12 +55,12 @@ export default function BlockPicker({ onAddBlock, availableWorks = [], onQuickAd
                   {work.coverImage ? (
                     <img src={resolveCoverSrc(work.id, work.coverImage)} alt={work.title} className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform" />
                   ) : (
-                    <div className="text-gray-600 text-sm">No Cover</div>
+                    <div className="text-gray-600 text-sm dark:text-gray-400">No Cover</div>
                   )}
                 </div>
                 <div className="p-2">
                   <p className="text-xs font-medium text-gray-100 truncate" title={work.title}>{work.title}</p>
-                  <p className="text-[10px] text-gray-500">Work Card</p>
+                  <p className="text-[10px] text-gray-500 dark:text-gray-400">Work Card</p>
                 </div>
               </button>
             ))}
@@ -150,10 +150,10 @@ function BlockTypeCard({ icon, name, description, size, onClick }: BlockTypeCard
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between mb-1">
             <h4 className="font-semibold text-sm text-gray-100">{name}</h4>
-            <PlusIcon className="w-4 h-4 text-gray-500 group-hover:text-blue-400 transition-colors" />
+            <PlusIcon className="w-4 h-4 text-gray-500 group-hover:text-blue-400 transition-colors dark:text-gray-400" />
           </div>
-          <p className="text-xs text-gray-400 line-clamp-2 mb-2">{description}</p>
-          <div className="text-xs text-gray-500">
+          <p className="text-xs text-gray-500 line-clamp-2 mb-2 dark:text-gray-400">{description}</p>
+          <div className="text-xs text-gray-500 dark:text-gray-400">
             Size: {size.width}×{size.height}
           </div>
         </div>

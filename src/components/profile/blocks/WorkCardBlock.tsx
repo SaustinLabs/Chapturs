@@ -61,7 +61,7 @@ export default function WorkCardBlock({
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
-              <BookOpenIcon className="w-12 h-12 text-gray-600" />
+              <BookOpenIcon className="w-12 h-12 text-gray-600 dark:text-gray-400" />
             </div>
           )}
           
@@ -96,7 +96,7 @@ export default function WorkCardBlock({
 
           {/* Show custom text or description when expanded */}
           {height > 1 && (data.customText || data.showDescription) && (
-            <p className="text-xs text-gray-400 mt-2 line-clamp-3">
+            <p className="text-xs text-gray-500 mt-2 line-clamp-3 dark:text-gray-400">
               {data.customText || 'Click to read more...'}
             </p>
           )}

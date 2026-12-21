@@ -191,7 +191,7 @@ export default function ManageChaptersPage() {
       <div className="max-w-6xl mx-auto p-6 space-y-6">
         <div>
           <h1 className="text-3xl font-bold text-white mb-2">Manage Chapters</h1>
-          <p className="text-gray-400">{work.title}</p>
+          <p className="text-gray-500 dark:text-gray-400">{work.title}</p>
         </div>
 
         <div className="flex flex-wrap gap-4">
@@ -221,7 +221,7 @@ export default function ManageChaptersPage() {
             <div className="py-16 text-center">
               <div className="text-4xl">{BOOKS_EMOJI}</div>
               <h3 className="mt-4 text-xl font-semibold text-white">No chapters yet</h3>
-              <p className="mt-2 text-sm text-gray-400">
+              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
                 Add your first chapter to start building this story.
               </p>
             </div>
@@ -232,7 +232,7 @@ export default function ManageChaptersPage() {
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center gap-3 mb-2">
-                        <span className="text-sm font-medium text-gray-400">
+                        <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
                           Chapter {index + 1}
                         </span>
                         <span className={chapterBadgeClass(chapter)}>
@@ -240,7 +240,7 @@ export default function ManageChaptersPage() {
                         </span>
                       </div>
                       <h3 className="text-lg font-semibold text-white mb-2">{chapter.title}</h3>
-                      <div className="flex flex-wrap items-center gap-4 text-sm text-gray-400">
+                      <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
                         <span>{chapter.wordCount || 0} words</span>
                         <span>
                           {chapter.publishedAt
@@ -261,7 +261,7 @@ export default function ManageChaptersPage() {
                             type="button"
                             onClick={() => handleScheduleChapter(chapter.id)}
                             disabled={schedulingId === chapter.id}
-                            className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-gray-900 transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-gray-900 transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-100"
                           >
                             Confirm Schedule
                           </button>

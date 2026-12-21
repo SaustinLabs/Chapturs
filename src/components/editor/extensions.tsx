@@ -291,11 +291,11 @@ function PromotedStoryBlockNodeView({ node, updateAttributes, selected, deleteNo
               <div className="w-10 h-14 bg-gray-200 dark:bg-gray-700 rounded flex-shrink-0" />
               <div>
                 <p className="font-medium text-sm">{blockData.workTitle || 'Selected story'}</p>
-                <p className="text-xs text-gray-500">{blockData.authorName || ''}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">{blockData.authorName || ''}</p>
               </div>
               <button
                 onClick={() => updateAttributes({ blockData: { ...blockData, workId: '', workTitle: '', authorName: '' } })}
-                className="ml-auto text-xs text-gray-400 hover:text-red-500"
+                className="ml-auto text-xs text-gray-500 hover:text-red-500 dark:text-gray-400"
               >
                 Change
               </button>
@@ -318,7 +318,7 @@ function PromotedStoryBlockNodeView({ node, updateAttributes, selected, deleteNo
               className="w-full p-2 text-sm border rounded-lg bg-white dark:bg-gray-900"
               autoFocus
             />
-            {loading && <p className="text-xs text-gray-400">Searching...</p>}
+            {loading && <p className="text-xs text-gray-500 dark:text-gray-400">Searching...</p>}
             {results.length > 0 && (
               <div className="space-y-1 max-h-48 overflow-y-auto">
                 {results.map((w: any) => (
@@ -335,7 +335,7 @@ function PromotedStoryBlockNodeView({ node, updateAttributes, selected, deleteNo
                     className="w-full text-left p-2 rounded hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors"
                   >
                     <p className="text-sm font-medium truncate">{w.title}</p>
-                    <p className="text-xs text-gray-500">{w.author?.user?.displayName || w.authorName || 'Unknown author'}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">{w.author?.user?.displayName || w.authorName || 'Unknown author'}</p>
                   </button>
                 ))}
               </div>

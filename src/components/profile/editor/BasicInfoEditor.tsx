@@ -127,7 +127,7 @@ export default function BasicInfoEditor({
               placeholder="Write your bio... (Markdown supported)"
               rows={6}
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
               Supports Markdown formatting
             </p>
             <div className="flex gap-2 mt-2">
@@ -155,7 +155,7 @@ export default function BasicInfoEditor({
                 <ReactMarkdown>{bio}</ReactMarkdown>
               </div>
             ) : (
-              <p className="text-gray-500 text-sm">No bio yet. Click Edit to add one.</p>
+              <p className="text-gray-500 text-sm dark:text-gray-400">No bio yet. Click Edit to add one.</p>
             )}
           </div>
         )}
@@ -165,7 +165,7 @@ export default function BasicInfoEditor({
       <div>
         <label className="block text-sm font-medium text-gray-300 mb-2">
           Featured Content
-          <span className="text-xs text-gray-500 ml-2">
+          <span className="text-xs text-gray-500 ml-2 dark:text-gray-400">
             (appears prominently on your profile)
           </span>
         </label>
@@ -184,7 +184,7 @@ export default function BasicInfoEditor({
             />
             <div className="flex-1">
               <div className="font-medium text-gray-100">Featured Work</div>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
                 Showcase one of your published works
               </p>
               
@@ -223,7 +223,7 @@ export default function BasicInfoEditor({
             />
             <div className="flex-1">
               <div className="font-medium text-gray-100">Featured Block</div>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
                 Feature a YouTube video, text, or other block instead
               </p>
               
@@ -262,7 +262,7 @@ export default function BasicInfoEditor({
             />
             <div className="flex-1">
               <div className="font-medium text-gray-100">No Featured Content</div>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
                 Leave the featured space empty
               </p>
             </div>

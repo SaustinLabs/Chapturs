@@ -61,7 +61,7 @@ export default function EmojiTestPage() {
                 </div>
                 <button
                   onClick={() => setSelectedEmojis([])}
-                  className="mt-2 text-sm text-red-600 hover:text-red-700"
+                  className="mt-2 text-sm text-red-600 hover:text-red-700 dark:text-red-400 dark:text-red-300"
                 >
                   Clear All
                 </button>

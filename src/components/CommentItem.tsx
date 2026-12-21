@@ -252,20 +252,20 @@ export default function CommentItem({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-medium text-gray-900">
+                <span className="font-medium text-gray-900 dark:text-gray-100">
                   {comment.user.displayName || comment.user.username}
                 </span>
                 {comment.user.isPremium && (
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" aria-label="Premium member" />
                 )}
                 {comment.isPinned && (
-                  <Pin className="w-4 h-4 text-blue-600" />
+                  <Pin className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 )}
                 {comment.isFeatured && (
                   <Sparkles className="w-4 h-4 text-amber-500" aria-label="Featured comment" />
                 )}
               </div>
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-gray-500 dark:text-gray-400">
                 {formatDistanceToNow(new Date(comment.createdAt), { addSuffix: true })}
                 {comment.isEdited && ' (edited)'}
               </span>
@@ -279,7 +279,7 @@ export default function CommentItem({
                 onClick={() => setShowMenu(!showMenu)}
                 className="p-1 hover:bg-gray-100 rounded"
               >
-                <MoreVertical className="w-5 h-5 text-gray-400" />
+                <MoreVertical className="w-5 h-5 text-gray-500 dark:text-gray-400" />
               </button>
 
               {showMenu && (
@@ -290,7 +290,7 @@ export default function CommentItem({
                         setIsEditing(true)
                         setShowMenu(false)
                       }}
-                      className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                      className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300"
                     >
                       <Edit3 className="w-4 h-4" />
                       Edit
@@ -302,7 +302,7 @@ export default function CommentItem({
                         handleDelete()
                         setShowMenu(false)
                       }}
-                      className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-gray-50"
+                      className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-gray-50 dark:text-red-400"
                     >
                       <Trash2 className="w-4 h-4" />
                       Delete
@@ -316,7 +316,7 @@ export default function CommentItem({
                           handleFeature()
                           setShowMenu(false)
                         }}
-                        className="w-full flex items-center gap-2 px-4 py-2 text-sm text-amber-600 hover:bg-amber-50"
+                        className="w-full flex items-center gap-2 px-4 py-2 text-sm text-amber-600 hover:bg-amber-50 dark:text-amber-400"
                       >
                         <Sparkles className="w-4 h-4" />
                         {comment.isFeatured ? 'Unfeature' : 'Feature'}
@@ -328,7 +328,7 @@ export default function CommentItem({
                           handlePin()
                           setShowMenu(false)
                         }}
-                        className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                        className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300"
                       >
                         <Pin className="w-4 h-4" />
                         {comment.isPinned ? 'Unpin' : 'Pin'}
@@ -340,7 +340,7 @@ export default function CommentItem({
                           handleHide()
                           setShowMenu(false)
                         }}
-                        className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                        className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300"
                       >
                         {comment.isHidden ? (
                           <>
@@ -363,7 +363,7 @@ export default function CommentItem({
                         setShowReportModal(true)
                         setShowMenu(false)
                       }}
-                      className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                      className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300"
                     >
                       <Flag className="w-4 h-4" />
                       Report
@@ -397,7 +397,7 @@ export default function CommentItem({
                   setIsEditing(false)
                   setEditContent(comment.content)
                 }}
-                className="px-3 py-1 text-sm font-medium text-gray-700 hover:text-gray-900"
+                className="px-3 py-1 text-sm font-medium text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:text-gray-100"
               >
                 Cancel
               </button>
@@ -406,7 +406,7 @@ export default function CommentItem({
         ) : (
           <>
             <p
-              className="text-gray-800 mb-3 whitespace-pre-wrap"
+              className="text-gray-800 mb-3 whitespace-pre-wrap dark:text-gray-200"
               style={{
                 filter: isContentBlurred ? 'blur(8px)' : 'none',
                 transition: 'filter 0.2s ease'
@@ -417,7 +417,7 @@ export default function CommentItem({
             {isContentBlurred && (
               <button
                 onClick={() => setIsContentBlurred(false)}
-                className="text-sm text-blue-600 hover:text-blue-800"
+                className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:text-blue-200"
               >
                 Show spoiler
               </button>
@@ -466,7 +466,7 @@ export default function CommentItem({
           {canReply && (
             <button
               onClick={() => setShowReplyForm(!showReplyForm)}
-              className="flex items-center gap-1 text-sm text-gray-500 hover:text-blue-600"
+              className="flex items-center gap-1 text-sm text-gray-500 hover:text-blue-600 dark:text-gray-400"
             >
               <Reply className="w-4 h-4" />
               Reply
@@ -477,7 +477,7 @@ export default function CommentItem({
             <div className="relative">
               <button
                 onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-                className="flex items-center gap-1 text-sm text-gray-500 hover:text-blue-600"
+                className="flex items-center gap-1 text-sm text-gray-500 hover:text-blue-600 dark:text-gray-400"
                 title="Add Reaction"
               >
                 <SmilePlus className="w-4 h-4" />
@@ -496,7 +496,7 @@ export default function CommentItem({
           )}
 
           {comment.replyCount > 0 && !comment.replies && (
-            <span className="text-sm text-gray-500">
+            <span className="text-sm text-gray-500 dark:text-gray-400">
               {comment.replyCount} {comment.replyCount === 1 ? 'reply' : 'replies'}
             </span>
           )}
@@ -504,7 +504,7 @@ export default function CommentItem({
           {comment.replies && comment.replies.length > 0 && (
             <button
               onClick={() => setShowReplies(prev => !prev)}
-              className="text-sm text-blue-600 hover:text-blue-700"
+              className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:text-blue-300"
             >
               {showReplies ? 'Hide replies' : `Show replies (${comment.replies.length})`}
             </button>

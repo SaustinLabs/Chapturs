@@ -106,7 +106,7 @@ export default function SupportBlockConfig({
             placeholder="https://chapturs.com/support/yourname"
             disabled={!!chaptursUrl}
           />
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
             This is your Chapturs support link. External links (Patreon, Ko-fi, etc.) are optional and de-emphasized.
           </p>
         </div>
@@ -190,7 +190,7 @@ export default function SupportBlockConfig({
           </div>
           <div className="space-y-2">
             {secondaryLinks.length === 0 && (
-              <p className="text-xs text-gray-500">No secondary links added</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">No secondary links added</p>
             )}
             {secondaryLinks.map((link, idx) => (
               <div key={idx} className="grid grid-cols-12 gap-2 items-center">

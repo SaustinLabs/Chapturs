@@ -68,7 +68,7 @@ export default function ExternalLinkBlock({
             ) : data.icon ? (
               <span className="text-4xl">{data.icon}</span>
             ) : (
-              <LinkIcon className="w-12 h-12 text-gray-400" />
+              <LinkIcon className="w-12 h-12 text-gray-500 dark:text-gray-400" />
             )}
           </div>
         )}
@@ -80,13 +80,13 @@ export default function ExternalLinkBlock({
           </h3>
           
           {data.description && (
-            <p className="text-xs text-gray-400 line-clamp-2 mb-2">
+            <p className="text-xs text-gray-500 line-clamp-2 mb-2 dark:text-gray-400">
               {data.description}
             </p>
           )}
 
           {/* URL Preview */}
-          <div className="mt-auto flex items-center gap-1 text-xs text-gray-500">
+          <div className="mt-auto flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
             <LinkIcon className="w-3 h-3" />
             <span className="truncate">
               {new URL(data.url).hostname}
@@ -96,7 +96,7 @@ export default function ExternalLinkBlock({
 
         {/* External Link Indicator */}
         <div className="px-4 pb-3">
-          <div className="text-xs text-gray-400 group-hover/link:text-blue-400 transition-colors flex items-center gap-1">
+          <div className="text-xs text-gray-500 group-hover/link:text-blue-400 transition-colors flex items-center gap-1 dark:text-gray-400">
             <span>Visit Link</span>
             <span>→</span>
           </div>

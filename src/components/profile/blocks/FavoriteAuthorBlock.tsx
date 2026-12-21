@@ -59,7 +59,7 @@ export default function FavoriteAuthorBlock({
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
-              <UserIcon className="w-12 h-12 text-gray-500" />
+              <UserIcon className="w-12 h-12 text-gray-500 dark:text-gray-400" />
             </div>
           )}
         </div>
@@ -69,9 +69,9 @@ export default function FavoriteAuthorBlock({
           <h3 className="font-semibold text-gray-100 text-sm mb-1 group-hover/author:text-blue-400 transition-colors">
             {data.displayName || data.authorName}
           </h3>
-          <p className="text-xs text-gray-400 mb-2">@{data.authorName}</p>
+          <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">@{data.authorName}</p>
           
-          <div className="flex items-center gap-1 text-xs text-gray-400 mt-auto">
+          <div className="flex items-center gap-1 text-xs text-gray-500 mt-auto dark:text-gray-400">
             <BookOpenIcon className="w-3 h-3" />
             <span>{data.workCount} works</span>
           </div>

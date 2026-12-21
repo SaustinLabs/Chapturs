@@ -55,7 +55,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
           
           {/* Footer */}
           <footer className="border-t border-gray-800/60 bg-gray-900/80 py-4 px-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-gray-400">
+            <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-gray-500 dark:text-gray-400">
               <div className="flex items-center gap-3">
                 <span className="font-semibold text-gray-200">Chapturs</span>
                 <span className="px-2 py-0.5 bg-yellow-900/30 text-yellow-200 text-xs font-semibold rounded">

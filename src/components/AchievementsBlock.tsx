@@ -110,7 +110,7 @@ export default function AchievementsBlock({ userId, isOwnProfile }: Achievements
                   <h2 className="text-lg font-bold text-gray-100">
                     Level {data.level.level} — {data.level.title}
                   </h2>
-                  <p className="text-sm text-gray-400">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     {data.totalPoints.toLocaleString()} points
                   </p>
                 </div>
@@ -141,7 +141,7 @@ export default function AchievementsBlock({ userId, isOwnProfile }: Achievements
         ) : !data || data.achievements.length === 0 ? (
           <div className="text-center py-8">
             <p className="text-3xl mb-3">🏆</p>
-            <p className="text-gray-400 text-sm">
+            <p className="text-gray-500 text-sm dark:text-gray-400">
               No achievements yet — start writing!
             </p>
           </div>

@@ -247,7 +247,7 @@ export default function ModerationDashboard() {
                             ? `Assigned: ${item.assignee.displayName || item.assignee.username}`
                             : 'Unassigned'}
                         </p>
-                        <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
+                        <p className="text-xs text-gray-400 dark:text-gray-400 mt-1">
                           {new Date(item.createdAt).toLocaleDateString()}
                         </p>
                       </div>
@@ -329,7 +329,7 @@ export default function ModerationDashboard() {
                   <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
                     By: {selectedItem.work?.author?.displayName || selectedItem.section?.work?.author?.displayName}
                   </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-500">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     Reason: {selectedItem.reason}
                   </p>
                 </div>
@@ -349,7 +349,7 @@ export default function ModerationDashboard() {
                               {validation.status}
                             </span>
                             {validation.score && (
-                              <span className="ml-2 text-xs text-gray-500">
+                              <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">
                                 Score: {(validation.score * 100).toFixed(0)}%
                               </span>
                             )}

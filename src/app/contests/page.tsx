@@ -184,7 +184,7 @@ export default function ContestsPage() {
       <div className="max-w-7xl mx-auto p-6 space-y-8">
         <div>
           <h1 className="text-3xl font-bold text-white">Contests</h1>
-          <p className="mt-2 text-gray-400">
+          <p className="mt-2 text-gray-500 dark:text-gray-400">
             Explore active competitions, review past contests, and submit one of your works to enter.
           </p>
         </div>
@@ -313,7 +313,7 @@ function ContestSection({
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <h3 className="text-xl font-semibold text-white">{contest.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-gray-400">{contest.description}</p>
+                    <p className="mt-2 text-sm leading-6 text-gray-500 dark:text-gray-400">{contest.description}</p>
                   </div>
                   <span className={statusBadgeClass(contest)}>
                     {isEnded(contest) ? 'Ended' : 'Active'}
@@ -366,7 +366,7 @@ function ContestSection({
                       <div className="mt-4 rounded-2xl border border-gray-700 bg-gray-900 p-4">
                         {!sessionReady ? (
                           <div className="space-y-3">
-                            <p className="text-sm text-gray-400">
+                            <p className="text-sm text-gray-500 dark:text-gray-400">
                               Sign in to choose one of your works and enter this contest.
                             </p>
                             <button
@@ -378,7 +378,7 @@ function ContestSection({
                             </button>
                           </div>
                         ) : works.length === 0 ? (
-                          <p className="text-sm text-gray-400">
+                          <p className="text-sm text-gray-500 dark:text-gray-400">
                             You need at least one work before you can enter a contest.
                           </p>
                         ) : (
@@ -414,7 +414,7 @@ function ContestSection({
                               onChange={setDraftExcerpt}
                               rows={5}
                             />
-                            <p className="text-xs text-gray-500">
+                            <p className="text-xs text-gray-500 dark:text-gray-400">
                               The current contest entry API registers the selected `workId`; these fields help you review what you are submitting.
                             </p>
 
@@ -454,7 +454,7 @@ function MetaCard({
     <div className="rounded-2xl border border-gray-700 bg-gray-900 p-4">
       <div className="flex items-center gap-2 text-gray-300">
         {icon}
-        <span className="text-xs uppercase tracking-wide text-gray-500">{label}</span>
+        <span className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{label}</span>
       </div>
       <div className="mt-3 text-sm font-semibold text-white">{value}</div>
     </div>
@@ -549,7 +549,7 @@ function EmptyState({
     <div className="rounded-3xl border border-gray-700 bg-gray-800 py-16 text-center">
       <div className="text-4xl">{emoji}</div>
       <h3 className="mt-4 text-xl font-semibold text-white">{title}</h3>
-      <p className="mt-2 text-sm text-gray-400">{description}</p>
+      <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{description}</p>
     </div>
   )
 }

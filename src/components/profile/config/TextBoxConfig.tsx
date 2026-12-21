@@ -56,7 +56,7 @@ export default function TextBoxConfig({
             rows={8}
             placeholder="Enter your text here... You can use **bold**, *italic*, [links](url), etc."
           />
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
             Supports Markdown: **bold**, *italic*, [links](url), lists, etc.
           </p>
         </div>
@@ -113,7 +113,7 @@ export default function TextBoxConfig({
                 ))}
               </div>
             ) : (
-              <p className="text-gray-500 italic">Your text will appear here...</p>
+              <p className="text-gray-500 italic dark:text-gray-400">Your text will appear here...</p>
             )}
           </div>
         </div>

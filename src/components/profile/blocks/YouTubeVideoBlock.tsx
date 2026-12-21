@@ -66,7 +66,7 @@ export default function YouTubeVideoBlock({
               </h3>
             )}
             {data.description && (
-              <p className="text-xs text-gray-400 line-clamp-2">
+              <p className="text-xs text-gray-500 line-clamp-2 dark:text-gray-400">
                 {data.description}
               </p>
             )}

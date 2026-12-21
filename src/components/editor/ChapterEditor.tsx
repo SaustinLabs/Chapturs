@@ -241,7 +241,7 @@ function BubbleToolbar({ editor }: { editor: ReturnType<typeof useEditor> }) {
                 editor.chain().focus().unsetFontFamily().run()
                 setShowFontMenu(false)
               }}
-              className="block w-full text-left px-3 py-1.5 text-xs text-gray-400 hover:bg-gray-700 hover:text-white transition-colors"
+              className="block w-full text-left px-3 py-1.5 text-xs text-gray-500 hover:bg-gray-700 hover:text-white transition-colors dark:text-gray-400"
             >
               Reset to default
             </button>
@@ -314,7 +314,7 @@ function FloatingInsertMenu({
       style={{ top: pos.top, left: pos.left - 200 }}
       onMouseDown={(e) => e.preventDefault()}
     >
-      <span className="text-xs text-gray-400 px-1 whitespace-nowrap">Insert:</span>
+      <span className="text-xs text-gray-500 px-1 whitespace-nowrap dark:text-gray-400">Insert:</span>
       <button onMouseDown={(e) => { e.preventDefault(); editor.chain().focus().toggleHeading({ level: 2 }).run() }} title="Section heading (H2)" className="p-1 rounded text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700"><Heading2 size={14} /></button>
       <button onMouseDown={(e) => { e.preventDefault(); editor.chain().focus().setHorizontalRule().run() }} title="Scene break / divider line" className="p-1 rounded text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700"><SplitSquareVertical size={14} /></button>
       <button onMouseDown={(e) => { e.preventDefault(); onInsert('chat') }} title="Chat conversation (Discord, WhatsApp, SMS...)" className="p-1 rounded text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700"><MessageSquare size={14} /></button>
@@ -477,7 +477,7 @@ export default function ChapterEditor({
             editor.chain().focus('end').insertContent({ type: 'paragraph' }).run()
           }
         }}
-        className="mt-3 flex items-center gap-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 text-sm transition-colors"
+        className="mt-3 flex items-center gap-2 text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 text-sm transition-colors dark:text-gray-400"
       >
         <Plus size={16} />
         Add paragraph

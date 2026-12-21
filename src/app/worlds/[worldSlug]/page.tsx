@@ -97,7 +97,7 @@ export default async function WorldPage({ params }: Props) {
           {world.description && (
             <p className="text-lg text-gray-300 max-w-2xl leading-relaxed">{world.description}</p>
           )}
-          <div className="mt-6 flex flex-wrap gap-4 text-sm text-gray-400">
+          <div className="mt-6 flex flex-wrap gap-4 text-sm text-gray-500 dark:text-gray-400">
             <span>{world._count.works} stories</span>
             <span>·</span>
             <span>{world._count.canonEntries} canon entries</span>

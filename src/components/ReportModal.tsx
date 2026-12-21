@@ -121,7 +121,7 @@ export default function ReportModal({ isOpen, onClose, targetId, targetType, onR
                         value={r.id}
                         checked={reason === r.id}
                         onChange={(e) => setReason(e.target.value)}
-                        className="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                        className="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500 dark:text-blue-400"
                       />
                       <span className="ml-3 text-sm font-medium text-gray-900 dark:text-white">
                         {r.label}

@@ -29,7 +29,7 @@ export default async function TranslatorProfilePage({ params }: { params: Promis
   return (
     <AppLayout>
       <div className="max-w-4xl mx-auto p-4 sm:p-6">
-        <Link href="/translations/translators" className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+        <Link href="/translations/translators" className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 dark:text-gray-400 dark:text-gray-300">
           ← All translators
         </Link>
 
@@ -64,19 +64,19 @@ export default async function TranslatorProfilePage({ params }: { params: Promis
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
           <div className="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
             <div className="text-2xl font-black text-gray-900 dark:text-white">{translator.translationCount}</div>
-            <div className="text-xs text-gray-500 uppercase tracking-wide">Translations</div>
+            <div className="text-xs text-gray-500 uppercase tracking-wide dark:text-gray-400">Translations</div>
           </div>
           <div className="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
             <div className="text-2xl font-black text-gray-900 dark:text-white">{translator.averageQuality ? translator.averageQuality.toFixed(1) : '—'}</div>
-            <div className="text-xs text-gray-500 uppercase tracking-wide">Avg quality</div>
+            <div className="text-xs text-gray-500 uppercase tracking-wide dark:text-gray-400">Avg quality</div>
           </div>
           <div className="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
             <div className="text-2xl font-black text-gray-900 dark:text-white">{translator.ratingCount}</div>
-            <div className="text-xs text-gray-500 uppercase tracking-wide">Ratings</div>
+            <div className="text-xs text-gray-500 uppercase tracking-wide dark:text-gray-400">Ratings</div>
           </div>
           <div className="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
             <div className="text-sm font-black text-gray-900 dark:text-white uppercase">{translator.languages.join(' · ')}</div>
-            <div className="text-xs text-gray-500 uppercase tracking-wide">Languages</div>
+            <div className="text-xs text-gray-500 uppercase tracking-wide dark:text-gray-400">Languages</div>
           </div>
         </div>
 

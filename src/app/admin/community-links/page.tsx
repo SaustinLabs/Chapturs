@@ -163,7 +163,7 @@ export default function CommunityLinksPage() {
           <div className="grid md:grid-cols-2 gap-6 mb-6">
             {/* Label */}
             <div>
-              <label className="block text-xs font-black uppercase tracking-widest text-gray-400 mb-2">
+              <label className="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2 dark:text-gray-400">
                 Community Name
               </label>
               <input
@@ -177,11 +177,11 @@ export default function CommunityLinksPage() {
 
             {/* Slug */}
             <div>
-              <label className="block text-xs font-black uppercase tracking-widest text-gray-400 mb-2">
+              <label className="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2 dark:text-gray-400">
                 URL Slug
               </label>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-gray-500 whitespace-nowrap">/join/</span>
+                <span className="text-xs text-gray-500 whitespace-nowrap dark:text-gray-400">/join/</span>
                 <input
                   type="text"
                   placeholder="royalroad-litrpg"
@@ -191,7 +191,7 @@ export default function CommunityLinksPage() {
                 />
               </div>
               {slug && (
-                <p className="text-xs text-gray-400 mt-1 truncate font-mono">
+                <p className="text-xs text-gray-500 mt-1 truncate font-mono dark:text-gray-400">
                   {origin}/join/{slug}
                 </p>
               )}
@@ -200,7 +200,7 @@ export default function CommunityLinksPage() {
 
           {/* Description */}
           <div className="mb-6">
-            <label className="block text-xs font-black uppercase tracking-widest text-gray-400 mb-2">
+            <label className="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2 dark:text-gray-400">
               Admin Notes (optional)
             </label>
             <input
@@ -214,7 +214,7 @@ export default function CommunityLinksPage() {
 
           {/* Genre selector */}
           <div className="mb-8">
-            <label className="block text-xs font-black uppercase tracking-widest text-gray-400 mb-3">
+            <label className="block text-xs font-black uppercase tracking-widest text-gray-500 mb-3 dark:text-gray-400">
               Genre Interests (pre-seeds feed)
             </label>
             <div className="flex flex-wrap gap-2">
@@ -259,7 +259,7 @@ export default function CommunityLinksPage() {
           ) : links.length === 0 ? (
             <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-3xl p-12 text-center">
               <LinkIcon className="w-10 h-10 text-gray-300 mx-auto mb-3" />
-              <p className="text-gray-500 text-sm">No community links yet. Generate your first one above.</p>
+              <p className="text-gray-500 text-sm dark:text-gray-400">No community links yet. Generate your first one above.</p>
             </div>
           ) : (
             <div className="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-3xl overflow-hidden shadow-xl divide-y divide-gray-100 dark:divide-gray-800">
@@ -280,12 +280,12 @@ export default function CommunityLinksPage() {
                       {genres.length > 0 && (
                         <div className="flex flex-wrap gap-1">
                           {genres.map(g => (
-                            <span key={g} className="text-[10px] font-bold px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-500 rounded-full">{g}</span>
+                            <span key={g} className="text-[10px] font-bold px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-500 rounded-full dark:text-gray-400">{g}</span>
                           ))}
                         </div>
                       )}
                       {link.description && (
-                        <p className="text-xs text-gray-400 mt-1">{link.description}</p>
+                        <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">{link.description}</p>
                       )}
                     </div>
 
@@ -293,13 +293,13 @@ export default function CommunityLinksPage() {
                     <div className="text-right flex-shrink-0 space-y-2">
                       <div>
                         <p className="text-2xl font-black text-gray-900 dark:text-white leading-none">{link.clickCount.toLocaleString()}</p>
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">clicks</p>
+                        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest dark:text-gray-400">clicks</p>
                       </div>
                       <div>
                         <p className="text-xl font-black text-green-500 leading-none">{link.signupCount.toLocaleString()}</p>
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">signups</p>
+                        <p className="text-[10px] font-bold text-gray-500 uppercase tracking-widest dark:text-gray-400">signups</p>
                       </div>
-                      <p className="text-[10px] text-gray-400">{new Date(link.createdAt).toLocaleDateString()}</p>
+                      <p className="text-[10px] text-gray-500 dark:text-gray-400">{new Date(link.createdAt).toLocaleDateString()}</p>
                     </div>
 
                     {/* Actions */}
@@ -311,7 +311,7 @@ export default function CommunityLinksPage() {
                       >
                         {copied === link.id
                           ? <CheckIcon className="w-4 h-4 text-green-500" />
-                          : <ClipboardDocumentIcon className="w-4 h-4 text-gray-500" />
+                          : <ClipboardDocumentIcon className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                         }
                       </button>
                       <button
@@ -319,7 +319,7 @@ export default function CommunityLinksPage() {
                         className="p-2 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-red-100 dark:hover:bg-red-500/20 transition-colors"
                         title="Delete link"
                       >
-                        <TrashIcon className="w-4 h-4 text-gray-500 hover:text-red-500" />
+                        <TrashIcon className="w-4 h-4 text-gray-500 hover:text-red-500 dark:text-gray-400" />
                       </button>
                     </div>
                   </div>

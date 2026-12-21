@@ -56,13 +56,13 @@ export default function AchievementBadge({
           <p className="text-sm font-semibold text-gray-100 mb-0.5">
             {achievement.title}
           </p>
-          <p className="text-xs text-gray-400 mb-2">{achievement.description}</p>
+          <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">{achievement.description}</p>
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-yellow-400">
               +{achievement.pointValue} pts
             </span>
             {awardedAt && (
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-gray-500 dark:text-gray-400">
                 {new Date(awardedAt).toLocaleDateString()}
               </span>
             )}

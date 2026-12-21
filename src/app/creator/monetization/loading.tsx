@@ -25,7 +25,7 @@ export default function MonetizationLoading() {
         {/* Loading State */}
         <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-12 text-center">
           <div className="p-4 bg-gray-100 dark:bg-gray-800 rounded-full inline-block mb-4">
-            <Loader2 className="w-8 h-8 text-gray-400 animate-spin" />
+            <Loader2 className="w-8 h-8 text-gray-500 animate-spin dark:text-gray-400" />
           </div>
           <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
             Loading Your Works

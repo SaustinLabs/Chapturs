@@ -81,7 +81,7 @@ export default function AdminLivingWorldClient({ worlds, openContradictions }: P
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-white mb-1">Living Worlds Admin</h1>
-          <p className="text-gray-400 text-sm">
+          <p className="text-gray-500 text-sm dark:text-gray-400">
             Manage shared universe worlds, contradiction flags, and council memberships.
           </p>
         </div>
@@ -90,15 +90,15 @@ export default function AdminLivingWorldClient({ worlds, openContradictions }: P
         <div className="grid grid-cols-3 gap-4 mb-8">
           <div className="rounded-xl bg-gray-900 border border-gray-800 p-4 text-center">
             <p className="text-2xl font-bold text-white">{worlds.length}</p>
-            <p className="text-xs text-gray-400 mt-1">Total Worlds</p>
+            <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">Total Worlds</p>
           </div>
           <div className="rounded-xl bg-gray-900 border border-gray-800 p-4 text-center">
             <p className="text-2xl font-bold text-white">{worlds.filter((w) => w.status === 'active').length}</p>
-            <p className="text-xs text-gray-400 mt-1">Active</p>
+            <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">Active</p>
           </div>
           <div className="rounded-xl bg-gray-900 border border-gray-800 p-4 text-center">
             <p className="text-2xl font-bold text-red-400">{openContradictions.length}</p>
-            <p className="text-xs text-gray-400 mt-1">Open Contradictions</p>
+            <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">Open Contradictions</p>
           </div>
         </div>
 
@@ -137,13 +137,13 @@ export default function AdminLivingWorldClient({ worlds, openContradictions }: P
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-gray-800 bg-gray-900/60">
-                    <th className="text-left px-4 py-3 text-gray-400 font-medium">World</th>
-                    <th className="text-left px-4 py-3 text-gray-400 font-medium">Founder</th>
-                    <th className="text-center px-4 py-3 text-gray-400 font-medium">Works</th>
-                    <th className="text-center px-4 py-3 text-gray-400 font-medium">Canon</th>
-                    <th className="text-center px-4 py-3 text-gray-400 font-medium">Flags</th>
-                    <th className="text-center px-4 py-3 text-gray-400 font-medium">Council</th>
-                    <th className="text-left px-4 py-3 text-gray-400 font-medium">Status</th>
+                    <th className="text-left px-4 py-3 text-gray-500 font-medium dark:text-gray-400">World</th>
+                    <th className="text-left px-4 py-3 text-gray-500 font-medium dark:text-gray-400">Founder</th>
+                    <th className="text-center px-4 py-3 text-gray-500 font-medium dark:text-gray-400">Works</th>
+                    <th className="text-center px-4 py-3 text-gray-500 font-medium dark:text-gray-400">Canon</th>
+                    <th className="text-center px-4 py-3 text-gray-500 font-medium dark:text-gray-400">Flags</th>
+                    <th className="text-center px-4 py-3 text-gray-500 font-medium dark:text-gray-400">Council</th>
+                    <th className="text-left px-4 py-3 text-gray-500 font-medium dark:text-gray-400">Status</th>
                     <th className="px-4 py-3" />
                   </tr>
                 </thead>
@@ -159,7 +159,7 @@ export default function AdminLivingWorldClient({ worlds, openContradictions }: P
                           {w.title}
                         </Link>
                       </td>
-                      <td className="px-4 py-3 text-gray-400">{w.founder.displayName ?? w.founder.username}</td>
+                      <td className="px-4 py-3 text-gray-500 dark:text-gray-400">{w.founder.displayName ?? w.founder.username}</td>
                       <td className="px-4 py-3 text-center text-gray-300">{w._count.works}</td>
                       <td className="px-4 py-3 text-center text-gray-300">{w._count.canonEntries}</td>
                       <td className="px-4 py-3 text-center">
@@ -202,7 +202,7 @@ export default function AdminLivingWorldClient({ worlds, openContradictions }: P
                   ))}
                   {filteredWorlds.length === 0 && (
                     <tr>
-                      <td colSpan={8} className="px-4 py-8 text-center text-gray-500 text-sm">
+                      <td colSpan={8} className="px-4 py-8 text-center text-gray-500 text-sm dark:text-gray-400">
                         No worlds found.
                       </td>
                     </tr>
@@ -216,7 +216,7 @@ export default function AdminLivingWorldClient({ worlds, openContradictions }: P
         {activeTab === 'contradictions' && (
           <div className="space-y-3">
             {openContradictions.length === 0 ? (
-              <p className="text-center text-gray-500 text-sm py-8">No open contradiction flags.</p>
+              <p className="text-center text-gray-500 text-sm py-8 dark:text-gray-400">No open contradiction flags.</p>
             ) : (
               openContradictions.map((c) => (
                 <div
@@ -239,14 +239,14 @@ export default function AdminLivingWorldClient({ worlds, openContradictions }: P
                         <Link
                           href={`/story/${c.flaggedWork.id}`}
                           target="_blank"
-                          className="text-xs text-gray-500 hover:text-gray-300"
+                          className="text-xs text-gray-500 hover:text-gray-300 dark:text-gray-400"
                         >
                           in {c.flaggedWork.title}
                         </Link>
                       )}
                     </div>
                     <p className="text-sm text-gray-300">{c.description}</p>
-                    <p className="text-xs text-gray-600 mt-1">{new Date(c.createdAt).toLocaleDateString()}</p>
+                    <p className="text-xs text-gray-600 mt-1 dark:text-gray-400">{new Date(c.createdAt).toLocaleDateString()}</p>
                   </div>
                   <button
                     onClick={() => resolveContradiction(c.id, c.world.id)}

@@ -115,10 +115,10 @@ export default function PrePublishChecklist({
         <div className="p-8">
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-2xl font-black text-gray-900 dark:text-white flex items-center gap-3">
-              <ShieldCheckIcon className="w-8 h-8 text-blue-600" />
+              <ShieldCheckIcon className="w-8 h-8 text-blue-600 dark:text-blue-400" />
               {isScheduling ? 'Schedule Publish' : 'Ready to Publish?'}
             </h2>
-            <button onClick={onClose} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors">
+            <button onClick={onClose} className="text-gray-500 hover:text-gray-600 dark:hover:text-gray-200 transition-colors dark:text-gray-400">
               <InformationCircleIcon className="w-6 h-6" />
             </button>
           </div>
@@ -147,9 +147,9 @@ export default function PrePublishChecklist({
 
           {isScheduling && (
             <div className="mb-8">
-              <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-3">Release Date & Time</label>
+              <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-3 dark:text-gray-400">Release Date & Time</label>
               <div className="relative">
-                <ClockIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <ClockIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
                 <input
                   type="datetime-local"
                   required
@@ -164,7 +164,7 @@ export default function PrePublishChecklist({
           <div className="flex gap-4">
             <button
               onClick={onClose}
-              className="flex-1 py-4 text-gray-500 font-bold hover:text-gray-900 dark:hover:text-white transition-colors"
+              className="flex-1 py-4 text-gray-500 font-bold hover:text-gray-900 dark:hover:text-white transition-colors dark:text-gray-400 dark:text-gray-100"
             >
               Cancel
             </button>

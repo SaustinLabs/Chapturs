@@ -113,7 +113,7 @@ export default function TwitterFeedBlock({
               />
             ) : (
               <div className="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center">
-                <ChatBubbleLeftRightIcon className="w-6 h-6 text-gray-500" />
+                <ChatBubbleLeftRightIcon className="w-6 h-6 text-gray-500 dark:text-gray-400" />
               </div>
             )}
 
@@ -122,11 +122,11 @@ export default function TwitterFeedBlock({
               <h3 className="font-bold text-sm truncate">
                 {displayName || data.displayName || data.twitterHandle}
               </h3>
-              <p className="text-xs text-gray-500 truncate">
+              <p className="text-xs text-gray-500 truncate dark:text-gray-400">
                 @{data.twitterHandle}
               </p>
               {(followers || data.followerCount) && (
-                <p className="text-xs text-gray-400 mt-1">
+                <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
                   {(followers || data.followerCount)} followers
                 </p>
               )}
@@ -164,8 +164,8 @@ export default function TwitterFeedBlock({
           ) : (
             // Static Call-to-Action
             <div className="h-full flex flex-col items-center justify-center p-4 text-center">
-              <ChatBubbleLeftRightIcon className="w-12 h-12 text-gray-700 mb-3" />
-              <p className="text-sm text-gray-400 mb-4">
+              <ChatBubbleLeftRightIcon className="w-12 h-12 text-gray-700 mb-3 dark:text-gray-300" />
+              <p className="text-sm text-gray-500 mb-4 dark:text-gray-400">
                 Follow on X for updates
               </p>
               <a
@@ -185,7 +185,7 @@ export default function TwitterFeedBlock({
           href={twitterUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="p-3 border-t border-gray-800 text-center text-xs text-gray-500 hover:text-gray-300 transition-colors"
+          className="p-3 border-t border-gray-800 text-center text-xs text-gray-500 hover:text-gray-300 transition-colors dark:text-gray-400"
         >
           View full profile on X →
         </a>

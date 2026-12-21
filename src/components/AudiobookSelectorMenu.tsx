@@ -96,7 +96,7 @@ export default function AudiobookSelectorMenu({
           </h3>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+            className="text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 dark:text-gray-400"
           >
             ✕
           </button>
@@ -160,10 +160,10 @@ export default function AudiobookSelectorMenu({
       {/* Footer */}
       <div className="sticky bottom-0 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 p-4">
         <div className="flex items-center justify-between">
-          <button className="text-sm text-blue-500 hover:text-blue-600 font-medium">
+          <button className="text-sm text-blue-500 hover:text-blue-600 font-medium dark:text-blue-400">
             + Submit Audiobook
           </button>
-          <button className="text-sm text-gray-500 hover:text-gray-600">
+          <button className="text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400">
             + Report Issue
           </button>
         </div>

@@ -52,7 +52,7 @@ export default async function ContributorPublicProfilePage({ params }: PageProps
               {user.avatar ? (
                 <img src={user.avatar} alt={user.username} className="w-full h-full object-cover" />
               ) : (
-                <UserIcon className="w-12 h-12 text-gray-400" />
+                <UserIcon className="w-12 h-12 text-gray-500 dark:text-gray-400" />
               )}
             </div>
           </div>
@@ -70,7 +70,7 @@ export default async function ContributorPublicProfilePage({ params }: PageProps
                   </span>
                 )}
               </h1>
-              <p className="text-gray-500 font-medium">@{user.username}</p>
+              <p className="text-gray-500 font-medium dark:text-gray-400">@{user.username}</p>
             </div>
             <div className="flex flex-col gap-2 md:items-end">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
@@ -88,7 +88,7 @@ export default async function ContributorPublicProfilePage({ params }: PageProps
 
           {languages.length > 0 && (
             <div className="mt-6">
-              <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Languages</h3>
+              <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2 dark:text-gray-400">Languages</h3>
               <div className="flex flex-wrap gap-2">
                 {languages.map(lang => (
                   <span key={lang} className="px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-md text-sm font-medium">
@@ -105,11 +105,11 @@ export default async function ContributorPublicProfilePage({ params }: PageProps
           {/* Translations */}
           <div className="space-y-4">
             <h2 className="text-xl font-bold flex items-center gap-2">
-              <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" /></svg>
+              <svg className="w-5 h-5 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" /></svg>
               Recent Translations
             </h2>
             {user.translationsSubmitted.length === 0 ? (
-              <div className="p-6 border border-dashed border-gray-300 dark:border-gray-700 rounded-xl text-center text-gray-500">
+              <div className="p-6 border border-dashed border-gray-300 dark:border-gray-700 rounded-xl text-center text-gray-500 dark:text-gray-400">
                 No public translations yet.
               </div>
             ) : (
@@ -121,9 +121,9 @@ export default async function ContributorPublicProfilePage({ params }: PageProps
                         <h3 className="font-semibold text-gray-900 dark:text-white">
                           {trans.section?.work?.title || 'Unknown Work'}
                         </h3>
-                        <p className="text-sm text-gray-500">Translated to {trans.language}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Translated to {trans.language}</p>
                       </div>
-                      <span className="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">
+                      <span className="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full dark:text-green-400">
                         {trans.status}
                       </span>
                     </div>
@@ -136,11 +136,11 @@ export default async function ContributorPublicProfilePage({ params }: PageProps
           {/* Fan Art */}
           <div className="space-y-4">
             <h2 className="text-xl font-bold flex items-center gap-2">
-              <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+              <svg className="w-5 h-5 text-gray-500 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
               Approved Fan Art
             </h2>
             {user.imageSubmissions.length === 0 ? (
-              <div className="p-6 border border-dashed border-gray-300 dark:border-gray-700 rounded-xl text-center text-gray-500">
+              <div className="p-6 border border-dashed border-gray-300 dark:border-gray-700 rounded-xl text-center text-gray-500 dark:text-gray-400">
                 No fan art published yet.
               </div>
             ) : (

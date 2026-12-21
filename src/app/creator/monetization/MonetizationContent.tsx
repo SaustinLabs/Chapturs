@@ -139,7 +139,7 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
         {/* Empty State */}
         <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-12 text-center">
           <div className="p-4 bg-gray-100 dark:bg-gray-800 rounded-full inline-block mb-4">
-            <Sparkles className="w-8 h-8 text-gray-400" />
+            <Sparkles className="w-8 h-8 text-gray-500 dark:text-gray-400" />
           </div>
           <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
             No Published Works Yet
@@ -290,7 +290,7 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
               <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Payout History</h3>
             </div>
             {earningsLoading ? (
-              <div className="p-8 text-center text-sm text-gray-500">Loading...</div>
+              <div className="p-8 text-center text-sm text-gray-500 dark:text-gray-400">Loading...</div>
             ) : !earningsData?.payouts.length ? (
               <div className="p-8 text-center text-sm text-gray-500 dark:text-gray-400">No payouts yet. Earn $10+ to request your first payout.</div>
             ) : (
@@ -333,7 +333,7 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
           {works.length === 0 && (
             <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-12 text-center">
               <div className="p-4 bg-gray-100 dark:bg-gray-800 rounded-full inline-block mb-4">
-                <Sparkles className="w-8 h-8 text-gray-400" />
+                <Sparkles className="w-8 h-8 text-gray-500 dark:text-gray-400" />
               </div>
               <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">No Published Works Yet</h3>
               <p className="text-gray-500 dark:text-gray-400 mb-6 max-w-md mx-auto">

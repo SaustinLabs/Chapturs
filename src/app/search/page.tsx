@@ -141,7 +141,7 @@ function SearchPageInner() {
 
         {/* Search input */}
         <div className="relative mb-6">
-          <MagnifyingGlassIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <MagnifyingGlassIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-400" />
           <input
             type="text"
             value={query}
@@ -152,7 +152,7 @@ function SearchPageInner() {
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600 dark:hover:text-gray-200 dark:text-gray-400"
             >
               <XMarkIcon className="w-5 h-5" />
             </button>

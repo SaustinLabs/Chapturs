@@ -20,7 +20,7 @@ export default function QualityReportModal({ isOpen, onClose, assessment, isLoad
             <Sparkles className="w-5 h-5" />
             <h2 className="text-lg font-bold">Story Quality Assessment</h2>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+          <button onClick={onClose} className="text-gray-500 hover:text-gray-600 dark:hover:text-gray-200 dark:text-gray-400">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -30,7 +30,7 @@ export default function QualityReportModal({ isOpen, onClose, assessment, isLoad
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-12 space-y-4">
               <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
-              <p className="text-gray-500 font-medium">Analyzing your story with GROQ AI...</p>
+              <p className="text-gray-500 font-medium dark:text-gray-400">Analyzing your story with GROQ AI...</p>
             </div>
           ) : assessment ? (
             <div className="space-y-6">

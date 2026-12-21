@@ -75,7 +75,7 @@ export default function WorkCardConfig({
         {/* Preview */}
         {selectedWork && (
           <div className="p-4 bg-gray-900 border border-gray-700 rounded-lg">
-            <p className="text-xs text-gray-400 mb-2">Preview</p>
+            <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">Preview</p>
             <div className="flex items-start gap-3">
               {selectedWork.coverImage && (
                 <img
@@ -107,7 +107,7 @@ export default function WorkCardConfig({
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
             Custom Text (optional)
-            <span className="text-xs text-gray-500 ml-2">
+            <span className="text-xs text-gray-500 ml-2 dark:text-gray-400">
               Shown when block is expanded
             </span>
           </label>

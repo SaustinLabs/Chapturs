@@ -143,7 +143,7 @@ export default function StoryCard({
             <Badge key={genre} variant="genre">{genre}</Badge>
           ))}
           {item.work.genres.length > 3 && (
-            <span className="text-xs text-gray-400">+{item.work.genres.length - 3}</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">+{item.work.genres.length - 3}</span>
           )}
           {item.work.livingWorld && (
             <a
@@ -170,7 +170,7 @@ export default function StoryCard({
 
         {/* Stats + actions footer */}
         <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-700 mt-auto">
-          <div className="flex items-center gap-3 text-xs text-gray-400 dark:text-gray-500">
+          <div className="flex items-center gap-3 text-xs text-gray-400 dark:text-gray-400">
             <span className="flex items-center gap-1">
               <EyeIcon className="w-3.5 h-3.5" />
               {formatNumber(item.work.statistics?.views ?? 0)}
@@ -182,7 +182,7 @@ export default function StoryCard({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-gray-400 capitalize">{item.work.formatType}</span>
+            <span className="text-xs text-gray-500 capitalize dark:text-gray-400">{item.work.formatType}</span>
             {!isSubscribed && (
               <button
                 onClick={onSubscribe}

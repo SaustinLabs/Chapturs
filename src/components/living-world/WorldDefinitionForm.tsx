@@ -64,14 +64,14 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
             // eslint-disable-next-line @next/next/no-img-element
             <img src={form.coverImage} alt="World cover" className="w-full h-full object-cover" />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-gray-600 text-xs text-center p-2">
+            <div className="w-full h-full flex items-center justify-center text-gray-600 text-xs text-center p-2 dark:text-gray-400">
               No cover
             </div>
           )}
         </div>
         <div className="flex-1 space-y-3">
           <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1">World Title</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1 dark:text-gray-400">World Title</label>
             <input
               type="text"
               value={form.title}
@@ -82,7 +82,7 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
           </div>
           {canEdit && (
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1">Cover Image URL</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1 dark:text-gray-400">Cover Image URL</label>
               <input
                 type="url"
                 value={form.coverImage}
@@ -92,7 +92,7 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
               />
             </div>
           )}
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-500 dark:text-gray-400">
             Status: <span className="capitalize text-gray-300">{world.status}</span>
           </p>
         </div>
@@ -115,7 +115,7 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
       <div>
         <label className="block text-sm font-medium text-gray-300 mb-1">
           The Beginning
-          <span className="ml-2 text-xs font-normal text-gray-500">Canon origin event — the moment this universe was created</span>
+          <span className="ml-2 text-xs font-normal text-gray-500 dark:text-gray-400">Canon origin event — the moment this universe was created</span>
         </label>
         <textarea
           value={form.theBeginning}
@@ -131,7 +131,7 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
       <div>
         <label className="block text-sm font-medium text-gray-300 mb-1">
           The End
-          <span className="ml-2 text-xs font-normal text-gray-500">Optional — canonical destiny for this universe</span>
+          <span className="ml-2 text-xs font-normal text-gray-500 dark:text-gray-400">Optional — canonical destiny for this universe</span>
         </label>
         <textarea
           value={form.theEnd}

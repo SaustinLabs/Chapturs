@@ -128,7 +128,7 @@ export default function LibraryPage() {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center px-4">
         <div className="text-center max-w-md">
-          <BookmarkIcon className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+          <BookmarkIcon className="w-16 h-16 text-gray-500 mx-auto mb-4 dark:text-gray-400" />
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
             Your Library
           </h1>
@@ -270,9 +270,9 @@ export default function LibraryPage() {
                   <div className="flex-1">
                     <div className="flex items-center mb-2">
                       {item.type === 'subscription' ? (
-                        <UserIcon className="w-5 h-5 text-blue-600 mr-2" />
+                        <UserIcon className="w-5 h-5 text-blue-600 mr-2 dark:text-blue-400" />
                       ) : (
-                        <BookmarkSolidIcon className="w-5 h-5 text-yellow-600 mr-2" />
+                        <BookmarkSolidIcon className="w-5 h-5 text-yellow-600 mr-2 dark:text-yellow-400" />
                       )}
                       <span className="text-sm font-medium text-gray-600 dark:text-gray-400 capitalize">
                         {item.type}

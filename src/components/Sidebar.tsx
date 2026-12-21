@@ -125,7 +125,7 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
             </a>
             <button
               onClick={onToggleCollapsed}
-              className="p-1.5 rounded-lg hover:bg-gray-800 text-gray-500 hover:text-gray-300"
+              className="p-1.5 rounded-lg hover:bg-gray-800 text-gray-500 hover:text-gray-300 dark:text-gray-400"
               aria-label="Expand sidebar"
             >
               <div className="w-4 h-4 flex items-center justify-center text-xs">→</div>
@@ -138,7 +138,7 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
             </a>
             <button
               onClick={onToggleCollapsed}
-              className="p-2 rounded-lg hover:bg-gray-800 text-gray-500 hover:text-gray-300"
+              className="p-2 rounded-lg hover:bg-gray-800 text-gray-500 hover:text-gray-300 dark:text-gray-400"
               aria-label="Collapse sidebar"
             >
               <div className="w-4 h-4 flex items-center justify-center">←</div>
@@ -215,12 +215,12 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
                   else if (newHub === 'creator') router.push('/creator/dashboard')
                   else router.push('/contributor/dashboard')
                 }}
-                className="w-full p-2 rounded-lg hover:bg-gray-800 text-gray-500 hover:text-gray-300"
+                className="w-full p-2 rounded-lg hover:bg-gray-800 text-gray-500 hover:text-gray-300 dark:text-gray-400"
               >
                 {currentHub === 'reader' ? (
-                  <BookOpenIcon className="w-6 h-6 text-gray-500" />
+                  <BookOpenIcon className="w-6 h-6 text-gray-500 dark:text-gray-400" />
                 ) : currentHub === 'creator' ? (
-                  <PencilIcon className="w-6 h-6 text-gray-500" />
+                  <PencilIcon className="w-6 h-6 text-gray-500 dark:text-gray-400" />
                 ) : (
                   <SparklesIcon className="w-6 h-6 text-green-500" />
                 )}

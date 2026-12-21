@@ -82,7 +82,7 @@ export default function TranslationHub() {
           </div>
         ) : translations.length === 0 ? (
           <div className="text-center py-20 bg-gray-50 dark:bg-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200 dark:border-gray-700">
-            <LanguageIcon className="w-16 h-16 mx-auto text-gray-400 mb-4" />
+            <LanguageIcon className="w-16 h-16 mx-auto text-gray-500 mb-4 dark:text-gray-400" />
             <h3 className="text-xl font-bold text-gray-900 dark:text-white">All caught up!</h3>
             <p className="text-gray-500 dark:text-gray-400 mt-2">No translations waiting for review in this category.</p>
           </div>
@@ -96,8 +96,8 @@ export default function TranslationHub() {
                   </div>
                   <div className="min-w-0">
                     <h3 className="text-base sm:text-lg font-black text-gray-900 dark:text-white group-hover:text-blue-600 transition-colors break-words">{t.section.title}</h3>
-                    <p className="text-sm text-gray-400 font-bold uppercase tracking-widest break-words">{t.section.work.title}</p>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-gray-400">
+                    <p className="text-sm text-gray-500 font-bold uppercase tracking-widest break-words dark:text-gray-400">{t.section.work.title}</p>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-gray-500 dark:text-gray-400">
                       <span className="flex items-center gap-1">
                         <ClockIcon className="w-3.5 h-3.5" />
                         Updated {new Date(t.updatedAt).toLocaleDateString()}

@@ -140,7 +140,7 @@ export default function YouTubeVideoConfig({
           <button
             onClick={handleSave}
             disabled={!videoId}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 disabled:text-gray-500 rounded-lg text-sm font-medium transition-colors"
+            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 disabled:text-gray-500 rounded-lg text-sm font-medium transition-colors dark:text-gray-400"
           >
             Save
           </button>

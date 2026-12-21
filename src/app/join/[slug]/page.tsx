@@ -28,7 +28,7 @@ export default async function JoinPage({ params }: Props) {
         {/* Logo / Brand */}
         <div className="text-center mb-8">
           <span className="text-3xl font-black text-white tracking-tight">Chapturs</span>
-          <p className="text-gray-500 text-sm mt-1">Where stories live.</p>
+          <p className="text-gray-500 text-sm mt-1 dark:text-gray-400">Where stories live.</p>
         </div>
 
         {/* Welcome card */}
@@ -41,7 +41,7 @@ export default async function JoinPage({ params }: Props) {
               Welcome,{' '}
               <span className="text-blue-400">{link.label}</span>
             </h1>
-            <p className="text-gray-400 text-sm leading-relaxed">
+            <p className="text-gray-500 text-sm leading-relaxed dark:text-gray-400">
               You've been invited to Chapturs — a modern platform for serialised stories. 
               Your feed will be pre-tuned to your community's tastes from day one.
             </p>
@@ -50,7 +50,7 @@ export default async function JoinPage({ params }: Props) {
           {/* Genre pills */}
           {genres.length > 0 && (
             <div className="mb-6">
-              <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Your content Mix</p>
+              <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 dark:text-gray-400">Your content Mix</p>
               <div className="flex flex-wrap gap-2">
                 {genres.map((g) => (
                   <span
@@ -72,7 +72,7 @@ export default async function JoinPage({ params }: Props) {
               'Chapter reactions and comments',
               'Bookmark anything, read anywhere',
             ].map((item) => (
-              <div key={item} className="flex items-center gap-2.5 text-sm text-gray-400">
+              <div key={item} className="flex items-center gap-2.5 text-sm text-gray-500 dark:text-gray-400">
                 <span className="w-4 h-4 rounded-full bg-blue-500/20 border border-blue-500/40 flex items-center justify-center flex-shrink-0">
                   <svg className="w-2.5 h-2.5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -91,9 +91,9 @@ export default async function JoinPage({ params }: Props) {
             Start Reading →
           </a>
 
-          <p className="text-center text-xs text-gray-600 mt-4">
+          <p className="text-center text-xs text-gray-600 mt-4 dark:text-gray-400">
             No account required to browse.{' '}
-            <Link href="/" className="text-gray-500 hover:text-gray-400 underline">
+            <Link href="/" className="text-gray-500 hover:text-gray-500 underline dark:text-gray-400">
               Skip to site
             </Link>
           </p>

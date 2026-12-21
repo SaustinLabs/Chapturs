@@ -127,7 +127,7 @@ export default function SupportBlock({
                   {link.icon ? (
                     <span className="text-base leading-none">{link.icon}</span>
                   ) : (
-                    <ArrowTopRightOnSquareIcon className="w-3 h-3 text-gray-400" />
+                    <ArrowTopRightOnSquareIcon className="w-3 h-3 text-gray-500 dark:text-gray-400" />
                   )}
                   <span className="underline/10 underline-offset-2">{link.title}</span>
                 </a>

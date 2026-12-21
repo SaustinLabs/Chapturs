@@ -79,7 +79,7 @@ export default function MaturityGate({ maturityRating, children }: MaturityGateP
           <p className="text-gray-300 text-sm leading-relaxed">
             {RATING_DESCRIPTIONS[maturityRating] ?? 'This story contains mature content and is intended for adult readers only.'}
           </p>
-          <p className="text-gray-400 text-xs">
+          <p className="text-gray-500 text-xs dark:text-gray-400">
             Once confirmed, you won't be asked again on this device.
           </p>
         </div>
@@ -94,7 +94,7 @@ export default function MaturityGate({ maturityRating, children }: MaturityGateP
           </button>
           <button
             onClick={handleGoBack}
-            className="w-full py-2 rounded-xl text-gray-400 hover:text-white text-sm transition-colors"
+            className="w-full py-2 rounded-xl text-gray-500 hover:text-white text-sm transition-colors dark:text-gray-400"
           >
             ← Go back
           </button>

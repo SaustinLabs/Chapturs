@@ -219,7 +219,7 @@ export default function VisualNovelMode({ data, onChange, preview }: VisualNovel
                     </span>
                     <button
                       onClick={() => removeScene(scene.id)}
-                      className="text-red-500 hover:text-red-700"
+                      className="text-red-500 hover:text-red-700 dark:text-red-300"
                     >
                       <XMarkIcon className="w-4 h-4" />
                     </button>
@@ -326,7 +326,7 @@ export default function VisualNovelMode({ data, onChange, preview }: VisualNovel
               {currentData.characters.map((character) => (
                 <div key={character.id} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
                   <div className="flex items-center space-x-3 mb-3">
-                    <UserIcon className="w-8 h-8 text-gray-400" />
+                    <UserIcon className="w-8 h-8 text-gray-500 dark:text-gray-400" />
                     <input
                       type="text"
                       value={character.name}
@@ -342,7 +342,7 @@ export default function VisualNovelMode({ data, onChange, preview }: VisualNovel
                   <div className="text-xs text-gray-500 dark:text-gray-400">
                     {character.portraits.length} portrait(s)
                   </div>
-                  <button className="mt-2 text-xs text-blue-500 hover:text-blue-700">
+                  <button className="mt-2 text-xs text-blue-500 hover:text-blue-700 dark:text-blue-300">
                     Manage Portraits
                   </button>
                 </div>
@@ -376,7 +376,7 @@ export default function VisualNovelMode({ data, onChange, preview }: VisualNovel
               {currentData.backgrounds.map((background) => (
                 <div key={background.id} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
                   <div className="aspect-video bg-gray-200 dark:bg-gray-600 rounded-lg mb-3 flex items-center justify-center">
-                    <PhotoIcon className="w-8 h-8 text-gray-400" />
+                    <PhotoIcon className="w-8 h-8 text-gray-500 dark:text-gray-400" />
                   </div>
                   <input
                     type="text"

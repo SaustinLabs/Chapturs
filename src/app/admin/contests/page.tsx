@@ -163,14 +163,14 @@ export default function AdminContestsPage() {
                   </div>
                   <div className="flex space-x-2">
                     {contest.status === 'draft' && (
-                      <button onClick={() => updateStatus(contest.id, 'active')} className="p-2 text-green-600 hover:bg-green-50 rounded-lg" title="Publish">
+                      <button onClick={() => updateStatus(contest.id, 'active')} className="p-2 text-green-600 hover:bg-green-50 rounded-lg dark:text-green-400" title="Publish">
                         <CheckCircleIcon className="w-5 h-5" />
                       </button>
                     )}
-                    <button className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg" title="Edit">
+                    <button className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg dark:text-blue-400" title="Edit">
                       <PencilIcon className="w-5 h-5" />
                     </button>
-                    <button onClick={() => deleteContest(contest.id)} className="p-2 text-red-600 hover:bg-red-50 rounded-lg" title="Delete">
+                    <button onClick={() => deleteContest(contest.id)} className="p-2 text-red-600 hover:bg-red-50 rounded-lg dark:text-red-400" title="Delete">
                       <TrashIcon className="w-5 h-5" />
                     </button>
                   </div>
@@ -204,26 +204,26 @@ export default function AdminContestsPage() {
                 />
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase px-1 mb-1">Start Date</label>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase px-1 mb-1 dark:text-gray-400">Start Date</label>
                     <input type="date" required className="w-full p-3 border rounded-lg bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700 dark:text-white" value={formData.startDate} onChange={e => setFormData({...formData, startDate: e.target.value})} />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase px-1 mb-1">End Date</label>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase px-1 mb-1 dark:text-gray-400">End Date</label>
                     <input type="date" required className="w-full p-3 border rounded-lg bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700 dark:text-white" value={formData.endDate} onChange={e => setFormData({...formData, endDate: e.target.value})} />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase px-1 mb-1">Submission Deadline</label>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase px-1 mb-1 dark:text-gray-400">Submission Deadline</label>
                     <input type="date" required className="w-full p-3 border rounded-lg bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700 dark:text-white" value={formData.submissionDeadline} onChange={e => setFormData({...formData, submissionDeadline: e.target.value})} />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase px-1 mb-1">Initial Prize Pool ($)</label>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase px-1 mb-1 dark:text-gray-400">Initial Prize Pool ($)</label>
                     <input type="number" required className="w-full p-3 border rounded-lg bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700 dark:text-white" value={formData.prizePool} onChange={e => setFormData({...formData, prizePool: Number(e.target.value)})} />
                   </div>
                 </div>
                 <div className="flex justify-end space-x-4 mt-8">
-                  <button type="button" onClick={() => setShowCreateModal(false)} className="px-6 py-2 text-gray-600 font-medium">Cancel</button>
+                  <button type="button" onClick={() => setShowCreateModal(false)} className="px-6 py-2 text-gray-600 font-medium dark:text-gray-400">Cancel</button>
                   <button type="submit" className="px-8 py-2 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700">Create Contest</button>
                 </div>
               </form>

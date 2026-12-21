@@ -342,7 +342,7 @@ export default function AdPlacementEditor({
     return (
       <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
         <div className="flex items-center space-x-3">
-          <DollarSign className="text-gray-400" size={20} />
+          <DollarSign className="text-gray-500 dark:text-gray-400" size={20} />
           <div>
             <h3 className="font-medium text-gray-900 dark:text-white">Monetization Disabled</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -359,7 +359,7 @@ export default function AdPlacementEditor({
       {/* Ad Placement Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-3">
-          <DollarSign className="text-green-600" size={20} />
+          <DollarSign className="text-green-600 dark:text-green-400" size={20} />
           <div>
             <h3 className="font-medium text-gray-900 dark:text-white">Ad Placements</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -403,7 +403,7 @@ export default function AdPlacementEditor({
       {suggestedPlacements.length > 0 && (
         <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-800">
           <div className="flex items-center space-x-2 mb-3">
-            <Wand2 className="text-blue-600" size={16} />
+            <Wand2 className="text-blue-600 dark:text-blue-400" size={16} />
             <h4 className="font-medium text-blue-900 dark:text-blue-100">AI Suggestions</h4>
           </div>
           
@@ -427,7 +427,7 @@ export default function AdPlacementEditor({
                         style={{ width: `${suggestion.confidence * 100}%` }}
                       />
                     </div>
-                    <span className="text-xs text-gray-500 ml-2">
+                    <span className="text-xs text-gray-500 ml-2 dark:text-gray-400">
                       {Math.round(suggestion.confidence * 100)}% confidence
                     </span>
                   </div>
@@ -528,7 +528,7 @@ export default function AdPlacementEditor({
                     deletePlacement(placement.id)
                   }
                 }}
-                className="p-2 text-red-600 hover:bg-red-100 dark:hover:bg-red-900 rounded transition-colors"
+                className="p-2 text-red-600 hover:bg-red-100 dark:hover:bg-red-900 rounded transition-colors dark:text-red-400"
                 title="Delete placement"
               >
                 <Trash2 size={16} />
@@ -609,7 +609,7 @@ export default function AdPlacementEditor({
               }))}
               className="w-full"
             />
-            <div className="flex justify-between text-xs text-gray-500 mt-1">
+            <div className="flex justify-between text-xs text-gray-500 mt-1 dark:text-gray-400">
               <span>50%</span>
               <span>90%</span>
             </div>
@@ -635,7 +635,7 @@ export default function AdPlacementEditor({
       {/* Revenue Summary */}
       <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4 border border-green-200 dark:border-green-800">
         <div className="flex items-center space-x-2 mb-2">
-          <BarChart3 className="text-green-600" size={16} />
+          <BarChart3 className="text-green-600 dark:text-green-400" size={16} />
           <h4 className="font-medium text-green-900 dark:text-green-100">Revenue Projection</h4>
         </div>
         

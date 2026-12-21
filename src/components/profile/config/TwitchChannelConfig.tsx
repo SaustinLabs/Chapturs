@@ -47,7 +47,7 @@ export default function TwitchChannelConfig({
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
             Twitch Username *
-            <span className="text-xs text-gray-500 ml-2">
+            <span className="text-xs text-gray-500 ml-2 dark:text-gray-400">
               (your twitch.tv/username)
             </span>
           </label>
@@ -77,7 +77,7 @@ export default function TwitchChannelConfig({
             className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
             placeholder="Your Display Name"
           />
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
             Leave empty to use username
           </p>
         </div>

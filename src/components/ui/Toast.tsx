@@ -132,7 +132,7 @@ function ToastItem({
       <p className="flex-1 text-sm text-gray-800 dark:text-gray-100">{entry.message}</p>
       <button
         onClick={onRemove}
-        className="flex-shrink-0 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+        className="flex-shrink-0 text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors dark:text-gray-400"
         aria-label="Dismiss notification"
       >
         <XMarkIcon className="w-4 h-4" />

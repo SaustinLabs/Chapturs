@@ -48,7 +48,7 @@ function StarRow({ value, onChange }: { value: number; onChange: (v: number) => 
           {n <= (hovered || value) ? (
             <StarSolid className="w-8 h-8 text-yellow-400" />
           ) : (
-            <StarIcon className="w-8 h-8 text-gray-400" />
+            <StarIcon className="w-8 h-8 text-gray-500 dark:text-gray-400" />
           )}
         </button>
       ))}
@@ -68,7 +68,7 @@ function DimRow({
   const [hovered, setHovered] = useState(0)
   return (
     <div className="flex items-center justify-between">
-      <span className="text-sm text-gray-400 w-36">{label}</span>
+      <span className="text-sm text-gray-500 w-36 dark:text-gray-400">{label}</span>
       <div className="flex items-center space-x-0.5">
         {[1, 2, 3, 4, 5].map((n) => (
           <button
@@ -83,7 +83,7 @@ function DimRow({
             {n <= (hovered || value) ? (
               <StarSolid className="w-5 h-5 text-yellow-400" />
             ) : (
-              <StarIcon className="w-5 h-5 text-gray-500" />
+              <StarIcon className="w-5 h-5 text-gray-500 dark:text-gray-400" />
             )}
           </button>
         ))}
@@ -191,14 +191,14 @@ export default function RateWorkModal({ isOpen, onClose, workId, workTitle, onSu
                 <Dialog.Title className="text-base font-semibold text-white">
                   Rate this work
                 </Dialog.Title>
-                <button onClick={handleClose} className="text-gray-400 hover:text-white transition-colors">
+                <button onClick={handleClose} className="text-gray-500 hover:text-white transition-colors dark:text-gray-400">
                   <XMarkIcon className="w-5 h-5" />
                 </button>
               </div>
 
               <form onSubmit={handleSubmit} className="px-6 py-5 space-y-6">
                 {/* Work title */}
-                <p className="text-sm text-gray-400 truncate">{workTitle}</p>
+                <p className="text-sm text-gray-500 truncate dark:text-gray-400">{workTitle}</p>
 
                 {/* Overall stars */}
                 <div className="space-y-2">
@@ -212,7 +212,7 @@ export default function RateWorkModal({ isOpen, onClose, workId, workTitle, onSu
                 {/* Dimension ratings */}
                 <div className="space-y-3">
                   <label className="text-sm font-medium text-gray-300">
-                    Dimension Ratings <span className="text-gray-500 font-normal">(optional)</span>
+                    Dimension Ratings <span className="text-gray-500 font-normal dark:text-gray-400">(optional)</span>
                   </label>
                   {DIMENSIONS.map(({ key, label }) => (
                     <DimRow
@@ -227,7 +227,7 @@ export default function RateWorkModal({ isOpen, onClose, workId, workTitle, onSu
                 {/* Review text */}
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-300">
-                    Review <span className="text-gray-500 font-normal">(optional)</span>
+                    Review <span className="text-gray-500 font-normal dark:text-gray-400">(optional)</span>
                   </label>
                   <textarea
                     value={review}
@@ -237,7 +237,7 @@ export default function RateWorkModal({ isOpen, onClose, workId, workTitle, onSu
                     placeholder="Share your thoughts..."
                     className="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-500 resize-none"
                   />
-                  <p className="text-xs text-gray-500 text-right">{review.length}/2000</p>
+                  <p className="text-xs text-gray-500 text-right dark:text-gray-400">{review.length}/2000</p>
                 </div>
 
                 {error && (
@@ -250,7 +250,7 @@ export default function RateWorkModal({ isOpen, onClose, workId, workTitle, onSu
                     type="button"
                     onClick={handleClose}
                     disabled={submitting}
-                    className="px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors disabled:opacity-50"
+                    className="px-4 py-2 text-sm text-gray-500 hover:text-white transition-colors disabled:opacity-50 dark:text-gray-400"
                   >
                     Cancel
                   </button>

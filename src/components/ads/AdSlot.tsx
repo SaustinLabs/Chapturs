@@ -66,7 +66,7 @@ function AdComingSoon({
       <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
         Ad space reserved
       </p>
-      <p className="text-xs text-gray-400 dark:text-gray-500">
+      <p className="text-xs text-gray-400 dark:text-gray-400">
         Ads will support creators directly — 70% revenue share
       </p>
     </div>

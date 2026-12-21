@@ -379,8 +379,8 @@ export default function ChaptursReader({
         <div className="max-w-4xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">{document.metadata.title}</h1>
-              <p className="text-sm text-gray-500">
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{document.metadata.title}</h1>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
                 by {document.metadata.author.name} · {document.metadata.wordCount} words
               </p>
             </div>
@@ -431,7 +431,7 @@ export default function ChaptursReader({
               {onBookmark && (
                 <button
                   onClick={onBookmark}
-                  className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded"
+                  className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded dark:text-gray-400 dark:text-gray-100"
                   title="Bookmark"
                 >
                   <BookmarkPlus size={20} />
@@ -457,7 +457,7 @@ export default function ChaptursReader({
                 {enableCollaboration && blockCommentCount > 0 && (
                   <button
                     onClick={() => handleOpenCommentThread(block.id)}
-                    className="absolute -left-10 top-0 p-1.5 text-blue-600 hover:bg-blue-50 rounded-full transition-opacity opacity-0 group-hover:opacity-100"
+                    className="absolute -left-10 top-0 p-1.5 text-blue-600 hover:bg-blue-50 rounded-full transition-opacity opacity-0 group-hover:opacity-100 dark:text-blue-400"
                     title={`${blockCommentCount} comment${blockCommentCount > 1 ? 's' : ''}`}
                   >
                     <MessageSquare size={16} />
@@ -492,16 +492,16 @@ export default function ChaptursReader({
 
       {/* Footer */}
       <div className="max-w-4xl mx-auto px-6 py-8 border-t border-gray-200">
-        <div className="flex items-center justify-between text-sm text-gray-500">
+        <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
           <div>
             Published on {new Date(document.metadata.created).toLocaleDateString()}
           </div>
           <div className="flex items-center gap-4">
-            <button className="hover:text-gray-900">Report Issue</button>
+            <button className="hover:text-gray-900 dark:text-gray-100">Report Issue</button>
             {enableTranslation && (
               <button 
                 onClick={() => setShowTranslationPanel(true)}
-                className="hover:text-gray-900"
+                className="hover:text-gray-900 dark:text-gray-100"
               >
                 Suggest Translation
               </button>
@@ -610,9 +610,9 @@ export default function ChaptursReader({
                   }}
                   className="w-full text-left px-3 py-2 rounded border border-gray-200 hover:bg-gray-50"
                 >
-                  <div className="font-medium text-gray-900">{character.name}</div>
+                  <div className="font-medium text-gray-900 dark:text-gray-100">{character.name}</div>
                   {character.aliases && character.aliases.length > 0 && (
-                    <div className="text-xs text-gray-500">aka {character.aliases.slice(0, 3).join(', ')}</div>
+                    <div className="text-xs text-gray-500 dark:text-gray-400">aka {character.aliases.slice(0, 3).join(', ')}</div>
                   )}
                 </button>
               ))}
@@ -719,7 +719,7 @@ function ReadableBlock({
           {onComment && (
             <button
               onClick={onComment}
-              className="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded"
+              className="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded dark:text-gray-400"
               title="Add comment"
             >
               <MessageSquare size={16} />
@@ -728,7 +728,7 @@ function ReadableBlock({
           {onShare && block.type === 'prose' && (
             <button
               onClick={() => onShare((block as ProseBlock).text)}
-              className="p-1.5 text-gray-400 hover:text-green-600 hover:bg-green-50 rounded"
+              className="p-1.5 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded dark:text-gray-400"
               title="Share quote"
             >
               <Share2 size={16} />
@@ -737,7 +737,7 @@ function ReadableBlock({
           {onEditSuggestion && block.type === 'prose' && (
             <button
               onClick={() => onEditSuggestion((block as ProseBlock).text)}
-              className="p-1.5 text-gray-400 hover:text-orange-600 hover:bg-orange-50 rounded"
+              className="p-1.5 text-gray-500 hover:text-orange-600 hover:bg-orange-50 rounded dark:text-gray-400"
               title="Suggest edit"
             >
               <Edit3 size={16} />
@@ -841,7 +841,7 @@ function ReadableProse({
         {block.text}
       </p>
       {showDualLanguage && translations && translations.length > 0 && (
-        <p className="text-gray-600 italic mt-2 text-sm border-l-2 border-blue-300 pl-4">
+        <p className="text-gray-600 italic mt-2 text-sm border-l-2 border-blue-300 pl-4 dark:text-gray-400">
           {translations[0]?.text || 'Translation not available'}
         </p>
       )}
@@ -859,11 +859,11 @@ function ReadableDialogue({ block }: { block: DialogueBlock }) {
     <div className="bg-gray-50 rounded-lg p-6 my-6 space-y-3 font-mono text-sm">
       {block.lines.map((line, index) => (
         <div key={index} className="flex gap-3">
-          <div className="font-bold uppercase min-w-[120px] text-right text-gray-700">
+          <div className="font-bold uppercase min-w-[120px] text-right text-gray-700 dark:text-gray-300">
             {line.speaker}
-            {line.emotion && <span className="text-gray-500 text-xs ml-2">({line.emotion})</span>}
+            {line.emotion && <span className="text-gray-500 text-xs ml-2 dark:text-gray-400">({line.emotion})</span>}
           </div>
-          <div className="flex-1 text-gray-900">{line.text}</div>
+          <div className="flex-1 text-gray-900 dark:text-gray-100">{line.text}</div>
         </div>
       ))}
     </div>

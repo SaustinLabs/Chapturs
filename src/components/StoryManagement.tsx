@@ -175,7 +175,7 @@ export default function StoryManagement({ userId, isAuthenticated }: StoryManage
                     />
                   ) : (
                     <div className="flex items-center justify-center h-full">
-                      <BookOpen className="w-5 h-5 text-gray-400" />
+                      <BookOpen className="w-5 h-5 text-gray-500 dark:text-gray-400" />
                     </div>
                   )}
                 </div>
@@ -212,21 +212,21 @@ export default function StoryManagement({ userId, isAuthenticated }: StoryManage
                 <div className="flex items-center gap-1 flex-shrink-0">
                   <Link
                     href={`/story/${work.id}`}
-                    className="p-2 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                    className="p-2 text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors dark:text-gray-400"
                     title="View"
                   >
                     <Eye className="w-4 h-4" />
                   </Link>
                   <Link
                     href={`/creator/work/${work.id}/chapters`}
-                    className="p-2 text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                    className="p-2 text-gray-500 hover:text-purple-600 dark:hover:text-purple-400 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors dark:text-gray-400"
                     title="Chapters"
                   >
                     <FileText className="w-4 h-4" />
                   </Link>
                   <Link
                     href={`/creator/work/${work.id}/edit`}
-                    className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                    className="p-2 text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors dark:text-gray-400"
                     title="Edit"
                   >
                     <Edit className="w-4 h-4" />

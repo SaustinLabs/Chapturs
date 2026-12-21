@@ -347,7 +347,7 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
                 Three quick questions and your feed will be tuned to exactly what you love — fiction, poetry, science, news, whatever it is.
               </p>
             </div>
-            <p className="text-xs text-gray-400 dark:text-gray-500">Takes about 30 seconds</p>
+            <p className="text-xs text-gray-400 dark:text-gray-400">Takes about 30 seconds</p>
             <div className="flex flex-col sm:flex-row gap-3 w-full max-w-sm mt-2">
               <button
                 onClick={() => setStep(1)}
@@ -403,7 +403,7 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
             </div>
 
             <div className="p-6 pt-4 border-t border-gray-100 dark:border-gray-800 flex-shrink-0 flex items-center justify-between">
-              <span className="text-xs text-gray-400">
+              <span className="text-xs text-gray-500 dark:text-gray-400">
                 {selections.selectedWorkIds.length === 0
                   ? 'Select anything — or skip'
                   : `${selections.selectedWorkIds.length} selected`}

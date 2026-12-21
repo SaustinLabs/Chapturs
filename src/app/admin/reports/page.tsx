@@ -73,7 +73,7 @@ export default function ModeratorDashboard() {
   }
 
   if (loading) {
-    return <div className="p-8 mt-16 text-center text-gray-500">Loading moderation queue...</div>
+    return <div className="p-8 mt-16 text-center text-gray-500 dark:text-gray-400">Loading moderation queue...</div>
   }
 
   return (
@@ -89,26 +89,26 @@ export default function ModeratorDashboard() {
           <div className="flex items-center gap-2 mb-6">
             <MessageSquare className="w-5 h-5 text-blue-500" />
             <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Reported Comments</h2>
-            <span className="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded-full ml-auto">
+            <span className="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded-full ml-auto dark:text-red-300">
               {commentReports.length} pending
             </span>
           </div>
 
           <div className="space-y-4">
             {commentReports.length === 0 ? (
-              <p className="text-gray-500 text-sm">No pending comment reports.</p>
+              <p className="text-gray-500 text-sm dark:text-gray-400">No pending comment reports.</p>
             ) : (
               commentReports.map((report) => (
                 <div key={report.id} className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-100 dark:border-gray-700">
                   <div className="flex justify-between items-start mb-2">
-                    <span className="text-xs font-semibold text-red-600 uppercase tracking-wider">{report.reason}</span>
-                    <span className="text-xs text-gray-500">{new Date(report.createdAt).toLocaleDateString()}</span>
+                    <span className="text-xs font-semibold text-red-600 uppercase tracking-wider dark:text-red-400">{report.reason}</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">{new Date(report.createdAt).toLocaleDateString()}</span>
                   </div>
                   <p className="text-sm text-gray-700 dark:text-gray-300 font-medium mb-1">Comment Context</p>
                   <blockquote className="text-sm italic text-gray-600 dark:text-gray-400 border-l-2 border-gray-300 pl-3 mb-3">
                     "{report.comment?.content}"
                   </blockquote>
-                  <p className="text-xs text-gray-500 mb-4">Report Details: {report.details || 'None'}</p>
+                  <p className="text-xs text-gray-500 mb-4 dark:text-gray-400">Report Details: {report.details || 'None'}</p>
                   
                   <div className="flex gap-2 justify-end">
                     <button 
@@ -137,26 +137,26 @@ export default function ModeratorDashboard() {
           <div className="flex items-center gap-2 mb-6">
             <FileText className="w-5 h-5 text-indigo-500" />
             <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Moderation Queue</h2>
-            <span className="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded-full ml-auto">
+            <span className="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded-full ml-auto dark:text-red-300">
               {contentModerationQueue.length} pending
             </span>
           </div>
 
           <div className="space-y-4">
             {contentModerationQueue.length === 0 ? (
-              <p className="text-gray-500 text-sm">No pending content reviews.</p>
+              <p className="text-gray-500 text-sm dark:text-gray-400">No pending content reviews.</p>
             ) : (
               contentModerationQueue.map((report) => (
                 <div key={report.id} className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-100 dark:border-gray-700">
                   <div className="flex justify-between items-start mb-2">
-                    <span className="text-xs font-semibold text-red-600 uppercase tracking-wider">Priority: {report.priority}</span>
-                    <span className="text-xs text-gray-500">{new Date(report.createdAt).toLocaleDateString()}</span>
+                    <span className="text-xs font-semibold text-red-600 uppercase tracking-wider dark:text-red-400">Priority: {report.priority}</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">{new Date(report.createdAt).toLocaleDateString()}</span>
                   </div>
                   
                   <div className="mb-3">
                     <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
                       Work: {report.work?.title || 'Unknown Work'} 
-                      {report.section && <span className="text-gray-500 text-xs ml-2">(Chapter: {report.section.title})</span>}
+                      {report.section && <span className="text-gray-500 text-xs ml-2 dark:text-gray-400">(Chapter: {report.section.title})</span>}
                     </p>
                   </div>
 
@@ -193,19 +193,19 @@ export default function ModeratorDashboard() {
         <div className="flex items-center gap-2 mb-6">
           <ShieldAlert className="w-5 h-5 text-orange-500" />
           <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">User-Filed Reports</h2>
-          <span className="bg-orange-100 text-orange-700 text-xs font-bold px-2 py-1 rounded-full ml-auto">
+          <span className="bg-orange-100 text-orange-700 text-xs font-bold px-2 py-1 rounded-full ml-auto dark:text-orange-300">
             {userReports.length} pending
           </span>
         </div>
 
         <div className="space-y-3">
           {userReports.length === 0 ? (
-            <p className="text-gray-500 text-sm">No pending user reports.</p>
+            <p className="text-gray-500 text-sm dark:text-gray-400">No pending user reports.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="min-w-full text-sm">
                 <thead>
-                  <tr className="text-left text-xs font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-200 dark:border-gray-700">
+                  <tr className="text-left text-xs font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-200 dark:border-gray-700 dark:text-gray-400">
                     <th className="pb-3 pr-4">Reporter</th>
                     <th className="pb-3 pr-4">Target Type</th>
                     <th className="pb-3 pr-4">Target ID</th>
@@ -225,12 +225,12 @@ export default function ModeratorDashboard() {
                           {report.targetType}
                         </span>
                       </td>
-                      <td className="py-3 pr-4 text-gray-500 font-mono text-xs truncate max-w-[120px]">{report.targetId}</td>
+                      <td className="py-3 pr-4 text-gray-500 font-mono text-xs truncate max-w-[120px] dark:text-gray-400">{report.targetId}</td>
                       <td className="py-3 pr-4">
-                        <span className="text-red-600 font-semibold capitalize">{report.reason}</span>
+                        <span className="text-red-600 font-semibold capitalize dark:text-red-400">{report.reason}</span>
                       </td>
                       <td className="py-3 pr-4 text-gray-600 dark:text-gray-400 max-w-[200px] truncate">{report.details || '—'}</td>
-                      <td className="py-3 text-gray-500 text-xs">{new Date(report.createdAt).toLocaleDateString()}</td>
+                      <td className="py-3 text-gray-500 text-xs dark:text-gray-400">{new Date(report.createdAt).toLocaleDateString()}</td>
                     </tr>
                   ))}
                 </tbody>

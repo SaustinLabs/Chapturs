@@ -102,7 +102,7 @@ export default function ReaderStatsPage() {
       <AppLayout>
         <div className="min-h-[60vh] flex items-center justify-center px-4">
           <div className="text-center max-w-md">
-            <BookOpenIcon className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+            <BookOpenIcon className="w-16 h-16 text-gray-500 mx-auto mb-4 dark:text-gray-400" />
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Reading Stats</h1>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
               Sign in to see your personalized reading statistics.
@@ -190,7 +190,7 @@ export default function ReaderStatsPage() {
               <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
                 <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Genre Profile</h2>
                 {stats.genreBreakdown.length === 0 ? (
-                  <p className="text-gray-500 text-sm text-center py-8">
+                  <p className="text-gray-500 text-sm text-center py-8 dark:text-gray-400">
                     Start reading to build your genre profile!
                   </p>
                 ) : (
@@ -203,8 +203,8 @@ export default function ReaderStatsPage() {
                 <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Recently Read</h2>
                 {stats.recentReads.length === 0 ? (
                   <div className="text-center py-8">
-                    <p className="text-gray-500 mb-3">No reading history yet.</p>
-                    <a href="/" className="text-blue-600 hover:text-blue-500 text-sm font-medium">Explore stories →</a>
+                    <p className="text-gray-500 mb-3 dark:text-gray-400">No reading history yet.</p>
+                    <a href="/" className="text-blue-600 hover:text-blue-500 text-sm font-medium dark:text-blue-400">Explore stories →</a>
                   </div>
                 ) : (
                   <div className="space-y-3 max-h-[400px] overflow-y-auto pr-1">
@@ -233,7 +233,7 @@ export default function ReaderStatsPage() {
                           <p className="text-sm font-semibold text-gray-900 dark:text-white truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                             {read.workTitle}
                           </p>
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-gray-500 dark:text-gray-400">
                             {read.sectionTitle
                               ? `Ch. ${read.chapterNumber || '?'}: ${read.sectionTitle}`
                               : 'Started reading'}
@@ -247,7 +247,7 @@ export default function ReaderStatsPage() {
                               style={{ width: `${Math.min(read.progress, 100)}%` }}
                             />
                           </div>
-                          <p className="text-[10px] text-gray-400 mt-0.5">
+                          <p className="text-[10px] text-gray-500 mt-0.5 dark:text-gray-400">
                             {new Date(read.lastReadAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
                           </p>
                         </div>
@@ -334,7 +334,7 @@ function ReadingHeatmap({ data }: { data: ReadingStats['heatmap'] }) {
           </div>
         ))}
       </div>
-      <div className="flex items-center gap-1.5 mt-3 text-xs text-gray-400">
+      <div className="flex items-center gap-1.5 mt-3 text-xs text-gray-500 dark:text-gray-400">
         <span>Less</span>
         {levelColors.map((color, i) => (
           <div key={i} className={`w-3 h-3 rounded-[2px] ${color}`} />
@@ -356,7 +356,7 @@ function GenreBreakdown({ data }: { data: ReadingStats['genreBreakdown'] }) {
           <div key={item.genre}>
             <div className="flex justify-between items-center mb-1">
               <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{item.genre}</span>
-              <span className="text-xs text-gray-400">{pct}%</span>
+              <span className="text-xs text-gray-500 dark:text-gray-400">{pct}%</span>
             </div>
             <div className="h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
               <div

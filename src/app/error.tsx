@@ -23,11 +23,11 @@ export default function Error({
         <h2 className="text-2xl font-bold text-white mb-2">
           Something went wrong
         </h2>
-        <p className="text-sm text-gray-400 mb-6">
+        <p className="text-sm text-gray-500 mb-6 dark:text-gray-400">
           An unexpected error occurred. This is usually temporary — try reloading the page.
         </p>
         {error?.digest && (
-          <p className="text-xs text-gray-600 mb-6 font-mono">ref: {error.digest}</p>
+          <p className="text-xs text-gray-600 mb-6 font-mono dark:text-gray-400">ref: {error.digest}</p>
         )}
         <div className="flex flex-col gap-3">
           <button

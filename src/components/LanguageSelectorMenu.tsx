@@ -39,7 +39,7 @@ export default function LanguageSelectorMenu({
           </h3>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+            className="text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 dark:text-gray-400"
           >
             ✕
           </button>
@@ -80,7 +80,7 @@ export default function LanguageSelectorMenu({
           onClick={() => {
             // Could open translation submission form
           }}
-          className="w-full text-sm text-blue-500 hover:text-blue-600 font-medium text-center"
+          className="w-full text-sm text-blue-500 hover:text-blue-600 font-medium text-center dark:text-blue-400"
         >
           + Suggest a Language
         </button>

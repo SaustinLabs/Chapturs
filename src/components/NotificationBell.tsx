@@ -144,7 +144,7 @@ export default function NotificationBell({ isCollapsed }: { isCollapsed: boolean
 
             <div className="max-h-96 overflow-y-auto">
               {notifications.length === 0 ? (
-                <div className="px-4 py-8 text-center text-sm text-gray-500">
+                <div className="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
                   No notifications yet
                 </div>
               ) : (
@@ -162,8 +162,8 @@ export default function NotificationBell({ isCollapsed }: { isCollapsed: boolean
                     <span className="text-lg mt-0.5 flex-shrink-0">{typeIcon[n.type] ?? '🔔'}</span>
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-white truncate">{n.title}</p>
-                      <p className="text-xs text-gray-400 truncate">{n.message}</p>
-                      <p className="text-[11px] text-gray-500 mt-0.5">{timeAgo(n.createdAt)}</p>
+                      <p className="text-xs text-gray-500 truncate dark:text-gray-400">{n.message}</p>
+                      <p className="text-[11px] text-gray-500 mt-0.5 dark:text-gray-400">{timeAgo(n.createdAt)}</p>
                     </div>
                     {!n.isRead && (
                       <div className="w-2 h-2 rounded-full bg-blue-400 flex-shrink-0 mt-1.5" />

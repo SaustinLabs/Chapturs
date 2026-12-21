@@ -54,7 +54,7 @@ export default function CreatorEditorPage() {
         <div className="flex items-center justify-center h-screen">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-            <p className="text-gray-400">Loading editor...</p>
+            <p className="text-gray-500 dark:text-gray-400">Loading editor...</p>
           </div>
         </div>
       </AppLayout>
@@ -745,7 +745,7 @@ export default function CreatorEditorPage() {
                   <h2 className="text-xl font-bold text-gray-900 dark:text-white">Paste your text</h2>
                   <button
                     onClick={() => { setPasteMode(false); setStartPickerDismissed(false) }}
-                    className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                    className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 dark:text-gray-400 dark:text-gray-300"
                   >
                     ← Back
                   </button>
@@ -760,7 +760,7 @@ export default function CreatorEditorPage() {
                   className="flex-1 min-h-64 w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-xl text-sm font-mono resize-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
                 <div className="flex items-center justify-between mt-4">
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
                     {pasteText.trim() ? `~${pasteText.trim().split(/\s+/).length} words` : 'Nothing pasted yet'}
                   </p>
                   <button
@@ -1027,7 +1027,7 @@ export default function CreatorEditorPage() {
                         type="checkbox"
                         checked={quickActions.autoSave}
                         onChange={(e) => setQuickActions(prev => ({ ...prev, autoSave: e.target.checked }))}
-                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:text-blue-400"
                       />
                       <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">Auto-save changes</span>
                     </label>
@@ -1037,7 +1037,7 @@ export default function CreatorEditorPage() {
                         type="checkbox"
                         checked={quickActions.livePreview}
                         onChange={(e) => setQuickActions(prev => ({ ...prev, livePreview: e.target.checked }))}
-                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:text-blue-400"
                       />
                       <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">Live preview mode</span>
                     </label>
@@ -1047,7 +1047,7 @@ export default function CreatorEditorPage() {
                         type="checkbox"
                         checked={quickActions.focusMode}
                         onChange={(e) => setQuickActions(prev => ({ ...prev, focusMode: e.target.checked }))}
-                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:text-blue-400"
                       />
                       <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">Focus mode (hide distractions)</span>
                     </label>
@@ -1066,7 +1066,7 @@ export default function CreatorEditorPage() {
                             }))
                           }
                         }}
-                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:text-blue-400"
                       />
                       <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">
                         Goal Mode (NaNoWriMo-style progress tracking)

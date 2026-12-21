@@ -126,7 +126,7 @@ export function ChatBlockEditor({ block, mode, onUpdate }: ChatBlockEditorProps)
                 <div className="flex items-baseline gap-2">
                   <span className={platformStyles.username}>{message.user}</span>
                   {block.platformStyle?.showTimestamps && (
-                    <span className="text-xs text-gray-500">
+                    <span className="text-xs text-gray-500 dark:text-gray-400">
                       {new Date(message.timestamp || '').toLocaleTimeString([], { 
                         hour: '2-digit', 
                         minute: '2-digit' 
@@ -155,7 +155,7 @@ export function ChatBlockEditor({ block, mode, onUpdate }: ChatBlockEditorProps)
     <div className="border border-gray-300 dark:border-gray-600 rounded-lg p-4 space-y-4 bg-white dark:bg-gray-800">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <MessageCircle size={18} className="text-gray-600" />
+          <MessageCircle size={18} className="text-gray-600 dark:text-gray-400" />
           <span className="font-medium">Chat Block</span>
         </div>
         <div className="flex items-center gap-3">
@@ -232,7 +232,7 @@ export function ChatBlockEditor({ block, mode, onUpdate }: ChatBlockEditorProps)
             </div>
             <button
               onClick={() => removeMessage(message.id)}
-              className="p-1 text-red-500 hover:text-red-700"
+              className="p-1 text-red-500 hover:text-red-700 dark:text-red-300"
             >
               <Trash2 size={16} />
             </button>
@@ -475,7 +475,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
                 </div>
                 <div>
                   <div className="font-medium">Messages</div>
-                  <div className="text-xs text-gray-500">Online</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">Online</div>
                 </div>
               </div>
             </div>
@@ -514,7 +514,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
             {/* Input Bar */}
             <div className="border-t border-gray-200 p-3 bg-gray-50">
               <div className="flex items-center gap-2 bg-white rounded-full px-4 py-2 border border-gray-300">
-                <span className="text-gray-400">iMessage</span>
+                <span className="text-gray-500 dark:text-gray-400">iMessage</span>
               </div>
             </div>
           </div>
@@ -639,7 +639,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
               </div>
               <button
                 onClick={() => removeMessage(message.id)}
-                className="p-1 text-red-500 hover:text-red-700"
+                className="p-1 text-red-500 hover:text-red-700 dark:text-red-300"
                 title="Delete message"
               >
                 <Trash2 size={16} />
@@ -745,7 +745,7 @@ export function DialogueBlockEditor({ block, mode, onUpdate }: DialogueBlockEdit
     <div className="border border-gray-300 rounded-lg p-4 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Users size={18} className="text-gray-600" />
+          <Users size={18} className="text-gray-600 dark:text-gray-400" />
           <span className="font-medium">Dialogue Block</span>
         </div>
       </div>
@@ -780,7 +780,7 @@ export function DialogueBlockEditor({ block, mode, onUpdate }: DialogueBlockEdit
             </div>
             <button
               onClick={() => removeLine(index)}
-              className="p-1 text-red-500 hover:text-red-700"
+              className="p-1 text-red-500 hover:text-red-700 dark:text-red-300"
             >
               <Trash2 size={16} />
             </button>
@@ -790,7 +790,7 @@ export function DialogueBlockEditor({ block, mode, onUpdate }: DialogueBlockEdit
 
       <button
         onClick={addLine}
-        className="w-full px-4 py-2 border-2 border-dashed border-gray-300 rounded hover:border-gray-400 text-gray-600 flex items-center justify-center gap-2"
+        className="w-full px-4 py-2 border-2 border-dashed border-gray-300 rounded hover:border-gray-400 text-gray-600 flex items-center justify-center gap-2 dark:text-gray-400"
       >
         <Plus size={16} />
         Add Line
@@ -827,7 +827,7 @@ export function NarrationBlockEditor({ block, mode, onUpdate }: NarrationBlockEd
     <div className="border border-gray-300 rounded-lg p-4 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <BookOpen size={18} className="text-gray-600" />
+          <BookOpen size={18} className="text-gray-600 dark:text-gray-400" />
           <span className="font-medium">Narration Block</span>
         </div>
         <div className="flex gap-2">

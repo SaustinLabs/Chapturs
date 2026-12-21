@@ -619,7 +619,7 @@ export default function ChaptursEditor({
         <div className="flex justify-end gap-2 mt-4">
           <button
             onClick={() => setShowSuggestModal(false)}
-            className="px-4 py-2 text-sm text-gray-400 hover:text-gray-200"
+            className="px-4 py-2 text-sm text-gray-500 hover:text-gray-200 dark:text-gray-400"
             disabled={suggestLoading}
           >Cancel</button>
           <button
@@ -652,7 +652,7 @@ export default function ChaptursEditor({
             {suggestLoading ? 'Proposing...' : 'Propose'}
           </button>
         </div>
-        <p className="text-xs text-gray-400 mt-3">Your suggestion will be reviewed by the author.</p>
+        <p className="text-xs text-gray-500 mt-3 dark:text-gray-400">Your suggestion will be reviewed by the author.</p>
       </Modal>
 
           <button

@@ -152,10 +152,10 @@ export default function UsernameSelectionModal({
           <h2 className="text-2xl font-bold text-white mb-2">
             Choose Your Username
           </h2>
-          <p className="text-gray-400 text-sm">
+          <p className="text-gray-500 text-sm dark:text-gray-400">
             Welcome to Chapturs! Please select a username for your account.
           </p>
-          <p className="text-gray-500 text-xs mt-2">
+          <p className="text-gray-500 text-xs mt-2 dark:text-gray-400">
             Signed in as: {userEmail}
           </p>
         </div>
@@ -168,7 +168,7 @@ export default function UsernameSelectionModal({
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <span className="text-gray-500 text-sm">@</span>
+                <span className="text-gray-500 text-sm dark:text-gray-400">@</span>
               </div>
               <input
                 type="text"
@@ -226,7 +226,7 @@ export default function UsernameSelectionModal({
             )}
 
             {/* Validation Rules */}
-            <div className="mt-3 text-xs text-gray-500 space-y-1">
+            <div className="mt-3 text-xs text-gray-500 space-y-1 dark:text-gray-400">
               <p>• 3-20 characters</p>
               <p>• Letters, numbers, and underscores only</p>
               <p>• Cannot start with a number</p>
@@ -264,7 +264,7 @@ export default function UsernameSelectionModal({
 
         {/* Footer Note */}
         <div className="px-6 pb-6">
-          <p className="text-xs text-gray-500 text-center">
+          <p className="text-xs text-gray-500 text-center dark:text-gray-400">
             You can change your username later in your account settings.
           </p>
         </div>

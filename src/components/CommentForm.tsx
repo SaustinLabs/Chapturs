@@ -155,7 +155,7 @@ export default function CommentForm({
             {content.length}/5000 characters
           </span>
           {error && (
-            <span className="text-xs text-red-600">{error}</span>
+            <span className="text-xs text-red-600 dark:text-red-400">{error}</span>
           )}
         </div>
       </div>

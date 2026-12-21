@@ -28,7 +28,7 @@ export default function FeaturedAchievements({
       {/* Featured row — up to 4, lg size */}
       {featured.length > 0 && (
         <div>
-          <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">
+          <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3 dark:text-gray-400">
             Featured
           </p>
           <div className="flex flex-wrap gap-4">
@@ -46,7 +46,7 @@ export default function FeaturedAchievements({
                     className="absolute -top-1 -right-1 w-5 h-5 bg-yellow-400 rounded-full flex items-center justify-center hover:bg-yellow-300 transition-colors"
                     title="Unpin"
                   >
-                    <StarIcon className="w-3 h-3 text-gray-900" />
+                    <StarIcon className="w-3 h-3 text-gray-900 dark:text-gray-100" />
                   </button>
                 )}
               </div>
@@ -59,7 +59,7 @@ export default function FeaturedAchievements({
       {nonFeatured.length > 0 && (
         <div>
           {featured.length > 0 && (
-            <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">
+            <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3 dark:text-gray-400">
               All Achievements
             </p>
           )}

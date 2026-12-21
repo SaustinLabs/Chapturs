@@ -105,7 +105,7 @@ export default function WorkGlossaryPage() {
     return (
       <div className="max-w-7xl mx-auto p-6">
         <div className="flex items-center justify-center min-h-[400px]">
-          <Loader2 className="animate-spin text-blue-600" size={32} />
+          <Loader2 className="animate-spin text-blue-600 dark:text-blue-400" size={32} />
         </div>
       </div>
     )
@@ -115,7 +115,7 @@ export default function WorkGlossaryPage() {
     return (
       <div className="max-w-7xl mx-auto p-6">
         <div className="text-center py-12">
-          <FileText className="mx-auto mb-4 text-gray-400" size={48} />
+          <FileText className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Unauthorized</h2>
           <p className="text-gray-600 dark:text-gray-400">Please sign in to manage glossary terms.</p>
         </div>
@@ -160,7 +160,7 @@ export default function WorkGlossaryPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Total Terms</p>
-              <p className="text-2xl font-bold text-blue-600">{terms.length}</p>
+              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{terms.length}</p>
             </div>
             <FileText className="text-blue-500" size={24} />
           </div>
@@ -169,7 +169,7 @@ export default function WorkGlossaryPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Categories</p>
-              <p className="text-2xl font-bold text-purple-600">{categories.length - 1}</p>
+              <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">{categories.length - 1}</p>
             </div>
             <Hash className="text-purple-500" size={24} />
           </div>
@@ -178,7 +178,7 @@ export default function WorkGlossaryPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Avg per Chapter</p>
-              <p className="text-2xl font-bold text-green-600">
+              <p className="text-2xl font-bold text-green-600 dark:text-green-400">
                 {work ? Math.round(terms.length / Math.max(1, terms.length)) : 0}
               </p>
             </div>
@@ -192,7 +192,7 @@ export default function WorkGlossaryPage() {
         <div className="flex flex-col md:flex-row gap-4">
           {/* Search */}
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400" size={20} />
             <input
               type="text"
               placeholder="Search terms or definitions..."
@@ -222,7 +222,7 @@ export default function WorkGlossaryPage() {
       {/* Terms List */}
       {filteredTerms.length === 0 ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg p-12 text-center border border-gray-200 dark:border-gray-700">
-          <FileText className="mx-auto mb-4 text-gray-400" size={48} />
+          <FileText className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             {terms.length === 0 ? 'No Terms Yet' : 'No Results Found'}
           </h3>
@@ -281,14 +281,14 @@ export default function WorkGlossaryPage() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setEditingTerm(term)}
-                    className="p-2 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors"
+                    className="p-2 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors dark:text-blue-400"
                     title="Edit"
                   >
                     <Edit2 size={18} />
                   </button>
                   <button
                     onClick={() => handleDelete(term.id)}
-                    className="p-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                    className="p-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors dark:text-red-400"
                     title="Delete"
                   >
                     <Trash2 size={18} />

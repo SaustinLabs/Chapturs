@@ -527,9 +527,9 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
 
       {!hasMore && items.length > 0 && (
         <div className="text-center py-8">
-          <div className="text-gray-400 dark:text-gray-500 text-4xl mb-2">{FEED_END_EMOJI}</div>
+          <div className="text-gray-400 dark:text-gray-400 text-4xl mb-2">{FEED_END_EMOJI}</div>
           <p className="text-gray-500 dark:text-gray-400">You&rsquo;ve reached the end of your feed</p>
-          <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">
+          <p className="text-sm text-gray-400 dark:text-gray-400 mt-1">
             Check back later for new stories!
           </p>
         </div>

@@ -113,7 +113,7 @@ export default function WorkCharactersPage() {
     return (
       <div className="max-w-7xl mx-auto p-6">
         <div className="flex items-center justify-center min-h-[400px]">
-          <Loader2 className="animate-spin text-blue-600" size={32} />
+          <Loader2 className="animate-spin text-blue-600 dark:text-blue-400" size={32} />
         </div>
       </div>
     )
@@ -123,7 +123,7 @@ export default function WorkCharactersPage() {
     return (
       <div className="max-w-7xl mx-auto p-6">
         <div className="text-center py-12">
-          <Users className="mx-auto mb-4 text-gray-400" size={48} />
+          <Users className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Unauthorized</h2>
           <p className="text-gray-600 dark:text-gray-400">Please sign in to manage characters.</p>
         </div>
@@ -168,7 +168,7 @@ export default function WorkCharactersPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Total Characters</p>
-              <p className="text-2xl font-bold text-purple-600">{characters.length}</p>
+              <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">{characters.length}</p>
             </div>
             <Users className="text-purple-500" size={24} />
           </div>
@@ -177,7 +177,7 @@ export default function WorkCharactersPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Total Fanart</p>
-              <p className="text-2xl font-bold text-pink-600">
+              <p className="text-2xl font-bold text-pink-600 dark:text-pink-400">
                 {characters.reduce((sum, c) => sum + (c._count?.imageSubmissions || 0), 0)}
               </p>
             </div>
@@ -188,7 +188,7 @@ export default function WorkCharactersPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Roles</p>
-              <p className="text-2xl font-bold text-blue-600">{roles.length - 1}</p>
+              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{roles.length - 1}</p>
             </div>
             <Star className="text-blue-500" size={24} />
           </div>
@@ -200,7 +200,7 @@ export default function WorkCharactersPage() {
         <div className="flex flex-col md:flex-row gap-4">
           {/* Search */}
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400" size={20} />
             <input
               type="text"
               placeholder="Search characters or aliases..."
@@ -230,7 +230,7 @@ export default function WorkCharactersPage() {
       {/* Characters Grid */}
       {filteredCharacters.length === 0 ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg p-12 text-center border border-gray-200 dark:border-gray-700">
-          <Users className="mx-auto mb-4 text-gray-400" size={48} />
+          <Users className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             {characters.length === 0 ? 'No Characters Yet' : 'No Results Found'}
           </h3>
@@ -266,7 +266,7 @@ export default function WorkCharactersPage() {
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    <Users className="text-gray-400" size={64} />
+                    <Users className="text-gray-500 dark:text-gray-400" size={64} />
                   </div>
                 )}
                 {character.role && (

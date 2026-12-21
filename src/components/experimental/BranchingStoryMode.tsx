@@ -69,7 +69,7 @@ function StoryNodeComponent({ data, selected }: { data: any; selected: boolean }
               e.stopPropagation()
               onEdit(node)
             }}
-            className="p-1 text-gray-500 hover:text-blue-500"
+            className="p-1 text-gray-500 hover:text-blue-500 dark:text-gray-400"
           >
             <PencilIcon className="w-3 h-3" />
           </button>
@@ -78,7 +78,7 @@ function StoryNodeComponent({ data, selected }: { data: any; selected: boolean }
               e.stopPropagation()
               onDelete(node.id)
             }}
-            className="p-1 text-gray-500 hover:text-red-500"
+            className="p-1 text-gray-500 hover:text-red-500 dark:text-gray-400"
           >
             <XMarkIcon className="w-3 h-3" />
           </button>
@@ -90,7 +90,7 @@ function StoryNodeComponent({ data, selected }: { data: any; selected: boolean }
       </p>
       
       {/* Choice Outputs */}
-      <div className="text-xs text-gray-500">
+      <div className="text-xs text-gray-500 dark:text-gray-400">
         {node.choices.length} choice(s)
       </div>
       
@@ -404,7 +404,7 @@ export default function BranchingStoryMode({ data, onChange, preview }: Branchin
               </h3>
               <button
                 onClick={() => setEditingNode(null)}
-                className="text-gray-500 hover:text-gray-700"
+                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:text-gray-300"
               >
                 <XMarkIcon className="w-5 h-5" />
               </button>
@@ -447,7 +447,7 @@ export default function BranchingStoryMode({ data, onChange, preview }: Branchin
                   </label>
                   <button
                     onClick={() => addChoice(editingNode.id)}
-                    className="text-sm text-blue-500 hover:text-blue-700"
+                    className="text-sm text-blue-500 hover:text-blue-700 dark:text-blue-300"
                   >
                     + Add Choice
                   </button>
@@ -456,7 +456,7 @@ export default function BranchingStoryMode({ data, onChange, preview }: Branchin
                 <div className="space-y-2">
                   {editingNode.choices.map((choice: StoryChoice, index: number) => (
                     <div key={choice.id} className="flex items-center space-x-2">
-                      <span className="text-sm text-gray-500 w-6">{index + 1}.</span>
+                      <span className="text-sm text-gray-500 w-6 dark:text-gray-400">{index + 1}.</span>
                       <input
                         type="text"
                         value={choice.text}
@@ -466,7 +466,7 @@ export default function BranchingStoryMode({ data, onChange, preview }: Branchin
                       />
                       <button
                         onClick={() => removeChoice(editingNode.id, choice.id)}
-                        className="text-red-500 hover:text-red-700"
+                        className="text-red-500 hover:text-red-700 dark:text-red-300"
                       >
                         <XMarkIcon className="w-4 h-4" />
                       </button>

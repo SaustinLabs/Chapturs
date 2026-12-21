@@ -101,7 +101,7 @@ export default function FavoriteAuthorConfig({
               )}
               <div className="flex-1">
                 <h4 className="font-medium text-gray-100">{selectedAuthor.displayName}</h4>
-                <p className="text-sm text-gray-400">@{selectedAuthor.username}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">@{selectedAuthor.username}</p>
               </div>
               <button
                 onClick={() => setSelectedAuthor(null)}
@@ -110,7 +110,7 @@ export default function FavoriteAuthorConfig({
                 Change
               </button>
             </div>
-            <div className="flex gap-4 text-xs text-gray-400">
+            <div className="flex gap-4 text-xs text-gray-500 dark:text-gray-400">
               <span>{selectedAuthor.workCount} works</span>
               <span>{selectedAuthor.followerCount.toLocaleString()} followers</span>
             </div>
@@ -132,7 +132,7 @@ export default function FavoriteAuthorConfig({
             {searchQuery && (
               <div className="mt-2 max-h-60 overflow-y-auto bg-gray-800 rounded-lg border border-gray-700">
                 {isSearching ? (
-                  <div className="p-4 text-center text-gray-400 text-sm">
+                  <div className="p-4 text-center text-gray-500 text-sm dark:text-gray-400">
                     Searching...
                   </div>
                 ) : searchResults.length > 0 ? (
@@ -153,9 +153,9 @@ export default function FavoriteAuthorConfig({
                           )}
                           <div className="flex-1 min-w-0">
                             <p className="font-medium text-gray-100 truncate">{author.displayName}</p>
-                            <p className="text-sm text-gray-400">@{author.username}</p>
+                            <p className="text-sm text-gray-500 dark:text-gray-400">@{author.username}</p>
                           </div>
-                          <div className="text-xs text-gray-500">
+                          <div className="text-xs text-gray-500 dark:text-gray-400">
                             {author.workCount} works
                           </div>
                         </div>
@@ -163,7 +163,7 @@ export default function FavoriteAuthorConfig({
                     ))}
                   </div>
                 ) : (
-                  <div className="p-4 text-center text-gray-400 text-sm">
+                  <div className="p-4 text-center text-gray-500 text-sm dark:text-gray-400">
                     No authors found
                   </div>
                 )}
@@ -185,7 +185,7 @@ export default function FavoriteAuthorConfig({
             placeholder="Why do you recommend this author? (optional)"
             maxLength={200}
           />
-          <p className="text-xs text-gray-500 text-right">{customMessage.length}/200</p>
+          <p className="text-xs text-gray-500 text-right dark:text-gray-400">{customMessage.length}/200</p>
         </div>
 
         {/* Preview */}
@@ -209,7 +209,7 @@ export default function FavoriteAuthorConfig({
                     <span className="text-yellow-400">⭐</span>
                   </div>
                   <p className="text-sm text-gray-300">@{selectedAuthor.username}</p>
-                  <div className="flex gap-3 text-xs text-gray-400 mt-1">
+                  <div className="flex gap-3 text-xs text-gray-500 mt-1 dark:text-gray-400">
                     <span>{selectedAuthor.workCount} works</span>
                     <span>•</span>
                     <span>{selectedAuthor.followerCount.toLocaleString()} followers</span>
@@ -238,7 +238,7 @@ export default function FavoriteAuthorConfig({
           <button
             onClick={handleSave}
             disabled={!selectedAuthor}
-            className="px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:bg-gray-700 disabled:text-gray-500 disabled:cursor-not-allowed rounded-lg text-sm font-medium transition-colors"
+            className="px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:bg-gray-700 disabled:text-gray-500 disabled:cursor-not-allowed rounded-lg text-sm font-medium transition-colors dark:text-gray-400"
           >
             Save
           </button>

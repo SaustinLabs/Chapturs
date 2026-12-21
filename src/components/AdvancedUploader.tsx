@@ -597,7 +597,7 @@ export default function AdvancedUploader({
 
                   <button
                     onClick={() => removeFile(file.id)}
-                    className="p-1 text-gray-400 hover:text-red-500 dark:hover:text-red-400"
+                    className="p-1 text-gray-500 hover:text-red-500 dark:hover:text-red-400 dark:text-gray-400"
                   >
                     <X size={16} />
                   </button>
@@ -672,7 +672,7 @@ export default function AdvancedUploader({
                   id="autoPublish"
                   checked={scheduleSettings.autoPublish}
                   onChange={(e) => setScheduleSettings(prev => ({ ...prev, autoPublish: e.target.checked }))}
-                  className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:text-blue-400"
                 />
                 <label htmlFor="autoPublish" className="ml-2 text-sm text-gray-700 dark:text-gray-300">
                   Auto-publish sections

@@ -19,7 +19,7 @@ export default function TestUploadPage() {
       <div className="max-w-2xl mx-auto space-y-8">
         <div>
           <h1 className="text-3xl font-bold mb-2">Image Upload Test</h1>
-          <p className="text-gray-400">
+          <p className="text-gray-500 dark:text-gray-400">
             Test the free-tier optimized image upload system
           </p>
         </div>
@@ -57,7 +57,7 @@ export default function TestUploadPage() {
                     style={{ width: `${Math.min(usageStats.storage.percent, 100)}%` }}
                   />
                 </div>
-                <p className="text-xs text-gray-400 mt-1">
+                <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
                   {usageStats.storage.percent.toFixed(1)}% used ({usageStats.storage.images}{' '}
                   images)
                 </p>
@@ -79,7 +79,7 @@ export default function TestUploadPage() {
                     }}
                   />
                 </div>
-                <p className="text-xs text-gray-400 mt-1">
+                <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
                   {usageStats.operations.percent.toFixed(1)}% used
                 </p>
               </div>
@@ -153,55 +153,55 @@ export default function TestUploadPage() {
             <div className="space-y-4">
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <p className="text-xs text-gray-400 mb-2">Thumbnail</p>
+                  <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">Thumbnail</p>
                   <img
                     src={uploadedImage.urls.thumbnail}
                     alt="Thumbnail"
                     className="w-full rounded border border-gray-700"
                   />
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
                     {uploadedImage.urls.thumbnail.split('/').pop()}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 mb-2">Optimized</p>
+                  <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">Optimized</p>
                   <img
                     src={uploadedImage.urls.optimized}
                     alt="Optimized"
                     className="w-full rounded border border-gray-700"
                   />
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
                     {uploadedImage.urls.optimized.split('/').pop()}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 mb-2">Original</p>
+                  <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">Original</p>
                   <img
                     src={uploadedImage.urls.original}
                     alt="Original"
                     className="w-full rounded border border-gray-700"
                   />
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
                     {uploadedImage.urls.original.split('/').pop()}
                   </p>
                 </div>
               </div>
 
               <div className="bg-gray-900 rounded p-4">
-                <p className="text-xs text-gray-400 mb-2">Metadata</p>
+                <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">Metadata</p>
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
-                    <span className="text-gray-400">ID:</span> {uploadedImage.id}
+                    <span className="text-gray-500 dark:text-gray-400">ID:</span> {uploadedImage.id}
                   </div>
                   <div>
-                    <span className="text-gray-400">Status:</span> {uploadedImage.status}
+                    <span className="text-gray-500 dark:text-gray-400">Status:</span> {uploadedImage.status}
                   </div>
                   <div>
-                    <span className="text-gray-400">Size:</span>{' '}
+                    <span className="text-gray-500 dark:text-gray-400">Size:</span>{' '}
                     {(uploadedImage.metadata.size / 1024).toFixed(0)} KB
                   </div>
                   <div>
-                    <span className="text-gray-400">Saved:</span>{' '}
+                    <span className="text-gray-500 dark:text-gray-400">Saved:</span>{' '}
                     {(uploadedImage.metadata.savedBytes / 1024).toFixed(0)} KB (
                     {(
                       (uploadedImage.metadata.savedBytes /
@@ -211,21 +211,21 @@ export default function TestUploadPage() {
                     %)
                   </div>
                   <div>
-                    <span className="text-gray-400">Dimensions:</span>{' '}
+                    <span className="text-gray-500 dark:text-gray-400">Dimensions:</span>{' '}
                     {uploadedImage.metadata.width} × {uploadedImage.metadata.height}
                   </div>
                   <div>
-                    <span className="text-gray-400">Needs Review:</span>{' '}
+                    <span className="text-gray-500 dark:text-gray-400">Needs Review:</span>{' '}
                     {uploadedImage.needsReview ? 'Yes' : 'No'}
                   </div>
                 </div>
               </div>
 
               <div className="bg-gray-900 rounded p-4">
-                <p className="text-xs text-gray-400 mb-2">URLs</p>
+                <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">URLs</p>
                 <div className="space-y-2 text-xs font-mono">
                   <div>
-                    <span className="text-gray-400">Thumbnail:</span>
+                    <span className="text-gray-500 dark:text-gray-400">Thumbnail:</span>
                     <br />
                     <a
                       href={uploadedImage.urls.thumbnail}
@@ -237,7 +237,7 @@ export default function TestUploadPage() {
                     </a>
                   </div>
                   <div>
-                    <span className="text-gray-400">Optimized:</span>
+                    <span className="text-gray-500 dark:text-gray-400">Optimized:</span>
                     <br />
                     <a
                       href={uploadedImage.urls.optimized}
@@ -249,7 +249,7 @@ export default function TestUploadPage() {
                     </a>
                   </div>
                   <div>
-                    <span className="text-gray-400">Original:</span>
+                    <span className="text-gray-500 dark:text-gray-400">Original:</span>
                     <br />
                     <a
                       href={uploadedImage.urls.original}

@@ -251,9 +251,9 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
         </div>
 
         {loading ? (
-          <div className="text-gray-400 text-sm">Loading…</div>
+          <div className="text-gray-500 text-sm dark:text-gray-400">Loading…</div>
         ) : series.length === 0 ? (
-          <div className="text-gray-400 text-sm">No series yet. Create one to group your works.</div>
+          <div className="text-gray-500 text-sm dark:text-gray-400">No series yet. Create one to group your works.</div>
         ) : (
           <div className="flex flex-col gap-2 overflow-y-auto max-h-[calc(100vh-200px)]">
             {series.map((s) => (
@@ -277,7 +277,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
                   >
                     {STATUS_LABELS[s.status] ?? s.status}
                   </span>
-                  <span className="text-xs text-gray-400">{s._count.works} work{s._count.works !== 1 ? 's' : ''}</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">{s._count.works} work{s._count.works !== 1 ? 's' : ''}</span>
                 </div>
               </button>
             ))}
@@ -326,7 +326,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
               <div>
                 <h2 className="text-xl font-bold text-white">{selected.title}</h2>
                 {selected.description && (
-                  <p className="text-gray-400 text-sm mt-1">{selected.description}</p>
+                  <p className="text-gray-500 text-sm mt-1 dark:text-gray-400">{selected.description}</p>
                 )}
                 <span
                   className={`inline-block mt-2 text-xs px-2 py-0.5 rounded-full ${STATUS_COLORS[selected.status] ?? 'bg-gray-500/20 text-gray-400'}`}
@@ -356,7 +356,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
                 Works in Series ({selected.works.length})
               </h3>
               {selected.works.length === 0 ? (
-                <p className="text-gray-500 text-sm">No works added yet.</p>
+                <p className="text-gray-500 text-sm dark:text-gray-400">No works added yet.</p>
               ) : (
                 <div className="flex flex-col gap-2">
                   {selected.works.map((entry, i) => (
@@ -364,7 +364,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
                       key={entry.id}
                       className="flex items-center gap-3 p-3 bg-gray-800/50 rounded-xl border border-gray-700/50"
                     >
-                      <span className="text-gray-500 text-xs w-5 text-center">{i + 1}</span>
+                      <span className="text-gray-500 text-xs w-5 text-center dark:text-gray-400">{i + 1}</span>
                       {entry.work.coverImage ? (
                         <div className="relative w-8 h-12 flex-shrink-0 rounded overflow-hidden">
                           <Image
@@ -380,7 +380,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
                       <div className="flex-1 min-w-0">
                         <p className="text-white text-sm font-medium truncate">{entry.work.title}</p>
                         {entry.volume && (
-                          <p className="text-gray-400 text-xs truncate">Vol: {entry.volume.title}</p>
+                          <p className="text-gray-500 text-xs truncate dark:text-gray-400">Vol: {entry.volume.title}</p>
                         )}
                       </div>
                       <button
@@ -416,7 +416,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
                       )}
                       <div className="flex-1 min-w-0">
                         <p className="text-gray-300 text-sm truncate">{w.title}</p>
-                        <p className="text-gray-500 text-xs capitalize">{w.status}</p>
+                        <p className="text-gray-500 text-xs capitalize dark:text-gray-400">{w.status}</p>
                       </div>
                       <button
                         onClick={() => handleAddWork(w.id)}
@@ -433,7 +433,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
         )}
 
         {!selected && !showCreateForm && (
-          <div className="flex items-center justify-center h-48 text-gray-500 text-sm">
+          <div className="flex items-center justify-center h-48 text-gray-500 text-sm dark:text-gray-400">
             Select a series or create a new one.
           </div>
         )}

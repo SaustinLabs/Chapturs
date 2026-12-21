@@ -131,25 +131,25 @@ export default function CommentModerationPanel() {
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold text-gray-100 mb-2">Comment Moderation</h1>
-        <p className="text-gray-400">Manage reported comments on your works</p>
+        <p className="text-gray-500 dark:text-gray-400">Manage reported comments on your works</p>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-4 gap-4">
         <div className="bg-gray-800 rounded-lg border border-gray-700 p-4">
-          <div className="text-sm text-gray-400">Pending</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">Pending</div>
           <div className="text-2xl font-bold text-orange-400">{counts.pending || 0}</div>
         </div>
         <div className="bg-gray-800 rounded-lg border border-gray-700 p-4">
-          <div className="text-sm text-gray-400">Reviewed</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">Reviewed</div>
           <div className="text-2xl font-bold text-blue-400">{counts.reviewed || 0}</div>
         </div>
         <div className="bg-gray-800 rounded-lg border border-gray-700 p-4">
-          <div className="text-sm text-gray-400">Actioned</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">Actioned</div>
           <div className="text-2xl font-bold text-green-400">{counts.actioned || 0}</div>
         </div>
         <div className="bg-gray-800 rounded-lg border border-gray-700 p-4">
-          <div className="text-sm text-gray-400">Total</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">Total</div>
           <div className="text-2xl font-bold text-gray-100">
             {Object.values(counts).reduce((sum, count) => sum + count, 0)}
           </div>
@@ -176,9 +176,9 @@ export default function CommentModerationPanel() {
       {/* Reports list */}
       {reports.length === 0 ? (
         <div className="text-center py-12 bg-gray-800 rounded-lg border border-gray-700">
-          <AlertTriangle className="w-12 h-12 mx-auto text-gray-600 mb-3" />
+          <AlertTriangle className="w-12 h-12 mx-auto text-gray-600 mb-3 dark:text-gray-400" />
           <p className="text-gray-300 font-medium">No reports found</p>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-gray-500 mt-1 dark:text-gray-400">
             {status === 'pending'
               ? 'No pending reports at the moment'
               : `No ${status} reports to show`}
@@ -198,11 +198,11 @@ export default function CommentModerationPanel() {
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${getReasonColor(report.reason)}`}>
                       {report.reason}
                     </span>
-                    <span className="text-sm text-gray-400">
+                    <span className="text-sm text-gray-500 dark:text-gray-400">
                       Reported {formatDistanceToNow(new Date(report.createdAt), { addSuffix: true })}
                     </span>
                   </div>
-                  <div className="text-sm text-gray-400">
+                  <div className="text-sm text-gray-500 dark:text-gray-400">
                     Reported by{' '}
                     <span className="font-medium text-gray-300">
                       {report.user.displayName || report.user.username}
@@ -212,7 +212,7 @@ export default function CommentModerationPanel() {
               </div>
 
               {/* Work & section info */}
-              <div className="text-sm text-gray-400">
+              <div className="text-sm text-gray-500 dark:text-gray-400">
                 <span className="font-medium text-gray-200">{report.comment.work.title}</span>
                 {report.comment.section && (
                   <> - {report.comment.section.title}</>
@@ -225,7 +225,7 @@ export default function CommentModerationPanel() {
                   <span className="text-sm font-medium text-gray-200">
                     {report.comment.user.displayName || report.comment.user.username}
                   </span>
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
                     {formatDistanceToNow(new Date(report.comment.createdAt), { addSuffix: true })}
                   </span>
                 </div>
@@ -236,7 +236,7 @@ export default function CommentModerationPanel() {
 
               {/* Report details */}
               {report.details && (
-                <div className="text-sm text-gray-400">
+                <div className="text-sm text-gray-500 dark:text-gray-400">
                   <span className="font-medium text-gray-300">Details:</span> {report.details}
                 </div>
               )}

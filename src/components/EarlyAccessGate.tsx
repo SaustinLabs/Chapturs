@@ -55,7 +55,7 @@ export default function EarlyAccessGate({ sectionId, earlyAccessUntil, workTitle
         <p className="text-gray-600 dark:text-gray-400 mb-1">
           This chapter of <em>{workTitle}</em> is available to premium supporters now.
         </p>
-        <p className="text-sm text-gray-500 dark:text-gray-500 mb-6">
+        <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
           <Clock size={14} className="inline mr-1" />
           Unlocks for everyone in {daysRemaining > 0 ? `${daysRemaining} day${daysRemaining !== 1 ? 's' : ''}` : 'less than a day'}
         </p>
@@ -63,7 +63,7 @@ export default function EarlyAccessGate({ sectionId, earlyAccessUntil, workTitle
           <p className="text-sm text-gray-600 dark:text-gray-400 italic">
             &ldquo;{chapterTitle}&rdquo;
           </p>
-          <p className="text-xs text-gray-400 mt-2">A preview of the first paragraph will appear here once the author publishes this chapter.</p>
+          <p className="text-xs text-gray-500 mt-2 dark:text-gray-400">A preview of the first paragraph will appear here once the author publishes this chapter.</p>
         </div>
         <a
           href="/api/stripe/checkout"
@@ -72,7 +72,7 @@ export default function EarlyAccessGate({ sectionId, earlyAccessUntil, workTitle
           <Crown size={16} />
           Go Premium — Read Now
         </a>
-        <p className="text-xs text-gray-400 mt-3">
+        <p className="text-xs text-gray-500 mt-3 dark:text-gray-400">
           $5/month — supports creators, unlocks all early access chapters
         </p>
       </div>

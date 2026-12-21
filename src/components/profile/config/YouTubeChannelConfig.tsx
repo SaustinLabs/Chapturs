@@ -70,7 +70,7 @@ export default function YouTubeChannelConfig({
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
             Channel Handle or ID *
-            <span className="text-xs text-gray-500 ml-2">
+            <span className="text-xs text-gray-500 ml-2 dark:text-gray-400">
               (@yourhandle or channel ID)
             </span>
           </label>

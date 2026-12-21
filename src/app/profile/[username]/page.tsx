@@ -186,7 +186,7 @@ export default function ProfilePage() {
               >
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-1">{work.title}</h3>
                 <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mb-2">{work.description}</p>
-                <div className="flex items-center gap-3 text-xs text-gray-400">
+                <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
                   <span>{work.statistics.sections} chapters</span>
                   <span>{work.statistics.likes} likes</span>
                   <span className="capitalize">{work.status}</span>

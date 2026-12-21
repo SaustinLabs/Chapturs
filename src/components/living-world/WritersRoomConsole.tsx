@@ -103,7 +103,7 @@ export default function WritersRoomConsole({ world: initialWorld, canonEntries: 
         <div className="mx-auto max-w-6xl flex items-center justify-between">
           <div>
             <h1 className="text-xl font-bold text-white">{world.title}</h1>
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
               Writers Room
               {councilRole && (
                 <span className="ml-2 rounded-full bg-indigo-900 px-2 py-0.5 text-xs text-indigo-300 capitalize">
@@ -112,7 +112,7 @@ export default function WritersRoomConsole({ world: initialWorld, canonEntries: 
               )}
             </p>
           </div>
-          {saving && <span className="text-sm text-gray-400 animate-pulse">Saving…</span>}
+          {saving && <span className="text-sm text-gray-500 animate-pulse dark:text-gray-400">Saving…</span>}
         </div>
       </div>
 
@@ -212,7 +212,7 @@ function ContradictionsPanel({ worldId, canResolve }: { worldId: string; canReso
   }
 
   if (flags.length === 0) {
-    return <p className="text-gray-400 text-center py-12">No open contradictions. The lore is consistent ✓</p>
+    return <p className="text-gray-500 text-center py-12 dark:text-gray-400">No open contradictions. The lore is consistent ✓</p>
   }
 
   return (
@@ -222,10 +222,10 @@ function ContradictionsPanel({ worldId, canResolve }: { worldId: string; canReso
         <div key={flag.id} className="rounded-lg border border-gray-700 bg-gray-900 p-4">
           <p className="text-sm text-gray-200">{flag.description}</p>
           {flag.canonEntry && (
-            <p className="mt-1 text-xs text-gray-400">Related canon: {flag.canonEntry.title}</p>
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Related canon: {flag.canonEntry.title}</p>
           )}
           {flag.sourceWork && (
-            <p className="text-xs text-gray-400">Source: {flag.sourceWork.title}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Source: {flag.sourceWork.title}</p>
           )}
           {canResolve && resolving === flag.id ? (
             <div className="mt-3 space-y-2">
@@ -267,7 +267,7 @@ function ContradictionsPanel({ worldId, canResolve }: { worldId: string; canReso
                 >
                   Dismiss
                 </button>
-                <button onClick={() => setResolving(null)} className="text-xs text-gray-400 hover:text-gray-200 px-2">
+                <button onClick={() => setResolving(null)} className="text-xs text-gray-500 hover:text-gray-200 px-2 dark:text-gray-400">
                   Cancel
                 </button>
               </div>
@@ -350,7 +350,7 @@ function CouncilPanel({ worldId, isFounder }: { worldId: string; isFounder: bool
         </div>
       )}
       {!isFounder && (
-        <p className="text-gray-400 text-sm">Only the world founder can manage council membership.</p>
+        <p className="text-gray-500 text-sm dark:text-gray-400">Only the world founder can manage council membership.</p>
       )}
     </div>
   )

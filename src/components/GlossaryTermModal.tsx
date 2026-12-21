@@ -91,7 +91,7 @@ export default function GlossaryTermModal({ workId, term, onClose, onSuccess }: 
             onClick={onClose}
             className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
           >
-            <X size={20} className="text-gray-500" />
+            <X size={20} className="text-gray-500 dark:text-gray-400" />
           </button>
         </div>
 
@@ -137,7 +137,7 @@ export default function GlossaryTermModal({ workId, term, onClose, onSuccess }: 
           {/* Category */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Category <span className="text-gray-500 text-xs">(optional)</span>
+              Category <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
             </label>
             <input
               type="text"
@@ -154,7 +154,7 @@ export default function GlossaryTermModal({ workId, term, onClose, onSuccess }: 
           {/* First Mentioned Chapter */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              First Mentioned in Chapter <span className="text-gray-500 text-xs">(optional)</span>
+              First Mentioned in Chapter <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
             </label>
             <input
               type="number"

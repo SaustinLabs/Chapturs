@@ -94,7 +94,7 @@ export default function EditableBlockGrid({
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-semibold text-gray-100">Blocks</h3>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-gray-500 dark:text-gray-400">
             Drag to reorder • Click + to add blocks • Hover to edit
           </p>
         </div>
@@ -141,12 +141,12 @@ function EmptySlot({ position, onAdd, isFirst = false }: EmptySlotProps) {
       onClick={() => onAdd(position)}
       className="aspect-[3/4] flex flex-col items-center justify-center gap-3 p-6 bg-gray-800/50 border-2 border-dashed border-gray-700 rounded-lg hover:border-blue-500 hover:bg-gray-800 transition-all group"
     >
-      <PlusIcon className="w-12 h-12 text-gray-600 group-hover:text-blue-500 transition-colors" />
+      <PlusIcon className="w-12 h-12 text-gray-600 group-hover:text-blue-500 transition-colors dark:text-gray-400" />
       <div className="text-center">
         <p className="text-sm font-medium text-gray-300 mb-1">
           {isFirst ? 'Add Your First Block' : 'Add Block'}
         </p>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-gray-500 dark:text-gray-400">
           {isFirst ? 'Showcase works, social links, or custom content' : 'Click to add'}
         </p>
       </div>
@@ -224,7 +224,7 @@ function SortableBlock({ block, onEditBlock, onDeleteBlock }: {
         />
       ) : (
         <div className="aspect-[3/4] bg-gray-800 border border-gray-700 rounded-lg flex items-center justify-center">
-          <p className="text-gray-500 text-sm">Unknown block type</p>
+          <p className="text-gray-500 text-sm dark:text-gray-400">Unknown block type</p>
         </div>
       )}
     </div>

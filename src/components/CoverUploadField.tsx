@@ -196,12 +196,12 @@ export default function CoverUploadField({
           } ${uploading ? 'opacity-50 pointer-events-none' : ''}`}
         >
           <div className="flex flex-col items-center space-y-3">
-            <Upload size={40} className="text-gray-400" />
+            <Upload size={40} className="text-gray-500 dark:text-gray-400" />
             <div>
               <p className="text-gray-600 dark:text-gray-400 mb-2">
                 Drag and drop your cover image here, or click to browse
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 Recommended aspect ratio: {aspectRatio} • Max size: {maxSizeMB}MB • Formats: JPEG, PNG, WebP
               </p>
             </div>

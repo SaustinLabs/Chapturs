@@ -186,7 +186,7 @@ export default function CreatorFanartPage() {
     return (
       <div className="max-w-7xl mx-auto p-6">
         <div className="flex items-center justify-center min-h-[400px]">
-          <Loader2 className="animate-spin text-blue-600" size={32} />
+          <Loader2 className="animate-spin text-blue-600 dark:text-blue-400" size={32} />
         </div>
       </div>
     )
@@ -222,7 +222,7 @@ export default function CreatorFanartPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Pending Review</p>
-              <p className="text-2xl font-bold text-orange-600">{counts.pending}</p>
+              <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">{counts.pending}</p>
             </div>
             <Clock className="text-orange-500" size={24} />
           </div>
@@ -231,7 +231,7 @@ export default function CreatorFanartPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Approved</p>
-              <p className="text-2xl font-bold text-green-600">{counts.approved}</p>
+              <p className="text-2xl font-bold text-green-600 dark:text-green-400">{counts.approved}</p>
             </div>
             <CheckCircle className="text-green-500" size={24} />
           </div>
@@ -240,7 +240,7 @@ export default function CreatorFanartPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Rejected</p>
-              <p className="text-2xl font-bold text-red-600">{counts.rejected}</p>
+              <p className="text-2xl font-bold text-red-600 dark:text-red-400">{counts.rejected}</p>
             </div>
             <XCircle className="text-red-500" size={24} />
           </div>
@@ -249,7 +249,7 @@ export default function CreatorFanartPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-600 dark:text-gray-400">Total</p>
-              <p className="text-2xl font-bold text-blue-600">
+              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">
                 {counts.pending + counts.approved + counts.rejected}
               </p>
             </div>
@@ -263,7 +263,7 @@ export default function CreatorFanartPage() {
         <div className="flex flex-col md:flex-row gap-4">
           {/* Status Filter */}
           <div className="flex items-center gap-2">
-            <Filter size={20} className="text-gray-500" />
+            <Filter size={20} className="text-gray-500 dark:text-gray-400" />
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as any)}
@@ -278,7 +278,7 @@ export default function CreatorFanartPage() {
 
           {/* Search */}
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400" size={20} />
             <input
               type="text"
               placeholder="Search by character, story, or artist..."
@@ -318,7 +318,7 @@ export default function CreatorFanartPage() {
       {/* Submissions Grid */}
       {filteredSubmissions.length === 0 ? (
         <div className="bg-white dark:bg-gray-800 rounded-lg p-12 text-center border border-gray-200 dark:border-gray-700">
-          <Image className="mx-auto mb-4 text-gray-400" size={48} />
+          <Image className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
             No Submissions Found
           </h3>
@@ -476,7 +476,7 @@ function SubmissionCard({
                 type="text"
                 value={proposedCharacterName}
                 onChange={(e) => setProposedCharacterName(e.target.value)}
-                className="w-full mb-2 px-2 py-1 text-sm text-gray-900 border border-amber-300 rounded"
+                className="w-full mb-2 px-2 py-1 text-sm text-gray-900 border border-amber-300 rounded dark:text-gray-100"
                 placeholder="Character name"
               />
               <div className="flex flex-wrap gap-2 mb-2">

@@ -180,7 +180,7 @@ export default function ExternalLinkConfig({
               <div>
                 <h4 className="font-semibold text-gray-100 text-sm">{title || 'Your Title'}</h4>
                 {description && (
-                  <p className="text-xs text-gray-400">{description}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">{description}</p>
                 )}
               </div>
             </div>

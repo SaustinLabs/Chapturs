@@ -77,7 +77,7 @@ function GlossaryDemoRow({ chapturs, rr, wattpad, kdp, patreon }: {
   const renderCell = (val: string | boolean) => {
     if (val === true) return <Check size={16} className="text-green-600 dark:text-green-400 mx-auto" />
     if (val === false) return <span className="text-gray-300 dark:text-gray-600">&mdash;</span>
-    return <span className="text-gray-500">{val}</span>
+    return <span className="text-gray-500 dark:text-gray-400">{val}</span>
   }
 
   return (
@@ -189,7 +189,7 @@ export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: P
                 style={{ width: `${spotsTaken}%` }}
               />
             </div>
-            <span className="text-xs text-gray-400">{spotsTaken} / 100 claimed</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">{spotsTaken} / 100 claimed</span>
           </div>
 
           <div className="flex gap-4 justify-center">
@@ -269,10 +269,10 @@ export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: P
               <tr className="bg-gray-50 dark:bg-gray-800">
                 <th className="text-left p-4 font-medium text-gray-700 dark:text-gray-300">Feature</th>
                 <th className="text-center p-4 font-semibold text-indigo-600 dark:text-indigo-400">Chapturs</th>
-                <th className="text-center p-4 font-medium text-gray-500">Royal Road</th>
-                <th className="text-center p-4 font-medium text-gray-500">Wattpad</th>
-                <th className="text-center p-4 font-medium text-gray-500">KDP</th>
-                <th className="text-center p-4 font-medium text-gray-500">Patreon</th>
+                <th className="text-center p-4 font-medium text-gray-500 dark:text-gray-400">Royal Road</th>
+                <th className="text-center p-4 font-medium text-gray-500 dark:text-gray-400">Wattpad</th>
+                <th className="text-center p-4 font-medium text-gray-500 dark:text-gray-400">KDP</th>
+                <th className="text-center p-4 font-medium text-gray-500 dark:text-gray-400">Patreon</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
@@ -294,7 +294,7 @@ export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: P
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-gray-400 dark:text-gray-500 mt-4 text-center max-w-2xl mx-auto">
+        <p className="text-xs text-gray-400 dark:text-gray-400 mt-4 text-center max-w-2xl mx-auto">
           KDP = Amazon Kindle Direct Publishing. KU = Kindle Unlimited (requires exclusivity).
           Patreon is a tipping/membership model, not a publishing platform &mdash; included as a revenue comparison.
         </p>

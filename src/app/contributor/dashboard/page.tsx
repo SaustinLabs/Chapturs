@@ -20,7 +20,7 @@ export default async function ContributorDashboardPage() {
       <AppLayout>
         <div className="max-w-4xl mx-auto py-10 text-center">
           <h1 className="text-3xl font-bold mb-4">Contributor Hub Offline</h1>
-          <p className="text-gray-500 mb-6">
+          <p className="text-gray-500 mb-6 dark:text-gray-400">
             You must enable the Contributor Hub from your reader settings to access this page.
           </p>
           <Link href="/reader/settings" className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
@@ -38,7 +38,7 @@ export default async function ContributorDashboardPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
           <div>
             <h1 className="text-3xl font-bold mb-2">Contributor Dashboard</h1>
-            <p className="text-gray-500">Track your translations, fan-art, and reputation.</p>
+            <p className="text-gray-500 dark:text-gray-400">Track your translations, fan-art, and reputation.</p>
           </div>
           <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-4 rounded-xl shadow-lg border border-white/10 flex items-center gap-4 text-white">
             <div className="bg-white/20 p-2 rounded-lg">
@@ -62,8 +62,8 @@ export default async function ContributorDashboardPage() {
               Recent Translations
             </h2>
             <div className="flex flex-col items-center justify-center py-8 text-center border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-lg">
-              <p className="text-gray-500 mb-2">No translation submissions yet.</p>
-              <Link href="/contributor/translations" className="text-sm font-medium text-blue-600 hover:text-blue-500">
+              <p className="text-gray-500 mb-2 dark:text-gray-400">No translation submissions yet.</p>
+              <Link href="/contributor/translations" className="text-sm font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400">
                 Start a translation →
               </Link>
             </div>
@@ -77,8 +77,8 @@ export default async function ContributorDashboardPage() {
               Recent Fan Art
             </h2>
             <div className="flex flex-col items-center justify-center py-8 text-center border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-lg">
-              <p className="text-gray-500 mb-2">No fan art uploaded yet.</p>
-              <Link href="/contributor/fanart" className="text-sm font-medium text-blue-600 hover:text-blue-500">
+              <p className="text-gray-500 mb-2 dark:text-gray-400">No fan art uploaded yet.</p>
+              <Link href="/contributor/fanart" className="text-sm font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400">
                 Submit Fan Art →
               </Link>
             </div>

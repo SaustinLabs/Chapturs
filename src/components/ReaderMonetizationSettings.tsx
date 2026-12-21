@@ -66,7 +66,7 @@ function DeleteAccountSection() {
             </p>
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Type <span className="font-mono font-bold text-red-600">DELETE</span> to confirm
+                Type <span className="font-mono font-bold text-red-600 dark:text-red-400">DELETE</span> to confirm
               </label>
               <input
                 type="text"

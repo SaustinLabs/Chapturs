@@ -98,7 +98,7 @@ export default function WorkCollaboratorsPage() {
         <Users className="w-7 h-7 text-indigo-500" />
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Collaborators</h1>
-          <p className="text-sm text-gray-500">Invite co-authors to share ownership and edit rights</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Invite co-authors to share ownership and edit rights</p>
         </div>
       </div>
 
@@ -136,7 +136,7 @@ export default function WorkCollaboratorsPage() {
                   <option value="co-owner">Co-Owner (full access)</option>
                   <option value="contributor">Contributor (read-only + comments)</option>
                 </select>
-                <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none dark:text-gray-400" />
               </div>
             </div>
 
@@ -181,7 +181,7 @@ export default function WorkCollaboratorsPage() {
       {/* Current Collaborators */}
       <section className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm p-6">
         <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100 mb-4">
-          Current Collaborators {collaborators.length > 0 && <span className="text-gray-400 font-normal ml-1">({collaborators.length})</span>}
+          Current Collaborators {collaborators.length > 0 && <span className="text-gray-500 font-normal ml-1 dark:text-gray-400">({collaborators.length})</span>}
         </h2>
 
         {loading ? (
@@ -189,7 +189,7 @@ export default function WorkCollaboratorsPage() {
             <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-indigo-500 mx-auto"></div>
           </div>
         ) : collaborators.length === 0 ? (
-          <div className="text-center py-8 text-gray-500">
+          <div className="text-center py-8 text-gray-500 dark:text-gray-400">
             <Users className="w-8 h-8 mx-auto mb-2 opacity-30" />
             <p className="text-sm">No collaborators yet. Invite someone above!</p>
           </div>
@@ -208,7 +208,7 @@ export default function WorkCollaboratorsPage() {
                     <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">
                       {c.user.displayName || c.user.username}
                     </p>
-                    <p className="text-xs text-gray-500">@{c.user.username} · {c.role} · {c.revenueShare}% revenue</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">@{c.user.username} · {c.role} · {c.revenueShare}% revenue</p>
                   </div>
                 </div>
 

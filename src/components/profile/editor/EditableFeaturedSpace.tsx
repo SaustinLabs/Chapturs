@@ -42,12 +42,12 @@ export default function EditableFeaturedSpace({
           onClick={onSelectFeatured}
           className="flex flex-col items-center gap-4 p-8 bg-gray-800/50 border-2 border-dashed border-gray-700 rounded-lg hover:border-blue-500 hover:bg-gray-800 transition-all"
         >
-          <PhotoIcon className="w-16 h-16 text-gray-600 group-hover:text-blue-500 transition-colors" />
+          <PhotoIcon className="w-16 h-16 text-gray-600 group-hover:text-blue-500 transition-colors dark:text-gray-400" />
           <div className="text-center">
             <p className="text-lg font-medium text-gray-300 mb-1">
               No Featured Content
             </p>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
               Click to select a work or block to feature
             </p>
           </div>
@@ -82,7 +82,7 @@ export default function EditableFeaturedSpace({
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
-              <PhotoIcon className="w-24 h-24 text-gray-600" />
+              <PhotoIcon className="w-24 h-24 text-gray-600 dark:text-gray-400" />
             </div>
           )}
         </div>
@@ -144,7 +144,7 @@ export default function EditableFeaturedSpace({
 
         {/* Block would render here */}
         <div className="h-full min-h-[500px] bg-gray-800 rounded-lg border border-gray-700 flex items-center justify-center">
-          <p className="text-gray-400">Featured Block: {blockData.type}</p>
+          <p className="text-gray-500 dark:text-gray-400">Featured Block: {blockData.type}</p>
         </div>
       </div>
     )

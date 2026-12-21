@@ -169,9 +169,9 @@ export default function AdminPayoutsPage() {
 
         <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl overflow-hidden">
           {loading ? (
-            <div className="p-6 text-sm text-gray-500">Loading payouts...</div>
+            <div className="p-6 text-sm text-gray-500 dark:text-gray-400">Loading payouts...</div>
           ) : rows.length === 0 ? (
-            <div className="p-6 text-sm text-gray-500">No payouts found for current filter.</div>
+            <div className="p-6 text-sm text-gray-500 dark:text-gray-400">No payouts found for current filter.</div>
           ) : (
             <table className="w-full text-sm">
               <thead className="bg-gray-50 dark:bg-gray-800">

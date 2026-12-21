@@ -110,14 +110,14 @@ export default function InlineBlockComments({
       {/* Header */}
       <div className="flex items-center justify-between p-3 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center gap-2">
-          <MessageSquare size={16} className="text-gray-500" />
+          <MessageSquare size={16} className="text-gray-500 dark:text-gray-400" />
           <h3 className="font-medium text-sm text-gray-900 dark:text-gray-100">
             Block Comments ({comments.length})
           </h3>
         </div>
         <button
           onClick={onClose}
-          className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
+          className="p-1 text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-400"
         >
           <X size={16} />
         </button>
@@ -141,7 +141,7 @@ export default function InlineBlockComments({
                   {comment.username}
                 </span>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
                     {formatDistanceToNow(new Date(comment.createdAt), { addSuffix: true })}
                   </span>
                   {currentUserId === comment.userId && (

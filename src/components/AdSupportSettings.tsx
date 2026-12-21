@@ -54,7 +54,7 @@ const AdSupportSettings: React.FC = () => {
             <option value="boosted">Boosted (more frequent ads)</option>
             <option value="video">Video Ads (higher value, e.g. 30s between chapters)</option>
           </select>
-          <p className="text-xs text-gray-500">Boosted and video ads increase creator earnings.</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">Boosted and video ads increase creator earnings.</p>
         </div>
       )}
     </div>

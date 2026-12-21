@@ -93,7 +93,7 @@ export default function ChapterReactionBar({ workId, sectionId }: ChapterReactio
         content="Your reactions help us find more stories you'll enjoy — and surface this one to other readers like you."
         side="top"
       >
-        <p className="text-xs text-gray-400 dark:text-gray-500 tracking-wide uppercase cursor-default">
+        <p className="text-xs text-gray-400 dark:text-gray-400 tracking-wide uppercase cursor-default">
           React to this chapter
         </p>
       </Tooltip>
@@ -134,7 +134,7 @@ export default function ChapterReactionBar({ workId, sectionId }: ChapterReactio
 
       {/* Total reactions */}
       {total > 0 && (
-        <p className="text-xs text-gray-400 dark:text-gray-500">
+        <p className="text-xs text-gray-400 dark:text-gray-400">
           {total.toLocaleString()} reaction{total !== 1 ? 's' : ''}
         </p>
       )}

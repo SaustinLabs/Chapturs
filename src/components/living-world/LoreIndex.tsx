@@ -111,7 +111,7 @@ export default function LoreIndex({ worldId: _worldId, canonEntries, characters 
           )}
 
           {filteredEntries.length === 0 ? (
-            <p className="text-gray-500 text-sm py-8 text-center">No lore entries found.</p>
+            <p className="text-gray-500 text-sm py-8 text-center dark:text-gray-400">No lore entries found.</p>
           ) : (
             <div className="space-y-2">
               {filteredEntries.map((entry) => (
@@ -127,10 +127,10 @@ export default function LoreIndex({ worldId: _worldId, canonEntries, characters 
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-gray-100 line-clamp-1">{entry.title}</p>
                       {!expanded || expanded !== entry.id ? (
-                        <p className="text-xs text-gray-400 line-clamp-1 mt-0.5">{entry.content}</p>
+                        <p className="text-xs text-gray-500 line-clamp-1 mt-0.5 dark:text-gray-400">{entry.content}</p>
                       ) : null}
                     </div>
-                    <span className="text-gray-600 text-xs ml-2 flex-shrink-0">
+                    <span className="text-gray-600 text-xs ml-2 flex-shrink-0 dark:text-gray-400">
                       {expanded === entry.id ? '▲' : '▼'}
                     </span>
                   </button>
@@ -157,7 +157,7 @@ export default function LoreIndex({ worldId: _worldId, canonEntries, characters 
       {activeTab === 'characters' && (
         <>
           {filteredCharacters.length === 0 ? (
-            <p className="text-gray-500 text-sm py-8 text-center">No characters found.</p>
+            <p className="text-gray-500 text-sm py-8 text-center dark:text-gray-400">No characters found.</p>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredCharacters.map((char) => {
@@ -179,15 +179,15 @@ export default function LoreIndex({ worldId: _worldId, canonEntries, characters 
                       </span>
                     </div>
                     {aliases.length > 0 && (
-                      <p className="text-xs text-gray-500 mb-2">Also known as: {aliases.join(', ')}</p>
+                      <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">Also known as: {aliases.join(', ')}</p>
                     )}
                     {char.description && (
-                      <p className="text-sm text-gray-400 line-clamp-3">{char.description}</p>
+                      <p className="text-sm text-gray-500 line-clamp-3 dark:text-gray-400">{char.description}</p>
                     )}
                     {traits.length > 0 && (
                       <div className="mt-3 flex flex-wrap gap-1">
                         {traits.slice(0, 4).map((trait) => (
-                          <span key={trait} className="rounded-full bg-gray-800 px-2 py-0.5 text-xs text-gray-400">
+                          <span key={trait} className="rounded-full bg-gray-800 px-2 py-0.5 text-xs text-gray-500 dark:text-gray-400">
                             {trait}
                           </span>
                         ))}

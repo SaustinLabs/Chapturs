@@ -391,7 +391,7 @@ export default function EditWorkPage() {
                 type="checkbox"
                 checked={formData.allowCrowdsourcedTranslations}
                 onChange={(e) => setFormData({ ...formData, allowCrowdsourcedTranslations: e.target.checked })}
-                className="w-5 h-5 text-blue-600 rounded focus:ring-blue-500"
+                className="w-5 h-5 text-blue-600 rounded focus:ring-blue-500 dark:text-blue-400"
               />
               <div>
                 <span className="block text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -442,18 +442,18 @@ export default function EditWorkPage() {
                     <div className="w-8 h-10 rounded overflow-hidden flex-shrink-0 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
                       {p.coverImage
                         ? <img src={resolveCoverSrc(p.id, p.coverImage)} alt={p.title} className="w-full h-full object-cover" />
-                        : <BookOpen className="w-4 h-4 text-gray-400" />
+                        : <BookOpen className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                       }
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">{p.title}</p>
-                      <p className="text-xs text-gray-500 truncate">
+                      <p className="text-xs text-gray-500 truncate dark:text-gray-400">
                         {p.author?.user?.displayName ?? p.author?.user?.username ?? ''}
                       </p>
                     </div>
                     <button
                       onClick={() => removePick(p.id)}
-                      className="p-1 rounded hover:bg-red-100 dark:hover:bg-red-900/30 text-gray-400 hover:text-red-500 transition-colors"
+                      className="p-1 rounded hover:bg-red-100 dark:hover:bg-red-900/30 text-gray-500 hover:text-red-500 transition-colors dark:text-gray-400"
                       aria-label={`Remove ${p.title}`}
                     >
                       <X className="w-4 h-4" />
@@ -467,7 +467,7 @@ export default function EditWorkPage() {
             {picks.length < 4 && (
               <div ref={searchRef} className="relative">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 dark:text-gray-400" />
                   <input
                     type="text"
                     value={searchQ}
@@ -492,12 +492,12 @@ export default function EditWorkPage() {
                         <div className="w-7 h-9 rounded overflow-hidden flex-shrink-0 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
                           {w.coverImage
                             ? <img src={resolveCoverSrc(w.id, w.coverImage)} alt={w.title} className="w-full h-full object-cover" />
-                            : <BookOpen className="w-3 h-3 text-gray-400" />
+                            : <BookOpen className="w-3 h-3 text-gray-500 dark:text-gray-400" />
                           }
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">{w.title}</p>
-                          <p className="text-xs text-gray-500 truncate">{w.genres?.slice(0, 2).join(', ')}</p>
+                          <p className="text-xs text-gray-500 truncate dark:text-gray-400">{w.genres?.slice(0, 2).join(', ')}</p>
                         </div>
                         <span className="text-xs text-purple-500 font-medium flex-shrink-0">Add</span>
                       </button>
@@ -506,7 +506,7 @@ export default function EditWorkPage() {
                 )}
 
                 {showDropdown && searchResults.length === 0 && searchQ.trim() && !searchLoading && (
-                  <div className="absolute z-50 mt-1 w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl px-4 py-3 text-sm text-gray-500">
+                  <div className="absolute z-50 mt-1 w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl px-4 py-3 text-sm text-gray-500 dark:text-gray-400">
                     No published works found for &ldquo;{searchQ}&rdquo;
                   </div>
                 )}
@@ -682,14 +682,14 @@ function PromotionSection({ workId }: { workId: string }) {
         <div className="w-10 h-14 bg-gray-200 dark:bg-gray-700 rounded flex-shrink-0 overflow-hidden">
           {promoWork.coverImage
             ? <img src={promoWork.coverImage} alt="" className="w-full h-full object-cover" />
-            : <div className="w-full h-full flex items-center justify-center"><BookOpen className="w-4 h-4 text-gray-400" /></div>
+            : <div className="w-full h-full flex items-center justify-center"><BookOpen className="w-4 h-4 text-gray-500 dark:text-gray-400" /></div>
           }
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">
             Promoting: {promoWork.title}
           </p>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-500 dark:text-gray-400">
             {promoWork.authorProfile?.user?.displayName || promoWork.author?.user?.displayName || 'Unknown author'}
           </p>
           <textarea
@@ -701,7 +701,7 @@ function PromotionSection({ workId }: { workId: string }) {
           />
           <button
             onClick={removePromo}
-            className="mt-2 text-xs text-red-500 hover:text-red-700 transition-colors"
+            className="mt-2 text-xs text-red-500 hover:text-red-700 transition-colors dark:text-red-300"
           >
             Remove promotion
           </button>
@@ -714,7 +714,7 @@ function PromotionSection({ workId }: { workId: string }) {
     <div>
       <div className="relative">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 dark:text-gray-400" />
           <input
             type="text"
             value={searchQ}
@@ -738,12 +738,12 @@ function PromotionSection({ workId }: { workId: string }) {
                 <div className="w-7 h-9 rounded overflow-hidden flex-shrink-0 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
                   {w.coverImage
                     ? <img src={resolveCoverSrc(w.id, w.coverImage)} alt="" className="w-full h-full object-cover" />
-                    : <BookOpen className="w-3 h-3 text-gray-400" />
+                    : <BookOpen className="w-3 h-3 text-gray-500 dark:text-gray-400" />
                   }
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">{w.title}</p>
-                  <p className="text-xs text-gray-500 truncate">
+                  <p className="text-xs text-gray-500 truncate dark:text-gray-400">
                     {w.author?.user?.displayName || w.author?.user?.username || w.authorName || ''}
                   </p>
                 </div>
@@ -754,7 +754,7 @@ function PromotionSection({ workId }: { workId: string }) {
         )}
 
         {results.length === 0 && searchQ.trim() && !searchLoading && (
-          <div className="absolute z-50 mt-1 w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl px-4 py-3 text-sm text-gray-500">
+          <div className="absolute z-50 mt-1 w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl px-4 py-3 text-sm text-gray-500 dark:text-gray-400">
             No published works found for &ldquo;{searchQ}&rdquo;
           </div>
         )}

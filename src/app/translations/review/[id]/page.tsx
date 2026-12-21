@@ -85,7 +85,7 @@ export default function TranslationReviewPage() {
             </button>
             <div>
               <h1 className="text-xl font-black dark:text-white">{translation.section?.title} {translation.translatedTitle ? `→ ${translation.translatedTitle}` : ''}</h1>
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-widest leading-none">Reviewing {translation.language.toUpperCase()} Translation</p>
+              <p className="text-xs font-bold text-gray-500 uppercase tracking-widest leading-none dark:text-gray-400">Reviewing {translation.language.toUpperCase()} Translation</p>
             </div>
           </div>
           <div className="flex items-center space-x-3">
@@ -112,7 +112,7 @@ export default function TranslationReviewPage() {
           {/* Source Panel */}
           <div className="flex-1 overflow-y-auto p-12 border-r border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/30">
             <div className="max-w-2xl mx-auto space-y-8">
-              <label className="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Original source (EN)</label>
+              <label className="block text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-4 dark:text-gray-400">Original source (EN)</label>
               {sourceBlocks.map((block: any, i: number) => (
                 <div key={i} className="prose dark:prose-invert max-w-none opacity-50 select-none">
                   {block.type === 'prose' && <p>{blockText(block)}</p>}

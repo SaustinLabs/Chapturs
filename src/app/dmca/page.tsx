@@ -87,7 +87,7 @@ export default function DmcaPage() {
           <a href="mailto:hello@chapturs.com">hello@chapturs.com</a>.
         </p>
 
-        <p className="text-sm text-gray-500 mt-10">
+        <p className="text-sm text-gray-500 mt-10 dark:text-gray-400">
           Last updated: {new Date().getFullYear()}
         </p>
       </div>

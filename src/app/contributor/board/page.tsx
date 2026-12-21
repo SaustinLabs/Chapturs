@@ -30,7 +30,7 @@ export default async function TranslationBountyBoardPage() {
             <span className="text-4xl text-yellow-500">🏆</span>
             Translation Bounty Board
           </h1>
-          <p className="text-gray-500 max-w-2xl">
+          <p className="text-gray-500 max-w-2xl dark:text-gray-400">
             These published stories have translations that readers flagged as hard to understand.
             Help authors out by submitting suggestions or taking over the translation!
           </p>
@@ -40,7 +40,7 @@ export default async function TranslationBountyBoardPage() {
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-12 text-center">
             <div className="text-6xl mb-4">🌟</div>
             <h2 className="text-2xl font-bold mb-2">Queue is Empty!</h2>
-            <p className="text-gray-500">
+            <p className="text-gray-500 dark:text-gray-400">
               All tracked translations are currently rated highly by the community. Check back later!
             </p>
           </div>
@@ -53,7 +53,7 @@ export default async function TranslationBountyBoardPage() {
                     <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400">
                       Needs Help
                     </span>
-                    <span className="text-sm font-semibold text-gray-500 border border-gray-200 dark:border-gray-700 px-2 rounded">
+                    <span className="text-sm font-semibold text-gray-500 border border-gray-200 dark:border-gray-700 px-2 rounded dark:text-gray-400">
                       {trans.languageCode.toUpperCase()}
                     </span>
                   </div>
@@ -75,7 +75,7 @@ export default async function TranslationBountyBoardPage() {
                       {trans.qualityOverall.toFixed(1)}/5
                     </span>
                   </div>
-                  <p className="text-xs text-gray-400 text-right">Based on {trans.ratingCount} reviews</p>
+                  <p className="text-xs text-gray-500 text-right dark:text-gray-400">Based on {trans.ratingCount} reviews</p>
                 </div>
                 
                 <div className="p-4 bg-gray-50 dark:bg-gray-800/50">

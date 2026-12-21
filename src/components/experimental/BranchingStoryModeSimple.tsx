@@ -56,13 +56,13 @@ function SimpleStoryNode({ node, onEdit, onDelete }: {
         <div className="flex gap-1">
           <button
             onClick={() => onEdit(node)}
-            className="p-1 text-blue-600 hover:bg-blue-100 rounded"
+            className="p-1 text-blue-600 hover:bg-blue-100 rounded dark:text-blue-400"
           >
             <PencilIcon className="w-4 h-4" />
           </button>
           <button
             onClick={() => onDelete(node.id)}
-            className="p-1 text-red-600 hover:bg-red-100 rounded"
+            className="p-1 text-red-600 hover:bg-red-100 rounded dark:text-red-400"
           >
             <TrashIcon className="w-4 h-4" />
           </button>
@@ -301,7 +301,7 @@ export default function BranchingStoryModeSimple({ data, onChange, preview }: Br
               </h3>
               <button
                 onClick={() => setEditingNode(null)}
-                className="text-gray-500 hover:text-gray-700"
+                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:text-gray-300"
               >
                 <XMarkIcon className="w-6 h-6" />
               </button>

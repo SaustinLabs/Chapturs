@@ -45,7 +45,7 @@ function FeatureCard({ icon, title, description, badge }: FeatureCardProps) {
       </div>
       <div>
         <h3 className="font-semibold text-gray-100 mb-1">{title}</h3>
-        <p className="text-sm text-gray-400 leading-relaxed">{description}</p>
+        <p className="text-sm text-gray-500 leading-relaxed dark:text-gray-400">{description}</p>
       </div>
     </div>
   )
@@ -66,7 +66,7 @@ function Section({ id, eyebrow, heading, subheading, children, accent = 'text-bl
       <div className="mb-10">
         <p className={`text-sm font-semibold uppercase tracking-widest mb-2 ${accent}`}>{eyebrow}</p>
         <h2 className="text-2xl md:text-3xl font-bold text-gray-100 mb-3">{heading}</h2>
-        <p className="text-gray-400 max-w-2xl">{subheading}</p>
+        <p className="text-gray-500 max-w-2xl dark:text-gray-400">{subheading}</p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {children}
@@ -99,7 +99,7 @@ function ShowcaseSection({ availableFiles }: { availableFiles: Set<string> }) {
       <div className="mb-8">
         <p className="text-sm font-semibold uppercase tracking-widest mb-2 text-blue-400">See It In Action</p>
         <h2 className="text-2xl md:text-3xl font-bold text-gray-100 mb-3">Platform screenshots</h2>
-        <p className="text-gray-400 max-w-2xl">A quick look at the features in practice.</p>
+        <p className="text-gray-500 max-w-2xl dark:text-gray-400">A quick look at the features in practice.</p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {visibleItems.map(item => (
@@ -114,7 +114,7 @@ function ShowcaseSection({ availableFiles }: { availableFiles: Set<string> }) {
             </div>
             <div className="p-4">
               <p className="font-semibold text-gray-100 text-sm mb-1">{item.label}</p>
-              <p className="text-xs text-gray-400 leading-relaxed">{item.caption}</p>
+              <p className="text-xs text-gray-500 leading-relaxed dark:text-gray-400">{item.caption}</p>
             </div>
           </div>
         ))}
@@ -147,12 +147,12 @@ export default function FeaturesPage() {
           <h1 className="text-3xl md:text-4xl font-bold text-gray-100 mb-4">
             Everything Chapturs can do
           </h1>
-          <p className="text-gray-400 max-w-2xl text-lg leading-relaxed">
+          <p className="text-gray-500 max-w-2xl text-lg leading-relaxed dark:text-gray-400">
             Chapturs is a platform for long-form writing of any kind — serial fiction, articles, news,
             essays, and everything in between — built for both readers and creators. Here&apos;s a full
             tour of every feature, from reading controls to the community content ecosystem.
           </p>
-          <p className="text-sm text-gray-500 mt-3 max-w-2xl">
+          <p className="text-sm text-gray-500 mt-3 max-w-2xl dark:text-gray-400">
             Status on this page is kept in sync with /about/roadmap and active TASKS tracking so planned/in-progress features are labeled honestly.
           </p>
 
@@ -349,7 +349,7 @@ export default function FeaturesPage() {
         {/* Footer CTA */}
         <div className="mt-4 py-12 border-t border-gray-700 text-center">
           <h2 className="text-xl font-semibold text-gray-100 mb-3">Ready to dive in?</h2>
-          <p className="text-gray-400 mb-6">Start reading, or set up your creator profile and publish your first chapter.</p>
+          <p className="text-gray-500 mb-6 dark:text-gray-400">Start reading, or set up your creator profile and publish your first chapter.</p>
           <div className="flex justify-center gap-3 flex-wrap">
             <a
               href="/"

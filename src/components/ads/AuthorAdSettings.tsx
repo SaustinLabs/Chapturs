@@ -88,7 +88,7 @@ export default function AuthorAdSettings({
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2 text-sm text-gray-500">
+        <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
           <BarChart3 className="w-4 h-4" />
           70% revenue share
         </div>
@@ -116,15 +116,15 @@ export default function AuthorAdSettings({
 
         <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
           <div className="flex items-center gap-3">
-            <Eye className="w-4 h-4 text-gray-500" />
+            <Eye className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             <div>
               <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
                 Sidebar Ads
               </p>
-              <p className="text-xs text-gray-500">Always shown on chapter pages</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Always shown on chapter pages</p>
             </div>
           </div>
-          <div className="text-xs text-gray-400 bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded">
+          <div className="text-xs text-gray-500 bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded dark:text-gray-400">
             Required
           </div>
         </div>
@@ -134,13 +134,13 @@ export default function AuthorAdSettings({
             {settings.inlineEnabled ? (
               <Eye className="w-4 h-4 text-green-500" />
             ) : (
-              <EyeOff className="w-4 h-4 text-gray-400" />
+              <EyeOff className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             )}
             <div>
               <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
                 Inline Ads
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 Ads between scenes/paragraphs based on chapter length
               </p>
             </div>
@@ -166,13 +166,13 @@ export default function AuthorAdSettings({
             {settings.videoInterstitialEnabled ? (
               <Eye className="w-4 h-4 text-green-500" />
             ) : (
-              <EyeOff className="w-4 h-4 text-gray-400" />
+              <EyeOff className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             )}
             <div>
               <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
                 "Support Author" Video Ads
               </p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 Readers can watch video ads between chapters to support you
               </p>
             </div>
@@ -207,7 +207,7 @@ export default function AuthorAdSettings({
             <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
               Automatic Density
             </p>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-500 dark:text-gray-400">
               Platform calculates ads based on chapter word count (1 per 1000 words, max 5)
             </p>
           </div>
@@ -240,7 +240,7 @@ export default function AuthorAdSettings({
               }
               className="w-full mt-2 accent-green-600"
             />
-            <div className="flex justify-between text-xs text-gray-400 mt-1">
+            <div className="flex justify-between text-xs text-gray-500 mt-1 dark:text-gray-400">
               <span>1 (minimal)</span>
               <span>5 (maximum)</span>
             </div>
@@ -253,7 +253,7 @@ export default function AuthorAdSettings({
         <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">
           Creator Cross-Promotion
         </h4>
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-gray-500 dark:text-gray-400">
           Promote other creators&apos; work (free, no revenue earned from these)
         </p>
 
@@ -262,7 +262,7 @@ export default function AuthorAdSettings({
             <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
               Show Creator Recommendations
             </p>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-500 dark:text-gray-400">
               Display other creators&apos; works in your chapters
             </p>
           </div>
@@ -299,7 +299,7 @@ export default function AuthorAdSettings({
               }
               className="w-full mt-2 accent-green-600"
             />
-            <div className="flex justify-between text-xs text-gray-400 mt-1">
+            <div className="flex justify-between text-xs text-gray-500 mt-1 dark:text-gray-400">
               <span>0</span>
               <span>2 (max)</span>
             </div>

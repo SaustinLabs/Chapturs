@@ -57,7 +57,7 @@ export default function ChapterMobileGlossary({
         <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-700">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Story Glossary</h2>
           <button onClick={onClose} className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
-            <XMarkIcon className="w-5 h-5 text-gray-500" />
+            <XMarkIcon className="w-5 h-5 text-gray-500 dark:text-gray-400" />
           </button>
         </div>
 
@@ -101,7 +101,7 @@ export default function ChapterMobileGlossary({
           {tab === 'characters' && (
             <div className="space-y-2">
               {filteredCharacters.length === 0 && (
-                <p className="text-sm text-gray-400 py-4 text-center">No characters found</p>
+                <p className="text-sm text-gray-500 py-4 text-center dark:text-gray-400">No characters found</p>
               )}
               {filteredCharacters.map((char) => (
                 <button
@@ -111,7 +111,7 @@ export default function ChapterMobileGlossary({
                 >
                   <div className="font-medium text-gray-900 dark:text-white">{char.name}</div>
                   {(char.aliases as string[])?.length > 0 && (
-                    <div className="text-xs text-gray-500 mt-0.5">
+                    <div className="text-xs text-gray-500 mt-0.5 dark:text-gray-400">
                       AKA: {(char.aliases as string[]).join(', ')}
                     </div>
                   )}
@@ -122,7 +122,7 @@ export default function ChapterMobileGlossary({
           {tab === 'terms' && (
             <div className="space-y-3">
               {filteredTerms.length === 0 && (
-                <p className="text-sm text-gray-400 py-4 text-center">No terms found</p>
+                <p className="text-sm text-gray-500 py-4 text-center dark:text-gray-400">No terms found</p>
               )}
               {filteredTerms.map((term) => (
                 <div key={term.id || term.term} className="p-3 rounded border border-gray-200 dark:border-gray-700">

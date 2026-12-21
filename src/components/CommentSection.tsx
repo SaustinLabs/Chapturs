@@ -157,8 +157,8 @@ export default function CommentSection({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <MessageSquare className="w-5 h-5 text-gray-400" />
-          <h2 className="text-xl font-semibold text-gray-900">
+          <MessageSquare className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
             Comments ({totalComments})
           </h2>
         </div>
@@ -236,7 +236,7 @@ export default function CommentSection({
           <button
             onClick={loadMoreComments}
             disabled={loadingMore}
-            className="px-6 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50"
+            className="px-6 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50 dark:text-blue-400 dark:text-blue-300"
           >
             {loadingMore ? 'Loading...' : 'Load More Comments'}
           </button>
