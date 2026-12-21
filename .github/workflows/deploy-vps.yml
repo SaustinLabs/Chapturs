@@ -168,6 +168,8 @@ jobs:
           [ -z "$PUSH_URL" ] && PUSH_URL="${{ secrets.DATABASE_URL }}"
           export DATABASE_URL="$PUSH_URL"
           export DIRECT_URL="$PUSH_URL"
+          # Fail fast on schema errors before touching the database
+          npx prisma validate
           npx prisma db push --skip-generate --accept-data-loss
 
       # -------------------------------------------------------------------
