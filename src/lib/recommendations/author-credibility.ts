@@ -155,16 +155,17 @@ export async function computeAuthorCredibility(
   // For each reader, count max consecutive chapter numbers per work
   const readingHistory = await prisma.readingHistory.findMany({
     where: { userId: { in: readerIds }, workId: { in: workIds } },
-    select: { userId: true, workId: true, chapterNumber: true },
+    select: { userId: true, workId: true, section: { select: { chapterNumber: true } } },
   })
 
   // Group by (userId, workId) → sorted chapter numbers
   const userWorkChapters = new Map<string, number[]>()
   for (const h of readingHistory) {
-    if (h.chapterNumber == null) continue
+    const chapterNumber = h.section?.chapterNumber
+    if (chapterNumber == null) continue
     const key = `${h.userId}:${h.workId}`
     if (!userWorkChapters.has(key)) userWorkChapters.set(key, [])
-    userWorkChapters.get(key)!.push(h.chapterNumber)
+    userWorkChapters.get(key)!.push(chapterNumber)
   }
 
   let totalConsecutive = 0

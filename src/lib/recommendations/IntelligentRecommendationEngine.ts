@@ -64,7 +64,7 @@ export class IntelligentRecommendationEngine {
       
       // Get candidate works (exclude already consumed + blocked authors + reported)
       const candidates = await this.getCandidateWorks(userId, {
-        ...settings,
+        ...defaultSettings,
         // Pass blocked/reported IDs for filtering at query level
       })
       
