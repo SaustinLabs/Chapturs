@@ -39,6 +39,34 @@ setInterval(() => {
 }, RATE_WINDOW_MS)
 // ---------------------------------------------------------------------------
 
+/**
+ * Section content is stored in a few historical shapes:
+ *   - { blocks: [ { type, text } ] }          (editor / uploader)
+ *   - [ { type, text } ]                       (older editor saves)
+ *   - [ { type, data: { text } } ]             (bulk import, legacy)
+ * Normalise to an array of blocks and locate the text inside each block.
+ */
+function unwrapBlocks(parsed: any): any[] {
+  if (Array.isArray(parsed)) return parsed
+  if (parsed && Array.isArray(parsed.blocks)) return parsed.blocks
+  return []
+}
+
+function getBlockText(block: any): string {
+  if (!block || typeof block !== 'object') return ''
+  if (typeof block.text === 'string') return block.text
+  if (typeof block.content === 'string') return block.content
+  if (block.data && typeof block.data.text === 'string') return block.data.text
+  return ''
+}
+
+function setBlockText(block: any, text: string): any {
+  if (typeof block.text === 'string') return { ...block, text }
+  if (typeof block.content === 'string') return { ...block, content: text }
+  if (block.data && typeof block.data.text === 'string') return { ...block, data: { ...block.data, text } }
+  return block
+}
+
 async function generateAITranslation(
   originalTitle: string,
   originalContent: any[],
@@ -47,17 +75,22 @@ async function generateAITranslation(
   // Translate title
   const translatedTitle = await translateOnDemand(originalTitle, lang)
 
-  // Extract text from each block; skip non-text blocks (images, embeds, etc.)
-  const texts = originalContent.map((block) => block.content ?? block.text ?? '')
+  // Extract text from each block; leave non-text blocks untouched
+  const blockTexts = originalContent.map(getBlockText)
+  const indexes = blockTexts.map((t, i) => (t.trim() ? i : -1)).filter((i) => i >= 0)
 
-  // Translate all text blocks, chunked automatically if the chapter is long
-  const translatedTexts = await translateBatchChunked(texts, lang)
+  // Translate only the non-empty blocks, chunked automatically for long chapters
+  const translatedTexts = indexes.length
+    ? await translateBatchChunked(indexes.map((i) => blockTexts[i]), lang)
+    : []
 
-  const translatedContent = originalContent.map((block, i) => ({
-    ...block,
-    ...(block.content !== undefined ? { content: translatedTexts[i] } : {}),
-    ...(block.text !== undefined && block.content === undefined ? { text: translatedTexts[i] } : {}),
-  }))
+  const translatedContent = originalContent.map((block) => ({ ...block }))
+  indexes.forEach((idx, k) => {
+    const t = translatedTexts[k]
+    if (typeof t === 'string' && t.trim()) {
+      translatedContent[idx] = setBlockText(translatedContent[idx], t)
+    }
+  })
 
   return { translatedTitle, translatedContent }
 }
@@ -86,9 +119,10 @@ export async function GET(
     }
 
     // If English, return original content directly
+    const parsedContent = typeof section.content === 'string' ? JSON.parse(section.content) : section.content
+
     if (lang === 'en') {
-      const originalContent = (typeof section.content === 'string' ? JSON.parse(section.content) : section.content)
-      const blocks = originalContent?.blocks || originalContent || []
+      const blocks = unwrapBlocks(parsedContent)
       return NextResponse.json({ language: 'en', title: section.title, content: blocks, source: 'original' })
     }
 
@@ -121,10 +155,12 @@ export async function GET(
         select: { translatedTitle: true, translatedContent: true, tier: true },
       })
       if (translation) {
+        let stored: any = []
+        try { stored = JSON.parse(translation.translatedContent) } catch { stored = [] }
         return NextResponse.json({
           language: lang,
           title: translation.translatedTitle,
-          content: JSON.parse(translation.translatedContent),
+          content: unwrapBlocks(stored),
           source: translation.tier,
           translationId: defaultTransId,
         })
@@ -146,7 +182,10 @@ export async function GET(
 
     // Generate AI translation
     const originalTitle = section.title
-    const originalContent = (typeof section.content === 'string' ? JSON.parse(section.content) : section.content) as any[]
+    const originalContent = unwrapBlocks(parsedContent)
+    if (originalContent.length === 0) {
+      return NextResponse.json({ error: 'Chapter has no content to translate' }, { status: 422 })
+    }
     const { translatedTitle, translatedContent } = await generateAITranslation(
       originalTitle,
       originalContent,

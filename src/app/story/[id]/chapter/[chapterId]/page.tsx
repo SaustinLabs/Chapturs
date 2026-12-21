@@ -425,7 +425,7 @@ export default function ChapterPage() {
     setSuggestError('')
 
     const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), 5000)
+    const timeoutId = setTimeout(() => controller.abort(), 60000)
 
     const fetchTranslation = async () => {
       try {
@@ -448,7 +448,7 @@ export default function ChapterPage() {
         }
       } catch (e) {
         if ((e as Error).name === 'AbortError') {
-          console.error('Translation fetch timed out after 5 seconds')
+          console.error('Translation fetch timed out after 60 seconds')
         } else {
           console.error('Translation fetch error:', e)
         }
@@ -1581,6 +1581,8 @@ export default function ChapterPage() {
                   targetLanguage={targetLanguage !== (work?.languages?.[0] || 'en') ? targetLanguage : 'en'}
                   userId={session?.user?.id}
                   initialHighlightedText={translationPanelAnchorText}
+                  translationId={translationId}
+                  onLanguageChange={setTargetLanguage}
                 />
               </div>
             </div>
