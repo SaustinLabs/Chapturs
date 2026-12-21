@@ -304,7 +304,7 @@ export default function WorldbuildingMode({ data, onChange, preview }: Worldbuil
                               {tag}
                               <button
                                 onClick={() => removeTag(event.id, tag)}
-                                className="ml-1 text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:text-blue-200"
+                                className="ml-1 text-blue-600 hover:text-blue-800 dark:text-blue-200"
                               >
                                 <XMarkIcon className="w-3 h-3" />
                               </button>

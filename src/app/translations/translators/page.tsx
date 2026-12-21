@@ -52,7 +52,7 @@ export default function TranslatorsPage() {
     <AppLayout>
       <div className="max-w-5xl mx-auto p-4 sm:p-6">
         <div className="mb-8">
-          <Link href="/translations" className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 dark:text-gray-400 dark:text-gray-300">← Translation Hub</Link>
+          <Link href="/translations" className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 dark:text-gray-300">← Translation Hub</Link>
           <h1 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white mt-2 mb-2">Translators</h1>
           <p className="text-gray-500 dark:text-gray-400">The readers bringing stories to every language.</p>
         </div>

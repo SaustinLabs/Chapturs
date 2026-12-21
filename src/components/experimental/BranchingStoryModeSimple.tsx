@@ -301,7 +301,7 @@ export default function BranchingStoryModeSimple({ data, onChange, preview }: Br
               </h3>
               <button
                 onClick={() => setEditingNode(null)}
-                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:text-gray-300"
+                className="text-gray-500 hover:text-gray-700 dark:text-gray-300"
               >
                 <XMarkIcon className="w-6 h-6" />
               </button>

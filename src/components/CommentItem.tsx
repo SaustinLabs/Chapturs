@@ -397,7 +397,7 @@ export default function CommentItem({
                   setIsEditing(false)
                   setEditContent(comment.content)
                 }}
-                className="px-3 py-1 text-sm font-medium text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:text-gray-100"
+                className="px-3 py-1 text-sm font-medium text-gray-700 hover:text-gray-900 dark:text-gray-100"
               >
                 Cancel
               </button>
@@ -417,7 +417,7 @@ export default function CommentItem({
             {isContentBlurred && (
               <button
                 onClick={() => setIsContentBlurred(false)}
-                className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:text-blue-200"
+                className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-200"
               >
                 Show spoiler
               </button>
@@ -504,7 +504,7 @@ export default function CommentItem({
           {comment.replies && comment.replies.length > 0 && (
             <button
               onClick={() => setShowReplies(prev => !prev)}
-              className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:text-blue-300"
+              className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-300"
             >
               {showReplies ? 'Hide replies' : `Show replies (${comment.replies.length})`}
             </button>

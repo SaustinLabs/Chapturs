@@ -29,7 +29,7 @@ export default async function TranslatorProfilePage({ params }: { params: Promis
   return (
     <AppLayout>
       <div className="max-w-4xl mx-auto p-4 sm:p-6">
-        <Link href="/translations/translators" className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 dark:text-gray-400 dark:text-gray-300">
+        <Link href="/translations/translators" className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 dark:text-gray-300">
           ← All translators
         </Link>
 

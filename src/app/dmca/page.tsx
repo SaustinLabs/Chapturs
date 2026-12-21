@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function DmcaPage() {
   return (
     <AppLayout>
-      <div className="max-w-3xl mx-auto prose dark:prose-invert">
+      <div className="max-w-3xl mx-auto text-gray-200 [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-white [&_h1]:mb-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-white [&_h2]:mt-8 [&_h2]:mb-3 [&_p]:mb-4 [&_p]:text-gray-300 [&_li]:mb-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_a]:text-blue-400 [&_a]:underline">
         <h1>DMCA Copyright Policy</h1>
         <p className="lead">
           Chapturs respects the intellectual property rights of others and expects our users to

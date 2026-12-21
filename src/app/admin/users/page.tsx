@@ -110,7 +110,7 @@ export default function AdminUsersPage() {
                     <td className="px-8 py-6 text-right">
                       <div className="inline-flex space-x-2">
                         <select
-                          className="text-xs font-bold bg-transparent border-none focus:ring-0 cursor-pointer text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors dark:text-gray-400 dark:text-gray-100"
+                          className="text-xs font-bold bg-transparent border-none focus:ring-0 cursor-pointer text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors dark:text-gray-100"
                           value={user.role}
                           onChange={e => updateRole(user.id, e.target.value)}
                         >

@@ -431,7 +431,7 @@ export default function ChaptursReader({
               {onBookmark && (
                 <button
                   onClick={onBookmark}
-                  className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded dark:text-gray-400 dark:text-gray-100"
+                  className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded dark:text-gray-100"
                   title="Bookmark"
                 >
                   <BookmarkPlus size={20} />

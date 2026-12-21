@@ -164,7 +164,7 @@ export default function PrePublishChecklist({
           <div className="flex gap-4">
             <button
               onClick={onClose}
-              className="flex-1 py-4 text-gray-500 font-bold hover:text-gray-900 dark:hover:text-white transition-colors dark:text-gray-400 dark:text-gray-100"
+              className="flex-1 py-4 text-gray-500 font-bold hover:text-gray-900 dark:hover:text-white transition-colors dark:text-gray-100"
             >
               Cancel
             </button>

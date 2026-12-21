@@ -32,7 +32,7 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
   // Full-screen landing page for non-logged-in users
   if (!isLoggedIn) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="text-center mb-12">
@@ -50,7 +50,7 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
           </div>
 
           {/* Mission Statement */}
-          <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2 dark:text-gray-100">
               <Sparkles className="text-purple-600 dark:text-purple-400" />
               Our Vision
@@ -67,7 +67,7 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
           {/* Features Grid */}
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             {/* For Readers */}
-            <div className="bg-white rounded-lg shadow-lg p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
               <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2 dark:text-gray-100">
                 <Users className="text-blue-600 dark:text-blue-400" />
                 For Readers
@@ -93,7 +93,7 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
             </div>
 
             {/* For Creators */}
-            <div className="bg-white rounded-lg shadow-lg p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
               <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2 dark:text-gray-100">
                 <Rocket className="text-purple-600 dark:text-purple-400" />
                 For Creators
@@ -120,7 +120,7 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
           </div>
 
           {/* Monetization Details */}
-          <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg shadow-lg p-8 mb-8">
+          <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-950/40 dark:to-blue-950/40 rounded-lg shadow-lg p-8 mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2 dark:text-gray-100">
               <DollarSign className="text-green-600 dark:text-green-400" />
               Monetization Roadmap (Coming Soon)
@@ -141,7 +141,7 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
               </div>
             </div>
 
-            <div className="bg-white/50 rounded-lg p-4 mb-4">
+            <div className="bg-white/50 dark:bg-gray-900/50 rounded-lg p-4 mb-4">
               <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2 dark:text-gray-100">
                 <TrendingUp className="text-blue-600 w-5 h-5 dark:text-blue-400" />
                 Platform Premium (Like YouTube Premium)
@@ -152,7 +152,7 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
               </p>
             </div>
 
-            <div className="bg-white/50 rounded-lg p-4">
+            <div className="bg-white/50 dark:bg-gray-900/50 rounded-lg p-4">
               <h4 className="font-semibold text-gray-900 mb-2 dark:text-gray-100">Advanced Ad Controls</h4>
               <p className="text-sm text-gray-700 mb-2 dark:text-gray-300">
                 Creators can customize ad density and revenue splits:
@@ -166,7 +166,7 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
           </div>
 
           {/* Writing Contests */}
-          <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2 dark:text-gray-100">
               <Trophy className="text-yellow-600 dark:text-yellow-400" />
               <Link href="/contests" className="hover:text-yellow-700 transition-colors dark:text-yellow-300">Writing Contests →</Link>
@@ -217,7 +217,7 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
   // Sidebar for logged-in users
   return (
     <div 
-      className={`fixed right-4 top-20 w-96 bg-white rounded-lg shadow-xl border-2 border-purple-200 z-50 transition-all duration-300 ${
+      className={`fixed right-4 top-20 w-96 bg-white dark:bg-gray-800 rounded-lg shadow-xl border-2 border-purple-200 dark:border-purple-900 z-50 transition-all duration-300 ${
         isVisible ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
       }`}
     >
@@ -285,16 +285,16 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
         </div>
 
         {/* Links */}
-        <div className="border-t pt-4">
+        <div className="border-t dark:border-gray-700 pt-4">
           <Link 
             href="/about/roadmap"
-            className="block text-sm text-blue-600 hover:text-blue-700 font-medium mb-2 dark:text-blue-400 dark:text-blue-300"
+            className="block text-sm text-blue-600 hover:text-blue-700 font-medium mb-2 dark:text-blue-300"
           >
             View Full Roadmap →
           </Link>
           <Link 
             href="/legal/creator-agreement"
-            className="block text-sm text-blue-600 hover:text-blue-700 font-medium dark:text-blue-400 dark:text-blue-300"
+            className="block text-sm text-blue-600 hover:text-blue-700 font-medium dark:text-blue-300"
           >
             Creator Agreement →
           </Link>

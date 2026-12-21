@@ -236,7 +236,7 @@ export default function CommentSection({
           <button
             onClick={loadMoreComments}
             disabled={loadingMore}
-            className="px-6 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50 dark:text-blue-400 dark:text-blue-300"
+            className="px-6 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50 dark:text-blue-300"
           >
             {loadingMore ? 'Loading...' : 'Load More Comments'}
           </button>

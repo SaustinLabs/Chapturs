@@ -59,10 +59,10 @@ export default function SubscriptionsPage() {
             <div className="mt-6 text-sm text-gray-500 dark:text-gray-400">
               <p>Browse stories without signing in:</p>
               <div className="mt-2 space-x-4">
-                <a href="/browse" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:text-blue-200">
+                <a href="/browse" className="text-blue-600 hover:text-blue-800 dark:text-blue-200">
                   Discover Stories
                 </a>
-                <a href="/" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:text-blue-200">
+                <a href="/" className="text-blue-600 hover:text-blue-800 dark:text-blue-200">
                   Reading Feed
                 </a>
               </div>
