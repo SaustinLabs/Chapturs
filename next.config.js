@@ -62,6 +62,22 @@ const nextConfig = {
       },
     ];
   },
+  // Canonical host: www must redirect to the apex before any route runs.
+  // Auth.js pins the OAuth callback to AUTH_URL (https://chapturs.com), and its
+  // PKCE verifier cookie is host-only — signing in from www.chapturs.com set the
+  // cookie on www, the callback landed on the apex without it, and every Google
+  // login attempt died with InvalidCheck ("Server error — there is a problem
+  // with the server configuration").
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.chapturs.com' }],
+        destination: 'https://chapturs.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
   // CORS settings - restrict to production domain in production
   async rewrites() {
     return [];
