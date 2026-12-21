@@ -1,24 +1,9 @@
 erDiagram
-  SectionEditSuggestion {
-    text id PK
-    text sectionId FK
-    text proposedById FK
-    text reviewedById FK
-  }
-  _AdCampaignToAdPlacement {
-    text A PK
-    text B PK
-    text A FK
-    text B FK
-  }
   ab_test_groups {
     text userId PK
     text userId FK
   }
   achievements {
-    text id PK
-  }
-  ad_campaigns {
     text id PK
   }
   ad_impressions {
@@ -58,6 +43,7 @@ erDiagram
   authors {
     text id PK
     text userId FK
+    text featuredWorkId FK
   }
   bookmarks {
     text id PK
@@ -156,18 +142,9 @@ erDiagram
     text id PK
     text createdBy FK
   }
-  contributor_profiles {
-    text id PK
-    text userId FK
-  }
   creator_fan_content_settings {
     text id PK
     text creatorId FK
-  }
-  creator_profiles {
-    text id PK
-    text authorId FK
-    text featuredWorkId FK
   }
   creator_recommendations {
     text id PK
@@ -441,16 +418,11 @@ erDiagram
     text worldId FK
     text voterId FK
   }
-  SectionEditSuggestion }|--|| users : "proposedById"
-  SectionEditSuggestion }|--|| users : "reviewedById"
-  SectionEditSuggestion }|--|| sections : "sectionId"
-  _AdCampaignToAdPlacement }|--|| ad_campaigns : "A"
-  _AdCampaignToAdPlacement }|--|| ad_placements : "B"
   ab_test_groups }|--|| users : "userId"
   ad_impressions }|--|| authors : "authorId"
   ad_impressions }|--|| users : "userId"
-  ad_impressions }|--|| works : "workId"
   ad_impressions }|--|| sections : "workId"
+  ad_impressions }|--|| works : "workId"
   ad_placement_metrics }|--|| ad_placements : "placementId"
   ad_placements }|--|| users : "createdBy"
   ad_placements }|--|| sections : "sectionId"
@@ -461,6 +433,7 @@ erDiagram
   author_earnings }|--|| authors : "authorId"
   author_recommendations }|--|| works : "recommendedWorkId"
   author_recommendations }|--|| works : "workId"
+  authors }|--|| works : "featuredWorkId"
   authors }|--|| users : "userId"
   bookmarks }|--|| users : "userId"
   bookmarks }|--|| works : "workId"
@@ -503,10 +476,7 @@ erDiagram
   contest_entries }|--|| users : "userId"
   contest_entries }|--|| works : "workId"
   contests }|--|| users : "createdBy"
-  contributor_profiles }|--|| users : "userId"
   creator_fan_content_settings }|--|| authors : "creatorId"
-  creator_profiles }|--|| authors : "authorId"
-  creator_profiles }|--|| works : "featuredWorkId"
   creator_recommendations }|--|| users : "creatorId"
   creator_recommendations }|--|| users : "recommendedAuthorId"
   creator_recommendations }|--|| works : "recommendedWorkId"
@@ -537,13 +507,13 @@ erDiagram
   lore_contradiction_flags }|--|| works : "sourceWorkId"
   lore_contradiction_flags }|--|| living_worlds : "worldId"
   notifications }|--|| users : "userId"
-  payouts }|--|| authors : "authorId"
   payouts }|--|| author_earnings : "authorId"
+  payouts }|--|| authors : "authorId"
   payouts }|--|| author_earnings : "earningsId"
   payouts }|--|| users : "processedById"
   payouts }|--|| users : "requestedById"
   points_ledger }|--|| users : "userId"
-  profile_blocks }|--|| creator_profiles : "profileId"
+  profile_blocks }|--|| authors : "profileId"
   quality_assessment_history }|--|| quality_assessments : "assessmentId"
   quality_assessment_history }|--|| users : "changedBy"
   quality_assessment_history }|--|| sections : "workId"
@@ -551,8 +521,8 @@ erDiagram
   quality_assessments }|--|| users : "reviewedBy"
   quality_assessments }|--|| sections : "workId"
   reading_history }|--|| users : "userId"
-  reading_history }|--|| sections : "workId"
   reading_history }|--|| works : "workId"
+  reading_history }|--|| sections : "workId"
   reading_list_items }|--|| reading_lists : "readingListId"
   reading_list_items }|--|| works : "workId"
   reading_lists }|--|| users : "userId"
@@ -571,7 +541,7 @@ erDiagram
   section_presence }|--|| sections : "sectionId"
   section_presence }|--|| users : "userId"
   section_versions }|--|| users : "createdById"
-  section_versions }|--|| SectionEditSuggestion : "suggestionId"
+  section_versions }|--|| edit_suggestions : "suggestionId"
   section_versions }|--|| sections : "workId"
   sections }|--|| fan_audiobooks : "defaultAudiobookId"
   sections }|--|| works : "workId"

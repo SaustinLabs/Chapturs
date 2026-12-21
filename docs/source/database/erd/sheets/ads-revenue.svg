@@ -1,74 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1756" height="679" viewBox="0 0 1756 679" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<svg xmlns="http://www.w3.org/2000/svg" width="1762" height="769" viewBox="0 0 1762 769" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
 <style>.tbl rect.box{fill:#fff;stroke-width:1.2}.tbl text.nm{font-size:11.5px;font-weight:700;fill:#111827}.tbl text.cnt{font-size:9px;fill:#6b7280}.tbl text.cn{font-size:10.3px;fill:#1f2937}.tbl text.ct{font-size:9.2px;fill:#9ca3af}.tbl text.pk{font-weight:700;fill:#92400e}.tbl text.tag{font-size:7.5px;font-weight:700}.edge{fill:none;stroke-width:1.35;stroke-linejoin:round;opacity:0.82}.edge .hit{stroke:transparent;stroke-width:9;fill:none;pointer-events:stroke}</style>
-<rect x="0" y="0" width="1756" height="679" fill="#fbfbfd"/>
+<rect x="0" y="0" width="1762" height="769" fill="#fbfbfd"/>
 <text x="20.0" y="30" font-size="21" font-weight="700" fill="#0f172a">Chapturs ERD — Ads &amp; Revenue</text>
-<text x="20.0" y="48" font-size="11" fill="#475569">6 tables · 11 FK constraints (incl. 8 boundary) · grey dashed = table owned by another domain</text>
+<text x="20.0" y="48" font-size="11" fill="#475569">4 tables · 9 FK constraints (incl. 8 boundary) · grey dashed = table owned by another domain</text>
 <rect x="20.0" y="66.0" width="11" height="11" rx="2" fill="#0891b2" opacity="0.85"/>
-<text x="36.0" y="76.0" font-size="10.5" fill="#334155">Ads &amp; Revenue (6 tables, 75 cols)</text>
+<text x="36.0" y="76.0" font-size="10.5" fill="#334155">Ads &amp; Revenue (4 tables, 60 cols)</text>
 <rect x="264.6" y="66.0" width="11" height="11" rx="2" fill="#94a3b8" opacity="0.85"/>
 <text x="280.6" y="76.0" font-size="10.5" fill="#334155">external refs (4)</text>
 <text x="20.0" y="98" font-size="9.5" fill="#64748b">Solid lines = real PostgreSQL FOREIGN KEY constraints in the live DB. Arrow points child → parent (FK → referenced PK). Edge colour = domain of the referencing table. Grey dashed boxes are referenced tables that live in another domain.</text>
 <g id="edges">
-<g class="edge e" data-src="_AdCampaignToAdPlacement" data-dst="ad_campaigns">
-<path class="hit" d="M 310.0 174.5 L 288.0 174.5 L 288.0 428.0 L 294.0 428.0 L 294.0 257.0 L 278.0 257.0"/><path d="M 310.0 174.5 L 288.0 174.5 L 288.0 428.0 L 294.0 428.0 L 294.0 257.0 L 286.0 257.0" stroke="#0891b2"/><polygon points="278.0,257.0 286.0,253.4 286.0,260.6" fill="#0891b2"/><title>_AdCampaignToAdPlacement.A → ad_campaigns.id  [_AdCampaignToAdPlacement_A_fkey]  ON DELETE CASCADE</title></g>
-<g class="edge e" data-src="_AdCampaignToAdPlacement" data-dst="ad_placements">
-<path class="hit" d="M 562.0 174.5 L 572.0 174.5 L 572.0 434.0 L 856.0 434.0 L 856.0 190.6 L 896.0 190.6"/><path d="M 562.0 174.5 L 572.0 174.5 L 572.0 434.0 L 856.0 434.0 L 856.0 190.6 L 888.0 190.6" stroke="#0891b2"/><polygon points="896.0,190.6 888.0,187.0 888.0,194.2" fill="#0891b2"/><title>_AdCampaignToAdPlacement.B → ad_placements.id  [_AdCampaignToAdPlacement_B_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="ad_impressions" data-dst="authors">
-<path class="hit" d="M 846.0 592.5 L 862.0 592.5 L 862.0 643.0 L 856.0 643.0 L 856.0 487.0 L 896.0 487.0"/><path d="M 846.0 592.5 L 862.0 592.5 L 862.0 643.0 L 856.0 643.0 L 856.0 487.0 L 888.0 487.0" stroke="#0891b2"/><polygon points="896.0,487.0 888.0,483.4 888.0,490.6" fill="#0891b2"/><title>ad_impressions.authorId → authors.id  [ad_impressions_authorId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 322.0 272.5 L 306.0 272.5 L 306.0 428.0 L 312.0 428.0 L 312.0 487.0 L 278.0 487.0"/><path d="M 322.0 272.5 L 306.0 272.5 L 306.0 428.0 L 312.0 428.0 L 312.0 487.0 L 286.0 487.0" stroke="#0891b2"/><polygon points="278.0,487.0 286.0,483.4 286.0,490.6" fill="#0891b2"/><title>ad_impressions.authorId → authors.id  [ad_impressions_authorId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="ad_impressions" data-dst="users">
-<path class="hit" d="M 594.0 516.5 L 578.0 516.5 L 578.0 649.0 L 572.0 649.0 L 572.0 491.2 L 562.0 491.2"/><path d="M 594.0 516.5 L 578.0 516.5 L 578.0 649.0 L 572.0 649.0 L 572.0 491.2 L 570.0 491.2" stroke="#0891b2"/><polygon points="562.0,491.2 570.0,487.6 570.0,494.9" fill="#0891b2"/><title>ad_impressions.userId → users.id  [ad_impressions_userId_fkey]  ON DELETE SET NULL</title></g>
-<g class="edge e" data-src="ad_impressions" data-dst="works">
-<path class="hit" d="M 846.0 516.5 L 886.0 516.5 L 886.0 428.0 L 1164.0 428.0 L 1164.0 171.2 L 1180.0 171.2"/><path d="M 846.0 516.5 L 886.0 516.5 L 886.0 428.0 L 1164.0 428.0 L 1164.0 171.2 L 1172.0 171.2" stroke="#0891b2"/><polygon points="1180.0,171.2 1172.0,167.7 1172.0,174.8" fill="#0891b2"/><title>ad_impressions.workId → works.id  [ad_impressions_workId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 574.0 196.5 L 590.0 196.5 L 590.0 428.0 L 584.0 428.0 L 584.0 167.0 L 612.0 167.0"/><path d="M 574.0 196.5 L 590.0 196.5 L 590.0 428.0 L 584.0 428.0 L 584.0 167.0 L 604.0 167.0" stroke="#0891b2"/><polygon points="612.0,167.0 604.0,163.4 604.0,170.6" fill="#0891b2"/><title>ad_impressions.userId → users.id  [ad_impressions_userId_fkey]  ON DELETE SET NULL</title></g>
 <g class="edge e" data-src="ad_impressions" data-dst="sections">
-<path class="hit" d="M 594.0 592.5 L 584.0 592.5 L 584.0 643.0 L 288.0 643.0 L 288.0 491.2 L 278.0 491.2"/><path d="M 594.0 592.5 L 584.0 592.5 L 584.0 643.0 L 288.0 643.0 L 288.0 491.2 L 286.0 491.2" stroke="#0891b2"/><polygon points="278.0,491.2 286.0,487.6 286.0,494.9" fill="#0891b2"/><title>ad_impressions.workId,sectionId → sections.workId,id  [ad_impressions_workId_sectionId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 322.0 196.5 L 300.0 196.5 L 300.0 428.0 L 288.0 428.0 L 288.0 162.8 L 278.0 162.8"/><path d="M 322.0 196.5 L 300.0 196.5 L 300.0 428.0 L 288.0 428.0 L 288.0 162.8 L 286.0 162.8" stroke="#0891b2"/><polygon points="278.0,162.8 286.0,159.2 286.0,166.3" fill="#0891b2"/><title>ad_impressions.workId,sectionId → sections.workId,id  [ad_impressions_workId_sectionId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge e" data-src="ad_impressions" data-dst="works">
+<path class="hit" d="M 574.0 272.5 L 596.0 272.5 L 596.0 428.0 L 874.0 428.0 L 874.0 162.8 L 896.0 162.8"/><path d="M 574.0 272.5 L 596.0 272.5 L 596.0 428.0 L 874.0 428.0 L 874.0 162.8 L 888.0 162.8" stroke="#0891b2"/><polygon points="896.0,162.8 888.0,159.2 888.0,166.3" fill="#0891b2"/><title>ad_impressions.workId → works.id  [ad_impressions_workId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="ad_placement_metrics" data-dst="ad_placements">
-<path class="hit" d="M 846.0 287.0 L 868.0 287.0 L 868.0 434.0 L 862.0 434.0 L 862.0 254.9 L 896.0 254.9"/><path d="M 846.0 287.0 L 868.0 287.0 L 868.0 434.0 L 862.0 434.0 L 862.0 254.9 L 888.0 254.9" stroke="#0891b2"/><polygon points="896.0,254.9 888.0,251.3 888.0,258.5" fill="#0891b2"/><title>ad_placement_metrics.placementId → ad_placements.id  [ad_placement_metrics_placementId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 1464.0 287.0 L 1448.0 287.0 L 1448.0 428.0 L 1454.0 428.0 L 1454.0 290.6 L 1438.0 290.6"/><path d="M 1464.0 287.0 L 1448.0 287.0 L 1448.0 428.0 L 1454.0 428.0 L 1454.0 290.6 L 1446.0 290.6" stroke="#0891b2"/><polygon points="1438.0,290.6 1446.0,287.0 1446.0,294.2" fill="#0891b2"/><title>ad_placement_metrics.placementId → ad_placements.id  [ad_placement_metrics_placementId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="ad_placements" data-dst="users">
-<path class="hit" d="M 896.0 319.1 L 874.0 319.1 L 874.0 440.0 L 578.0 440.0 L 578.0 482.8 L 562.0 482.8"/><path d="M 896.0 319.1 L 874.0 319.1 L 874.0 440.0 L 578.0 440.0 L 578.0 482.8 L 570.0 482.8" stroke="#0891b2"/><polygon points="562.0,482.8 570.0,479.1 570.0,486.4" fill="#0891b2"/><title>ad_placements.createdBy → users.id  [ad_placements_createdBy_fkey]  ON DELETE RESTRICT</title></g>
+<path class="hit" d="M 1186.0 201.3 L 1164.0 201.3 L 1164.0 428.0 L 880.0 428.0 L 880.0 167.0 L 864.0 167.0"/><path d="M 1186.0 201.3 L 1164.0 201.3 L 1164.0 428.0 L 880.0 428.0 L 880.0 167.0 L 872.0 167.0" stroke="#0891b2"/><polygon points="864.0,167.0 872.0,163.4 872.0,170.6" fill="#0891b2"/><title>ad_placements.createdBy → users.id  [ad_placements_createdBy_fkey]  ON DELETE RESTRICT</title></g>
 <g class="edge e" data-src="ad_placements" data-dst="sections">
-<path class="hit" d="M 896.0 383.4 L 880.0 383.4 L 880.0 428.0 L 300.0 428.0 L 300.0 482.8 L 278.0 482.8"/><path d="M 896.0 383.4 L 880.0 383.4 L 880.0 428.0 L 300.0 428.0 L 300.0 482.8 L 286.0 482.8" stroke="#0891b2"/><polygon points="278.0,482.8 286.0,479.1 286.0,486.4" fill="#0891b2"/><title>ad_placements.sectionId → sections.id  [ad_placements_sectionId_fkey]  ON DELETE SET NULL</title></g>
+<path class="hit" d="M 1186.0 287.0 L 1170.0 287.0 L 1170.0 434.0 L 294.0 434.0 L 294.0 171.2 L 278.0 171.2"/><path d="M 1186.0 287.0 L 1170.0 287.0 L 1170.0 434.0 L 294.0 434.0 L 294.0 171.2 L 286.0 171.2" stroke="#0891b2"/><polygon points="278.0,171.2 286.0,167.7 286.0,174.8" fill="#0891b2"/><title>ad_placements.sectionId → sections.id  [ad_placements_sectionId_fkey]  ON DELETE SET NULL</title></g>
 <g class="edge e" data-src="ad_placements" data-dst="works">
-<path class="hit" d="M 1148.0 287.0 L 1170.0 287.0 L 1170.0 434.0 L 1158.0 434.0 L 1158.0 162.8 L 1180.0 162.8"/><path d="M 1148.0 287.0 L 1170.0 287.0 L 1170.0 434.0 L 1158.0 434.0 L 1158.0 162.8 L 1172.0 162.8" stroke="#0891b2"/><polygon points="1180.0,162.8 1172.0,159.2 1172.0,166.3" fill="#0891b2"/><title>ad_placements.workId → works.id  [ad_placements_workId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 1186.0 372.7 L 1176.0 372.7 L 1176.0 440.0 L 1158.0 440.0 L 1158.0 167.0 L 1148.0 167.0"/><path d="M 1186.0 372.7 L 1176.0 372.7 L 1176.0 440.0 L 1158.0 440.0 L 1158.0 167.0 L 1156.0 167.0" stroke="#0891b2"/><polygon points="1148.0,167.0 1156.0,163.4 1156.0,170.6" fill="#0891b2"/><title>ad_placements.workId → works.id  [ad_placements_workId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="default_ad_configs" data-dst="works">
-<path class="hit" d="M 1458.0 279.5 L 1448.0 279.5 L 1448.0 428.0 L 1442.0 428.0 L 1442.0 167.0 L 1432.0 167.0"/><path d="M 1458.0 279.5 L 1448.0 279.5 L 1448.0 428.0 L 1442.0 428.0 L 1442.0 167.0 L 1440.0 167.0" stroke="#0891b2"/><polygon points="1432.0,167.0 1440.0,163.4 1440.0,170.6" fill="#0891b2"/><title>default_ad_configs.workId → works.id  [default_ad_configs_workId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 574.0 599.5 L 602.0 599.5 L 602.0 440.0 L 886.0 440.0 L 886.0 171.2 L 896.0 171.2"/><path d="M 574.0 599.5 L 602.0 599.5 L 602.0 440.0 L 886.0 440.0 L 886.0 171.2 L 888.0 171.2" stroke="#0891b2"/><polygon points="896.0,171.2 888.0,167.7 888.0,174.8" fill="#0891b2"/><title>default_ad_configs.workId → works.id  [default_ad_configs_workId_fkey]  ON DELETE CASCADE</title></g>
 </g>
 <g id="tables">
-<g class="tbl" id="t-ad_campaigns" data-t="ad_campaigns" transform="translate(26.0,130.0)">
-<rect class="box" x="0" y="0" width="252" height="228" rx="5" stroke="#0891b2"/>
-<rect x="0" y="0" width="252" height="26" rx="5" fill="#dceff4"/>
-<rect x="0" y="13.0" width="252" height="13.0" fill="#dceff4"/>
-<line x1="0" y1="26" x2="252" y2="26" stroke="#0891b2" stroke-width="1"/>
-<text class="nm" x="8" y="17.5">ad_campaigns</text>
-<text class="cnt" x="244" y="17" text-anchor="end">13c</text>
-<text class="cn pk" x="8" y="39.5">id</text>
-<rect x="157.7" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="167.7" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
-<text class="ct" x="244" y="39.5" text-anchor="end">str</text>
-<text class="cn" x="8" y="54.5">name</text>
-<text class="ct" x="244" y="54.5" text-anchor="end">str</text>
-<text class="cn" x="8" y="69.5">description</text>
-<text class="ct" x="244" y="69.5" text-anchor="end">str</text>
-<text class="cn" x="8" y="84.5">advertiserId</text>
-<text class="ct" x="244" y="84.5" text-anchor="end">str</text>
-<text class="cn" x="8" y="99.5">budget</text>
-<text class="ct" x="244" y="99.5" text-anchor="end">float</text>
-<text class="cn" x="8" y="114.5">bidAmount</text>
-<text class="ct" x="244" y="114.5" text-anchor="end">float</text>
-<text class="cn" x="8" y="129.5">targeting</text>
-<text class="ct" x="244" y="129.5" text-anchor="end">str</text>
-<text class="cn" x="8" y="144.5">creative</text>
-<text class="ct" x="244" y="144.5" text-anchor="end">str</text>
-<text class="cn" x="8" y="159.5">startDate</text>
-<text class="ct" x="244" y="159.5" text-anchor="end">ts</text>
-<text class="cn" x="8" y="174.5">endDate</text>
-<text class="ct" x="244" y="174.5" text-anchor="end">ts</text>
-<text class="cn" x="8" y="189.5">isActive</text>
-<text class="ct" x="244" y="189.5" text-anchor="end">bool</text>
-<text class="cn" x="8" y="204.5">createdAt</text>
-<text class="ct" x="244" y="204.5" text-anchor="end">ts</text>
-<text class="cn" x="8" y="219.5">updatedAt</text>
-<text class="ct" x="244" y="219.5" text-anchor="end">ts</text>
-</g>
-<g class="tbl" id="t-ad_placements" data-t="ad_placements" transform="translate(896.0,130.0)">
+<g class="tbl" id="t-ad_placements" data-t="ad_placements" transform="translate(1186.0,130.0)">
 <rect class="box" x="0" y="0" width="252" height="288" rx="5" stroke="#0891b2"/>
 <rect x="0" y="0" width="252" height="26" rx="5" fill="#dceff4"/>
 <rect x="0" y="13.0" width="252" height="13.0" fill="#dceff4"/>
@@ -114,23 +75,7 @@
 <rect x="157.7" y="271.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="167.7" y="279.2" text-anchor="middle" fill="#1d4ed8">FK</text>
 <text class="ct" x="244" y="279.5" text-anchor="end">str</text>
 </g>
-<g class="tbl" id="t-_AdCampaignToAdPlacement" data-t="_AdCampaignToAdPlacement" transform="translate(310.0,130.0)">
-<rect class="box" x="0" y="0" width="252" height="63" rx="5" stroke="#0891b2"/>
-<rect x="0" y="0" width="252" height="26" rx="5" fill="#dceff4"/>
-<rect x="0" y="13.0" width="252" height="13.0" fill="#dceff4"/>
-<line x1="0" y1="26" x2="252" y2="26" stroke="#0891b2" stroke-width="1"/>
-<text class="nm" x="8" y="17.5">_AdCampaignToAdPlacement</text>
-<text class="cnt" x="244" y="17" text-anchor="end">2c</text>
-<text class="cn pk" x="8" y="39.5">A</text>
-<rect x="157.7" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="167.7" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
-<rect x="179.7" y="31.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="189.7" y="39.2" text-anchor="middle" fill="#1d4ed8">FK</text>
-<text class="ct" x="244" y="39.5" text-anchor="end">str</text>
-<text class="cn pk" x="8" y="54.5">B</text>
-<rect x="157.7" y="46.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="167.7" y="54.2" text-anchor="middle" fill="#92400e">PK</text>
-<rect x="179.7" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="189.7" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
-<text class="ct" x="244" y="54.5" text-anchor="end">str</text>
-</g>
-<g class="tbl" id="t-ad_placement_metrics" data-t="ad_placement_metrics" transform="translate(594.0,130.0)">
+<g class="tbl" id="t-ad_placement_metrics" data-t="ad_placement_metrics" transform="translate(1464.0,130.0)">
 <rect class="box" x="0" y="0" width="252" height="288" rx="5" stroke="#0891b2"/>
 <rect x="0" y="0" width="252" height="26" rx="5" fill="#dceff4"/>
 <rect x="0" y="13.0" width="252" height="13.0" fill="#dceff4"/>
@@ -175,7 +120,7 @@
 <text class="cn" x="8" y="279.5">lastUpdated</text>
 <text class="ct" x="244" y="279.5" text-anchor="end">ts</text>
 </g>
-<g class="tbl" id="t-ad_impressions" data-t="ad_impressions" transform="translate(594.0,450.0)">
+<g class="tbl" id="t-ad_impressions" data-t="ad_impressions" transform="translate(322.0,130.0)">
 <rect class="box" x="0" y="0" width="252" height="183" rx="5" stroke="#0891b2"/>
 <rect x="0" y="0" width="252" height="26" rx="5" fill="#dceff4"/>
 <rect x="0" y="13.0" width="252" height="13.0" fill="#dceff4"/>
@@ -207,7 +152,7 @@
 <text class="cn" x="8" y="174.5">createdAt</text>
 <text class="ct" x="244" y="174.5" text-anchor="end">ts</text>
 </g>
-<g class="tbl" id="t-default_ad_configs" data-t="default_ad_configs" transform="translate(1458.0,130.0)">
+<g class="tbl" id="t-default_ad_configs" data-t="default_ad_configs" transform="translate(322.0,450.0)">
 <rect class="box" x="0" y="0" width="252" height="273" rx="5" stroke="#0891b2"/>
 <rect x="0" y="0" width="252" height="26" rx="5" fill="#dceff4"/>
 <rect x="0" y="13.0" width="252" height="13.0" fill="#dceff4"/>
@@ -250,7 +195,7 @@
 <text class="cn" x="8" y="264.5">updatedAt</text>
 <text class="ct" x="244" y="264.5" text-anchor="end">ts</text>
 </g>
-<g class="tbl ghost" id="t-authors" data-t="authors" transform="translate(896.0,450.0)">
+<g class="tbl ghost" id="t-authors" data-t="authors" transform="translate(26.0,450.0)">
 <rect class="box" x="0" y="0" width="252" height="48" rx="5" stroke="#94a3b8" stroke-dasharray="4 3"/>
 <rect x="0" y="0" width="252" height="26" rx="5" fill="#f1f5f9"/>
 <rect x="0" y="13.0" width="252" height="13.0" fill="#f1f5f9"/>
@@ -261,7 +206,7 @@
 <rect x="157.7" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="167.7" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
 <text class="ct" x="244" y="39.5" text-anchor="end">str</text>
 </g>
-<g class="tbl ghost" id="t-sections" data-t="sections" transform="translate(26.0,450.0)">
+<g class="tbl ghost" id="t-sections" data-t="sections" transform="translate(26.0,130.0)">
 <rect class="box" x="0" y="0" width="252" height="48" rx="5" stroke="#94a3b8" stroke-dasharray="4 3"/>
 <rect x="0" y="0" width="252" height="26" rx="5" fill="#f1f5f9"/>
 <rect x="0" y="13.0" width="252" height="13.0" fill="#f1f5f9"/>
@@ -272,7 +217,7 @@
 <rect x="157.7" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="167.7" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
 <text class="ct" x="244" y="39.5" text-anchor="end">str</text>
 </g>
-<g class="tbl ghost" id="t-users" data-t="users" transform="translate(310.0,450.0)">
+<g class="tbl ghost" id="t-users" data-t="users" transform="translate(612.0,130.0)">
 <rect class="box" x="0" y="0" width="252" height="48" rx="5" stroke="#94a3b8" stroke-dasharray="4 3"/>
 <rect x="0" y="0" width="252" height="26" rx="5" fill="#f1f5f9"/>
 <rect x="0" y="13.0" width="252" height="13.0" fill="#f1f5f9"/>
@@ -283,7 +228,7 @@
 <rect x="157.7" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="167.7" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
 <text class="ct" x="244" y="39.5" text-anchor="end">str</text>
 </g>
-<g class="tbl ghost" id="t-works" data-t="works" transform="translate(1180.0,130.0)">
+<g class="tbl ghost" id="t-works" data-t="works" transform="translate(896.0,130.0)">
 <rect class="box" x="0" y="0" width="252" height="48" rx="5" stroke="#94a3b8" stroke-dasharray="4 3"/>
 <rect x="0" y="0" width="252" height="26" rx="5" fill="#f1f5f9"/>
 <rect x="0" y="13.0" width="252" height="13.0" fill="#f1f5f9"/>

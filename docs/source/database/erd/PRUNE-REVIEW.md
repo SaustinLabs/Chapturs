@@ -1,5 +1,11 @@
 # Table consolidation / prune review — 2026-12-21
 
+> **STATUS UPDATE (pass 3, commit db88410 — APPLIED + deployed):**
+> `SectionEditSuggestion` merged into `edit_suggestions`; `creator_profiles` merged into `authors`;
+> `contributor_profiles` merged into `users`; `ad_campaigns` + `_AdCampaignToAdPlacement` dropped.
+> Still open / product call: translations tier stack, `series_volumes`(+`series_works`), living-worlds stack,
+> `default_ad_configs` / `ad_placement_metrics`, `section_presence`.
+
 Answer to the review question "give us a prune/merge list for the overlapping translation /
 suggestion / gamification / ad tables". Evidence = live row counts (prod `count(*)` on
 2026-12-21) + static usage count in `src/` + `src/app/api/` (grep for the Prisma model /

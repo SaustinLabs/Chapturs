@@ -1,32 +1,32 @@
 {
  "accounts-creators": {
   "domain": "Accounts & Creators",
-  "tables": 17,
+  "tables": 15,
   "ghosts": [
    "works"
   ],
-  "crossings": 43,
+  "crossings": 39,
   "dims": [
-   1942,
-   1164
+   1966,
+   1296
   ],
-  "cols": 180
+  "cols": 173
  },
  "works-publishing": {
   "domain": "Works & Publishing",
-  "tables": 14,
+  "tables": 13,
   "ghosts": [
    "authors",
    "fan_audiobooks",
    "living_worlds",
    "users"
   ],
-  "crossings": 100,
+  "crossings": 92,
   "dims": [
-   2020,
-   1101
+   2002,
+   1047
   ],
-  "cols": 144
+  "cols": 134
  },
  "reader-activity": {
   "domain": "Reader Activity",
@@ -36,7 +36,7 @@
    "users",
    "works"
   ],
-  "crossings": 57,
+  "crossings": 75,
   "dims": [
    1630,
    1011
@@ -121,19 +121,19 @@
  },
  "ads-revenue": {
   "domain": "Ads & Revenue",
-  "tables": 6,
+  "tables": 4,
   "ghosts": [
    "authors",
    "sections",
    "users",
    "works"
   ],
-  "crossings": 12,
+  "crossings": 10,
   "dims": [
-   1756,
-   679
+   1762,
+   769
   ],
-  "cols": 75
+  "cols": 60
  },
  "contests-misc": {
   "domain": "Contests & Misc",

@@ -10,60 +10,60 @@
 <text x="20.0" y="98" font-size="9.5" fill="#64748b">Solid lines = real PostgreSQL FOREIGN KEY constraints in the live DB. Arrow points child → parent (FK → referenced PK). Edge colour = domain of the referencing table. Grey dashed boxes are referenced tables that live in another domain.</text>
 <g id="edges">
 <g class="edge e" data-src="bookmarks" data-dst="users">
-<path class="hit" d="M 780.0 216.2 L 802.0 216.2 L 802.0 335.0 L 814.0 335.0 L 814.0 386.4 L 780.0 386.4"/><path d="M 780.0 216.2 L 802.0 216.2 L 802.0 335.0 L 814.0 335.0 L 814.0 386.4 L 788.0 386.4" stroke="#16a34a"/><polygon points="780.0,386.4 788.0,382.8 788.0,390.1" fill="#16a34a"/><title>bookmarks.userId → users.id  [bookmarks_userId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 498.0 431.2 L 538.0 431.2 L 538.0 709.0 L 796.0 709.0 L 796.0 392.3 L 824.0 392.3"/><path d="M 498.0 431.2 L 538.0 431.2 L 538.0 709.0 L 796.0 709.0 L 796.0 392.3 L 816.0 392.3" stroke="#16a34a"/><polygon points="824.0,392.3 816.0,388.7 816.0,395.9" fill="#16a34a"/><title>bookmarks.userId → users.id  [bookmarks_userId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="bookmarks" data-dst="works">
-<path class="hit" d="M 780.0 177.8 L 790.0 177.8 L 790.0 323.0 L 1072.0 323.0 L 1072.0 382.3 L 1100.0 382.3"/><path d="M 780.0 177.8 L 790.0 177.8 L 790.0 323.0 L 1072.0 323.0 L 1072.0 382.3 L 1092.0 382.3" stroke="#16a34a"/><polygon points="1100.0,382.3 1092.0,378.7 1092.0,385.9" fill="#16a34a"/><title>bookmarks.workId → works.id  [bookmarks_workId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 498.0 393.9 L 526.0 393.9 L 526.0 721.0 L 508.0 721.0 L 508.0 380.7 L 560.0 380.7"/><path d="M 498.0 393.9 L 526.0 393.9 L 526.0 721.0 L 508.0 721.0 L 508.0 380.7 L 552.0 380.7" stroke="#16a34a"/><polygon points="560.0,380.7 552.0,377.1 552.0,384.3" fill="#16a34a"/><title>bookmarks.workId → works.id  [bookmarks_workId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="chapter_reactions" data-dst="sections">
-<path class="hit" d="M 780.0 703.2 L 802.0 703.2 L 802.0 981.0 L 790.0 981.0 L 790.0 649.8 L 830.0 649.8"/><path d="M 780.0 703.2 L 802.0 703.2 L 802.0 981.0 L 790.0 981.0 L 790.0 649.8 L 822.0 649.8" stroke="#16a34a"/><polygon points="830.0,649.8 822.0,646.1 822.0,653.4" fill="#16a34a"/><title>chapter_reactions.sectionId → sections.id  [chapter_reactions_sectionId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 824.0 804.0 L 796.0 804.0 L 796.0 975.0 L 790.0 975.0 L 790.0 778.2 L 780.0 778.2"/><path d="M 824.0 804.0 L 796.0 804.0 L 796.0 975.0 L 790.0 975.0 L 790.0 778.2 L 788.0 778.2" stroke="#16a34a"/><polygon points="780.0,778.2 788.0,774.6 788.0,781.9" fill="#16a34a"/><title>chapter_reactions.sectionId → sections.id  [chapter_reactions_sectionId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="chapter_reactions" data-dst="users">
-<path class="hit" d="M 780.0 664.8 L 814.0 664.8 L 814.0 607.0 L 802.0 607.0 L 802.0 405.0 L 780.0 405.0"/><path d="M 780.0 664.8 L 814.0 664.8 L 814.0 607.0 L 802.0 607.0 L 802.0 405.0 L 788.0 405.0" stroke="#16a34a"/><polygon points="780.0,405.0 788.0,401.4 788.0,408.6" fill="#16a34a"/><title>chapter_reactions.userId → users.id  [chapter_reactions_userId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 1044.0 804.0 L 1090.0 804.0 L 1090.0 727.0 L 1066.0 727.0 L 1066.0 398.5 L 1044.0 398.5"/><path d="M 1044.0 804.0 L 1090.0 804.0 L 1090.0 727.0 L 1066.0 727.0 L 1066.0 398.5 L 1052.0 398.5" stroke="#16a34a"/><polygon points="1044.0,398.5 1052.0,394.9 1052.0,402.1" fill="#16a34a"/><title>chapter_reactions.userId → users.id  [chapter_reactions_userId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="comment_likes" data-dst="comments">
-<path class="hit" d="M 492.0 426.0 L 532.0 426.0 L 532.0 595.0 L 550.0 595.0 L 550.0 777.6 L 492.0 777.6"/><path d="M 492.0 426.0 L 532.0 426.0 L 532.0 595.0 L 550.0 595.0 L 550.0 777.6 L 500.0 777.6" stroke="#16a34a"/><polygon points="492.0,777.6 500.0,774.0 500.0,781.2" fill="#16a34a"/><title>comment_likes.commentId → comments.id  [comment_likes_commentId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 1044.0 208.1 L 1066.0 208.1 L 1066.0 335.0 L 1084.0 335.0 L 1084.0 413.1 L 1100.0 413.1"/><path d="M 1044.0 208.1 L 1066.0 208.1 L 1066.0 335.0 L 1084.0 335.0 L 1084.0 413.1 L 1092.0 413.1" stroke="#16a34a"/><polygon points="1100.0,413.1 1092.0,409.5 1092.0,416.7" fill="#16a34a"/><title>comment_likes.commentId → comments.id  [comment_likes_commentId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="comment_likes" data-dst="users">
-<path class="hit" d="M 492.0 397.0 L 514.0 397.0 L 514.0 601.0 L 502.0 601.0 L 502.0 387.8 L 560.0 387.8"/><path d="M 492.0 397.0 L 514.0 397.0 L 514.0 601.0 L 502.0 601.0 L 502.0 387.8 L 552.0 387.8" stroke="#16a34a"/><polygon points="560.0,387.8 552.0,384.2 552.0,391.4" fill="#16a34a"/><title>comment_likes.userId → users.id  [comment_likes_userId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 1044.0 174.0 L 1054.0 174.0 L 1054.0 323.0 L 1072.0 323.0 L 1072.0 376.3 L 1044.0 376.3"/><path d="M 1044.0 174.0 L 1054.0 174.0 L 1054.0 323.0 L 1072.0 323.0 L 1072.0 376.3 L 1052.0 376.3" stroke="#16a34a"/><polygon points="1044.0,376.3 1052.0,372.7 1052.0,379.9" fill="#16a34a"/><title>comment_likes.userId → users.id  [comment_likes_userId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="comment_reports" data-dst="comments">
-<path class="hit" d="M 246.0 725.8 L 256.0 725.8 L 256.0 975.0 L 262.0 975.0 L 262.0 804.0 L 272.0 804.0"/><path d="M 246.0 725.8 L 256.0 725.8 L 256.0 975.0 L 262.0 975.0 L 262.0 804.0 L 264.0 804.0" stroke="#16a34a"/><polygon points="272.0,804.0 264.0,800.4 264.0,807.6" fill="#16a34a"/><title>comment_reports.commentId → comments.id  [comment_reports_commentId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 1364.0 453.8 L 1342.0 453.8 L 1342.0 703.0 L 1336.0 703.0 L 1336.0 426.3 L 1320.0 426.3"/><path d="M 1364.0 453.8 L 1342.0 453.8 L 1342.0 703.0 L 1336.0 703.0 L 1336.0 426.3 L 1328.0 426.3" stroke="#16a34a"/><polygon points="1320.0,426.3 1328.0,422.7 1328.0,429.9" fill="#16a34a"/><title>comment_reports.commentId → comments.id  [comment_reports_commentId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="comment_reports" data-dst="users">
-<path class="hit" d="M 246.0 672.2 L 262.0 672.2 L 262.0 595.0 L 520.0 595.0 L 520.0 400.6 L 560.0 400.6"/><path d="M 246.0 672.2 L 262.0 672.2 L 262.0 595.0 L 520.0 595.0 L 520.0 400.6 L 552.0 400.6" stroke="#16a34a"/><polygon points="560.0,400.6 552.0,397.0 552.0,404.2" fill="#16a34a"/><title>comment_reports.userId → users.id  [comment_reports_userId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 1364.0 400.2 L 1330.0 400.2 L 1330.0 709.0 L 1054.0 709.0 L 1054.0 387.4 L 1044.0 387.4"/><path d="M 1364.0 400.2 L 1330.0 400.2 L 1330.0 709.0 L 1054.0 709.0 L 1054.0 387.4 L 1052.0 387.4" stroke="#16a34a"/><polygon points="1044.0,387.4 1052.0,383.8 1052.0,391.0" fill="#16a34a"/><title>comment_reports.userId → users.id  [comment_reports_userId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="comments" data-dst="comments">
-<path class="hit" d="M 492.0 883.2 L 508.0 883.2 L 508.0 981.0 L 514.0 981.0 L 514.0 936.1 L 492.0 936.1"/><path d="M 492.0 883.2 L 508.0 883.2 L 508.0 981.0 L 514.0 981.0 L 514.0 936.1 L 500.0 936.1" stroke="#16a34a"/><polygon points="492.0,936.1 500.0,932.5 500.0,939.7" fill="#16a34a"/><title>comments.parentId → comments.id  [comments_parentId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 1320.0 532.0 L 1348.0 532.0 L 1348.0 703.0 L 1354.0 703.0 L 1354.0 637.7 L 1320.0 637.7"/><path d="M 1320.0 532.0 L 1348.0 532.0 L 1348.0 703.0 L 1354.0 703.0 L 1354.0 637.7 L 1328.0 637.7" stroke="#16a34a"/><polygon points="1320.0,637.7 1328.0,634.1 1328.0,641.3" fill="#16a34a"/><title>comments.parentId → comments.id  [comments_parentId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="comments" data-dst="sections">
-<path class="hit" d="M 492.0 830.4 L 502.0 830.4 L 502.0 975.0 L 796.0 975.0 L 796.0 658.2 L 830.0 658.2"/><path d="M 492.0 830.4 L 502.0 830.4 L 502.0 975.0 L 796.0 975.0 L 796.0 658.2 L 822.0 658.2" stroke="#16a34a"/><polygon points="830.0,658.2 822.0,654.6 822.0,661.9" fill="#16a34a"/><title>comments.sectionId → sections.id  [comments_sectionId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 1100.0 650.9 L 1084.0 650.9 L 1084.0 703.0 L 814.0 703.0 L 814.0 769.8 L 780.0 769.8"/><path d="M 1100.0 650.9 L 1084.0 650.9 L 1084.0 703.0 L 814.0 703.0 L 814.0 769.8 L 788.0 769.8" stroke="#16a34a"/><polygon points="780.0,769.8 788.0,766.1 788.0,773.4" fill="#16a34a"/><title>comments.sectionId → sections.id  [comments_sectionId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="comments" data-dst="users">
-<path class="hit" d="M 492.0 724.8 L 544.0 724.8 L 544.0 589.0 L 526.0 589.0 L 526.0 404.5 L 560.0 404.5"/><path d="M 492.0 724.8 L 544.0 724.8 L 544.0 589.0 L 526.0 589.0 L 526.0 404.5 L 552.0 404.5" stroke="#16a34a"/><polygon points="560.0,404.5 552.0,400.9 552.0,408.1" fill="#16a34a"/><title>comments.userId → users.id  [comments_userId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 1100.0 571.6 L 1078.0 571.6 L 1078.0 715.0 L 1060.0 715.0 L 1060.0 393.0 L 1044.0 393.0"/><path d="M 1100.0 571.6 L 1078.0 571.6 L 1078.0 715.0 L 1060.0 715.0 L 1060.0 393.0 L 1052.0 393.0" stroke="#16a34a"/><polygon points="1044.0,393.0 1052.0,389.4 1052.0,396.6" fill="#16a34a"/><title>comments.userId → users.id  [comments_userId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="comments" data-dst="works">
-<path class="hit" d="M 492.0 671.9 L 538.0 671.9 L 538.0 601.0 L 1066.0 601.0 L 1066.0 393.7 L 1100.0 393.7"/><path d="M 492.0 671.9 L 538.0 671.9 L 538.0 601.0 L 1066.0 601.0 L 1066.0 393.7 L 1092.0 393.7" stroke="#16a34a"/><polygon points="1100.0,393.7 1092.0,390.1 1092.0,397.3" fill="#16a34a"/><title>comments.workId → works.id  [comments_workId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 1100.0 492.4 L 1072.0 492.4 L 1072.0 721.0 L 790.0 721.0 L 790.0 388.7 L 780.0 388.7"/><path d="M 1100.0 492.4 L 1072.0 492.4 L 1072.0 721.0 L 790.0 721.0 L 790.0 388.7 L 788.0 388.7" stroke="#16a34a"/><polygon points="780.0,388.7 788.0,385.1 788.0,392.3" fill="#16a34a"/><title>comments.workId → works.id  [comments_workId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="likes" data-dst="users">
-<path class="hit" d="M 1100.0 189.5 L 1060.0 189.5 L 1060.0 341.0 L 808.0 341.0 L 808.0 381.8 L 780.0 381.8"/><path d="M 1100.0 189.5 L 1060.0 189.5 L 1060.0 341.0 L 808.0 341.0 L 808.0 381.8 L 788.0 381.8" stroke="#16a34a"/><polygon points="780.0,381.8 788.0,378.2 788.0,385.4" fill="#16a34a"/><title>likes.userId → users.id  [likes_userId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 498.0 205.0 L 514.0 205.0 L 514.0 335.0 L 796.0 335.0 L 796.0 375.8 L 824.0 375.8"/><path d="M 498.0 205.0 L 514.0 205.0 L 514.0 335.0 L 796.0 335.0 L 796.0 375.8 L 816.0 375.8" stroke="#16a34a"/><polygon points="824.0,375.8 816.0,372.2 816.0,379.4" fill="#16a34a"/><title>likes.userId → users.id  [likes_userId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="likes" data-dst="works">
-<path class="hit" d="M 1320.0 189.5 L 1336.0 189.5 L 1336.0 323.0 L 1348.0 323.0 L 1348.0 382.3 L 1320.0 382.3"/><path d="M 1320.0 189.5 L 1336.0 189.5 L 1336.0 323.0 L 1348.0 323.0 L 1348.0 382.3 L 1328.0 382.3" stroke="#16a34a"/><polygon points="1320.0,382.3 1328.0,378.7 1328.0,385.9" fill="#16a34a"/><title>likes.workId → works.id  [likes_workId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 498.0 174.0 L 508.0 174.0 L 508.0 329.0 L 520.0 329.0 L 520.0 375.9 L 560.0 375.9"/><path d="M 498.0 174.0 L 508.0 174.0 L 508.0 329.0 L 520.0 329.0 L 520.0 375.9 L 552.0 375.9" stroke="#16a34a"/><polygon points="560.0,375.9 552.0,372.3 552.0,379.5" fill="#16a34a"/><title>likes.workId → works.id  [likes_workId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="points_ledger" data-dst="users">
-<path class="hit" d="M 246.0 433.0 L 256.0 433.0 L 256.0 589.0 L 508.0 589.0 L 508.0 393.4 L 560.0 393.4"/><path d="M 246.0 433.0 L 256.0 433.0 L 256.0 589.0 L 508.0 589.0 L 508.0 393.4 L 552.0 393.4" stroke="#16a34a"/><polygon points="560.0,393.4 552.0,389.8 552.0,397.0" fill="#16a34a"/><title>points_ledger.userId → users.id  [points_ledger_userId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 780.0 212.0 L 790.0 212.0 L 790.0 329.0 L 802.0 329.0 L 802.0 380.4 L 824.0 380.4"/><path d="M 780.0 212.0 L 790.0 212.0 L 790.0 329.0 L 802.0 329.0 L 802.0 380.4 L 816.0 380.4" stroke="#16a34a"/><polygon points="824.0,380.4 816.0,376.8 816.0,384.1" fill="#16a34a"/><title>points_ledger.userId → users.id  [points_ledger_userId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="reading_history" data-dst="users">
-<path class="hit" d="M 830.0 425.5 L 808.0 425.5 L 808.0 589.0 L 790.0 589.0 L 790.0 395.7 L 780.0 395.7"/><path d="M 830.0 425.5 L 808.0 425.5 L 808.0 589.0 L 790.0 589.0 L 790.0 395.7 L 788.0 395.7" stroke="#16a34a"/><polygon points="780.0,395.7 788.0,392.1 788.0,399.3" fill="#16a34a"/><title>reading_history.userId → users.id  [reading_history_userId_fkey]  ON DELETE CASCADE</title></g>
-<g class="edge e" data-src="reading_history" data-dst="sections">
-<path class="hit" d="M 1050.0 448.5 L 1078.0 448.5 L 1078.0 589.0 L 1084.0 589.0 L 1084.0 649.8 L 1050.0 649.8"/><path d="M 1050.0 448.5 L 1078.0 448.5 L 1078.0 589.0 L 1084.0 589.0 L 1084.0 649.8 L 1058.0 649.8" stroke="#16a34a"/><polygon points="1050.0,649.8 1058.0,646.1 1058.0,653.4" fill="#16a34a"/><title>reading_history.workId,sectionId → sections.workId,id  [reading_history_workId_sectionId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 498.0 811.5 L 550.0 811.5 L 550.0 703.0 L 802.0 703.0 L 802.0 395.9 L 824.0 395.9"/><path d="M 498.0 811.5 L 550.0 811.5 L 550.0 703.0 L 802.0 703.0 L 802.0 395.9 L 816.0 395.9" stroke="#16a34a"/><polygon points="824.0,395.9 816.0,392.3 816.0,399.5" fill="#16a34a"/><title>reading_history.userId → users.id  [reading_history_userId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="reading_history" data-dst="works">
-<path class="hit" d="M 1050.0 402.5 L 1072.0 402.5 L 1072.0 589.0 L 1060.0 589.0 L 1060.0 388.0 L 1100.0 388.0"/><path d="M 1050.0 402.5 L 1072.0 402.5 L 1072.0 589.0 L 1060.0 589.0 L 1060.0 388.0 L 1092.0 388.0" stroke="#16a34a"/><polygon points="1100.0,388.0 1092.0,384.4 1092.0,391.6" fill="#16a34a"/><title>reading_history.workId → works.id  [reading_history_workId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 498.0 781.9 L 544.0 781.9 L 544.0 703.0 L 520.0 703.0 L 520.0 390.3 L 560.0 390.3"/><path d="M 498.0 781.9 L 544.0 781.9 L 544.0 703.0 L 520.0 703.0 L 520.0 390.3 L 552.0 390.3" stroke="#16a34a"/><polygon points="560.0,390.3 552.0,386.7 552.0,393.9" fill="#16a34a"/><title>reading_history.workId → works.id  [reading_history_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge e" data-src="reading_history" data-dst="sections">
+<path class="hit" d="M 498.0 842.2 L 520.0 842.2 L 520.0 981.0 L 508.0 981.0 L 508.0 769.8 L 560.0 769.8"/><path d="M 498.0 842.2 L 520.0 842.2 L 520.0 981.0 L 508.0 981.0 L 508.0 769.8 L 552.0 769.8" stroke="#16a34a"/><polygon points="560.0,769.8 552.0,766.1 552.0,773.4" fill="#16a34a"/><title>reading_history.workId,sectionId → sections.workId,id  [reading_history_workId_sectionId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="reading_list_items" data-dst="reading_lists">
-<path class="hit" d="M 1364.0 181.5 L 1330.0 181.5 L 1330.0 329.0 L 1066.0 329.0 L 1066.0 212.0 L 1050.0 212.0"/><path d="M 1364.0 181.5 L 1330.0 181.5 L 1330.0 329.0 L 1066.0 329.0 L 1066.0 212.0 L 1058.0 212.0" stroke="#16a34a"/><polygon points="1050.0,212.0 1058.0,208.4 1058.0,215.6" fill="#16a34a"/><title>reading_list_items.readingListId → reading_lists.id  [reading_list_items_readingListId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 246.0 396.5 L 268.0 396.5 L 268.0 329.0 L 262.0 329.0 L 262.0 238.8 L 246.0 238.8"/><path d="M 246.0 396.5 L 268.0 396.5 L 268.0 329.0 L 262.0 329.0 L 262.0 238.8 L 254.0 238.8" stroke="#16a34a"/><polygon points="246.0,238.8 254.0,235.2 254.0,242.3" fill="#16a34a"/><title>reading_list_items.readingListId → reading_lists.id  [reading_list_items_readingListId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="reading_list_items" data-dst="works">
-<path class="hit" d="M 1364.0 227.5 L 1342.0 227.5 L 1342.0 329.0 L 1354.0 329.0 L 1354.0 388.0 L 1320.0 388.0"/><path d="M 1364.0 227.5 L 1342.0 227.5 L 1342.0 329.0 L 1354.0 329.0 L 1354.0 388.0 L 1328.0 388.0" stroke="#16a34a"/><polygon points="1320.0,388.0 1328.0,384.4 1328.0,391.6" fill="#16a34a"/><title>reading_list_items.workId → works.id  [reading_list_items_workId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 246.0 442.5 L 256.0 442.5 L 256.0 703.0 L 514.0 703.0 L 514.0 385.5 L 560.0 385.5"/><path d="M 246.0 442.5 L 256.0 442.5 L 256.0 703.0 L 514.0 703.0 L 514.0 385.5 L 552.0 385.5" stroke="#16a34a"/><polygon points="560.0,385.5 552.0,381.9 552.0,389.1" fill="#16a34a"/><title>reading_list_items.workId → works.id  [reading_list_items_workId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="reading_lists" data-dst="users">
-<path class="hit" d="M 830.0 212.0 L 796.0 212.0 L 796.0 329.0 L 820.0 329.0 L 820.0 391.1 L 780.0 391.1"/><path d="M 830.0 212.0 L 796.0 212.0 L 796.0 329.0 L 820.0 329.0 L 820.0 391.1 L 788.0 391.1" stroke="#16a34a"/><polygon points="780.0,391.1 788.0,387.5 788.0,394.7" fill="#16a34a"/><title>reading_lists.userId → users.id  [reading_lists_userId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 246.0 185.2 L 256.0 185.2 L 256.0 323.0 L 808.0 323.0 L 808.0 385.1 L 824.0 385.1"/><path d="M 246.0 185.2 L 256.0 185.2 L 256.0 323.0 L 808.0 323.0 L 808.0 385.1 L 816.0 385.1" stroke="#16a34a"/><polygon points="824.0,385.1 816.0,381.5 816.0,388.7" fill="#16a34a"/><title>reading_lists.userId → users.id  [reading_lists_userId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="reading_sessions" data-dst="sections">
-<path class="hit" d="M 1364.0 543.7 L 1348.0 543.7 L 1348.0 589.0 L 1090.0 589.0 L 1090.0 658.2 L 1050.0 658.2"/><path d="M 1364.0 543.7 L 1348.0 543.7 L 1348.0 589.0 L 1090.0 589.0 L 1090.0 658.2 L 1058.0 658.2" stroke="#16a34a"/><polygon points="1050.0,658.2 1058.0,654.6 1058.0,661.9" fill="#16a34a"/><title>reading_sessions.sectionId → sections.id  [reading_sessions_sectionId_fkey]  ON DELETE SET NULL</title></g>
+<path class="hit" d="M 246.0 929.7 L 256.0 929.7 L 256.0 975.0 L 514.0 975.0 L 514.0 778.2 L 560.0 778.2"/><path d="M 246.0 929.7 L 256.0 929.7 L 256.0 975.0 L 514.0 975.0 L 514.0 778.2 L 552.0 778.2" stroke="#16a34a"/><polygon points="560.0,778.2 552.0,774.6 552.0,781.9" fill="#16a34a"/><title>reading_sessions.sectionId → sections.id  [reading_sessions_sectionId_fkey]  ON DELETE SET NULL</title></g>
 <g class="edge e" data-src="reading_sessions" data-dst="users">
-<path class="hit" d="M 1364.0 478.0 L 1342.0 478.0 L 1342.0 595.0 L 796.0 595.0 L 796.0 400.4 L 780.0 400.4"/><path d="M 1364.0 478.0 L 1342.0 478.0 L 1342.0 595.0 L 796.0 595.0 L 796.0 400.4 L 788.0 400.4" stroke="#16a34a"/><polygon points="780.0,400.4 788.0,396.8 788.0,404.0" fill="#16a34a"/><title>reading_sessions.userId → users.id  [reading_sessions_userId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 246.0 864.0 L 268.0 864.0 L 268.0 715.0 L 808.0 715.0 L 808.0 399.5 L 824.0 399.5"/><path d="M 246.0 864.0 L 268.0 864.0 L 268.0 715.0 L 808.0 715.0 L 808.0 399.5 L 816.0 399.5" stroke="#16a34a"/><polygon points="824.0,399.5 816.0,395.9 816.0,403.1" fill="#16a34a"/><title>reading_sessions.userId → users.id  [reading_sessions_userId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="reading_sessions" data-dst="works">
-<path class="hit" d="M 1364.0 412.3 L 1336.0 412.3 L 1336.0 601.0 L 1330.0 601.0 L 1330.0 393.7 L 1320.0 393.7"/><path d="M 1364.0 412.3 L 1336.0 412.3 L 1336.0 601.0 L 1330.0 601.0 L 1330.0 393.7 L 1328.0 393.7" stroke="#16a34a"/><polygon points="1320.0,393.7 1328.0,390.1 1328.0,397.3" fill="#16a34a"/><title>reading_sessions.workId → works.id  [reading_sessions_workId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 246.0 798.3 L 262.0 798.3 L 262.0 709.0 L 532.0 709.0 L 532.0 397.5 L 560.0 397.5"/><path d="M 246.0 798.3 L 262.0 798.3 L 262.0 709.0 L 532.0 709.0 L 532.0 397.5 L 552.0 397.5" stroke="#16a34a"/><polygon points="560.0,397.5 552.0,393.9 552.0,401.1" fill="#16a34a"/><title>reading_sessions.workId → works.id  [reading_sessions_workId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="user_achievements" data-dst="achievements">
-<path class="hit" d="M 272.0 204.5 L 256.0 204.5 L 256.0 323.0 L 262.0 323.0 L 262.0 234.5 L 246.0 234.5"/><path d="M 272.0 204.5 L 256.0 204.5 L 256.0 323.0 L 262.0 323.0 L 262.0 234.5 L 254.0 234.5" stroke="#16a34a"/><polygon points="246.0,234.5 254.0,230.9 254.0,238.1" fill="#16a34a"/><title>user_achievements.achievementId → achievements.id  [user_achievements_achievementId_fkey]  ON DELETE RESTRICT</title></g>
+<path class="hit" d="M 1320.0 204.5 L 1330.0 204.5 L 1330.0 323.0 L 1336.0 323.0 L 1336.0 234.5 L 1364.0 234.5"/><path d="M 1320.0 204.5 L 1330.0 204.5 L 1330.0 323.0 L 1336.0 323.0 L 1336.0 234.5 L 1356.0 234.5" stroke="#16a34a"/><polygon points="1364.0,234.5 1356.0,230.9 1356.0,238.1" fill="#16a34a"/><title>user_achievements.achievementId → achievements.id  [user_achievements_achievementId_fkey]  ON DELETE RESTRICT</title></g>
 <g class="edge e" data-src="user_achievements" data-dst="users">
-<path class="hit" d="M 492.0 204.5 L 502.0 204.5 L 502.0 323.0 L 508.0 323.0 L 508.0 382.3 L 560.0 382.3"/><path d="M 492.0 204.5 L 502.0 204.5 L 502.0 323.0 L 508.0 323.0 L 508.0 382.3 L 552.0 382.3" stroke="#16a34a"/><polygon points="560.0,382.3 552.0,378.7 552.0,385.9" fill="#16a34a"/><title>user_achievements.userId → users.id  [user_achievements_userId_fkey]  ON DELETE CASCADE</title></g>
+<path class="hit" d="M 1100.0 204.5 L 1060.0 204.5 L 1060.0 329.0 L 1078.0 329.0 L 1078.0 381.8 L 1044.0 381.8"/><path d="M 1100.0 204.5 L 1060.0 204.5 L 1060.0 329.0 L 1078.0 329.0 L 1078.0 381.8 L 1052.0 381.8" stroke="#16a34a"/><polygon points="1044.0,381.8 1052.0,378.2 1052.0,385.4" fill="#16a34a"/><title>user_achievements.userId → users.id  [user_achievements_userId_fkey]  ON DELETE CASCADE</title></g>
 </g>
 <g id="tables">
-<g class="tbl" id="t-reading_history" data-t="reading_history" transform="translate(830.0,351.0)">
+<g class="tbl" id="t-reading_history" data-t="reading_history" transform="translate(278.0,737.0)">
 <rect class="box" x="0" y="0" width="220" height="123" rx="5" stroke="#16a34a"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#def2e5"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#def2e5"/>
@@ -88,7 +88,7 @@
 <text class="cn" x="8" y="114.5">lastReadAt</text>
 <text class="ct" x="212" y="114.5" text-anchor="end">ts</text>
 </g>
-<g class="tbl" id="t-reading_sessions" data-t="reading_sessions" transform="translate(1364.0,351.0)">
+<g class="tbl" id="t-reading_sessions" data-t="reading_sessions" transform="translate(26.0,737.0)">
 <rect class="box" x="0" y="0" width="220" height="228" rx="5" stroke="#16a34a"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#def2e5"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#def2e5"/>
@@ -126,7 +126,7 @@
 <text class="cn" x="8" y="219.5">referrer</text>
 <text class="ct" x="212" y="219.5" text-anchor="end">str</text>
 </g>
-<g class="tbl" id="t-reading_lists" data-t="reading_lists" transform="translate(830.0,130.0)">
+<g class="tbl" id="t-reading_lists" data-t="reading_lists" transform="translate(26.0,130.0)">
 <rect class="box" x="0" y="0" width="220" height="138" rx="5" stroke="#16a34a"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#def2e5"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#def2e5"/>
@@ -150,7 +150,7 @@
 <text class="cn" x="8" y="129.5">updatedAt</text>
 <text class="ct" x="212" y="129.5" text-anchor="end">ts</text>
 </g>
-<g class="tbl" id="t-reading_list_items" data-t="reading_list_items" transform="translate(1364.0,130.0)">
+<g class="tbl" id="t-reading_list_items" data-t="reading_list_items" transform="translate(26.0,345.0)">
 <rect class="box" x="0" y="0" width="220" height="123" rx="5" stroke="#16a34a"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#def2e5"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#def2e5"/>
@@ -175,7 +175,7 @@
 <text class="cn" x="8" y="114.5">createdAt</text>
 <text class="ct" x="212" y="114.5" text-anchor="end">ts</text>
 </g>
-<g class="tbl" id="t-bookmarks" data-t="bookmarks" transform="translate(560.0,130.0)">
+<g class="tbl" id="t-bookmarks" data-t="bookmarks" transform="translate(278.0,345.0)">
 <rect class="box" x="0" y="0" width="220" height="108" rx="5" stroke="#16a34a"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#def2e5"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#def2e5"/>
@@ -198,7 +198,7 @@
 <text class="cn" x="8" y="99.5">shelf</text>
 <text class="ct" x="212" y="99.5" text-anchor="end">str</text>
 </g>
-<g class="tbl" id="t-likes" data-t="likes" transform="translate(1100.0,130.0)">
+<g class="tbl" id="t-likes" data-t="likes" transform="translate(278.0,130.0)">
 <rect class="box" x="0" y="0" width="220" height="93" rx="5" stroke="#16a34a"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#def2e5"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#def2e5"/>
@@ -219,7 +219,7 @@
 <text class="cn" x="8" y="84.5">likedAt</text>
 <text class="ct" x="212" y="84.5" text-anchor="end">ts</text>
 </g>
-<g class="tbl" id="t-chapter_reactions" data-t="chapter_reactions" transform="translate(560.0,617.0)">
+<g class="tbl" id="t-chapter_reactions" data-t="chapter_reactions" transform="translate(824.0,737.0)">
 <rect class="box" x="0" y="0" width="220" height="108" rx="5" stroke="#16a34a"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#def2e5"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#def2e5"/>
@@ -243,7 +243,7 @@
 <text class="cn" x="8" y="99.5">createdAt</text>
 <text class="ct" x="212" y="99.5" text-anchor="end">ts</text>
 </g>
-<g class="tbl" id="t-comments" data-t="comments" transform="translate(272.0,617.0)">
+<g class="tbl" id="t-comments" data-t="comments" transform="translate(1100.0,345.0)">
 <rect class="box" x="0" y="0" width="220" height="348" rx="5" stroke="#16a34a"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#def2e5"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#def2e5"/>
@@ -298,7 +298,7 @@
 <text class="cn" x="8" y="339.5">isResolved</text>
 <text class="ct" x="212" y="339.5" text-anchor="end">bool</text>
 </g>
-<g class="tbl" id="t-comment_likes" data-t="comment_likes" transform="translate(272.0,351.0)">
+<g class="tbl" id="t-comment_likes" data-t="comment_likes" transform="translate(824.0,130.0)">
 <rect class="box" x="0" y="0" width="220" height="93" rx="5" stroke="#16a34a"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#def2e5"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#def2e5"/>
@@ -319,7 +319,7 @@
 <text class="cn" x="8" y="84.5">createdAt</text>
 <text class="ct" x="212" y="84.5" text-anchor="end">ts</text>
 </g>
-<g class="tbl" id="t-comment_reports" data-t="comment_reports" transform="translate(26.0,617.0)">
+<g class="tbl" id="t-comment_reports" data-t="comment_reports" transform="translate(1364.0,345.0)">
 <rect class="box" x="0" y="0" width="220" height="138" rx="5" stroke="#16a34a"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#def2e5"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#def2e5"/>
@@ -344,7 +344,7 @@
 <text class="cn" x="8" y="129.5">createdAt</text>
 <text class="ct" x="212" y="129.5" text-anchor="end">ts</text>
 </g>
-<g class="tbl" id="t-user_achievements" data-t="user_achievements" transform="translate(272.0,130.0)">
+<g class="tbl" id="t-user_achievements" data-t="user_achievements" transform="translate(1100.0,130.0)">
 <rect class="box" x="0" y="0" width="220" height="123" rx="5" stroke="#16a34a"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#def2e5"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#def2e5"/>
@@ -369,7 +369,7 @@
 <text class="cn" x="8" y="114.5">isFeatured</text>
 <text class="ct" x="212" y="114.5" text-anchor="end">bool</text>
 </g>
-<g class="tbl" id="t-achievements" data-t="achievements" transform="translate(26.0,130.0)">
+<g class="tbl" id="t-achievements" data-t="achievements" transform="translate(1364.0,130.0)">
 <rect class="box" x="0" y="0" width="220" height="183" rx="5" stroke="#16a34a"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#def2e5"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#def2e5"/>
@@ -399,7 +399,7 @@
 <text class="cn" x="8" y="174.5">createdAt</text>
 <text class="ct" x="212" y="174.5" text-anchor="end">ts</text>
 </g>
-<g class="tbl" id="t-points_ledger" data-t="points_ledger" transform="translate(26.0,351.0)">
+<g class="tbl" id="t-points_ledger" data-t="points_ledger" transform="translate(560.0,130.0)">
 <rect class="box" x="0" y="0" width="220" height="138" rx="5" stroke="#16a34a"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#def2e5"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#def2e5"/>
@@ -423,7 +423,7 @@
 <text class="cn" x="8" y="129.5">createdAt</text>
 <text class="ct" x="212" y="129.5" text-anchor="end">ts</text>
 </g>
-<g class="tbl ghost" id="t-sections" data-t="sections" transform="translate(830.0,617.0)">
+<g class="tbl ghost" id="t-sections" data-t="sections" transform="translate(560.0,737.0)">
 <rect class="box" x="0" y="0" width="220" height="48" rx="5" stroke="#94a3b8" stroke-dasharray="4 3"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#f1f5f9"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#f1f5f9"/>
@@ -434,7 +434,7 @@
 <rect x="113.2" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="123.2" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
 <text class="ct" x="212" y="39.5" text-anchor="end">str</text>
 </g>
-<g class="tbl ghost" id="t-users" data-t="users" transform="translate(560.0,351.0)">
+<g class="tbl ghost" id="t-users" data-t="users" transform="translate(824.0,345.0)">
 <rect class="box" x="0" y="0" width="220" height="58.8" rx="5" stroke="#94a3b8" stroke-dasharray="4 3"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#f1f5f9"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#f1f5f9"/>
@@ -445,8 +445,8 @@
 <rect x="113.2" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="123.2" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
 <text class="ct" x="212" y="39.5" text-anchor="end">str</text>
 </g>
-<g class="tbl ghost" id="t-works" data-t="works" transform="translate(1100.0,351.0)">
-<rect class="box" x="0" y="0" width="220" height="48" rx="5" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<g class="tbl ghost" id="t-works" data-t="works" transform="translate(560.0,345.0)">
+<rect class="box" x="0" y="0" width="220" height="55.0" rx="5" stroke="#94a3b8" stroke-dasharray="4 3"/>
 <rect x="0" y="0" width="220" height="26" rx="5" fill="#f1f5f9"/>
 <rect x="0" y="13.0" width="220" height="13.0" fill="#f1f5f9"/>
 <line x1="0" y1="26" x2="220" y2="26" stroke="#94a3b8" stroke-width="1"/>

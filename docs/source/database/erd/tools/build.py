@@ -17,11 +17,11 @@ N = len(TABLES)
 
 # ---------------------------------------------------------------- domains
 DOMAINS = {
-    'Accounts & Creators': ['users', 'user_profiles', 'authors', 'creator_profiles', 'profile_blocks',
-                            'contributor_profiles', 'translator_profiles', 'creator_fan_content_settings',
+    'Accounts & Creators': ['users', 'user_profiles', 'authors', 'profile_blocks',
+                            'translator_profiles', 'creator_fan_content_settings',
                             'subscriptions', 'tier3_deals', 'author_earnings', 'payouts', 'level_tiers',
                             'premium_revenue_pools', 'stripe_event_logs', 'community_links', 'notifications'],
-    'Works & Publishing': ['works', 'sections', 'section_versions', 'SectionEditSuggestion', 'section_locks',
+    'Works & Publishing': ['works', 'sections', 'section_versions', 'section_locks',
                            'section_presence', 'edit_suggestions', 'work_collaborators', 'collaboration_activity',
                            'series', 'series_volumes', 'series_works', 'work_semantic_profiles', 'work_ratings'],
     'Reader Activity': ['reading_history', 'reading_sessions', 'reading_lists', 'reading_list_items', 'bookmarks',
@@ -40,7 +40,7 @@ DOMAINS = {
     'Discovery & Signals': ['recommendation_cache', 'recommendation_feedback', 'creator_recommendations',
                             'author_recommendations', 'trending_metrics', 'search_analytics', 'user_signals',
                             'ab_test_groups', 'content_similarity'],
-    'Ads & Revenue': ['ad_campaigns', 'ad_placements', '_AdCampaignToAdPlacement', 'ad_placement_metrics',
+    'Ads & Revenue': ['ad_placements', 'ad_placement_metrics',
                       'ad_impressions', 'default_ad_configs'],
     'Contests & Misc': ['contests', 'contest_entries', 'site_settings'],
 }
