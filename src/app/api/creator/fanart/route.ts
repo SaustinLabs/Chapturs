@@ -52,7 +52,7 @@ export async function GET(request: Request) {
         ims."artistHandle",
         ims.notes,
         ims.status,
-        ims."submittedBy",
+        ims."userId",
         ims."createdAt",
         ims."reviewedAt",
         ims."reviewedBy",
@@ -62,12 +62,12 @@ export async function GET(request: Request) {
         cp.name as "characterName",
         cp.metadata as "characterMetadata",
         cp."allowUserSubmissions" as "characterAllowUserSubmissions",
-        u.name as "submitterName",
+        COALESCE(u."displayName", u.username) as "submitterName",
         u.email as "submitterEmail"
       FROM image_submissions ims
       JOIN character_profiles cp ON cp.id = ims."characterId"
       JOIN works w ON w.id = cp."workId"
-      LEFT JOIN users u ON u.id = ims."submittedBy"
+      LEFT JOIN users u ON u.id = ims."userId"
       WHERE w."authorId" = ${author.id}
       ${statusFilter}
       ORDER BY 
