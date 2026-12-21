@@ -20,18 +20,23 @@ export default function TranslationHub() {
   const [translations, setTranslations] = useState<Translation[]>([])
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('pending')
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const fetchTranslations = async () => {
       try {
         setLoading(true)
+        setError(null)
         const res = await fetch(`/api/translations?status=${filter}`)
         if (res.ok) {
           const data = await res.json()
           setTranslations(data.data.translations)
+        } else {
+          setError('Could not load translations right now. Please try again later.')
         }
       } catch (e) {
         console.error('Failed to load translations')
+        setError('Could not load translations right now. Please check your connection.')
       } finally {
         setLoading(false)
       }
@@ -66,6 +71,11 @@ export default function TranslationHub() {
         {loading ? (
           <div className="flex justify-center py-20">
             <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600"></div>
+          </div>
+        ) : error ? (
+          <div className="text-center py-20 bg-red-50 dark:bg-red-900/20 rounded-3xl border-2 border-red-200 dark:border-red-800">
+            <h3 className="text-xl font-bold text-red-700 dark:text-red-300">Something went wrong</h3>
+            <p className="text-red-600 dark:text-red-400 mt-2">{error}</p>
           </div>
         ) : translations.length === 0 ? (
           <div className="text-center py-20 bg-gray-50 dark:bg-gray-800/50 rounded-3xl border-2 border-dashed border-gray-200 dark:border-gray-700">

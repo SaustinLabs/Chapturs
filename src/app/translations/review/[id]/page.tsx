@@ -5,6 +5,21 @@ import { useParams, useRouter } from 'next/navigation'
 import AppLayout from '@/components/AppLayout'
 import { CheckBadgeIcon, ChevronLeftIcon, CloudArrowUpIcon } from '@heroicons/react/24/outline'
 
+function blockText(b: any): string {
+  if (!b) return ''
+  if (typeof b.text === 'string') return b.text
+  if (b.data && typeof b.data.text === 'string') return b.data.text
+  if (typeof b.content === 'string') return b.content
+  return ''
+}
+
+function withBlockText(b: any, text: string): any {
+  if (b && b.data && typeof b.data.text === 'string') return { ...b, data: { ...b.data, text } }
+  if (b && typeof b.text === 'string') return { ...b, text }
+  if (b && typeof b.content === 'string') return { ...b, content: text }
+  return { ...b, text }
+}
+
 export default function TranslationReviewPage() {
   const { id } = useParams()
   const router = useRouter()
@@ -56,8 +71,8 @@ export default function TranslationReviewPage() {
     </div>
   )
 
-  const sourceBlocks = translation.section.content || []
-  const translatedBlocks = translation.content || []
+  const sourceBlocks: any[] = translation.section?.content || []
+  const translatedBlocks: any[] = translation.content || []
 
   return (
     <AppLayout>
@@ -69,7 +84,7 @@ export default function TranslationReviewPage() {
               <ChevronLeftIcon className="w-5 h-5 dark:text-white" />
             </button>
             <div>
-              <h1 className="text-xl font-black dark:text-white">{translation.section.title}</h1>
+              <h1 className="text-xl font-black dark:text-white">{translation.section?.title} {translation.translatedTitle ? `→ ${translation.translatedTitle}` : ''}</h1>
               <p className="text-xs font-bold text-gray-400 uppercase tracking-widest leading-none">Reviewing {translation.language.toUpperCase()} Translation</p>
             </div>
           </div>
@@ -100,10 +115,10 @@ export default function TranslationReviewPage() {
               <label className="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Original source (EN)</label>
               {sourceBlocks.map((block: any, i: number) => (
                 <div key={i} className="prose dark:prose-invert max-w-none opacity-50 select-none">
-                  {block.type === 'prose' && <p>{block.data.text}</p>}
+                  {block.type === 'prose' && <p>{blockText(block)}</p>}
                   {block.type === 'dialogue' && (
                     <div className="pl-4 border-l-2 border-gray-300 italic">
-                      {block.data.text}
+                      {blockText(block)}
                     </div>
                   )}
                 </div>
@@ -120,11 +135,11 @@ export default function TranslationReviewPage() {
                   {block.type === 'prose' && (
                     <textarea
                       className="w-full bg-transparent border-none focus:ring-0 p-0 text-lg leading-relaxed text-gray-900 dark:text-gray-100 resize-none"
-                      rows={Math.ceil((block.data.text?.length || 10) / 40)}
-                      value={block.data.text}
+                      rows={Math.ceil((blockText(block).length || 10) / 40)}
+                      value={blockText(block)}
                       onChange={e => {
                         const newBlocks = [...translatedBlocks]
-                        newBlocks[i].data.text = e.target.value
+                        newBlocks[i] = withBlockText(newBlocks[i], e.target.value)
                         setTranslation({ ...translation, content: newBlocks })
                       }}
                     />
@@ -134,10 +149,10 @@ export default function TranslationReviewPage() {
                       <textarea
                         className="w-full bg-transparent border-none focus:ring-0 p-0 text-lg italic text-gray-700 dark:text-gray-300 resize-none"
                         rows={2}
-                        value={block.data.text}
+                        value={blockText(block)}
                         onChange={e => {
                           const newBlocks = [...translatedBlocks]
-                          newBlocks[i].data.text = e.target.value
+                          newBlocks[i] = withBlockText(newBlocks[i], e.target.value)
                           setTranslation({ ...translation, content: newBlocks })
                         }}
                       />
