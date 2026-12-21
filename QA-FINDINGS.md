@@ -138,3 +138,22 @@ Re-crawl after fixes: 16 routes 0 console errors / 0 page errors / 0 failed requ
 - Draft works: public `/story/[id]` shows "Chapters (0)/No chapters yet" for draft-status works even when draft sections exist (reader-facing filter; creator should preview via /creator/work/[id]/chapters).
 - `Work.languages` is dead data — never populated; translation UI should treat source language as 'en' or be set via editor later.
 - QA-TEST work `cmxwq6cm800016q4nudrafbhy` now has 62 sections, 1 test comment, bookmark, subscription rows; delete via DB when QA is finished.
+
+
+## QA loop pass 3 — creator publish loop + launch ops (2026-12-21, build 98e7d4d)
+
+### Critical creator-loop bugs found & fixed
+1. **Editor opened every existing chapter EMPTY** — `loadSpecificChapter` in `/creator/editor` read `targetChapter.content` from `GET /api/works/[id]/sections`, which deliberately omits `content` (lightweight list). Result: editing an existing chapter showed a blank editor and any save/publish overwrote the chapter content with `[]`. Fix: fetch `/api/works/[id]/sections/[sectionId]` (returns content), tolerate legacy double-encoded content.
+2. **New chapter lost its text the moment autosave created it** — same list fetch ran again after the URL gained `chapterId`, `initialDocument` became empty and `ChaptursEditor`'s effect overwrote the editor state. Fix: (a) fetch single section; (b) guard the `initialDocument` effect so a reload of the same chapter never overwrites dirty edits; (c) `ChapterEditor` now syncs `initialBlocks` when the blocks change for the same chapter (previously only on chapterKey change), skipping echoes of its own onChange.
+3. **`PrismaService.createSection` double-encoded content** — callers pass a JSON string and the service did `JSON.stringify` again, storing a JSON string containing JSON (reader had to unwrap; editor parse yielded []). Fix: unwrap strings before stringify.
+- Verified: existing chapter loads ("The first chapter begins."), new chapter keeps text after autosave, publish writes 7 content blocks (status published), reader content API returns them, story page lists the chapter as Published.
+
+### Ops wiring fixed
+- **Sentry was never active in prod**: deploy workflow's "Sync environment" step didn't include `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` (secrets existed), and the build step didn't pass them for the client bundle. Added to both; also added `https://*.sentry.io` to CSP `connect-src` (Sentry ingest was blocked, every page logged a CSP error once enabled). Verified console clean.
+- **Recommendation cron was failing every 6h and auto-disabled since Oct 13**: `ADMIN_SCHEDULER_SECRET` was never set (GitHub secret nor VPS env) → `/api/admin/collaborative-signals` rejected the calls. Generated a 48-hex secret, set GitHub secret + added to workflow env sync + build-free path; verified `POST /api/admin/collaborative-signals` with header → 200 `{"processed":5,"types":["collaborative","reader_to_reader"]}`; re-enabled workflow 263770022 (dispatch queued at time of writing).
+
+### Launch-readiness findings for Sam (env/feature flags)
+- `SiteSettings.premium_enabled=true` in prod while `STRIPE_SECRET_KEY` is an `sk_test_…` key — premium settings UI in Reader Settings would send users to test-mode checkout. Recommend flipping `premium_enabled` off until live Stripe keys are in place. (`creator_payouts` is not set → false.)
+- Missing/typo env: `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` missing (GitHub secret is misspelled `NEXT_PUBLIC_RECAPTCH_SITE_KEY`); `NEXT_PUBLIC_ADSENSE_PUB_ID` missing (only SLOT_ID secret exists) → AdSense can't render.
+- `LLM_TRANSLATION_MODEL` still not in the workflow's managed-keys list (lives only in VPS env).
+- Resend verified (domain `chapturs.com` verified, key valid 200, EMAIL_FROM `notifications@chapturs.com`); pm2-logrotate active (10M × 5); VPS 1.9 GB RAM ~628 MB used, disk 50%.
