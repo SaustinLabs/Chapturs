@@ -51,6 +51,9 @@ export default function TranslationHub() {
           <div>
             <h1 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white mb-2">Translation Hub</h1>
             <p className="text-gray-500 dark:text-gray-400">Help us make stories accessible to everyone.</p>
+            <a href="/translations/translators" className="inline-block mt-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+              View translator leaderboard →
+            </a>
           </div>
           <div className="flex w-fit bg-gray-100 dark:bg-gray-800 p-1 rounded-2xl">
             <button

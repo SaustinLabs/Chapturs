@@ -77,6 +77,46 @@ export async function POST(request: NextRequest) {
       },
     })
 
+    // Keep the translator's profile fresh (languages + trust mirrors the live stats)
+    try {
+      const [count, agg, langs] = await Promise.all([
+        prisma.fanTranslation.count({ where: { translatorId: session.user.id, status: 'active' } }),
+        prisma.fanTranslation.aggregate({
+          where: { translatorId: session.user.id, status: 'active', ratingCount: { gt: 0 } },
+          _avg: { qualityOverall: true, ratingCount: true },
+        }),
+        prisma.fanTranslation.findMany({
+          where: { translatorId: session.user.id, status: 'active' },
+          select: { languageCode: true },
+          distinct: ['languageCode'],
+        }),
+      ])
+      const avgQuality = Math.round((agg._avg.qualityOverall || 0) * 10) / 10
+      const trustLevel =
+        count >= 50 && avgQuality >= 4.5 ? 'official'
+        : count >= 20 && avgQuality >= 4.0 ? 'expert'
+        : count >= 5 && avgQuality >= 4.0 ? 'trusted'
+        : 'community'
+      await prisma.translatorProfile.upsert({
+        where: { userId: session.user.id },
+        create: {
+          userId: session.user.id,
+          languages: JSON.stringify(langs.map(l => l.languageCode)),
+          trustLevel,
+          translationCount: count,
+          averageVotes: agg._avg.qualityOverall || 0,
+        },
+        update: {
+          languages: JSON.stringify(langs.map(l => l.languageCode)),
+          trustLevel,
+          translationCount: count,
+          averageVotes: agg._avg.qualityOverall || 0,
+        },
+      })
+    } catch (profileErr) {
+      console.error('TranslatorProfile upsert failed (non-blocking):', profileErr)
+    }
+
     // Create Tier 3 deal if required
     if (settings?.requireCustomDealApproval) {
       await prisma.tier3Deal.create({
