@@ -4,6 +4,10 @@ const nextConfig = {
   // .next/standalone/. This reduces the deployed footprint and cuts startup memory
   // because Node.js doesn't load the full node_modules tree at boot.
   output: 'standalone',
+  // Keep pdf-parse out of the webpack server bundle: bundled, Next picks the
+  // browser build of pdfjs which throws "DOMMatrix is not defined" in Node.
+  // Externalized, Node resolves the package's node entry and it works.
+  serverExternalPackages: ['pdf-parse'],
   eslint: {
     // ESLint issues mostly resolved. Re-enable in CI after design system migration.
     ignoreDuringBuilds: true,

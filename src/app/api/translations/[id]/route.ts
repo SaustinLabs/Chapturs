@@ -15,15 +15,16 @@ import {
 function toBlocks(parsed: any): any[] {
   if (Array.isArray(parsed)) return parsed
   if (parsed && Array.isArray(parsed.blocks)) return parsed.blocks
+  if (parsed && Array.isArray(parsed.content)) return parsed.content
   return []
 }
 
 function parseContent(raw: any): any[] {
-  if (Array.isArray(raw)) return raw
-  if (typeof raw === 'string') {
-    try { return toBlocks(JSON.parse(raw)) } catch { return [] }
+  let value = raw
+  for (let depth = 0; depth < 3 && typeof value === 'string'; depth++) {
+    try { value = JSON.parse(value) } catch { return [] }
   }
-  return toBlocks(raw)
+  return toBlocks(value)
 }
 
 /**

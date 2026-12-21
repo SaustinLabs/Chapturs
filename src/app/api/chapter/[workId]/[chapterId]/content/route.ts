@@ -47,8 +47,15 @@ setInterval(() => {
  * Normalise to an array of blocks and locate the text inside each block.
  */
 function unwrapBlocks(parsed: any): any[] {
-  if (Array.isArray(parsed)) return parsed
-  if (parsed && Array.isArray(parsed.blocks)) return parsed.blocks
+  // Content is normally a JSON string/array/object, but a few legacy rows are
+  // double-encoded (a JSON string containing JSON text) — unwrap those too.
+  let value = parsed
+  for (let depth = 0; depth < 3 && typeof value === 'string'; depth++) {
+    try { value = JSON.parse(value) } catch { return [] }
+  }
+  if (Array.isArray(value)) return value
+  if (value && Array.isArray(value.blocks)) return value.blocks
+  if (value && Array.isArray(value.content)) return value.content
   return []
 }
 
