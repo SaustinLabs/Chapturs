@@ -271,7 +271,7 @@ Schema models (`Translation`, `TranslationSuggestion`, `TranslatorProfile`, `Tra
 | 91 | `TranslationSuggestion` submission UI — bilingual readers can propose better translations | ✅ | Inline suggestion form in chapter reader translation banner; POSTs to new `/api/fan-translations/[id]/suggest` endpoint |
 | 92 | Voting UI for translation suggestions | ✅ | Star rating widget (1–5) in translation banner; POSTs to new `/api/fan-translations/[id]/rate`; resets on language change |
 | 93 | Auto-promote community translation to canonical when votes > threshold | ✅ | Auto-promote fires in rate endpoint when ratingCount ≥ 5 and avgQuality ≥ 4.0; updates `section.defaultTranslationIdByLanguage` |
-| 94 | `TranslatorProfile` hub — track translator reputation and language badges | ⬜ | Schema exists; needs UI in Creator Hub |
+| 94 | `TranslatorProfile` hub — track translator reputation and language badges | ✅ | Live stats from `FanTranslation` + `TranslatorProfile` upsert on submit; `/translations/translators` leaderboard + `/translations/translators/[username]` profile (trust levels, badges, languages, recent translations), API `/api/translators` and `/api/translators/[username]`; linked from Translation Hub. Verified submit → leaderboard → profile. |
 
 ---
 

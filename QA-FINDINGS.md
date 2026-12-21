@@ -188,3 +188,9 @@ Re-crawl after fixes: 16 routes 0 console errors / 0 page errors / 0 failed requ
 - `ContentValidationService.checkDuplicates` now looks up `contentHash` matches in published chapters of OTHER works by OTHER authors (same-author reposts allowed) and returns `passed:false`, `flags:['duplicate_content']`, `details.duplicates` + friendly message.
 - Verified live: cloned Pride and Prejudice Ch.1 into a new draft work by Sam → `POST /api/works/{id}/validate` → `canPublish:false`, "Content Safety — This chapter's text matches "Pride and Prejudice" by another author." Probe work deleted afterwards.
 - Note: publish is blocked only when the FIRST chapter of a work duplicates another author's published chapter (that's where `checkDuplicates` runs); later chapters are unaffected.
+
+
+## QA loop pass 7 — Translator hub (2026-12-21)
+
+- **TASKS #94 shipped.** `src/lib/translators.ts` computes a live leaderboard from `FanTranslation` (grouped by translatorId) with languages, avg quality, rating count, trust level (community → trusted ≥5 & 4.0 → expert ≥20 → official ≥50 & 4.5) and badges (first-translation, prolific, polyglot, top-rated). `POST /api/translations/submit` now upserts `TranslatorProfile` (non-blocking). New API: `GET /api/translators`, `GET /api/translators/[username]`. New pages: `/translations/translators` (leaderboard) and `/translations/translators/[username]` (profile with recent translations linking to `?lang=`). Link added on Translation Hub.
+- Verified live end-to-end: opened P&P chapter → More options → Submit Translation form → POST 200 (TIER_3_PROFESSIONAL). `/api/translators` then returned Sam with `translationCount:1`, badge `first-translation`; leaderboard & profile pages rendered with zero console/4xx errors; `TranslatorProfile` row created with `languages:["es"]`. Test translation + profile deleted afterwards.
