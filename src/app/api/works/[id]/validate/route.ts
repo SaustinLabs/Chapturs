@@ -84,11 +84,14 @@ export async function POST(
         )
 
         if (blockingFlags.length > 0) {
+          const dup = (validationResult.details as any)?.duplicates?.[0]
           checks.push({
             id: 'validation',
             label: 'Content Safety',
             status: 'fail',
-            message: `Issues found: ${blockingFlags.join(', ')}`
+            message: dup
+              ? `This chapter's text matches "${dup.workTitle}" by another author.`
+              : `Issues found: ${blockingFlags.join(', ')}`
           })
         } else {
           checks.push({

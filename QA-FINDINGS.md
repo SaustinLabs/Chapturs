@@ -179,3 +179,12 @@ Re-crawl after fixes: 16 routes 0 console errors / 0 page errors / 0 failed requ
 - **Editor uploader panel had a literal backtick** rendered in the UI; editor header showed "0 words" because `statistics.wordCount` isn't maintained and `loadSpecificChapter` read non-existent `totalWords` / `sectionsCount` — now sums `section.wordCount` from the sections array. Verified: "5 chapters • 857 words", uploader panel renders file input, no console errors.
 - **Loading skeletons** (TASKS #75): shared `PageSkeleton` + `loading.tsx` for root, browse, search, trending, library, subscriptions, translations, notifications, story/[id], creator works/dashboard/fanart/analytics. Crawl of 11 routes: all 200, zero console/network issues.
 - TASKS.md updated: #28 ✅, #75 ✅, #76 ✅, #77 ✅, #78 ✅, #79 ✅.
+
+
+## QA loop pass 6 — duplicate-content detection (2026-12-21, build 632c70f+)
+
+- **TASKS #31 implemented for real.** Added `Section.contentHash String?` (+ index) and `src/lib/content-hash.ts` (`extractPlainText`, `computeContentHash` — SHA-256 of lowercased alphanumeric plain text from any block/string shape, min 120 chars).
+- Hash persisted on every write path: `PrismaService.createSection`, `PATCH /api/works/[id]/sections/[sectionId]`, bulk import, Gutenberg importer, version restore. Backfilled 885 of 951 existing sections (66 too short to hash); 0 cross-work duplicate groups among currently published content.
+- `ContentValidationService.checkDuplicates` now looks up `contentHash` matches in published chapters of OTHER works by OTHER authors (same-author reposts allowed) and returns `passed:false`, `flags:['duplicate_content']`, `details.duplicates` + friendly message.
+- Verified live: cloned Pride and Prejudice Ch.1 into a new draft work by Sam → `POST /api/works/{id}/validate` → `canPublish:false`, "Content Safety — This chapter's text matches "Pride and Prejudice" by another author." Probe work deleted afterwards.
+- Note: publish is blocked only when the FIRST chapter of a work duplicates another author's published chapter (that's where `checkDuplicates` runs); later chapters are unaffected.
