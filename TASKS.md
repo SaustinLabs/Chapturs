@@ -112,7 +112,7 @@ Two duplicate IDs were resolved. No tasks were deleted or merged.
 | # | Task | Status | Notes |
 |---|------|--------|-------|
 | 27 | In-app notification centre (bell icon, unread count) | ✅ | Bell on desktop sidebar + mobile bottom nav Alerts tab; full `/notifications` page; per-notification mark-as-read; 60s polling |
-| 28 | Weekly email digest of activity on followed works | ⬜ | Requires batching logic / cron job |
+| 28 | Weekly email digest of activity on followed works | ✅ | `/api/cron/weekly-digest` + reader opt-in toggle; scheduled via VPS crontab (Sundays 14:00 UTC) with `CRON_SECRET` (VPS env only); fixed chapter links to use section id. Verified end-to-end: sent=1, failed=0 |
 | 29 | Web push notifications (service worker) | ⬜ | Nice-to-have, after in-app centre |
 
 ---
@@ -234,10 +234,10 @@ Schema (`WorkCollaborator`, `CollaborationActivity`) is in the DB. Only the UI a
 
 | # | Task | Status | Notes |
 |---|------|--------|-------|
-| 76 | Set up uptime monitoring (UptimeRobot / Better Uptime — free tier) | ⬜ | |
-| 77 | Error reporting (Sentry free tier) — currently errors only go to console | 🔶 | Sentry SDK installed + configured (sentry.*.config.ts); `SENTRY_DSN` added to GitHub Secrets; graceful no-op if DSN not set. Deploy will activate on next VPS push. |
-| 78 | Review VPS resource usage — RAM / disk / CPU headroom before traffic | ⬜ | |
-| 79 | Log rotation on PM2 — ensure server logs don't fill the disk | ⬜ | |
+| 76 | Set up uptime monitoring (UptimeRobot / Better Uptime — free tier) | ✅ | VPS crontab every 5 min hits `/api/health`; on failure emails ADMIN_EMAIL via Resend (2h alert cooldown). `/usr/local/bin/chapturs-cron.sh health` |
+| 77 | Error reporting (Sentry free tier) — currently errors only go to console | ✅ | Active in prod: `SENTRY_DSN`/`NEXT_PUBLIC_SENTRY_DSN` synced to VPS + passed to the client build, `https://*.sentry.io` allowed in CSP `connect-src` (was blocked). Verified zero console errors. |
+| 78 | Review VPS resource usage — RAM / disk / CPU headroom before traffic | ✅ | Checked: ~630 MB / 1.9 GB RAM used, disk 50%, load low. |
+| 79 | Log rotation on PM2 — ensure server logs don't fill the disk | ✅ | pm2-logrotate installed and active (10 MB × 5 files). |
 | 113 | Cast Squad team via VS Code Agent mode (switch to Squad agent in Copilot Chat) | ✅ | Team cast: Danny (Lead), Linus (Frontend), Rusty (Backend), Basher (Tester), Scribe, Ralph. Universe: Ocean's Eleven. Charters + histories seeded with full Chapturs context. |
 
 ---

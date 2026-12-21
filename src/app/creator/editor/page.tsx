@@ -148,7 +148,8 @@ export default function CreatorEditorPage() {
           formatType: work.formatType || prev.formatType,
           status: work.status || prev.status,
           chaptersCount: work.sections?.length || 0,
-          wordsCount: statistics?.wordCount || 0,
+          // statistics.wordCount is not maintained; sections carry per-chapter wordCount
+          wordsCount: (work.sections || []).reduce((sum: number, sec: any) => sum + (sec.wordCount || 0), 0) || statistics?.wordCount || 0,
           hasContent: (work.sections?.length || 0) > 0
         }))
       } else {
@@ -168,8 +169,8 @@ export default function CreatorEditorPage() {
           ...prev,
           title: workData.title,
           description: workData.description || '',
-          chaptersCount: workData.sectionsCount || 0,
-          wordsCount: workData.totalWords || 0,
+          chaptersCount: workData.sections?.length || 0,
+          wordsCount: (workData.sections || []).reduce((sum: number, sec: any) => sum + (sec.wordCount || 0), 0),
           hasContent: true
         }))
       }
@@ -901,7 +902,7 @@ export default function CreatorEditorPage() {
               }}
             />
           ) : (
-            <div className="h-full overflow-auto p-6">`
+            <div className="h-full overflow-auto p-6">
               <div className="max-w-4xl mx-auto">
                 <div className="mb-6">
                   <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
