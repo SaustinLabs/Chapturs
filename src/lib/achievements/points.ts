@@ -95,11 +95,21 @@ export async function getUserLevel(totalPoints: number) {
 // Idempotent — safe to call on every publish; awardAchievement deduplicates.
 
 export async function checkAndAwardFoundingCreator(userId: string, chapterId: string) {
-  const totalPublished = await prisma.section.count({
-    where: { status: 'published' },
-  })
+  const achievement = await prisma.achievement.findUnique({ where: { key: 'founding_creator' } })
+  if (!achievement || !achievement.isActive) return null
 
-  if (totalPublished > 100) return null
+  // "First 100 creators" — count creators who already hold the badge, NOT the
+  // platform-wide published-chapter count (which includes imported classics and
+  // made this unreachable once the library grew past 100 chapters).
+  const existing = await prisma.userAchievement.findUnique({
+    where: { userId_achievementId: { userId, achievementId: achievement.id } },
+  })
+  if (existing) return existing
+
+  const foundersCount = await prisma.userAchievement.count({
+    where: { achievementId: achievement.id },
+  })
+  if (foundersCount >= 100) return null
 
   return awardAchievement(userId, 'founding_creator', chapterId)
 }
@@ -176,13 +186,18 @@ export async function checkChapterMilestones(authorUserId: string, chapterId: st
 
 export async function openFirstReaderWindow(chapterId: string): Promise<Date> {
   const expiresAt = new Date(Date.now() + 5 * 60 * 1000) // 5 minutes
-  // Store window expiry as chapter metadata — we use a simple approach:
-  // update the section's existing metadata field. If that's not practical,
-  // we could use a separate table. For now, we track via a points ledger entry
-  // so the claim API can check timing.
+  // points_ledger.userId has a FK to users — attribute the marker row to the
+  // chapter's author (points = 0, so it never affects their score).
+  const section = await prisma.section.findUnique({
+    where: { id: chapterId },
+    select: { work: { select: { author: { select: { userId: true } } } } },
+  })
+  const authorUserId = section?.work?.author?.userId
+  if (!authorUserId) return expiresAt
+
   await prisma.pointsLedger.create({
     data: {
-      userId: 'system',
+      userId: authorUserId,
       eventType: 'FIRST_READER_WINDOW_OPENED',
       points: 0,
       sourceId: chapterId,

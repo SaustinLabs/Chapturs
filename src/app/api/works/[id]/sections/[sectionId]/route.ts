@@ -8,7 +8,7 @@ import { assessWorkSynchronously } from '@/lib/quality-assessment/assessment-syn
 import { maybeTriggerCumulativeReview } from '@/lib/quality-assessment/cumulative-review'
 import { notifyNewChapter } from '@/lib/email'
 import { createNotification } from '@/lib/notifications'
-import { awardPoints, checkAndAwardFoundingCreator, POINTS_EVENT_TYPE } from '@/lib/achievements/points'
+import { awardPoints, checkAndAwardFoundingCreator, checkChapterMilestones, openFirstReaderWindow, POINTS_EVENT_TYPE } from '@/lib/achievements/points'
 import { recordSectionVersion } from '@/lib/sectionVersioning'
 import { publishSectionEvent } from '@/lib/realtime'
 import { logCollaborationActivity } from '../../../../../../lib/collaborationActivity'
@@ -284,6 +284,10 @@ export async function PATCH(request: NextRequest, props: RouteParams) {
 
       awardPoints(dbUserId, POINTS_EVENT_TYPE.CHAPTER_PUBLISHED, 10, sectionId).catch(() => {})
       checkAndAwardFoundingCreator(dbUserId, sectionId).catch(() => {})
+      // Mirrors POST /sections: chapter-count milestones + first-reader window
+      // (the editor publishes via PATCH, so these never fired before).
+      checkChapterMilestones(dbUserId, sectionId).catch(() => {})
+      openFirstReaderWindow(sectionId).catch(() => {})
 
       // First published chapter takes a draft work live (mirrors POST /sections).
       // The editor creates chapters as drafts and PATCHes them to published, so
