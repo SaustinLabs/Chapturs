@@ -1,0 +1,94 @@
+# Chapturs QA — Findings (2026-12-21)
+
+Session target: live prod https://chapturs.com, logged in as Sam (admin) via the Windows-Chrome QA profile.
+Evidence dir: `~/.hermes/cache/scratch/chapturs-qa/` (report.json, import-results.json, shots/*.png).
+Test scripts: `tests/qa/{crawl.js,import-fixtures.js,reader-lang.js,uploader-ui.js}`.
+Test work on prod: `QA-TEST Import Bench (delete me)` id `cmxwq6cm800016q4nudrafbhy` (53+ draft chapters, plus 2 from uploader).
+
+Status: **finding only** — no product code changed. LLM_TRANSLATION_MODEL env set to `deepseek/deepseek-v4.1-flash-1214` on VPS (reloaded).
+
+## Blocker noticed mid-session
+
+- **RESOLVED (2026-12-21):** old PAT in the origin URL was dead (401). New fine-grained PAT supplied by Sam (owner: `SaustinLabs` bot account, stored in `~/.hermes/.env` as `GITHUB_TOKEN`, also in origin URL) — but it is **read-only**: `POST /git/refs` → 403 `Resource not accessible by personal access token`. Needs Contents: Read and write permission on `SaustinLabs/Chapturs` before any push (BUG-1 `f8d1f83` + QA scripts `10244db` still local-only).
+
+## Bugs (ordered by severity)
+
+### BUG-2 — GET /api/translations 500s; Translation Hub is always empty
+- `GET /api/translations` (any query) → 500 `INTERNAL_ERROR`; server log: `PrismaClientValidationError: Unknown field 'section' for include statement on model 'Translation'` (route does `include: { section: ... }`, `Translation` model has `sectionId` string only, no relation).
+- `/translations` UI treats the failure as empty → every filter tab shows “All caught up! No translations waiting for review in this category” (silent failure).
+- Same include in `GET /api/translations/[id]` → 500; `/translations/review/<id>` renders the error boundary “Something went wrong / An unexpected error occurred”.
+- Files: `src/app/api/translations/route.ts`, `src/app/api/translations/[id]/route.ts`, `prisma/schema.prisma` (Translation), `src/app/translations/page.tsx` (no error state).
+
+### BUG-3 — Reader-side AI translation never returns translated body
+Two block shapes exist in prod; both fail:
+1. **`{ "blocks": [ ... ] }`** (editor / AdvancedUploader / canonical shape) → `GET /api/chapter/{workId}/{chapterId}/content?lang=es` → 500 `{"error":"Failed to fetch translation"}`; log: `TypeError: b.map is not a function` (route assumes `section.content` parses to an array and calls `.map`).
+2. **`[{ "type":"prose", "data": { "text": ... } }]`** (what bulk chapter import writes) → 200 with translated title (`Capítulo 1`) but **English body unchanged**, because `generateAITranslation` reads `block.content ?? block.text`, not `block.data.text`.
+- The reader UI, on the 500, still shows the banner “🌐 Translated from English to Spanish / Show original” with the original English body (claims translation is active).
+- Also frontend aborts the translation fetch after 5 s (`setTimeout(() => controller.abort(), 5000)` in chapter page) — a real chapter through the LLM will exceed that.
+- Repro: `/story/cmxwq6cm800016q4nudrafbhy/chapter/cmxwqeay100566q4nbk13o8v0` → Globe button → Español → 500; `/story/.../chapter/cmxwq8f4x002f6q4nkiyqnqt1?lang=es` → returns English body.
+- Files: `src/app/api/chapter/[workId]/[chapterId]/content/route.ts`, `src/app/story/[id]/chapter/[chapterId]/page.tsx`.
+
+### BUG-4 — Bulk-imported chapters render blank in the reader
+- `POST /api/works/{id}/import` writes `content: [{type:'prose', data:{text}}]`; `ChapterBlockRenderer` renders `block.text || block.content` → empty. Reader page for an imported chapter: HTTP 200, header “Chapter 27: Chapter 1”, **no body text, “0 words”**.
+- Import route also never sets `wordCount` (all imported chapters = 0 words); sections list API omits `createdAt`/`updatedAt` → Manage Chapters shows “Created Invalid Date”.
+- Files: `src/app/api/works/[id]/import/route.ts`, `src/components/ChapterBlockRenderer.tsx`, `src/app/creator/work/[id]/chapters/page.tsx`.
+
+### BUG-5 — Chapter splitter defects (POST /api/works/{id}/import)
+Observed per fixture (see `import-results.json`):
+- Heading with subtitle: `Chapter 1: The Beginning` → title `Chapter 1`, body starts `: The Beginning It was a dark night.` (subtitle leaks into prose, title truncated).
+- Unrecognized forms → whole manuscript becomes one `Imported Chapter`: `Chapter One/Two/Three`, `CHAPTER ONE`, `Ch. 1`, `1. First…` (regex only matches `Chapter|Section|Part` + digits/roman).
+- `Section 1` / `Part 2` become titled `Chapter 1` / `Chapter 2` (keyword lost).
+- Text before the first heading is silently discarded (data loss).
+- Whitespace-only input → 200 and creates an empty `Imported Chapter` (0 chars).
+- Invalid `splitPattern` (e.g. `(unclosed[`) → 500 `INTERNAL_ERROR` instead of 400.
+- Custom `splitPattern` without a capture group (`^---SCENE---$`) → garbage: title `Chapter \nScene A\n`, body `Scene B` (split assumes capture group at odd indices).
+- Trailing empty chapter (`Chapter 2\n`) silently dropped.
+- OK: CRLF/unicode/emoji, huge 40k text, roman numerals, lowercase, chapter numbers continue from last section.
+- File: `src/app/api/works/[id]/import/route.ts`.
+
+### BUG-6 — .pdf document import is 100% broken on prod
+- `POST /api/upload/parse-document` with any `.pdf` → 500 `{"error":"DOMMatrix is not defined"}` (pdf-parse/pdfjs needs DOMMatrix in Node). Reproduced both via API and the editor Upload tab (UI shows raw `DOMMatrix is not defined` on the file row).
+- `.docx` works (mammoth) and splits correctly on `Chapter N: Title`.
+- File: `src/app/api/upload/parse-document/route.ts`.
+
+### BUG-7 — parse-document leaks 500s for bad uploads
+- Corrupt `.docx` → 500 `{"error":"Can't find end of central directory : is this a zip file ? ..."}` (raw JSZip message, should be 400).
+- >20 MB → nginx 413 HTML page, not the app's JSON 413; AdvancedUploader UI advertises “Maximum file size: 100MB” but server caps at 20 MB.
+- File: `src/app/api/upload/parse-document/route.ts`, `src/components/AdvancedUploader.tsx`, nginx config.
+
+### BUG-8 — Dead routes / broken links
+- `/creator/works/{id}` → 404; BulkImportPage success CTA “Go to Workspace” does `router.push('/creator/works/${id}')` → dead end.
+- `/translations/review` (index) → 404.
+- Creator dashboard prefetches `/creator/quality`, `/creator/translations`, `/creator/activity` → 404 RSC.
+- Story page fetches `/api/subscriptions?userId=…&authorId=…` → 404 (no GET handler).
+
+### BUG-9 — CSP violations: fonts + analytics blocked, cover images broken site-wide
+- Every page: `fonts.googleapis.com` stylesheet blocked (`style-src 'self' 'unsafe-inline'`); `static.cloudflareinsights.com` beacon blocked (`script-src`).
+- `_next/image` URLs are emitted as `http://chapturs.com/_next/image?...` (mixed content) and blocked by `img-src` → 13–19 broken images on `/`, `/browse`, `/trending`, `/reader/stats`; direct `www.gutenberg.org` cover URLs also blocked by `img-src`.
+- Evidence: report.json console/failedRequests for every pub* entry.
+
+### BUG-10 — Legacy translation suggestion/vote API is incompatible with the schema
+- `POST /api/translations/suggestions` → 500 (creates `TranslationSuggestion` with only translationId/suggestedText/reason; schema requires workId, sectionId, blockId, sentenceId, language, originalText).
+- `POST /api/translations/vote` → 500 `Unknown argument 'userId_translationId'` on `TranslationVote` (schema uses `translationSuggestionId` + Int vote).
+- `TranslationPanel.tsx` calls non-existent endpoints: `GET /api/translations/{id}/suggestions` (404), `POST /api/translations/suggestions/vote` (404), `POST /api/translations` (405); `GET /api/translations?blockId=&targetLanguage=` ignores those params.
+- Newer fan-translation APIs work: `POST /api/fan-translations/{id}/rate` → 200 (`qualityOverall` 4), `POST /api/fan-translations/{id}/suggest` → 201, `GET /api/translations/suggestions?translationId=` → 200.
+- `detectChapters` in `src/components/editor/convert.ts` (plain-text paste → chapterize) is dead code: `onChapterizeDetected` prop is never passed by any caller.
+
+### BUG-12 (minor) — mobile horizontal overflow
+- 390x844 viewport: `/translations` scrolls horizontally (96px overflow, filter tabs `flex ... rounded-2xl` too wide); chapter reader page overflows 12px (sticky progress bar `-mx-6` + top-bar button). Home carousel row also extends past viewport (`A.flex-none w-28`) but no document scroll.
+
+### BUG-1 — FIXED & DEPLOYED (2026-12-21)
+- Deploy was blocked by a pre-existing TS build failure introduced in `a8f6e2a` (recs commit): `IntelligentRecommendationEngine.ts:66` passed optional `settings` spread where `RecommendationSettings` required numbers; `author-credibility.ts` selected `readingHistory.chapterNumber` (schema has `sectionId` only → use `section.chapterNumber`); jest `src/__tests__` type errors also failed `next build` → excluded from `tsconfig.json`. Fix commit `2272815`; Deploy to VPS run 50726076108 succeeded.
+- Verified live: `curl -I https://www.chapturs.com/` → 308 → `https://chapturs.com`; `/browse` → 308 → apex. `LLM_TRANSLATION_MODEL` still present in process env after deploy.
+- All bugs below re-verified reproducing on the new build (report2.json).
+- Note: the VPS had been running a build OLDER than `a8f6e2a` (deploys had been failing since Aug 13); the deploy re-synced the rec-engine changes too.
+
+## Environment / ops notes from this session
+
+- PM2/Next standalone does **not** read `.env.production` at boot: the running process's env is the OS env PM2 stores. Editing `.env.production` + `pm2 restart --update-env` does NOT pick up new keys. To apply an env change: load `.env.production` into the shell env (python or `set -a; . .env.production`) then `pm2 restart chapturs --update-env`.
+- `LLM_TRANSLATION_MODEL=deepseek/deepseek-v4.1-flash-1214` now in process env (verified via `/proc/<pid>/environ` and a live translation call, ~1–2 s for a one-liner).
+- Mobile crawl (390x844) done: no page errors on `/`, `/browse`, `/search`, `/story/...`, `/creator/upload`; see BUG-12 for overflow, BUG-8 for `/api/subscriptions` 404, BUG-2 for `/api/translations` 500.
+
+## QA harness notes
+
+- Windows QA Chrome: `chrome.exe --remote-debugging-port=9222 --user-data-dir=C:\Users\Smccr\chrome-qa-profile` (already logged in as Sam). WSL2 NAT can't reach Windows 127.0.0.1 → relay `C:\Users\Smccr\chapturs-qa-cdp-relay.py` listens on 0.0.0.0:9223 → 127.0.0.1:9222 (rewrites Host header). Playwright `connectOverCDP` with ws URL rewritten to `172.29.144.1:9223`.

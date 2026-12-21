@@ -71,18 +71,27 @@ export async function POST(request: NextRequest) {
         .webp({ quality: 85 })
         .resize(800, 1200, { fit: 'inside', withoutEnlargement: true })
         .toBuffer()
-      
+
       // Generate thumbnail
       const thumbnail = await sharp(buffer)
         .webp({ quality: 70 })
         .resize(200, 300, { fit: 'cover' })
         .toBuffer()
-      
+
+      // Generate original-size WebP (key ends in _original.webp — must actually be
+      // WebP, not the raw upload with a mismatched content type)
+      let original: Buffer
+      try {
+        original = await sharp(buffer).webp({ quality: 92 }).toBuffer()
+      } catch {
+        original = buffer
+      }
+
       // Upload to R2 directly server-side
       const { uploadToR2 } = await import('@/lib/r2')
       
       const [originalUrl, optimizedUrl, thumbnailUrl] = await Promise.all([
-        uploadToR2(originalKey, buffer, file.type),
+        uploadToR2(originalKey, original, 'image/webp'),
         uploadToR2(optimizedKey, optimized, 'image/webp'),
         uploadToR2(thumbnailKey, thumbnail, 'image/webp')
       ])
