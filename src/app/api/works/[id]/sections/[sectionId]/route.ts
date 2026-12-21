@@ -283,6 +283,16 @@ export async function PATCH(request: NextRequest, props: RouteParams) {
 
       awardPoints(dbUserId, POINTS_EVENT_TYPE.CHAPTER_PUBLISHED, 10, sectionId).catch(() => {})
       checkAndAwardFoundingCreator(dbUserId, sectionId).catch(() => {})
+
+      // First published chapter takes a draft work live (mirrors POST /sections).
+      // The editor creates chapters as drafts and PATCHes them to published, so
+      // without this a creator's work stayed invisible in browse/search forever.
+      if (work.status === 'draft') {
+        await prisma.work.update({
+          where: { id: workId },
+          data: { status: 'published' },
+        }).catch(() => {})
+      }
     }
 
     return NextResponse.json({
