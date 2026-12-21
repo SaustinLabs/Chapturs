@@ -20,6 +20,8 @@ Standalone files (same content, no JS):
 | `chapturs-schema.dbml` | DBML (paste into dbdiagram.io) — columns, types, defaults, FKs |
 | `chapturs-schema.mmd` | Mermaid `erDiagram` (renders on GitHub) |
 | `tools/` | the generator scripts (introspect.sh, prep.py, build.py, sheets.py, make_html.py) |
+| `SCHEMA-AUDIT.md` | audit of the live schema: logical FKs with no constraint, orphans, naming anomalies, missing FK indexes |
+| `proposed-fk-constraints.sql` | 52 proposed FK constraints (NOT VALID + validate) — NOT applied |
 
 ## How the lines are drawn (why nothing overlaps)
 
