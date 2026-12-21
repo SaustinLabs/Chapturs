@@ -8,6 +8,14 @@ const nextConfig = {
   // browser build of pdfjs which throws "DOMMatrix is not defined" in Node.
   // Externalized, Node resolves the package's node entry and it works.
   serverExternalPackages: ['pdf-parse'],
+  // Externalized packages aren't traced deeply, so ship pdfjs's canvas polyfill
+  // (@napi-rs/canvas) into the standalone bundle for the PDF route.
+  outputFileTracingIncludes: {
+    '/api/upload/parse-document': [
+      './node_modules/@napi-rs/canvas/**',
+      './node_modules/@napi-rs/canvas-linux-x64-gnu/**',
+    ],
+  },
   eslint: {
     // ESLint issues mostly resolved. Re-enable in CI after design system migration.
     ignoreDuringBuilds: true,
