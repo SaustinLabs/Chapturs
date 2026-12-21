@@ -21,7 +21,9 @@ Standalone files (same content, no JS):
 | `chapturs-schema.mmd` | Mermaid `erDiagram` (renders on GitHub) |
 | `tools/` | the generator scripts (introspect.sh, prep.py, build.py, sheets.py, make_html.py) |
 | `SCHEMA-AUDIT.md` | audit of the live schema: logical FKs with no constraint, orphans, naming anomalies, missing FK indexes |
-| `proposed-fk-constraints.sql` | 52 proposed FK constraints (NOT VALID + validate) — NOT applied |
+| `proposed-fk-constraints.sql` | 51 proposed FK constraints (NOT VALID + validate) — NOT applied |
+| `NORMALIZATION-AUDIT.md` | 3NF audit of workId+sectionId / chapterId pairs, payouts, username copies: what to drop, what to lock with composite FKs, what is intentional, ORM impact |
+| `NORMALIZATION-MIGRATION.sql` | composite FKs on sections(workId,id), XOR checks, 2 column drops — dry-run verified, NOT applied |
 
 ## How the lines are drawn (why nothing overlaps)
 

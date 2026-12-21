@@ -7,7 +7,6 @@ ALTER TABLE "translator_profiles" ADD CONSTRAINT "translator_profiles_userId_fke
 ALTER TABLE "translations" ADD CONSTRAINT "translations_workId_fkey" FOREIGN KEY ("workId") REFERENCES "works"("id") ON DELETE CASCADE NOT VALID;
 ALTER TABLE "translations" ADD CONSTRAINT "translations_sectionId_fkey" FOREIGN KEY ("sectionId") REFERENCES "sections"("id") ON DELETE CASCADE NOT VALID;
 ALTER TABLE "translations" ADD CONSTRAINT "translations_translatorId_fkey" FOREIGN KEY ("translatorId") REFERENCES "translator_profiles"("id") ON DELETE SET NULL NOT VALID;
-ALTER TABLE "translation_suggestions" ADD CONSTRAINT "translation_suggestions_translationId_fkey" FOREIGN KEY ("translationId") REFERENCES "translations"("id") ON DELETE CASCADE NOT VALID;
 ALTER TABLE "translation_suggestions" ADD CONSTRAINT "translation_suggestions_workId_fkey" FOREIGN KEY ("workId") REFERENCES "works"("id") ON DELETE CASCADE NOT VALID;
 ALTER TABLE "translation_suggestions" ADD CONSTRAINT "translation_suggestions_sectionId_fkey" FOREIGN KEY ("sectionId") REFERENCES "sections"("id") ON DELETE CASCADE NOT VALID;
 ALTER TABLE "translation_suggestions" ADD CONSTRAINT "translation_suggestions_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE NO ACTION NOT VALID;
@@ -109,8 +108,8 @@ ALTER TABLE "user_signals" VALIDATE CONSTRAINT "user_signals_sessionId_fkey";
 COMMIT;
 
 -- ---- NOT validated: pre-existing orphan rows to clean first ----
--- translation_suggestions.translationId : 2 of 2 populated rows point at a translations row that does not exist (translations table is empty)
 -- quality_assessment_queue.workId      : 1 of 18 rows is orphaned
 -- quality_assessment_queue.sectionId   : 1 of 18 rows is orphaned
 -- check with:  SELECT * FROM "quality_assessment_queue" q WHERE NOT EXISTS (SELECT 1 FROM works w WHERE w.id=q."workId");
+-- translation_suggestions.translationId is POLYMORPHIC (fan_translations.id today, translations.id per route) -> no FK proposed here; split the column first (see NORMALIZATION-AUDIT.md).
 -- after fixing: ALTER TABLE ... VALIDATE CONSTRAINT ...;

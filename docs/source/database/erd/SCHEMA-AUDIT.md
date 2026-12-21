@@ -7,8 +7,8 @@ Companion to the ERD set in this folder. Trigger: `translator_profiles.userId` i
 
 ## TL;DR
 
-* **69 columns that are clearly logical FKs have no constraint.** 52 have a proposed FK in
-  `proposed-fk-constraints.sql` (4 of those target guesses should be confirmed — §1f); 17 are
+* **69 columns that are clearly logical FKs have no constraint.** 51 have a proposed FK in
+  `proposed-fk-constraints.sql` (4 of those target guesses should be confirmed — §1f); 18 are
   polymorphic, external ids, or point at things that aren't tables (listed in §1e).
 * **4 whole subsystems are constraint-free islands**: translation (4 tables), quality/AI assessment
   (5 tables), legacy block comments / edit suggestions / images / validation, plus 19 tables with
@@ -36,7 +36,6 @@ then convention-resolved to a target table and probed for orphan rows (`NOT EXIS
 - translations.workId → works (CASCADE)
 - translations.sectionId → sections (CASCADE)
 - translations.translatorId → translator_profiles (SET NULL)
-- translation_suggestions.translationId → translations (CASCADE)
 - translation_suggestions.workId → works (CASCADE)
 - translation_suggestions.sectionId → sections (CASCADE)
 - translation_suggestions.userId → users (NO ACTION)
@@ -106,7 +105,10 @@ constraining it if the migration is really finished.)
   (`translations` has a unique index on `blockId, sentenceId, language, version`). Either add a
   `blocks`/`sentences` table or document them as content anchors — they cannot be FKs today.
 - **Polymorphic**: `content_reports.targetId` (with `targetType`), `world_council_votes.targetId`
-  (with `targetType`), `points_ledger.sourceId` (with `eventType`), `user_achievements.sourceId`.
+  (with `targetType`), `points_ledger.sourceId` (with `eventType`), `user_achievements.sourceId`,
+  `translation_suggestions.translationId` (live rows point at `fan_translations.id` from the
+  fan-translation route but `/api/translations/suggestions` treats it as `translations.id` — see
+  NORMALIZATION-AUDIT.md; corrected here, no FK proposed).
 - **External provider IDs**: `users.stripeCustomerId`, `users.stripeSubscriptionId`,
   `payouts.transactionId`, `stripe_event_logs.eventId`.
 - **Ambiguous owner — ask before constraining**: `ad_campaigns.advertiserId` (no `advertisers`
@@ -128,7 +130,6 @@ Probe: every logical FK column, `count(*) FILTER (WHERE NOT EXISTS (SELECT 1 FRO
 
 | column | populated rows | orphans |
 |---|---|---|
-| `translation_suggestions.translationId` → `translations.id` | 2 | **2** (`translations` is empty) |
 | `quality_assessment_queue.workId` → `works.id` | 18 | **1** |
 | `quality_assessment_queue.sectionId` → `sections.id` | 18 | **1** |
 
@@ -198,7 +199,7 @@ Also **3 duplicate indexes** (plain + unique on the same column — drop the pla
 
 ## 6. Suggested order of attack
 
-Dry run already done: the whole SQL file was executed against prod inside `BEGIN … ROLLBACK` — 52 constraints added and the 49 clean ones validated with **zero errors**; FK count went 137 → 189 → 137 after rollback. The SQL is known-good; applying it is a conscious decision (and it's 52 one-liners + 49 validates).
+Dry run already done: the whole SQL file was executed against prod inside `BEGIN … ROLLBACK` — constraints added and the clean ones validated with **zero errors**; FK count went 137 → in-txn → 137 after rollback. (51 constraints after removing the polymorphic `translation_suggestions.translationId` line.) The SQL is known-good; applying it is a conscious decision (and it's 52 one-liners + 49 validates).
 
 
 1. Run `proposed-fk-constraints.sql` (all `NOT VALID`, inside one transaction) — instant, enforces
