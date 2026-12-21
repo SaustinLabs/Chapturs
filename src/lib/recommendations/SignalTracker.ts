@@ -205,6 +205,30 @@ export class SignalTracker {
       }
     })
     
+    // Persist the actual reading session row (previously this method only wrote UserSignals,
+    // so reading_sessions stayed empty forever even though the API returned success).
+    try {
+      const durationSeconds = Math.max(0, Math.round(duration / 1000))
+      await prisma.readingSession.create({
+        data: {
+          userId: session.userId,
+          workId: session.workId,
+          sectionId: session.sectionId ?? null,
+          sessionStart: session.startTime,
+          sessionEnd: session.endTime,
+          durationSeconds,
+          wordsRead: session.wordsRead,
+          scrollDepth: session.scrollDepth,
+          readingSpeed: durationSeconds > 0 ? Math.round(readingSpeed) : null,
+          interactions: JSON.stringify(session.interactions ?? []),
+          deviceType: session.deviceType,
+          referrer: session.referrer ?? null,
+        },
+      })
+    } catch (err) {
+      console.error('[SignalTracker] failed to persist reading session:', err)
+    }
+
     await this.trackSignals(signals)
   }
   

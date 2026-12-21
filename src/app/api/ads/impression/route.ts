@@ -21,9 +21,9 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { type, authorId, workId, placement, chapterId } = body
 
-    if (!type || !authorId || !workId) {
+    if (!type || !authorId || !workId || !chapterId) {
       return NextResponse.json(
-        { error: 'Missing required fields: type, authorId, workId' },
+        { error: 'Missing required fields: type, authorId, workId, chapterId' },
         { status: 400 }
       )
     }
@@ -34,18 +34,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Author not found' }, { status: 404 })
     }
 
-    // A chapterId must belong to the workId it is reported against (no mismatched pairs)
-    let sectionId: string | null = null
-    if (chapterId) {
-      const section = await prisma.section.findUnique({
-        where: { id: chapterId },
-        select: { workId: true },
-      })
-      if (!section || section.workId !== workId) {
-        return NextResponse.json({ error: 'chapterId does not belong to workId' }, { status: 400 })
-      }
-      sectionId = chapterId
+    // A chapterId must belong to the workId it is reported against (no mismatched pairs).
+    // ad_impressions.sectionId is NOT NULL since the 2026-12 normalization pass.
+    const section = await prisma.section.findUnique({
+      where: { id: chapterId },
+      select: { workId: true },
+    })
+    if (!section || section.workId !== workId) {
+      return NextResponse.json({ error: 'chapterId does not belong to workId' }, { status: 400 })
     }
+    const sectionId: string = chapterId
 
     await prisma.adImpression.create({
       data: {

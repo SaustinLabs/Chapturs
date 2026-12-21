@@ -130,6 +130,17 @@ model User {
   editSuggestionsAuthor        EditSuggestion[]          @relation("EditSuggestionAuthor")
   editSuggestionsReview        EditSuggestion[]          @relation("EditSuggestionReviewer")
   contentValidationsReviewed   ContentValidation[]       @relation("ContentValidationReviewer")
+  translationVotes              TranslationVote[]
+  assessmentFeedbackSubmitted   AssessmentFeedback[]      @relation("AssessmentFeedbackSubmittedBy")
+  imagesUploaded                Image[]                   @relation("ImageUploader")
+  imagesModerated               Image[]                   @relation("ImageModerator")
+  imageSubmissionsReviewed      ImageSubmission[]         @relation("ImageSubmissionReviewer")
+  contentReportsReviewed        ContentReport[]           @relation("ContentReportReviewer")
+  contestsCreated               Contest[]                 @relation("ContestCreator")
+  communityLinksCreated         CommunityLink[]           @relation("CommunityLinkCreator")
+  siteSettingsUpdated           SiteSettings[]            @relation("SiteSettingUpdater")
+  workCollaboratorsInvited      WorkCollaborator[]        @relation("WorkCollaboratorInviter")
+  contentModerationAssigned     ContentModerationQueue[]  @relation("ContentModerationQueueAssignee")
 
   // Living World relations
   foundedWorlds        LivingWorld[]          @relation("WorldFounder")
@@ -210,7 +221,9 @@ model CreatorProfile {
   // Relations
   author Author         @relation(fields: [authorId], references: [id], onDelete: Cascade)
   blocks ProfileBlock[]
+  featuredWork Work?    @relation("CreatorProfileFeaturedWork", fields: [featuredWorkId], references: [id], onDelete: SetNull)
 
+  @@index([featuredWorkId])
   @@map("creator_profiles")
 }
 
@@ -328,6 +341,7 @@ model Work {
   defaultAdConfig       DefaultAdConfig?
   adImpressions         AdImpression[]
 
+  assessmentFeedback AssessmentFeedback[]
   // Content moderation relations
   contentValidations ContentValidation[]
   moderationQueue    ContentModerationQueue[]
@@ -350,13 +364,26 @@ model Work {
   // Series memberships
   seriesMemberships SeriesWork[]
 
+  // Creator profile featuring this work
+  creatorProfilesFeaturing CreatorProfile[] @relation("CreatorProfileFeaturedWork")
+
   // Living World affiliation
   livingWorldId String?
   livingWorld   LivingWorld? @relation(fields: [livingWorldId], references: [id], onDelete: SetNull)
+  // Promoted-story self reference + official audiobook (fan_audiobooks)
+  promotedWork      Work?          @relation("WorkPromoted", fields: [promotedWorkId], references: [id], onDelete: SetNull)
+  promotedByWorks   Work[]         @relation("WorkPromoted")
+  officialAudiobook FanAudiobook?  @relation("WorkOfficialAudiobook", fields: [officialAudiobookId], references: [id], onDelete: SetNull)
 
   // Living World back-relations
   canonEntriesSourced   CanonEntry[]            @relation("CanonEntryWork")
   contradictionsSourced LoreContradictionFlag[] @relation("ContradictionWork")
+  canonCharactersFirstAppearance CanonCharacter[] @relation("CanonCharacterFirstWork")
+
+  @@index([authorId])
+  @@index([livingWorldId])
+  @@index([promotedWorkId])
+  @@index([officialAudiobookId])
 
   @@map("works")
 }
@@ -387,6 +414,7 @@ model Section {
   // Fan content default selections (for fast lookup)
   defaultTranslationIdByLanguage String  @default("{}") // JSON: {"es": "tier2-id", "ja": "tier1-id"}
   defaultAudiobookId             String?
+  defaultAudiobook               FanAudiobook? @relation("SectionDefaultAudiobook", fields: [defaultAudiobookId], references: [id], onDelete: SetNull)
 
   // Relations
   work            Work             @relation(fields: [workId], references: [id], onDelete: Cascade)
@@ -428,6 +456,9 @@ model Section {
   // Living World back-relations
   canonEntriesSourced      CanonEntry[]            @relation("CanonEntrySection")
   contradictionsSourced    LoreContradictionFlag[] @relation("ContradictionSection")
+  canonCharactersFirstAppearance CanonCharacter[] @relation("CanonCharacterFirstSection")
+
+  @@index([defaultAudiobookId])
 
   @@unique([workId, id])   // composite-FK target for child tables that carry (workId, sectionId)
   @@map("sections")
@@ -458,6 +489,7 @@ model SectionEditSuggestion {
   @@index([sectionId])
   @@index([status])
   @@index([proposedById])
+  @@index([reviewedById])
 }
 
 // Immutable version history for each section with per-author attribution
@@ -481,6 +513,7 @@ model SectionVersion {
   @@unique([sectionId, versionNumber])
   @@index([workId, sectionId, createdAt])
   @@index([createdById])
+  @@index([suggestionId])
   @@map("section_versions")
 }
 
@@ -500,6 +533,7 @@ model SectionPresence {
 
   @@unique([sectionId, userId])
   @@index([sectionId, expiresAt])
+  @@index([userId])
   @@map("section_presence")
 }
 
@@ -515,6 +549,7 @@ model SectionLock {
   section Section @relation(fields: [sectionId], references: [id], onDelete: Cascade)
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@index([userId])
   @@map("section_locks")
 }
 
@@ -531,6 +566,7 @@ model Subscription {
   author Author @relation(fields: [authorId], references: [id], onDelete: Cascade)
 
   @@unique([userId, authorId])
+  @@index([authorId])
   @@map("subscriptions")
 }
 
@@ -546,6 +582,7 @@ model Like {
   work Work @relation(fields: [workId], references: [id], onDelete: Cascade)
 
   @@unique([userId, workId])
+  @@index([workId])
   @@map("likes")
 }
 
@@ -562,6 +599,7 @@ model Bookmark {
   work Work @relation(fields: [workId], references: [id], onDelete: Cascade)
 
   @@unique([userId, workId])
+  @@index([workId])
   @@map("bookmarks")
 }
 
@@ -570,16 +608,17 @@ model ReadingHistory {
   id         String   @id @default(cuid())
   userId     String
   workId     String
-  sectionId  String?
+  sectionId  String   // required since 2026-12 normalization (all 7 live rows already had it)
   progress   Float    @default(0) // 0.0 to 100.0 percentage
   lastReadAt DateTime @default(now())
 
   // Relations
   user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   work    Work     @relation(fields: [workId], references: [id], onDelete: Cascade)
-  section Section? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+  section Section @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
 
   @@unique([userId, workId])
+  @@index([workId, sectionId])
   @@map("reading_history")
 }
 
@@ -733,7 +772,9 @@ model ImageSubmission {
   // Relations
   character CharacterProfile @relation(fields: [characterId], references: [id], onDelete: Cascade)
   user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reviewer  User?            @relation("ImageSubmissionReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
 
+  @@index([reviewedBy])
   @@index([characterId])
   @@index([userId])
   @@index([status])
@@ -771,7 +812,11 @@ model Image {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  uploader  User  @relation("ImageUploader", fields: [uploadedBy], references: [id], onDelete: NoAction)
+  moderator User? @relation("ImageModerator", fields: [moderatedBy], references: [id], onDelete: SetNull)
+
   @@index([uploadedBy])
+  @@index([moderatedBy])
   @@index([uploadedFor])
   @@index([entityType])
   @@index([status])
@@ -795,15 +840,18 @@ model UserSignal {
   timestamp  DateTime @default(now())
 
   // Relations
-  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  work   Work?   @relation(fields: [workId], references: [id], onDelete: Cascade)
-  author Author? @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  work    Work?          @relation(fields: [workId], references: [id], onDelete: Cascade)
+  author  Author?        @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  session ReadingSession? @relation("UserSignalSession", fields: [sessionId], references: [id], onDelete: SetNull)
 
   @@index([userId])
   @@index([workId])
   @@index([signalType])
   @@index([timestamp])
   @@index([userId, signalType, timestamp])
+  @@index([authorId])
+  @@index([sessionId])
   @@map("user_signals")
 }
 
@@ -846,9 +894,14 @@ model ReadingSession {
   work    Work     @relation(fields: [workId], references: [id], onDelete: Cascade)
   section Section? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
 
+  recommendationFeedback RecommendationFeedback[] @relation("RecommendationFeedbackSession")
+  searchAnalytics        SearchAnalytic[]         @relation("SearchAnalyticSession")
+  userSignals            UserSignal[]             @relation("UserSignalSession")
+
   @@index([userId])
   @@index([workId])
   @@index([durationSeconds])
+  @@index([sectionId])
   @@map("reading_sessions")
 }
 
@@ -870,6 +923,7 @@ model RecommendationCache {
   @@index([userId])
   @@index([score(sort: Desc)])
   @@index([expiresAt])
+  @@index([workId])
   @@map("recommendation_cache")
 }
 
@@ -901,6 +955,7 @@ model ContentSimilarity {
 
   @@id([workId1, workId2, similarityType])
   @@index([similarityScore(sort: Desc)])
+  @@index([workId2])
   @@map("content_similarity")
 }
 
@@ -954,6 +1009,7 @@ model AuthorRecommendation {
 
   @@unique([workId, recommendedWorkId])
   @@index([workId, sortOrder])
+  @@index([recommendedWorkId])
   @@map("author_recommendations")
 }
 
@@ -969,10 +1025,12 @@ model SearchAnalytic {
   timestamp      DateTime @default(now())
 
   // Relations
-  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  user    User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  session ReadingSession? @relation("SearchAnalyticSession", fields: [sessionId], references: [id], onDelete: SetNull)
 
   @@index([userId])
   @@index([query])
+  @@index([sessionId])
   @@index([timestamp])
   @@map("search_analytics")
 }
@@ -989,13 +1047,15 @@ model RecommendationFeedback {
   timestamp            DateTime @default(now())
 
   // Relations
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  work Work @relation(fields: [workId], references: [id], onDelete: Cascade)
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  work    Work           @relation(fields: [workId], references: [id], onDelete: Cascade)
+  session ReadingSession? @relation("RecommendationFeedbackSession", fields: [sessionId], references: [id], onDelete: SetNull)
 
   @@index([userId])
   @@index([workId])
   @@index([recommendationSource])
   @@index([action])
+  @@index([sessionId])
   @@map("recommendation_feedback")
 }
 
@@ -1030,6 +1090,7 @@ model AdPlacement {
   @@index([createdBy])
   @@index([placementType])
   @@index([isActive])
+  @@index([sectionId])
   @@map("ad_placements")
 }
 
@@ -1056,7 +1117,6 @@ model AdPlacementMetrics {
   // Relations
   placement AdPlacement @relation(fields: [placementId], references: [id], onDelete: Cascade)
 
-  @@index([placementId])
   @@index([lastUpdated])
   @@map("ad_placement_metrics")
 }
@@ -1156,7 +1216,6 @@ model DefaultAdConfig {
   // Relations
   work Work @relation(fields: [workId], references: [id], onDelete: Cascade)
 
-  @@index([workId])
   @@index([hasCustomPlacements])
   @@map("default_ad_configs")
 }
@@ -1184,6 +1243,7 @@ model ContentValidation {
   @@index([sectionId])
   @@index([validationType])
   @@index([status])
+  @@index([reviewedBy])
   @@map("content_validations")
 }
 
@@ -1202,13 +1262,15 @@ model ContentModerationQueue {
   updatedAt   DateTime  @updatedAt
 
   // Relations
-  work    Work?    @relation(fields: [workId], references: [id], onDelete: Cascade)
-  section Section? @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  work     Work?    @relation(fields: [workId], references: [id], onDelete: Cascade)
+  section  Section? @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  assignee User?    @relation("ContentModerationQueueAssignee", fields: [assignedTo], references: [id], onDelete: SetNull)
 
   @@index([workId])
   @@index([sectionId])
   @@index([status])
   @@index([priority])
+  @@index([assignedTo])
   @@map("content_moderation_queue")
 }
 
@@ -1308,12 +1370,14 @@ model QualityAssessment {
   reviewer User?   @relation("QualityAssessmentReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
   history  QualityAssessmentHistory[]
 
+  feedback AssessmentFeedback[]
   @@unique([workId, sectionId])
   @@index([workId])
   @@index([overallScore(sort: Desc)])
   @@index([qualityTier])
   @@index([boostMultiplier])
   @@index([createdAt])
+  @@index([reviewedBy])
   @@map("quality_assessments")
 }
 
@@ -1341,6 +1405,7 @@ model QualityAssessmentHistory {
   @@index([workId])
   @@index([assessmentId])
   @@index([createdAt])
+  @@index([changedBy])
   @@map("quality_assessment_history")
 }
 
@@ -1383,7 +1448,13 @@ model AssessmentFeedback {
 
   createdAt DateTime @default(now())
 
+  assessment      QualityAssessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  work            Work              @relation(fields: [workId], references: [id], onDelete: Cascade)
+  submittedByUser User              @relation("AssessmentFeedbackSubmittedBy", fields: [submittedBy], references: [id], onDelete: NoAction)
+
   @@index([assessmentId])
+  @@index([workId])
+  @@index([submittedBy])
   @@index([feedbackType])
   @@index([createdAt])
   @@map("assessment_feedback")
@@ -1486,11 +1557,15 @@ model TranslationSuggestion {
   author         User            @relation("TranslationSuggestionAuthor", fields: [userId], references: [id], onDelete: NoAction)
   reviewer       User?           @relation("TranslationSuggestionReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
 
+  voteRows TranslationVote[]
   @@index([workId])
   @@index([sectionId])
   @@index([language])
   @@index([status])
   @@index([userId])
+  @@index([fanTranslationId])
+  @@index([reviewedBy])
+  @@index([translationId])
   @@map("translation_suggestions")
 }
 
@@ -1517,7 +1592,6 @@ model TranslatorProfile {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([userId])
   @@index([trustLevel])
   @@map("translator_profiles")
 }
@@ -1538,7 +1612,6 @@ model EditSuggestion {
   suggestedText String
 
   userId   String
-  username String // Denormalized for performance
   reason   String?
 
   status     String    @default("pending") // 'pending', 'approved', 'rejected'
@@ -1556,41 +1629,13 @@ model EditSuggestion {
   @@index([sectionId])
   @@index([status])
   @@index([userId])
+  @@index([reviewedBy])
   @@map("edit_suggestions")
 }
 
 // Inline comments on blocks (similar to Google Docs commenting)
 // DEPRECATED — replaced by Comment model with blockId field.
 // All API routes now use prisma.comment. Remove this model after data migration.
-model BlockComment {
-  id        String @id @default(cuid())
-  workId    String
-  sectionId String
-  blockId   String
-
-  userId   String
-  username String // Denormalized
-  text     String
-
-  // Threading support
-  parentId String? // For replies
-
-  likes      Int     @default(0)
-  isResolved Boolean @default(false)
-
-  // Emoji Reactions (JSON array of { emoji: string, userIds: string[] })
-  reactions String? @db.Text
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([workId])
-  @@index([sectionId])
-  @@index([blockId])
-  @@index([userId])
-  @@index([parentId])
-  @@map("block_comments")
-}
 
 // ============================================================================
 // COMMENT SYSTEM (Work & Chapter Comments)
@@ -1653,6 +1698,7 @@ model CommentLike {
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([commentId, userId])
+  @@index([userId])
   @@map("comment_likes")
 }
 
@@ -1668,6 +1714,8 @@ model CommentReport {
   comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@index([userId])
+  @@index([commentId])
   @@map("comment_reports")
 }
 
@@ -1678,6 +1726,9 @@ model TranslationVote {
   userId                  String
   vote                    Int // 1 for upvote, -1 for downvote
   createdAt               DateTime @default(now())
+
+  suggestion TranslationSuggestion @relation(fields: [translationSuggestionId], references: [id], onDelete: Cascade)
+  user       User                 @relation(fields: [userId], references: [id], onDelete: NoAction)
 
   @@unique([translationSuggestionId, userId])
   @@index([translationSuggestionId])
@@ -1730,6 +1781,7 @@ model FanTranslation {
   @@unique([chapterId, languageCode, tier])
   @@index([workId, languageCode, tier])
   @@index([qualityOverall, status])
+  @@index([translatorId])
   @@map("fan_translations")
 }
 
@@ -1767,9 +1819,12 @@ model FanAudiobook {
   updatedAt DateTime @updatedAt
 
   votes FanContentVote[] @relation("FanAudiobookVotes")
+  officialForWorks   Work[]    @relation("WorkOfficialAudiobook")
+  defaultForSections Section[] @relation("SectionDefaultAudiobook")
 
   @@unique([chapterId, tier])
   @@index([workId, tier])
+  @@index([narratorId])
   @@index([qualityOverall, status])
   @@map("fan_audiobooks")
 }
@@ -1856,6 +1911,7 @@ model Tier3Deal {
 
   @@index([creatorId, status])
   @@index([contributorId, status])
+  @@index([workId])
   @@map("tier3_deals")
 }
 
@@ -1910,6 +1966,7 @@ model SeriesWork {
   @@unique([seriesId, workId])
   @@index([seriesId, orderIndex])
   @@index([workId])
+  @@index([volumeId])
   @@map("series_works")
 }
 
@@ -1931,8 +1988,11 @@ model WorkCollaborator {
 
   work Work @relation(fields: [workId], references: [id], onDelete: Cascade)
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  inviter User @relation("WorkCollaboratorInviter", fields: [invitedBy], references: [id], onDelete: NoAction)
 
+  @@index([invitedBy])
   @@unique([workId, userId])
+  @@index([userId])
   @@map("work_collaborators")
 }
 
@@ -1947,6 +2007,8 @@ model CollaborationActivity {
   work Work @relation(fields: [workId], references: [id], onDelete: Cascade)
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@index([userId])
+  @@index([workId])
   @@map("collaboration_activity")
 }
 
@@ -1996,7 +2058,9 @@ model Contest {
   updatedAt          DateTime @updatedAt
 
   entries ContestEntry[]
+  creator User @relation("ContestCreator", fields: [createdBy], references: [id], onDelete: NoAction)
 
+  @@index([createdBy])
   @@map("contests")
 }
 
@@ -2016,6 +2080,8 @@ model ContestEntry {
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([contestId, workId])
+  @@index([userId])
+  @@index([workId])
   @@map("contest_entries")
 }
 
@@ -2037,6 +2103,7 @@ model WorkRating {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([workId, userId])
+  @@index([userId])
   @@map("work_ratings")
 }
 
@@ -2053,6 +2120,7 @@ model ReadingList {
   user  User              @relation(fields: [userId], references: [id], onDelete: Cascade)
   items ReadingListItem[] @relation
 
+  @@index([userId])
   @@map("reading_lists")
 }
 
@@ -2068,6 +2136,7 @@ model ReadingListItem {
   work        Work        @relation(fields: [workId], references: [id], onDelete: Cascade)
 
   @@unique([readingListId, workId])
+  @@index([workId])
   @@map("reading_list_items")
 }
 
@@ -2077,7 +2146,7 @@ model AdImpression {
   userId    String? // null for anonymous
   authorId  String // The author who earns from this
   workId    String // Which work the ad was shown on
-  sectionId String? // Optional: which chapter
+  sectionId String  // Which chapter (was nullable until 2026-12 normalization; 119/119 rows section-scoped)
   placement String // 'sidebar' | 'inline' | 'interstitial' | 'video-support'
   adType    String // 'platform' | 'creator-promo' | 'video'
   revenue   Float    @default(0) // Revenue generated from this impression
@@ -2088,10 +2157,11 @@ model AdImpression {
   user    User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
   author  Author   @relation(fields: [authorId], references: [id], onDelete: Cascade)
   work    Work     @relation(fields: [workId], references: [id], onDelete: Cascade)
-  section Section? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+  section Section @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
 
   @@index([authorId])
-  @@index([workId])
+  @@index([userId])
+  @@index([workId, sectionId])
   @@index([createdAt])
   @@map("ad_impressions")
 }
@@ -2146,6 +2216,9 @@ model Payout {
 
   @@index([authorId])
   @@index([status])
+  @@index([earningsId])
+  @@index([processedById])
+  @@index([requestedById])
   @@map("payouts")
 }
 
@@ -2202,7 +2275,9 @@ model ContentReport {
   updatedAt DateTime @updatedAt
 
   reporter User @relation("ContentReportReporter", fields: [reportedBy], references: [id], onDelete: Cascade)
+  reviewer User? @relation("ContentReportReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
 
+  @@index([reviewedBy])
   @@index([targetType, targetId])
   @@index([reportedBy])
   @@index([status])
@@ -2220,6 +2295,9 @@ model SiteSettings {
   updatedAt   DateTime @updatedAt
   updatedBy   String?
 
+  updater User? @relation("SiteSettingUpdater", fields: [updatedBy], references: [id], onDelete: SetNull)
+
+  @@index([updatedBy])
   @@map("site_settings")
 }
 
@@ -2267,6 +2345,9 @@ model CommunityLink {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
+  creator User? @relation("CommunityLinkCreator", fields: [createdBy], references: [id], onDelete: SetNull)
+
+  @@index([createdBy])
   @@map("community_links")
 }
 
@@ -2303,6 +2384,7 @@ model UserAchievement {
   achievement Achievement @relation(fields: [achievementId], references: [id])
 
   @@unique([userId, achievementId])
+  @@index([achievementId])
   @@map("user_achievements")
 }
 
@@ -2386,6 +2468,9 @@ model CanonEntry {
 
   @@index([worldId, entryType])
   @@index([worldId, status])
+  @@index([createdById])
+  @@index([sourceSectionId])
+  @@index([sourceWorkId])
   @@map("canon_entries")
 }
 
@@ -2407,9 +2492,14 @@ model CanonCharacter {
 
   world     LivingWorld @relation(fields: [worldId], references: [id], onDelete: Cascade)
   createdBy User        @relation("CanonCharacterCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  firstAppearanceWork    Work?    @relation("CanonCharacterFirstWork", fields: [firstAppearanceWorkId], references: [id], onDelete: SetNull)
+  firstAppearanceSection Section? @relation("CanonCharacterFirstSection", fields: [firstAppearanceSectionId], references: [id], onDelete: SetNull)
 
   @@unique([worldId, name])
   @@index([worldId])
+  @@index([createdById])
+  @@index([firstAppearanceWorkId])
+  @@index([firstAppearanceSectionId])
   @@map("canon_characters")
 }
 
@@ -2435,6 +2525,10 @@ model LoreContradictionFlag {
   resolvedBy    User?       @relation("ContradictionResolver", fields: [resolvedById], references: [id], onDelete: SetNull)
 
   @@index([worldId, status])
+  @@index([canonEntryId])
+  @@index([sourceWorkId])
+  @@index([sourceSectionId])
+  @@index([resolvedById])
   @@map("lore_contradiction_flags")
 }
 
@@ -2470,5 +2564,6 @@ model WorldCouncilVote {
 
   @@unique([worldId, voterId, targetType, targetId])
   @@index([worldId, targetType, targetId])
+  @@index([voterId])
   @@map("world_council_votes")
 }

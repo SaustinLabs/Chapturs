@@ -249,34 +249,13 @@ export async function trackReadingProgress(
   // Save to database (only at milestones)
   const { prisma } = await import('@/lib/database/PrismaService')
   
-  // Find existing or create new
-  const existing = await prisma.readingHistory.findFirst({
-    where: {
-      userId,
-      workId,
-      sectionId
-    }
+  // reading_history is unique on (userId, workId) — the old findFirst(where sectionId) + create
+  // could violate that unique index whenever the reader moved to a different section of the work.
+  await prisma.readingHistory.upsert({
+    where: { userId_workId: { userId, workId } },
+    update: { sectionId, progress: milestone, lastReadAt: new Date() },
+    create: { userId, workId, sectionId, progress: milestone, lastReadAt: new Date() },
   })
-
-  if (existing) {
-    await prisma.readingHistory.update({
-      where: { id: existing.id },
-      data: {
-        progress: milestone,
-        lastReadAt: new Date()
-      }
-    })
-  } else {
-    await prisma.readingHistory.create({
-      data: {
-        userId,
-        workId,
-        sectionId,
-        progress: milestone,
-        lastReadAt: new Date()
-      }
-    })
-  }
 }
 
 /**

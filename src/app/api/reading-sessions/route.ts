@@ -18,6 +18,7 @@ import {
   ApiErrorType
 } from '@/lib/api/errorHandling'
 import { z } from 'zod'
+import { prisma } from '@/lib/database/PrismaService'
 import SignalTracker from '@/lib/recommendations/SignalTracker'
 
 // Reading session validation schema
@@ -56,6 +57,17 @@ export async function POST(request: NextRequest) {
     // Verify user owns this session
     if (readingSession.userId !== session.user.id) {
       throw new ApiError('Cannot track reading sessions for other users', 403, ApiErrorType.AUTHORIZATION_ERROR)
+    }
+
+    // If a section is supplied it must belong to the work
+    if (readingSession.sectionId) {
+      const section = await prisma.section.findUnique({
+        where: { id: readingSession.sectionId },
+        select: { workId: true },
+      })
+      if (!section || section.workId !== readingSession.workId) {
+        throw new ApiError('sectionId does not belong to workId', 400, ApiErrorType.VALIDATION_ERROR)
+      }
     }
     
     // Track the comprehensive reading session

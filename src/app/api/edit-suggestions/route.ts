@@ -55,10 +55,17 @@ export async function GET(request: NextRequest) {
 
     const suggestions = await prisma.editSuggestion.findMany({
       where,
-      orderBy: { createdAt: 'desc' }
+      orderBy: { createdAt: 'desc' },
+      include: { author: { select: { username: true, displayName: true } } },
     })
 
-    return NextResponse.json({ suggestions })
+    // username used to be a denormalized column; derive it from the author relation instead
+    const shaped = suggestions.map((s: any) => {
+      const { author, ...rest } = s
+      return { ...rest, username: author?.username ?? null }
+    })
+
+    return NextResponse.json({ suggestions: shaped })
   } catch (error) {
     console.error('Error fetching edit suggestions:', error)
     return NextResponse.json(
@@ -73,7 +80,7 @@ export async function POST(request: NextRequest) {
   try {
     const session = await auth()
     
-    if (!session?.user?.id || !session?.user?.name) {
+    if (!session?.user?.id) {
       return NextResponse.json(
         { error: 'Authentication required' },
         { status: 401 }
@@ -115,12 +122,13 @@ export async function POST(request: NextRequest) {
         originalText,
         suggestedText,
         userId: session.user.id,
-        username: session.user.name,
         reason
-      }
+      },
+      include: { author: { select: { username: true, displayName: true } } },
     })
 
-    return NextResponse.json({ suggestion }, { status: 201 })
+    const { author, ...rest } = suggestion
+    return NextResponse.json({ suggestion: { ...rest, username: author?.username ?? null } }, { status: 201 })
   } catch (error) {
     console.error('Error creating edit suggestion:', error)
     return NextResponse.json(
@@ -164,14 +172,7 @@ export async function PATCH(request: NextRequest) {
 
     // Get the suggestion to verify ownership
     const suggestion = await prisma.editSuggestion.findUnique({
-      where: { id },
-      include: {
-        work: {
-          include: {
-            author: true
-          }
-        }
-      }
+      where: { id }
     })
 
     if (!suggestion) {

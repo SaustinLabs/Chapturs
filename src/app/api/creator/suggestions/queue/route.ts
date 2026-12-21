@@ -61,20 +61,27 @@ export async function GET(request: NextRequest) {
               chapterNumber: true,
             },
           },
+          author: { select: { username: true, displayName: true } },
         },
       }),
     ])
+
+    // username used to be a denormalized column; derive it from the author relation
+    const shaped = suggestions.map((s: any) => {
+      const { author, ...rest } = s
+      return { ...rest, username: author?.username ?? null }
+    })
 
     const groupedBySection: Array<{
       sectionId: string
       sectionTitle: string
       chapterNumber: number | null
       count: number
-      suggestions: typeof suggestions
+      suggestions: typeof shaped
     }> = []
 
     const groupMap = new Map<string, number>()
-    for (const suggestion of suggestions) {
+    for (const suggestion of shaped) {
       const key = suggestion.sectionId
       const existingIndex = groupMap.get(key)
 
@@ -96,7 +103,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       status,
-      suggestions,
+      suggestions: shaped,
       groupedBySection,
       pagination: {
         page,
