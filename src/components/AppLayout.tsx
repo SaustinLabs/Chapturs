@@ -63,6 +63,7 @@ export default function AppLayout({ children }: AppLayoutProps) {
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-4">
+                <a href="/features" className="hover:text-blue-400 transition-colors">Features</a>
                 <a href="/about" className="hover:text-blue-400 transition-colors">About</a>
                 <a href="/contests" className="hover:text-blue-400 transition-colors">Contests</a>
                 <a href="/legal/privacy" className="hover:text-blue-400 transition-colors">Privacy</a>

@@ -8,7 +8,6 @@ import {
   BookOpenIcon,
   HomeIcon,
   MagnifyingGlassIcon,
-  UserIcon,
   PencilIcon,
   ChartBarIcon,
   CogIcon,
@@ -21,6 +20,9 @@ import {
   SparklesIcon,
   BellIcon,
   FireIcon,
+  ChevronDoubleLeftIcon,
+  ChevronDoubleRightIcon,
+  CheckBadgeIcon,
 } from '@heroicons/react/24/outline'
 import { BellAlertIcon } from '@heroicons/react/24/solid'
 import NotificationBell from './NotificationBell'
@@ -83,8 +85,6 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
     { icon: ChartBarIcon, label: 'Reading Stats', href: '/reader/stats' },
     { icon: MagnifyingGlassIcon, label: 'Search', href: '/search' },
     { icon: CogIcon, label: 'Settings', href: '/reader/settings' },
-    { icon: SparklesIcon, label: 'Features', href: '/features' },
-    { icon: UserIcon, label: 'Profile', href: username ? `/profile/${username}` : '/auth/signin' },
   ]
 
   const creatorItems = [
@@ -107,6 +107,11 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
   const isReaderChapterRoute = /^\/story\/[^/]+\/chapter\/[^/]+/.test(pathname)
   const isCreatorEditorRoute = pathname.startsWith('/creator/editor')
   const shouldShowMobileNav = !isReaderChapterRoute && !isCreatorEditorRoute
+  const hubOptions: { id: 'reader' | 'creator' | 'contributor'; label: string; title: string; locked?: boolean }[] = [
+    { id: 'reader', label: 'Reader', title: 'Reader Hub' },
+    { id: 'creator', label: 'Creator', title: 'Creator Hub', locked: !session },
+  ]
+  if (isContributor) hubOptions.push({ id: 'contributor', label: 'Contributor', title: 'Contributor Hub' })
 
   return (
     <>
@@ -119,29 +124,29 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
       <div className="flex flex-col h-full">
         {/* Logo and Collapse Button */}
         {isCollapsed ? (
-          <div className="flex flex-col items-center py-3 gap-1 border-b border-gray-800/60">
+          <div className="flex flex-col items-center py-3 gap-1 bg-[#34343a] border-b border-black/30">
             <a href="/" className="p-1">
               <img src="/logo-transparent.png" alt="Chapturs" className="w-8 h-8 rounded" />
             </a>
             <button
               onClick={onToggleCollapsed}
-              className="p-1.5 rounded-lg hover:bg-gray-800 text-gray-500 hover:text-gray-300 dark:text-gray-400"
+              className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
               aria-label="Expand sidebar"
             >
-              <div className="w-4 h-4 flex items-center justify-center text-xs">→</div>
+              <ChevronDoubleRightIcon className="w-4 h-4" />
             </button>
           </div>
         ) : (
-          <div className="flex items-center justify-between p-4 border-b border-gray-800/60">
-            <a href="/" className="flex items-center px-1 py-1">
+          <div className="flex items-center justify-between px-4 py-3 bg-[#34343a] border-b border-black/30">
+            <a href="/" className="flex items-center">
               <img src="/TransparentChaptursPill.png" alt="Chapturs" className="h-10 w-auto" />
             </a>
             <button
               onClick={onToggleCollapsed}
-              className="p-2 rounded-lg hover:bg-gray-800 text-gray-500 hover:text-gray-300 dark:text-gray-400"
+              className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
               aria-label="Collapse sidebar"
             >
-              <div className="w-4 h-4 flex items-center justify-center">←</div>
+              <ChevronDoubleLeftIcon className="w-4 h-4" />
             </button>
           </div>
         )}
@@ -149,52 +154,48 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
         {/* Hub Toggle */}
         <div className={`${isCollapsed ? 'px-1 py-3' : 'p-4'} border-b border-gray-800/60`}>
           {!isCollapsed ? (
-            <div className="flex flex-col bg-gray-800/50 rounded-lg p-1 gap-1">
-              <button
-                onClick={() => {
-                  onHubChange('reader')
-                  if (window.location.pathname !== '/') router.push('/')
-                }}
-                className={`w-full px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                  currentHub === 'reader'
-                    ? 'bg-gray-700 text-white shadow-sm'
-                    : 'text-gray-400 hover:text-gray-200'
+            <div
+              className="relative grid gap-1 bg-gray-800/60 rounded-lg p-1"
+              style={{ gridTemplateColumns: `repeat(${hubOptions.length}, minmax(0, 1fr))` }}
+            >
+              <span
+                aria-hidden="true"
+                className={`absolute top-1 bottom-1 left-1 rounded-md shadow-sm transition-[transform,background-color] duration-200 ease-out ${
+                  currentHub === 'contributor' ? 'bg-green-700/80' : 'bg-gray-700'
                 }`}
-              >
-                Reader Hub
-              </button>
-              <button
-                onClick={() => {
-                  if (!session) {
-                    handleSignIn()
-                    return
-                  }
-                  onHubChange('creator')
-                  if (window.location.pathname !== '/creator/dashboard') router.push('/creator/dashboard')
+                style={{
+                  width: `calc((100% - 0.5rem - ${(hubOptions.length - 1) * 0.25}rem) / ${hubOptions.length})`,
+                  transform: `translateX(calc(${Math.max(0, hubOptions.findIndex(o => o.id === currentHub))} * (100% + 0.25rem)))`,
                 }}
-                className={`w-full px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                  currentHub === 'creator'
-                    ? 'bg-gray-700 text-white shadow-sm'
-                    : 'text-gray-400 hover:text-gray-200'
-                } ${!session ? 'opacity-50' : ''}`}
-              >
-                Creator Hub {!session && <span className="ml-1 text-xs">🔒</span>}
-              </button>
-              {isContributor && (
+              />
+              {hubOptions.map((h) => (
                 <button
+                  key={h.id}
                   onClick={() => {
-                    onHubChange('contributor')
-                    if (window.location.pathname !== '/contributor/dashboard') router.push('/contributor/dashboard')
+                    if (h.id === 'reader') {
+                      onHubChange('reader')
+                      if (window.location.pathname !== '/') router.push('/')
+                      return
+                    }
+                    if (!session) {
+                      handleSignIn()
+                      return
+                    }
+                    onHubChange(h.id)
+                    if (h.id === 'creator' && window.location.pathname !== '/creator/dashboard') router.push('/creator/dashboard')
+                    if (h.id === 'contributor' && window.location.pathname !== '/contributor/dashboard') router.push('/contributor/dashboard')
                   }}
-                  className={`w-full px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                    currentHub === 'contributor'
-                      ? 'bg-green-700/80 text-white shadow-sm'
-                      : 'text-green-500 hover:text-green-300'
-                  }`}
+                  title={h.title}
+                  className={`relative z-10 w-full px-2 py-1.5 text-sm font-medium rounded-md transition-colors truncate ${
+                    currentHub === h.id
+                      ? 'text-white'
+                      : 'text-gray-400 hover:text-gray-200'
+                  } ${h.locked ? 'opacity-50' : ''}`}
                 >
-                  Contributor Hub
+                  {h.locked ? <span className="mr-1 text-xs">🔒</span> : null}
+                  {h.label}
                 </button>
-              )}
+              ))}
             </div>
           ) : (
               <button
@@ -229,7 +230,7 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
         </div>
 
         {/* Navigation Items */}
-        <nav className={`flex-1 ${isCollapsed ? 'px-1 py-4' : 'p-4'} space-y-2`} role="navigation" aria-label="Main navigation">
+        <nav className={`flex-1 min-h-0 overflow-y-auto ${isCollapsed ? 'px-1 py-4' : 'px-4 py-4'} space-y-2`} role="navigation" aria-label="Main navigation">
           {currentItems.map((item) => {
             const IconComponent = item.icon
             const isCreatorItem = currentHub === 'creator'
@@ -283,7 +284,7 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
               <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"></div>
             </div>
           ) : session ? (
-            <div className="space-y-3">
+            <div className="space-y-2">
               {/* User Profile Link */}
               <a
                 href={currentHub === 'creator' ? '/creator/profile/edit' : `/profile/${username || session.user?.id}`}
