@@ -1,8 +1,4 @@
 erDiagram
-  ab_test_groups {
-    text userId PK
-    text userId FK
-  }
   achievements {
     text id PK
   }
@@ -21,15 +17,6 @@ erDiagram
     text workId FK
     text sectionId FK
     text createdBy FK
-  }
-  assessment_feedback {
-    text id PK
-    text assessmentId FK
-    text workId FK
-    text submittedBy FK
-  }
-  assessment_prompt_templates {
-    text id PK
   }
   author_earnings {
     text id PK
@@ -232,17 +219,9 @@ erDiagram
     text id PK
     text userId FK
   }
-  premium_revenue_pools {
-    text id PK
-  }
   profile_blocks {
     text id PK
     text profileId FK
-  }
-  quality_assessment_history {
-    text id PK
-    text assessmentId FK
-    text changedBy FK
   }
   quality_assessment_queue {
     text id PK
@@ -270,22 +249,6 @@ erDiagram
     text userId FK
     text workId FK
     text sectionId FK
-  }
-  recommendation_cache {
-    text id PK
-    text userId FK
-    text workId FK
-  }
-  recommendation_feedback {
-    text id PK
-    text userId FK
-    text workId FK
-    text sessionId FK
-  }
-  search_analytics {
-    text id PK
-    text userId FK
-    text sessionId FK
   }
   section_locks {
     text id PK
@@ -418,7 +381,6 @@ erDiagram
     text worldId FK
     text voterId FK
   }
-  ab_test_groups }|--|| users : "userId"
   ad_impressions }|--|| authors : "authorId"
   ad_impressions }|--|| users : "userId"
   ad_impressions }|--|| sections : "workId"
@@ -427,9 +389,6 @@ erDiagram
   ad_placements }|--|| users : "createdBy"
   ad_placements }|--|| sections : "sectionId"
   ad_placements }|--|| works : "workId"
-  assessment_feedback }|--|| quality_assessments : "assessmentId"
-  assessment_feedback }|--|| users : "submittedBy"
-  assessment_feedback }|--|| works : "workId"
   author_earnings }|--|| authors : "authorId"
   author_recommendations }|--|| works : "recommendedWorkId"
   author_recommendations }|--|| works : "workId"
@@ -514,9 +473,6 @@ erDiagram
   payouts }|--|| users : "requestedById"
   points_ledger }|--|| users : "userId"
   profile_blocks }|--|| authors : "profileId"
-  quality_assessment_history }|--|| quality_assessments : "assessmentId"
-  quality_assessment_history }|--|| users : "changedBy"
-  quality_assessment_history }|--|| sections : "workId"
   quality_assessment_queue }|--|| sections : "workId"
   quality_assessments }|--|| users : "reviewedBy"
   quality_assessments }|--|| sections : "workId"
@@ -529,13 +485,6 @@ erDiagram
   reading_sessions }|--|| sections : "sectionId"
   reading_sessions }|--|| users : "userId"
   reading_sessions }|--|| works : "workId"
-  recommendation_cache }|--|| users : "userId"
-  recommendation_cache }|--|| works : "workId"
-  recommendation_feedback }|--|| reading_sessions : "sessionId"
-  recommendation_feedback }|--|| users : "userId"
-  recommendation_feedback }|--|| works : "workId"
-  search_analytics }|--|| reading_sessions : "sessionId"
-  search_analytics }|--|| users : "userId"
   section_locks }|--|| sections : "sectionId"
   section_locks }|--|| users : "userId"
   section_presence }|--|| sections : "sectionId"

@@ -1,12 +1,5 @@
 // Chapturs — live Supabase/Postgres schema (generated from pg_catalog, 2026-12-21)
 
-Table ab_test_groups {
-  userId text [pk, not null, ref: >users.id]
-  experimentName text [not null]
-  groupName text [not null]
-  assignedAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
-}
-
 Table achievements {
   id text [pk, not null]
   key text [not null, unique]
@@ -71,32 +64,6 @@ Table ad_placements {
   createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
   updatedAt timestamp(3) [not null]
   createdBy text [not null, ref: >users.id]
-}
-
-Table assessment_feedback {
-  id text [pk, not null]
-  assessmentId text [not null, ref: >quality_assessments.id]
-  workId text [not null, ref: >works.id]
-  feedbackType text [not null]
-  details text
-  submittedBy text [not null, ref: >users.id]
-  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
-}
-
-Table assessment_prompt_templates {
-  id text [pk, not null]
-  name text [not null, unique]
-  type text [not null]
-  genre text
-  aspect text
-  prompt text [not null]
-  systemMessage text
-  isActive bool [not null, default: `true`]
-  version text [not null, default: `'1.0'::text`]
-  avgProcessingTime int4
-  successRate float8
-  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
-  updatedAt timestamp(3) [not null]
 }
 
 Table author_earnings {
@@ -674,16 +641,6 @@ Table points_ledger {
   createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
 }
 
-Table premium_revenue_pools {
-  id text [pk, not null]
-  month text [not null, unique]
-  totalRevenue float8 [not null]
-  distributedAmount float8 [not null, default: `0`]
-  status text [not null, default: `'open'::text`]
-  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
-  updatedAt timestamp(3) [not null]
-}
-
 Table profile_blocks {
   id text [pk, not null]
   profileId text [not null, ref: >authors.id]
@@ -700,20 +657,6 @@ Table profile_blocks {
   viewCount int4 [not null, default: `0`]
   createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
   updatedAt timestamp(3) [not null]
-}
-
-Table quality_assessment_history {
-  id text [pk, not null]
-  workId text [not null]
-  sectionId text [not null]
-  assessmentId text [not null, ref: >quality_assessments.id]
-  previousScore float8 [not null]
-  newScore float8 [not null]
-  previousTier text [not null]
-  newTier text [not null]
-  changeReason text [not null]
-  changedBy text [ref: >users.id]
-  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
 }
 
 Table quality_assessment_queue {
@@ -805,39 +748,6 @@ Table reading_sessions {
   interactions text
   deviceType text
   referrer text
-}
-
-Table recommendation_cache {
-  id text [pk, not null]
-  userId text [not null, ref: >users.id]
-  workId text [not null, ref: >works.id]
-  score float8 [not null]
-  reasons text
-  algorithmVersion text [not null]
-  expiresAt timestamp(3) [not null]
-  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
-}
-
-Table recommendation_feedback {
-  id text [pk, not null]
-  userId text [not null, ref: >users.id]
-  workId text [not null, ref: >works.id]
-  recommendationSource text [not null]
-  action text [not null]
-  recommendationRank int4
-  sessionId text [ref: >reading_sessions.id]
-  timestamp timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
-}
-
-Table search_analytics {
-  id text [pk, not null]
-  userId text [ref: >users.id]
-  query text [not null]
-  filters text
-  resultCount int4 [not null, default: `0`]
-  clickedResults text
-  sessionId text [ref: >reading_sessions.id]
-  timestamp timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
 }
 
 Table section_locks {
@@ -1195,7 +1105,6 @@ Table world_council_votes {
 }
 
 // ---- foreign key constraints ----
-Ref: ab_test_groups.userId > users.id [delete: cascade]
 Ref: ad_impressions.authorId > authors.id [delete: cascade]
 Ref: ad_impressions.userId > users.id [delete: set null]
 Ref: ad_impressions.(workId, sectionId) > sections.(workId, id) [delete: cascade]
@@ -1204,9 +1113,6 @@ Ref: ad_placement_metrics.placementId > ad_placements.id [delete: cascade]
 Ref: ad_placements.createdBy > users.id [delete: restrict]
 Ref: ad_placements.sectionId > sections.id [delete: set null]
 Ref: ad_placements.workId > works.id [delete: cascade]
-Ref: assessment_feedback.assessmentId > quality_assessments.id [delete: cascade]
-Ref: assessment_feedback.submittedBy > users.id
-Ref: assessment_feedback.workId > works.id [delete: cascade]
 Ref: author_earnings.authorId > authors.id [delete: cascade]
 Ref: author_recommendations.recommendedWorkId > works.id [delete: cascade]
 Ref: author_recommendations.workId > works.id [delete: cascade]
@@ -1291,9 +1197,6 @@ Ref: payouts.processedById > users.id [delete: set null]
 Ref: payouts.requestedById > users.id [delete: set null]
 Ref: points_ledger.userId > users.id [delete: cascade]
 Ref: profile_blocks.profileId > authors.id [delete: cascade]
-Ref: quality_assessment_history.assessmentId > quality_assessments.id [delete: cascade]
-Ref: quality_assessment_history.changedBy > users.id [delete: set null]
-Ref: quality_assessment_history.(workId, sectionId) > sections.(workId, id) [delete: cascade]
 Ref: quality_assessment_queue.(workId, sectionId) > sections.(workId, id) [delete: cascade]
 Ref: quality_assessments.reviewedBy > users.id [delete: set null]
 Ref: quality_assessments.(workId, sectionId) > sections.(workId, id) [delete: cascade]
@@ -1306,13 +1209,6 @@ Ref: reading_lists.userId > users.id [delete: cascade]
 Ref: reading_sessions.sectionId > sections.id [delete: set null]
 Ref: reading_sessions.userId > users.id [delete: cascade]
 Ref: reading_sessions.workId > works.id [delete: cascade]
-Ref: recommendation_cache.userId > users.id [delete: cascade]
-Ref: recommendation_cache.workId > works.id [delete: cascade]
-Ref: recommendation_feedback.sessionId > reading_sessions.id [delete: set null]
-Ref: recommendation_feedback.userId > users.id [delete: cascade]
-Ref: recommendation_feedback.workId > works.id [delete: cascade]
-Ref: search_analytics.sessionId > reading_sessions.id [delete: set null]
-Ref: search_analytics.userId > users.id [delete: set null]
 Ref: section_locks.sectionId > sections.id [delete: cascade]
 Ref: section_locks.userId > users.id [delete: cascade]
 Ref: section_presence.sectionId > sections.id [delete: cascade]

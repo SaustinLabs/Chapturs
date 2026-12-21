@@ -1,16 +1,16 @@
 {
  "accounts-creators": {
   "domain": "Accounts & Creators",
-  "tables": 15,
+  "tables": 14,
   "ghosts": [
    "works"
   ],
-  "crossings": 39,
+  "crossings": 33,
   "dims": [
-   1966,
-   1296
+   1954,
+   1149
   ],
-  "cols": 173
+  "cols": 166
  },
  "works-publishing": {
   "domain": "Works & Publishing",
@@ -90,34 +90,34 @@
  },
  "quality-moderation": {
   "domain": "Quality & Moderation",
-  "tables": 10,
+  "tables": 7,
   "ghosts": [
    "sections",
    "users",
    "works"
   ],
-  "crossings": 33,
+  "crossings": 14,
   "dims": [
-   1936,
-   1083
+   1930,
+   883
   ],
-  "cols": 127
+  "cols": 96
  },
  "discovery-signals": {
   "domain": "Discovery & Signals",
-  "tables": 9,
+  "tables": 5,
   "ghosts": [
    "authors",
    "reading_sessions",
    "users",
    "works"
   ],
-  "crossings": 42,
+  "crossings": 17,
   "dims": [
-   1774,
-   780
+   1732,
+   613
   ],
-  "cols": 73
+  "cols": 45
  },
  "ads-revenue": {
   "domain": "Ads & Revenue",

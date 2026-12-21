@@ -1,5 +1,12 @@
 # Table consolidation / prune review — 2026-12-21
 
+> **STATUS UPDATE (pass 4, commit 1a32440 — APPLIED + deployed):** dropped 8 dead zero-row tables:
+> `recommendation_cache`, `recommendation_feedback`, `search_analytics`, `ab_test_groups`,
+> `assessment_feedback`, `assessment_prompt_templates`, `quality_assessment_history`,
+> `premium_revenue_pools`. Kept `trending_metrics` (used by similarity lib), `series_volumes`/`series_works`
+> (used by series pages via `volumes` include), `default_ad_configs` (UI+route), `section_presence` (route),
+> `work_semantic_profiles` (quality libs). Still deferred: translations tier stack, living-worlds stack.
+>
 > **STATUS UPDATE (pass 3, commit db88410 — APPLIED + deployed):**
 > `SectionEditSuggestion` merged into `edit_suggestions`; `creator_profiles` merged into `authors`;
 > `contributor_profiles` merged into `users`; `ad_campaigns` + `_AdCampaignToAdPlacement` dropped.
