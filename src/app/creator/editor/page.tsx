@@ -174,18 +174,19 @@ export default function CreatorEditorPage() {
         }))
       }
       
-      const response = await fetch(`/api/works/${workId}/sections`)
+      // Fetch the single section — the sections LIST endpoint omits `content`
+      // by design, so loading from the list wiped the editor state on open.
+      const response = await fetch(`/api/works/${workId}/sections/${chapterId}`)
       if (response.ok) {
         const result = await response.json()
-        const sectionsArray = result.sections || []
-        
-        // Find the specific chapter
-        const targetChapter = sectionsArray.find((s: any) => s.id === chapterId)
+        const targetChapter = result.section || result.data?.section
         if (targetChapter) {
           try {
-            const contentBlocks = typeof targetChapter.content === 'string' 
-              ? JSON.parse(targetChapter.content) 
-              : targetChapter.content
+            // Tolerate legacy double-encoded content (a JSON string containing JSON)
+            let contentBlocks: any = targetChapter.content
+            for (let depth = 0; depth < 3 && typeof contentBlocks === 'string'; depth++) {
+              try { contentBlocks = JSON.parse(contentBlocks) } catch { break }
+            }
             
             // Construct a full ChaptDocument with metadata
             const chaptDocument = {

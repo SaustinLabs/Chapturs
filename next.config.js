@@ -54,7 +54,7 @@ const nextConfig = {
         'https://www.gutenberg.org',
       ].join(' '),
       "font-src 'self' https://fonts.gstatic.com",
-      "connect-src 'self' https://www.google.com/recaptcha/ https://cloudflareinsights.com https://*.r2.cloudflarestorage.com",
+      "connect-src 'self' https://www.google.com/recaptcha/ https://cloudflareinsights.com https://*.r2.cloudflarestorage.com https://*.sentry.io",
       "frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/",
       "frame-ancestors 'none'",
       "base-uri 'self'",

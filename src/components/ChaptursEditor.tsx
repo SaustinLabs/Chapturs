@@ -117,13 +117,14 @@ export default function ChaptursEditor({
 
   // Update editor state when initialDocument changes (for loading existing chapters)
   useEffect(() => {
-    if (initialDocument) {
-      setEditorState(prevState => ({
-        ...prevState,
-        document: initialDocument,
-        isDirty: false
-      }))
-    }
+    if (!initialDocument) return
+    setEditorState(prevState => {
+      // Don't let a reload of the same chapter wipe in-progress edits
+      if (prevState.isDirty && prevState.document.metadata.id === initialDocument.metadata.id) {
+        return prevState
+      }
+      return { ...prevState, document: initialDocument, isDirty: false }
+    })
   }, [initialDocument])
 
   useEffect(() => {

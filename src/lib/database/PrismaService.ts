@@ -184,11 +184,19 @@ export default class DatabaseService {
   }) {
     const existingCount = await prisma.section.count({ where: { workId: data.workId } });
     const nextChapterNumber = existingCount + 1;
+    // Callers pass either a block array or an already-serialised JSON string —
+    // unwrap strings so content is never double-encoded in the DB.
+    let contentValue: any = data.content;
+    for (let depth = 0; depth < 3 && typeof contentValue === 'string'; depth++) {
+      try { contentValue = JSON.parse(contentValue); } catch { break; }
+    }
+    let contentString: string;
+    try { contentString = JSON.stringify(contentValue ?? []); } catch { contentString = '[]'; }
     const section = await prisma.section.create({
       data: {
         workId: data.workId,
         title: data.title,
-        content: JSON.stringify(data.content),
+        content: contentString,
         wordCount: data.wordCount,
         status: data.status || 'draft',
         chapterNumber: nextChapterNumber,
