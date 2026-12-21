@@ -257,7 +257,7 @@ export class IntelligentRecommendationEngine {
     for (const l of likes)     addSignal(l.workId, l.userId, weights.like)
     for (const b of bookmarks) addSignal(b.workId, b.userId, weights.bookmark)
     for (const h of histories) {
-      if (h.progress > 0.5) addSignal(h.workId, h.userId, weights.chapterCompleted)
+      if (h.progress > 50) addSignal(h.workId, h.userId, weights.chapterCompleted) // progress stored 0-100
       if (h.progress > 0.9) addSignal(h.workId, h.userId, weights.workCompleted * 0.3) // near-completion bonus
     }
 

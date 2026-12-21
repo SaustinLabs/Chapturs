@@ -32,7 +32,12 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
   }
 
-  const { workId, sectionId, progress = 0 } = body
+  const { workId, sectionId } = body
+  // ReadingHistory.progress is stored as a 0-100 percentage. Older clients sent
+  // a 0-1 fraction (the reader page used to divide by 100) — accept both and
+  // store percent so stats bars / recommendation thresholds agree.
+  const rawProgress = typeof body.progress === 'number' && Number.isFinite(body.progress) ? body.progress : 0
+  const progress = Math.max(0, Math.min(100, Math.round(rawProgress > 0 && rawProgress <= 1 ? rawProgress * 100 : rawProgress)))
   if (!workId || !sectionId) {
     return NextResponse.json({ error: 'workId and sectionId required' }, { status: 400 })
   }

@@ -590,7 +590,7 @@ export default function ChapterPage() {
         body: JSON.stringify({
           workId: storyId,
           sectionId: chapterId,
-          progress: Math.round(readingProgress) / 100,
+          progress: Math.round(readingProgress),
         }),
       }).catch(() => {})
     }, 1000)
