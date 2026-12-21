@@ -21,6 +21,18 @@ import { createNotification } from '@/lib/notifications'
 
 // use shared prisma instance from PrismaService
 
+async function resolveAuthor(authorId: string) {
+  const byId = await prisma.author.findUnique({
+    where: { id: authorId },
+    include: { user: true },
+  })
+  if (byId) return byId
+  return prisma.author.findFirst({
+    where: { userId: authorId },
+    include: { user: true },
+  })
+}
+
 export async function POST(request: NextRequest) {
   const requestId = generateRequestId()
   
@@ -37,11 +49,9 @@ export async function POST(request: NextRequest) {
     const validatedData = await validateRequest(request, toggleSubscriptionSchema)
     const { authorId } = validatedData
 
-    // Check if author exists
-    const author = await prisma.author.findUnique({
-      where: { id: authorId },
-      include: { user: true }
-    })
+    // Check if author exists — callers sometimes pass the User id instead of
+    // the Author profile id, so resolve either.
+    const author = await resolveAuthor(authorId)
     
     if (!author) {
       throw new ApiError(
@@ -51,6 +61,7 @@ export async function POST(request: NextRequest) {
         { authorId }
       )
     }
+    const resolvedAuthorId = author.id
 
     // Prevent self-subscription
     if (author.userId === session.user.id) {
@@ -62,7 +73,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Toggle subscription
-    const isSubscribed = await DatabaseService.toggleSubscription(authorId, session.user.id)
+    const isSubscribed = await DatabaseService.toggleSubscription(resolvedAuthorId, session.user.id)
     
     // Fire-and-forget: notify author of new subscriber
     if (isSubscribed) {
@@ -273,12 +284,9 @@ export async function GET(request: NextRequest) {
       return addCorsHeaders(response)
     }
 
-    // Check if author exists
-    const author = await prisma.author.findUnique({
-      where: { id: authorId },
-      include: { user: true }
-    })
-    
+    // Check if author exists (accept Author profile id or User id)
+    const author = await resolveAuthor(authorId)
+
     if (!author) {
       throw new ApiError(
         'Author not found',
@@ -289,7 +297,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Check subscription status
-    const isSubscribed = await DatabaseService.checkUserSubscription(session.user.id, authorId)
+    const isSubscribed = await DatabaseService.checkUserSubscription(session.user.id, author.id)
     
     const response = createSuccessResponse({
       subscribed: isSubscribed,
