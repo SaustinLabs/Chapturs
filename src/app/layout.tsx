@@ -7,6 +7,7 @@ import { validateEnvironment } from '@/lib/config'
 import { auth } from '@/auth-edge'
 import ChunkRecovery from '@/components/ChunkRecovery'
 import PageViewTracker from '@/components/PageViewTracker'
+import AppShell from '@/components/AppShell'
 
 // Self-hosted Inter via npm — no outbound Google Fonts request at build time
 const inter = localFont({
@@ -100,7 +101,7 @@ export default async function RootLayout({
         <PageViewTracker />
         <AuthProvider session={session}>
           <ToastProvider>
-            {children}
+            <AppShell>{children}</AppShell>
           </ToastProvider>
         </AuthProvider>
       </body>
