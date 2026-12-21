@@ -219,3 +219,15 @@ Head engineer rewrote chunks of the schema (composite FKs on sections pairs, mer
 - **DNS + email (TASKS #6):** chapturs.com MX → Cloudflare Email Routing, SPF ok, Resend DKIM `resend._domainkey` present, `send.chapturs.com` MX/TXT present, Resend domain status `verified` (sending enabled). **No DMARC record** — recommend `v=DMARC1; p=none; rua=...` when Sam has Cloudflare DNS access. Resend email log shows digest + uptime alert delivered.
 - **Notification bounce fix:** Resend log showed comment/subscription notification emails going to `bot-imports@chapturs.com` (the Chapturs Classics author account) and bouncing/suppressing. `sendEmail()` in `src/lib/email.ts` now no-ops for any `@chapturs.com` recipient.
 - Note: later digests/comment tests from QA generated notification emails to bot account — the guard stops future bounces.
+
+
+## QA loop pass 10 — achievements/gamification was silently dead; now firing (2026-12-21)
+
+Found while auditing the founder program: **`user_achievements` had 0 rows and `achievements` never fired for anyone.**
+
+- **Founding Creator gate was unreachable** — `checkAndAwardFoundingCreator` required platform-wide published sections ≤ 100; the Gutenberg library alone has 883 published sections, so no real creator could ever get the badge. Now it counts creators who already hold the `founding_creator` badge (first 100 creators, as the spec says), idempotent and race-safe.
+- **Editor publish (PATCH `/api/works/[id]/sections/[sectionId]`) never ran `checkChapterMilestones` or `openFirstReaderWindow`** — only POST `/sections` did, and the editor publishes via PATCH. Both now fire on publish.
+- **First-reader window was quietly failing** — `openFirstReaderWindow` inserted a `points_ledger` row with `userId: 'system'`, which violates the FK to `users`; swallowed by `.catch()`. It now attributes the 0-point marker row to the chapter's author. `POST /api/achievements/claim-first-reader` then works (verified 200 → `first_reader`).
+- **Milestone achievements weren't seeded** — code awards `glossary_25/50/100`, `characters_50/100` and `first_reader` but those keys didn't exist in `achievements` (awardAchievement silently returns null). Seeded 6 rows (17 total): Lore Keeper 🌚, Loremaster, Living Encyclopedia, Ensemble Cast, Dynasty Builder, First Reader 👁️.
+- Verified end-to-end by publishing a chapter through the editor UI: Sam's account got `first_chapter` + `founding_creator` (+60 pts → 155 pts, Level 3 Journeyman), ledger shows `CHAPTER_PUBLISHED`, `ACHIEVEMENT_AWARDED`, `FIRST_READER_WINDOW_OPENED`; `/profile/sam` now renders the badges with dates. Claim-first-reader returned 200 `first_reader`.
+- Still open (not built): no reader-facing UI calls `claim-first-reader` automatically — the endpoint exists but nothing in the chapter reader triggers it. Worth wiring in the reader dwell/scroll tracker later.
