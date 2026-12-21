@@ -203,6 +203,14 @@ jobs:
             .next/static/ \
             "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:$APP_DIR/.next/standalone/.next/static/"
 
+          # The standalone server also needs its own copy of public/ — next/image
+          # optimizes local files from .next/standalone/public (nginx serves the
+          # top-level public/ directly, but /_next/image proxies to Node).
+          rsync -az \
+            -e "ssh -i ~/.ssh/vps_key -p 22 -o StrictHostKeyChecking=no" \
+            public/ \
+            "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:$APP_DIR/.next/standalone/public/"
+
           # Rsync the Prisma generated client to a staging dir outside node_modules.
           # The runner builds with 'prisma generate'; VPS uses --ignore-scripts so it doesn't.
           # We stage it here and restore it after npm install (which wipes node_modules).
