@@ -6,15 +6,21 @@ BASE = '/home/smccrary/.hermes/cache/scratch/erd'
 OUT = sys.argv[1] if len(sys.argv) > 1 else f'{BASE}/chapturs-erd.html'
 
 meta = json.load(open(f'{BASE}/sheets/meta.json'))
-sheets = ['accounts-creators', 'works-publishing', 'reader-activity', 'fan-content-translation',
-          'characters-media', 'living-worlds', 'quality-moderation', 'discovery-signals',
-          'ads-revenue', 'contests-misc']
+prep = json.load(open(f'{BASE}/prep.json'))
+N_TABLES = len(prep['tables'])
+N_COLS = sum(len(v) for v in prep['cols'].values())
+N_FKS = len(prep['edges'])
+# sheets come straight from what build.py/sheets.py actually generated — never a hardcoded list
+sheets = list(meta.keys())
 views = []
-views.append(('overview', 'Overview · all 92 tables (key columns)', open(f'{BASE}/chapturs-erd-keys.svg').read()))
-views.append(('overview-full', 'Overview · all 92 tables (every column)', open(f'{BASE}/chapturs-erd-full.svg').read()))
+views.append(('overview', f'Overview · all {N_TABLES} tables (key columns)', open(f'{BASE}/chapturs-erd-keys.svg').read()))
+views.append(('overview-full', f'Overview · all {N_TABLES} tables (every column)', open(f'{BASE}/chapturs-erd-full.svg').read()))
 for sl in sheets:
     m = meta[sl]
     views.append((sl, f'{m["domain"]} · {m["tables"]} tables', open(f'{BASE}/sheets/{sl}.svg').read()))
+STATS = (f'{N_TABLES} user tables (+ <code>_prisma_migrations</code>) · {N_COLS} columns · '
+         f'{N_FKS} foreign-key constraints · {N_TABLES} primary keys (one per table) · '
+         f'0 tables with RLS enabled · {len(sheets)} logical domains')
 
 def strip_xml(svg):
     svg = re.sub(r'<\?xml[^>]*\?>', '', svg)
@@ -68,7 +74,7 @@ HTML = r'''<!DOCTYPE html>
 <body>
 <header>
   <h1>Chapturs — Supabase Postgres ERD <span style="font-weight:400;color:#64748b;font-size:12px">· live schema, generated 2026-12-21</span></h1>
-  <p>92 user tables (+ <code>_prisma_migrations</code>) · 983 columns · 137 foreign-key constraints · 92 primary keys (one per table) · 0 tables with RLS enabled · 10 logical domains</p>
+  <p>__STATS__</p>
 </header>
 <div id="tabs">__TABS__</div>
 <div id="bar">
@@ -229,6 +235,6 @@ __VIEWS__
 </body></html>
 '''
 
-html = HTML.replace('__TABS__', tabhtml).replace('__VIEWS__', viewshtml)
+html = HTML.replace('__TABS__', tabhtml).replace('__VIEWS__', viewshtml).replace('__STATS__', STATS)
 open(OUT, 'w').write(html)
 print('wrote', OUT, len(html), 'bytes')
