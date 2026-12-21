@@ -8,7 +8,7 @@ export default function CreatorAgreementPage() {
         <p className="text-sm text-gray-600 mb-8 dark:text-gray-400">Last updated: October 13, 2025</p>
 
         <div className="prose prose-gray max-w-none">
-          <div className="bg-green-50 border-l-4 border-green-500 p-6 mb-8">
+          <div className="bg-green-50 dark:bg-green-950/40 border-l-4 border-green-500 p-6 mb-8">
             <h3 className="text-lg font-semibold text-green-900 mb-2">🎨 Built for Creators</h3>
             <p className="text-green-800 dark:text-green-200">
               This agreement is designed to protect <strong>your rights</strong> as a creator. You own your work, 

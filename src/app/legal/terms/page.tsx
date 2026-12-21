@@ -336,7 +336,7 @@ export default function TermsOfServicePage() {
             </ul>
           </section>
 
-          <div className="mt-12 pt-8 border-t border-gray-200 bg-blue-50 p-6 rounded-lg">
+          <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700 bg-blue-50 dark:bg-blue-950/40 p-6 rounded-lg">
             <h3 className="text-lg font-semibold text-gray-900 mb-2 dark:text-gray-100">Our Commitment</h3>
             <p className="text-gray-700 dark:text-gray-300">
               We built Chapturs to empower creators, not exploit them. These Terms are designed to be fair and protect 

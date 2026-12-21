@@ -58,13 +58,13 @@ export default function TranslationHub() {
           <div className="flex w-fit bg-gray-100 dark:bg-gray-800 p-1 rounded-2xl">
             <button
               onClick={() => setFilter('pending')}
-              className={`px-4 sm:px-6 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap ${filter === 'pending' ? 'bg-white dark:bg-gray-700 shadow-sm text-blue-600' : 'text-gray-500'}`}
+              className={`px-4 sm:px-6 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap ${filter === 'pending' ? 'bg-white dark:bg-gray-700 shadow-sm text-blue-600 dark:text-blue-400' : 'text-gray-500 dark:text-gray-300'}`}
             >
               Needs Review
             </button>
             <button
               onClick={() => setFilter('reviewed')}
-              className={`px-4 sm:px-6 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap ${filter === 'reviewed' ? 'bg-white dark:bg-gray-700 shadow-sm text-green-600' : 'text-gray-500'}`}
+              className={`px-4 sm:px-6 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap ${filter === 'reviewed' ? 'bg-white dark:bg-gray-700 shadow-sm text-green-600 dark:text-green-400' : 'text-gray-500 dark:text-gray-300'}`}
             >
               Completed
             </button>
