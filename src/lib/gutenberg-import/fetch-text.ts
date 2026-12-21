@@ -102,9 +102,15 @@ function buildChaptersFromMatches(
     }
 
     const number = match[1] || ''
-    const subtitle = match[2] || ''
-    const title = subtitle.trim()
-      ? `Chapter ${number}: ${subtitle.trim()}`
+    // Sanitise subtitle: Gutenberg headings often carry footnote markers or
+    // stray brackets ("Chapter I: ]") and trailing punctuation.
+    const subtitle = (match[2] || '')
+      .replace(/[[\]{}]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .replace(/[:.;,\s]+$/g, '')
+      .trim()
+    const title = subtitle
+      ? `Chapter ${number}: ${subtitle}`
       : `Chapter ${number}`
 
     chapters.push({ title, content: '' })
