@@ -34,12 +34,25 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Author not found' }, { status: 404 })
     }
 
+    // A chapterId must belong to the workId it is reported against (no mismatched pairs)
+    let sectionId: string | null = null
+    if (chapterId) {
+      const section = await prisma.section.findUnique({
+        where: { id: chapterId },
+        select: { workId: true },
+      })
+      if (!section || section.workId !== workId) {
+        return NextResponse.json({ error: 'chapterId does not belong to workId' }, { status: 400 })
+      }
+      sectionId = chapterId
+    }
+
     await prisma.adImpression.create({
       data: {
         userId:    session?.user?.id ?? null,
         authorId,
         workId,
-        sectionId: chapterId ?? null,
+        sectionId,
         placement: placement ?? 'inline',
         adType:    type,
         revenue:   0, // updated later by revenue reconciliation job

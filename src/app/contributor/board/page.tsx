@@ -9,14 +9,15 @@ export default async function TranslationBountyBoardPage() {
     where: {
       qualityOverall: { lt: 3.0 },
       ratingCount: { gte: 1 }, // In real app might be 5, sticking to 1 for MVP testing
-      work: {
-        status: 'published',
-        allowCrowdsourcedTranslations: true
+      section: {
+        work: {
+          status: 'published',
+          allowCrowdsourcedTranslations: true
+        }
       }
     },
     include: {
-      work: true,
-      chapter: true
+      section: { include: { work: true } }
     },
     take: 20
   });
@@ -57,10 +58,10 @@ export default async function TranslationBountyBoardPage() {
                     </span>
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 dark:text-white line-clamp-1 mb-1">
-                    {trans.work.title}
+                    {trans.section.work.title}
                   </h3>
                   <p className="text-sm text-gray-500 dark:text-gray-400 mb-4 line-clamp-1">
-                    Chapter: {trans.chapter.title || `Chapter ${trans.chapter.chapterNumber}`}
+                    Chapter: {trans.section.title || `Chapter ${trans.section.chapterNumber}`}
                   </p>
                   
                   <div className="flex items-center gap-2 mb-2">

@@ -58,11 +58,35 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Load the parent translation so every NOT NULL column on translation_suggestions is filled
+    // (this route used to insert only translationId/suggestedText/reason/userId and failed on every POST)
+    const translation = await prisma.translation.findUnique({
+      where: { id: translationId },
+      select: {
+        id: true,
+        workId: true,
+        sectionId: true,
+        blockId: true,
+        sentenceId: true,
+        language: true,
+        text: true,
+      },
+    })
+    if (!translation) {
+      return NextResponse.json({ error: 'Translation not found' }, { status: 404 })
+    }
+
     const suggestion = await prisma.translationSuggestion.create({
       data: {
         translationId,
-        suggestedText,
-        reason,
+        workId: translation.workId,
+        sectionId: translation.sectionId,
+        blockId: translation.blockId,
+        sentenceId: translation.sentenceId,
+        language: translation.language,
+        originalText: translation.text,
+        suggestedText: String(suggestedText).trim(),
+        reason: reason?.trim() || null,
         userId: session.user.id,
         status: 'pending'
       }

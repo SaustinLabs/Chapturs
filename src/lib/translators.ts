@@ -116,8 +116,14 @@ export async function getTranslatorDetail(username: string) {
       qualityOverall: true,
       ratingCount: true,
       createdAt: true,
-      work: { select: { id: true, title: true } },
-      chapter: { select: { id: true, title: true, chapterNumber: true } },
+      section: {
+        select: {
+          id: true,
+          title: true,
+          chapterNumber: true,
+          work: { select: { id: true, title: true } },
+        },
+      },
     },
     orderBy: { createdAt: 'desc' },
     take: 50,
@@ -155,11 +161,11 @@ export async function getTranslatorDetail(username: string) {
       qualityOverall: t.qualityOverall,
       ratingCount: t.ratingCount,
       createdAt: t.createdAt.toISOString(),
-      workId: t.work.id,
-      workTitle: t.work.title,
-      chapterId: t.chapter.id,
-      chapterTitle: t.chapter.title,
-      chapterNumber: t.chapter.chapterNumber,
+      workId: t.section.work.id,
+      workTitle: t.section.work.title,
+      chapterId: t.section.id,
+      chapterTitle: t.section.title,
+      chapterNumber: t.section.chapterNumber,
     })),
   }
 }

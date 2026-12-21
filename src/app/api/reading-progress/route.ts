@@ -37,6 +37,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'workId and sectionId required' }, { status: 400 })
   }
 
+  // Guard the (workId, sectionId) pair: the section must belong to the work.
+  const section = await prisma.section.findUnique({
+    where: { id: sectionId },
+    select: { workId: true },
+  })
+  if (!section || section.workId !== workId) {
+    return NextResponse.json({ error: 'sectionId does not belong to workId' }, { status: 400 })
+  }
+
   await prisma.readingHistory.upsert({
     where: { userId_workId: { userId: session.user.id, workId } },
     update: { sectionId, progress, lastReadAt: new Date() },

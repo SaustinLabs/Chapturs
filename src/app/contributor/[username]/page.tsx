@@ -21,7 +21,7 @@ export default async function ContributorPublicProfilePage({ params }: PageProps
       translationsSubmitted: {
         take: 5,
         orderBy: { createdAt: 'desc' },
-        include: { work: true }
+        include: { section: { include: { work: true } } }
       },
       imageSubmissions: {
         where: { status: 'approved' },
@@ -119,7 +119,7 @@ export default async function ContributorPublicProfilePage({ params }: PageProps
                     <div className="flex justify-between items-start">
                       <div>
                         <h3 className="font-semibold text-gray-900 dark:text-white">
-                          {trans.work?.title || 'Unknown Work'}
+                          {trans.section?.work?.title || 'Unknown Work'}
                         </h3>
                         <p className="text-sm text-gray-500">Translated to {trans.language}</p>
                       </div>

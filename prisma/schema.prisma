@@ -121,6 +121,16 @@ model User {
   // Weekly digest opt-in (off by default — user must enable in settings)
   weeklyDigestEnabled Boolean @default(false)
 
+  // Normalization pass 2026-12: profile + reviewer/author refs that were bare strings until now
+  translatorProfile            TranslatorProfile?
+  qualityAssessmentsReviewed    QualityAssessment[]        @relation("QualityAssessmentReviewer")
+  qualityAssessmentHistory     QualityAssessmentHistory[] @relation("QualityAssessmentHistoryChangedBy")
+  translationSuggestionsAuthor TranslationSuggestion[]   @relation("TranslationSuggestionAuthor")
+  translationSuggestionsReview TranslationSuggestion[]   @relation("TranslationSuggestionReviewer")
+  editSuggestionsAuthor        EditSuggestion[]          @relation("EditSuggestionAuthor")
+  editSuggestionsReview        EditSuggestion[]          @relation("EditSuggestionReviewer")
+  contentValidationsReviewed   ContentValidation[]       @relation("ContentValidationReviewer")
+
   // Living World relations
   foundedWorlds        LivingWorld[]          @relation("WorldFounder")
   canonEntriesCreated  CanonEntry[]           @relation("CanonEntryCreator")
@@ -325,9 +335,7 @@ model Work {
   // Comment system relations
   comments Comment[]
 
-  // Fan content relations
-  fanTranslations FanTranslation[] @relation("FanTranslations")
-  fanAudiobooks   FanAudiobook[]   @relation("FanAudiobooks")
+  // Fan content relations (workId now part of the composite FK on Section; no direct Work relation)
   tier3Deals      Tier3Deal[]      @relation("Tier3Deals")
 
   // Collaboration
@@ -338,10 +346,6 @@ model Work {
   contestEntries ContestEntry[]
   workRatings    WorkRating[]
   readingListItems ReadingListItem[]
-
-  // Chapter reactions
-  chapterReactions ChapterReaction[]
-  SectionVersion   SectionVersion[]
 
   // Series memberships
   seriesMemberships SeriesWork[]
@@ -411,10 +415,21 @@ model Section {
   sectionVersions        SectionVersion[]
   sectionPresences       SectionPresence[]
 
+  // Relations that reference this section as part of a (workId, sectionId) composite FK
+  translations            Translation[]
+  translationSuggestions  TranslationSuggestion[]
+  qualityAssessments      QualityAssessment[]
+  qualityAssessmentHistory QualityAssessmentHistory[]
+  qualityAssessmentQueue  QualityAssessmentQueue[]
+  editSuggestions         EditSuggestion[]
+  adImpressions           AdImpression[]
+  adPlacements            AdPlacement[]
+
   // Living World back-relations
   canonEntriesSourced      CanonEntry[]            @relation("CanonEntrySection")
   contradictionsSourced    LoreContradictionFlag[] @relation("ContradictionSection")
 
+  @@unique([workId, id])   // composite-FK target for child tables that carry (workId, sectionId)
   @@map("sections")
 
   @@index([contentHash])
@@ -423,7 +438,6 @@ model Section {
 // SectionEditSuggestion model for collaborative editing proposals
 model SectionEditSuggestion {
   id              String    @id @default(cuid())
-  workId          String
   sectionId       String
   proposedById    String
   proposedContent String
@@ -441,7 +455,6 @@ model SectionEditSuggestion {
   reviewer       User?            @relation("SectionEditSuggestionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
   SectionVersion SectionVersion[]
 
-  @@index([workId])
   @@index([sectionId])
   @@index([status])
   @@index([proposedById])
@@ -460,8 +473,8 @@ model SectionVersion {
   suggestionId  String?
   createdAt     DateTime @default(now())
 
-  work       Work                   @relation(fields: [workId], references: [id], onDelete: Cascade)
-  section    Section                @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  // workId + sectionId are one composite FK -> sections(workId, id); the pair can never disagree
+  section    Section                @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
   createdBy  User                   @relation(fields: [createdById], references: [id], onDelete: Cascade)
   suggestion SectionEditSuggestion? @relation(fields: [suggestionId], references: [id], onDelete: SetNull)
 
@@ -1008,6 +1021,7 @@ model AdPlacement {
 
   // Relations
   work               Work                @relation(fields: [workId], references: [id], onDelete: Cascade)
+  section            Section?            @relation(fields: [sectionId], references: [id], onDelete: SetNull)
   creator            User                @relation(fields: [createdBy], references: [id])
   performanceMetrics AdPlacementMetrics?
   campaigns          AdCampaign[]
@@ -1162,8 +1176,9 @@ model ContentValidation {
   updatedAt      DateTime  @updatedAt
 
   // Relations
-  work    Work?    @relation(fields: [workId], references: [id], onDelete: Cascade)
-  section Section? @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  work     Work?    @relation(fields: [workId], references: [id], onDelete: Cascade)
+  section  Section? @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  reviewer User?    @relation("ContentValidationReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
 
   @@index([workId])
   @@index([sectionId])
@@ -1231,6 +1246,8 @@ model QualityAssessmentQueue {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
+  section Section @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
+
   @@index([workId])
   @@index([status])
   @@index([priority])
@@ -1286,6 +1303,11 @@ model QualityAssessment {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  // Composite FK -> sections(workId, id); reviewer -> users
+  section  Section @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
+  reviewer User?   @relation("QualityAssessmentReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
+  history  QualityAssessmentHistory[]
+
   @@unique([workId, sectionId])
   @@index([workId])
   @@index([overallScore(sort: Desc)])
@@ -1311,6 +1333,10 @@ model QualityAssessmentHistory {
   changedBy    String? // User ID if manual
 
   createdAt DateTime @default(now())
+
+  section      Section           @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
+  assessment   QualityAssessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  changedByUser User?            @relation("QualityAssessmentHistoryChangedBy", fields: [changedBy], references: [id], onDelete: SetNull)
 
   @@index([workId])
   @@index([assessmentId])
@@ -1416,6 +1442,10 @@ model Translation {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  section     Section            @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
+  translator  TranslatorProfile? @relation(fields: [translatorId], references: [id], onDelete: SetNull)
+  suggestions TranslationSuggestion[]
+
   @@unique([blockId, sentenceId, language, version])
   @@index([workId])
   @@index([sectionId])
@@ -1427,9 +1457,10 @@ model Translation {
 
 // Community suggestions for improving existing translations
 model TranslationSuggestion {
-  id            String  @id @default(cuid())
-  translationId String? // If suggesting improvement to existing translation
-  workId        String
+  id              String  @id @default(cuid())
+  translationId   String? // → translations.id (improvement to an existing sentence translation)
+  fanTranslationId String? // → fan_translations.id (improvement to a community fan translation) — the two targets used to share one ambiguous column
+  workId          String
   sectionId     String
   blockId       String
   sentenceId    String
@@ -1449,6 +1480,12 @@ model TranslationSuggestion {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  translation    Translation?    @relation(fields: [translationId], references: [id], onDelete: Cascade)
+  fanTranslation FanTranslation? @relation("FanTranslationSuggestions", fields: [fanTranslationId], references: [id], onDelete: Cascade)
+  section        Section         @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
+  author         User            @relation("TranslationSuggestionAuthor", fields: [userId], references: [id], onDelete: NoAction)
+  reviewer       User?           @relation("TranslationSuggestionReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
+
   @@index([workId])
   @@index([sectionId])
   @@index([language])
@@ -1461,6 +1498,9 @@ model TranslationSuggestion {
 model TranslatorProfile {
   id     String @id @default(cuid())
   userId String @unique
+
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  translations Translation[]
 
   // Languages the translator is proficient in
   languages String // JSON array of language codes
@@ -1507,6 +1547,10 @@ model EditSuggestion {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  section  Section @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
+  author   User    @relation("EditSuggestionAuthor", fields: [userId], references: [id], onDelete: NoAction)
+  reviewer User?   @relation("EditSuggestionReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
 
   @@index([workId])
   @@index([sectionId])
@@ -1649,11 +1693,10 @@ model TranslationVote {
 model FanTranslation {
   id String @id @default(cuid())
 
-  workId String
-  work   Work   @relation("FanTranslations", fields: [workId], references: [id], onDelete: Cascade)
-
+  workId    String
   chapterId String
-  chapter   Section @relation("FanTranslations", fields: [chapterId], references: [id], onDelete: Cascade)
+  // (workId, chapterId) is one composite FK -> sections(workId, id)
+  section   Section @relation("FanTranslations", fields: [workId, chapterId], references: [workId, id], onDelete: Cascade)
 
   languageCode String // "es", "ja", "fr", "zh-CN", etc.
   tier         String // "TIER_2_COMMUNITY" | "TIER_3_PROFESSIONAL"
@@ -1681,7 +1724,8 @@ model FanTranslation {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  votes FanContentVote[] @relation("FanTranslationVotes")
+  votes       FanContentVote[]      @relation("FanTranslationVotes")
+  suggestions TranslationSuggestion[] @relation("FanTranslationSuggestions")
 
   @@unique([chapterId, languageCode, tier])
   @@index([workId, languageCode, tier])
@@ -1693,11 +1737,10 @@ model FanTranslation {
 model FanAudiobook {
   id String @id @default(cuid())
 
-  workId String
-  work   Work   @relation("FanAudiobooks", fields: [workId], references: [id], onDelete: Cascade)
-
+  workId    String
   chapterId String
-  chapter   Section @relation("FanAudiobooks", fields: [chapterId], references: [id], onDelete: Cascade)
+  // (workId, chapterId) is one composite FK -> sections(workId, id)
+  section   Section @relation("FanAudiobooks", fields: [workId, chapterId], references: [workId, id], onDelete: Cascade)
 
   tier String // "TIER_1_OFFICIAL" | "TIER_3_PROFESSIONAL"
 
@@ -2042,9 +2085,10 @@ model AdImpression {
   createdAt DateTime @default(now())
 
   // Relations
-  user   User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
-  author Author @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  work   Work   @relation(fields: [workId], references: [id], onDelete: Cascade)
+  user    User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  author  Author   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  work    Work     @relation(fields: [workId], references: [id], onDelete: Cascade)
+  section Section? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
 
   @@index([authorId])
   @@index([workId])
@@ -2068,8 +2112,10 @@ model AuthorEarnings {
 
   // Relations
   author  Author   @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  payouts Payout[]
+  payouts Payout[] @relation("PayoutEarnings")
+  payoutsByPair Payout[] @relation("PayoutEarningsPair")
 
+  @@unique([authorId, id])   // composite-FK target for payouts(authorId, earningsId)
   @@map("author_earnings")
 }
 
@@ -2092,7 +2138,9 @@ model Payout {
 
   // Relations
   author   Author         @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  earnings AuthorEarnings @relation(fields: [earningsId], references: [id], onDelete: Cascade)
+  earnings AuthorEarnings @relation("PayoutEarnings", fields: [earningsId], references: [id], onDelete: Cascade)
+  // (authorId, earningsId) composite FK -> author_earnings(authorId, id): the payout's author must own that earnings row
+  earningsPair AuthorEarnings @relation("PayoutEarningsPair", fields: [authorId, earningsId], references: [authorId, id], onDelete: Cascade)
   requestedBy User?       @relation("PayoutRequestedBy", fields: [requestedById], references: [id], onDelete: SetNull)
   processedBy User?       @relation("PayoutProcessedBy", fields: [processedById], references: [id], onDelete: SetNull)
 
@@ -2185,7 +2233,6 @@ model ChapterReaction {
   id        String   @id @default(cuid())
   userId    String
   sectionId String
-  workId    String // denormalized for fast author analytics queries
   emoji     String // one of: ❤️ 🔥 😂 😭 🤯
   createdAt DateTime @default(now())
 
@@ -2193,11 +2240,9 @@ model ChapterReaction {
 
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   section Section @relation(fields: [sectionId], references: [id], onDelete: Cascade)
-  work    Work    @relation(fields: [workId], references: [id], onDelete: Cascade)
 
   @@unique([userId, sectionId, emoji])
   @@index([sectionId])
-  @@index([workId])
   @@index([userId])
   @@map("chapter_reactions")
 }

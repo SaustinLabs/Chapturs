@@ -79,7 +79,7 @@ export async function POST(req: NextRequest, { params }: RouteParams) {
     })
   } else {
     await prisma.chapterReaction.create({
-      data: { userId, sectionId, workId, emoji },
+      data: { userId, sectionId, emoji },
     })
 
     // Fire-and-forget: write UserSignal for recommendation engine

@@ -90,7 +90,6 @@ export async function POST(
   try {
     const suggestion = await prisma.sectionEditSuggestion.create({
       data: {
-        workId,
         sectionId,
         proposedById: dbUserId,
         proposedContent,

@@ -11,7 +11,7 @@ import { auth } from '@/auth'
  * Body: { suggestedText: string, reason?: string, blockIndex?: number }
  *
  * Stored in TranslationSuggestion with:
- *   - translationId  → fanTranslation.id (cross-reference for admin review)
+ *   - fanTranslationId → fan_translations.id (cross-reference for admin review)
  *   - workId/sectionId → from the FanTranslation record
  *   - blockId        → blockIndex as string (identifies the paragraph, defaults 'general')
  *   - sentenceId     → '0'
@@ -51,7 +51,7 @@ export async function POST(
   // Rate-limit: one pending suggestion per block per user per translation
   const existingPending = await prisma.translationSuggestion.findFirst({
     where: {
-      translationId: id,
+      fanTranslationId: id,
       userId: session.user.id,
       blockId: blockIndex != null ? String(blockIndex) : 'general',
       status: 'pending',
@@ -68,7 +68,7 @@ export async function POST(
 
   const suggestion = await prisma.translationSuggestion.create({
     data: {
-      translationId: id, // references the FanTranslation id for admin review
+      fanTranslationId: id, // references the FanTranslation id for admin review
       workId: fanTranslation.workId,
       sectionId: fanTranslation.chapterId,
       blockId: blockIndex != null ? String(blockIndex) : 'general',
