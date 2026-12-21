@@ -173,6 +173,7 @@ export default function ChapterPage() {
   const glossaryDragStartRef = useRef<{ y: number; t: number } | null>(null)
   const chapterOpenStartRef = useRef<number | null>(null)
   const progressSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const firstReaderClaimedRef = useRef(false)
 
   // The action toolbar / quick-comment popover are `position: fixed`, so their coordinates
   // must be viewport-relative. (They used to get document coords = rect + scrollY, which put
@@ -621,8 +622,35 @@ export default function ChapterPage() {
 
   useEffect(() => {
     chapterOpenStartRef.current = performance.now()
+    firstReaderClaimedRef.current = false
     setLastPerfMs(null)
   }, [storyId, chapterId])
+
+  // "First Reader" achievement (#101): claim when a signed-in reader has dwelled
+  // >= 60s and scrolled >= 50% on a chapter published in the last 5 minutes.
+  useEffect(() => {
+    if (!session?.user?.id || !chapterId) return
+
+    const attempt = () => {
+      if (firstReaderClaimedRef.current) return
+      const dwellMs = performance.now() - (chapterOpenStartRef.current ?? performance.now())
+      if (dwellMs < 60_000 || readingProgress < 50) return
+      firstReaderClaimedRef.current = true
+      fetch('/api/achievements/claim-first-reader', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chapterId,
+          dwellMs: Math.round(dwellMs),
+          scrollPercent: Math.round(readingProgress),
+        }),
+      }).catch(() => {})
+    }
+
+    attempt()
+    const interval = setInterval(attempt, 5000)
+    return () => clearInterval(interval)
+  }, [chapterId, session?.user?.id, readingProgress])
 
   useEffect(() => {
     if (!storyId || allSections.length === 0) return
