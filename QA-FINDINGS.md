@@ -92,3 +92,29 @@ Observed per fixture (see `import-results.json`):
 ## QA harness notes
 
 - Windows QA Chrome: `chrome.exe --remote-debugging-port=9222 --user-data-dir=C:\Users\Smccr\chrome-qa-profile` (already logged in as Sam). WSL2 NAT can't reach Windows 127.0.0.1 → relay `C:\Users\Smccr\chapturs-qa-cdp-relay.py` listens on 0.0.0.0:9223 → 127.0.0.1:9222 (rewrites Host header). Playwright `connectOverCDP` with ws URL rewritten to `172.29.144.1:9223`.
+
+
+## Fix verification log (2026-12-21, after commits 2fa648e → d9e7860)
+
+Deployed and verified live (run 50732847573 / d9e7860):
+- **Images**: cover upload `POST /api/upload/cover` → 200, R2 object public at `pub-505…r2.dev` (original now real WebP). Presigned flow `/api/upload/request` → PUT to R2 → 200 (needed `https://*.r2.cloudflarestorage.com` in CSP `connect-src`); `/api/upload/confirm` returns a proper 400 validation error (aspect ratio) for a non-square profile image.
+- **Root cause of "covers never show"**: VPS `R2_ACCOUNT_ID` was the bucket's public hash (`505fbf…`), not the Cloudflare account id → TLS handshake failure on every upload (a bogus account id gives the same error). Fixed on VPS `.env.production` AND GitHub secret `R2_ACCOUNT_ID` (deploy syncs managed keys from secrets). `images` table was empty (0 uploads ever succeeded; 15 legacy objects from 2025-10 exist in the bucket).
+- **Gutenberg covers / next/image**: nginx `location /_next/image/` (trailing slash) 301'd `/_next/image?url=` to `http://chapturs.com/_next/image/?…`; fixed location + `absolute_redirect off`; added `www.gutenberg.org` to CSP `img-src` + `next/image` remotePatterns. `/browse` shows 19/19 covers loaded, 0 CSP violations (after clearing the browser's cached 301). CSP also now allows Google Fonts (`style-src`/`font-src`) and Cloudflare Insights.
+- **Reader translation**: `/api/chapter/.../content?lang=es` → 200 translated blocks (`"El tercero."`, "Cap. 3") via on-demand LLM + FanTranslation; EN path returns blocks for `{blocks:[…]}`, array, `{type,data:{text}}` and double-encoded rows. Client timeout raised 5s→60s.
+- **Import**: 4-chapter fixture (`Preface`, `Chapter One`, `Chapter Two: The Middle`, `Ch. 3`) → count 4, titles preserved, wordCount set (3/4/5/2), chapterNumber continued (56–59), `createdAt` present in `/api/works/[id]/sections` list.
+- **Translation Hub**: `GET /api/translations?status=all` → 200 list from FanTranslation; `GET /api/translations/[id]` → 200 with source + translated blocks; `/translations` and `/translations/review/[id]` render 200; PATCH sets `defaultTranslationIdByLanguage`.
+- **Subscriptions**: `GET /api/subscriptions?authorId=<user id>` → 200 (author resolved by user id too).
+- **PDF/DOCX**: `/api/upload/parse-document` — PDF → 200 text + pageCount (pdf-parse v2 + `serverExternalPackages:['pdf-parse']` + `outputFileTracingIncludes` for `@napi-rs/canvas` and `pdfjs-dist`); docx → 200 text.
+- **Dead routes**: `/creator/works/[id]`, `/creator/quality`, `/creator/translations`, `/creator/activity`, `/translations/review` → 307 redirects.
+
+### Ops fixes made this session
+- fail2ban `mode = aggressive` counted GitHub Actions runner SSH probes ("Connection closed … [preauth]", "Unable to negotiate …") as failures → banned runner IP mid-rsync and stalled deploys. Jail switched to `mode = normal` (only real auth failures).
+- `ecosystem.config.js` now loads `/opt/chapturs/.env.production` into `env_production`, so `pm2 delete && pm2 start` no longer loses AUTH_SECRET/DATABASE_URL/R2_* (Next standalone does NOT read .env files itself; env must come from pm2 exec env). `pm2 save` persists.
+- GitHub secret `R2_ACCOUNT_ID` updated to `bcdec06776b58a6802e2c3face0f004c` (was pub-hash). `LLM_TRANSLATION_MODEL` is a repo secret but not in the workflow's managed-keys sync list — it lives only in VPS `.env.production`; if the env file is ever regenerated from scratch it will be lost → add it to the sync list/secrets.
+
+### Still open
+- BUG-12 mobile overflows (unchanged).
+- Legacy `/api/translations/suggestions`, `/api/translations/vote`, `/api/translations/submit` endpoints unchanged (not called by the reader any more; `/submit` still writes FanTranslation, fine).
+- `/creator/quality`, `/creator/activity` are redirects, not real pages.
+- QA fixtures left on prod: work `cmxwq6cm800016q4nudrafbhy` ("QA-TEST Import Bench (delete me)") with ~59 sections (incl. earlier QA imports); R2 test objects under `covers/2026/12` & `profile/2026/12` deleted, bucket otherwise untouched.
+- Chapter page bundling note: the reader uses `FanTranslation` records; `TranslationSuggestion` rows created by QA suggest flow remain pending (`translation_suggestions`).
