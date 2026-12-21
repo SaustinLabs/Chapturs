@@ -98,10 +98,12 @@ export default function HtmlWithHighlights({
   function nodeToReact(node: ChildNode, keyPrefix = ''): React.ReactNode {
     if (node.nodeType === Node.TEXT_NODE) {
       const text = node.textContent || ''
+      globalRegex.lastIndex = 0
       if (!globalRegex.test(text)) return text
 
       const parts: React.ReactNode[] = []
       let lastIndex = 0
+      globalRegex.lastIndex = 0 // .test() above advanced lastIndex (stateful /g regex) — reset before .replace
       text.replace(globalRegex, (match, p1, offset) => {
         const before = text.slice(lastIndex, offset)
         if (before) parts.push(before)

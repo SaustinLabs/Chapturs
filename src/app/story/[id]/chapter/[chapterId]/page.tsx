@@ -174,6 +174,19 @@ export default function ChapterPage() {
   const chapterOpenStartRef = useRef<number | null>(null)
   const progressSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
+  // The action toolbar / quick-comment popover are `position: fixed`, so their coordinates
+  // must be viewport-relative. (They used to get document coords = rect + scrollY, which put
+  // the toolbar scrollY pixels BELOW the highlighted word — off-screen once you scrolled
+  // into the chapter body; it only looked right up at the title where scrollY was ~0.)
+  const clampSelectionPosition = (top: number, left: number) => {
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 1200
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 800
+    return {
+      top: Math.max(8, Math.min(top, vh - 70)),
+      left: Math.max(8, Math.min(left, vw - 420)),
+    }
+  }
+
   const updateSelectionOverlay = () => {
     if (!selectionRangeRef.current) {
       setSelectionRects([])
@@ -190,6 +203,10 @@ export default function ChapterPage() {
       }))
 
     setSelectionRects(rects)
+    if (rects.length > 0) {
+      const last = rects[rects.length - 1]
+      setSelectionPosition(clampSelectionPosition(last.top + last.height + 10, last.left))
+    }
   }
 
   const triggerHaptic = (pattern: number | number[] = 10) => {
@@ -475,13 +492,13 @@ export default function ChapterPage() {
       const selectedString = selection.toString().trim()
       const range = selection.getRangeAt(0)
       selectionRangeRef.current = range.cloneRange()
-      const rect = range.getBoundingClientRect()
+
+      // Anchor the fixed-position toolbar just under the END of the selection, in viewport coords
+      const clientRects = Array.from(range.getClientRects()).filter((r) => r.width > 0 && r.height > 0)
+      const lastRect = clientRects[clientRects.length - 1] ?? range.getBoundingClientRect()
 
       setSelectedText(selectedString)
-      setSelectionPosition({
-        top: rect.bottom + window.scrollY + 10,
-        left: rect.left + window.scrollX
-      })
+      setSelectionPosition(clampSelectionPosition(lastRect.bottom + 10, lastRect.left))
       updateSelectionOverlay()
 
       requestAnimationFrame(() => {
@@ -1590,7 +1607,7 @@ export default function ChapterPage() {
         {showQuickComment && Boolean(selectedText) && (
           <div
             className="fixed z-[60] w-[min(380px,90vw)] bg-white border border-gray-300 rounded-lg shadow-xl p-3 text-gray-900"
-            style={{ top: selectionPosition.top + 46, left: selectionPosition.left }}
+            style={{ top: Math.min(selectionPosition.top + 46, (typeof window !== 'undefined' ? window.innerHeight : 800) - 260), left: selectionPosition.left }}
           >
             <div className="text-xs text-gray-700 mb-2 line-clamp-2">"{selectedText}"</div>
             <textarea

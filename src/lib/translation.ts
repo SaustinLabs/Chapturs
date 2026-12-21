@@ -185,13 +185,15 @@ export async function translateLongText(text: string, targetLang: string): Promi
   const chunks = splitIntoChunks(text)
   if (chunks.length === 1) return translateOnDemand(text, targetLang)
 
-  const out: string[] = []
-  for (const chunk of chunks) {
-    if (!chunk.trim()) { out.push(chunk); continue }
+  // Chunks are independent — translate them concurrently (reasoning is disabled so each call
+  // is fast; a 16k-char chapter is ~6 chunks -> a few seconds instead of ~40s serial, which
+  // also keeps under the reader page's 60s fetch timeout). Order is preserved.
+  const out = await Promise.all(chunks.map(async (chunk) => {
+    if (!chunk.trim()) return chunk
     const t = await translateOnDemand(chunk, targetLang)
     if (!t || !t.trim()) throw new Error('Translation returned empty text')
-    out.push(t)
-  }
+    return t
+  }))
   return out.join('')
 }
 
