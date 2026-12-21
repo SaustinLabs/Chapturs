@@ -206,3 +206,8 @@ Head engineer rewrote chunks of the schema (composite FKs on sections pairs, mer
 - Smoke-tested authenticated write paths post-migration: reaction toggle, comment create+delete, reading-progress upsert, bookmark toggle, subscribe toggle, reading-session track, edit-suggestions queue — all 2xx, test rows cleaned up.
 - 23-page crawl post-engineer: clean except the two issues above (fixed).
 - Copy sync (TASKS #70/#71/#109): roadmap refreshed (Dec 2026) — Gutenberg seed content, notifications center + digest, discovery extensions marked live; founding program + monetization hardening marked in progress. Features page gained Translator Profiles & Leaderboard card. Landing hero now links Explore features + About Chapturs.
+
+### Selection toolbar + quick comment verified (engineer fix)
+- Selecting text in a chapter shows the fixed toolbar within the viewport, anchored just under the selection (Comment / Suggest Edit / Suggest Translation / Submit Art at top≈selection bottom + 10). Clicking Comment opens the quick-comment panel; posting creates a comment (201) with the selected text. Test comment deleted afterwards.
+- Admin pages all render clean (settings, users, reports, payouts, contests, community-links, validation-rules, living-world, bootstrap).
+- CI: deploy workflow now runs `npx prisma validate` before `prisma db push`.
