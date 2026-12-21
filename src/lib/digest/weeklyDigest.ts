@@ -93,6 +93,7 @@ export async function buildWeeklyDigests(): Promise<DigestPayload[]> {
           work: { authorId: { in: authorIds } },
         },
         select: {
+          id: true,
           title: true,
           chapterNumber: true,
           work: {
@@ -115,7 +116,7 @@ export async function buildWeeklyDigests(): Promise<DigestPayload[]> {
         workTitle: sec.work.title,
         chapterTitle: sec.title || `Chapter ${sec.chapterNumber || '?'}`,
         authorName: sec.work.author.user.displayName || sec.work.author.user.username,
-        url: `/story/${sec.work.id}/chapter/${sec.chapterNumber || '1'}`,
+        url: `/story/${sec.work.id}/chapter/${sec.id}`,
       }))
     }
 
