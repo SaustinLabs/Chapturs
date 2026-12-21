@@ -4,6 +4,7 @@ import { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/database/PrismaService'
+import { Prisma } from '@prisma/client'
 
 function parseMetadata(value: unknown): Record<string, any> {
   if (!value) return {}
@@ -38,11 +39,8 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'Author not found' }, { status: 404 })
     }
 
-    // Build status filter
-    let statusFilter = ''
-    if (status !== 'all') {
-      statusFilter = `AND ims.status = '${status}'`
-    }
+    // Build status filter (parameterised — do not interpolate SQL fragments)
+    const statusFilter = status !== 'all' ? Prisma.sql`AND ims.status = ${status}` : Prisma.empty
 
     // Get all submissions for this creator's works
     const submissions = await prisma.$queryRaw`
@@ -71,7 +69,7 @@ export async function GET(request: Request) {
       JOIN works w ON w.id = cp."workId"
       LEFT JOIN users u ON u.id = ims."submittedBy"
       WHERE w."authorId" = ${author.id}
-      ${statusFilter ? prisma.$queryRawUnsafe(statusFilter) : prisma.$queryRawUnsafe('')}
+      ${statusFilter}
       ORDER BY 
         CASE WHEN ims.status = 'pending' THEN 0 ELSE 1 END,
         ims."createdAt" DESC

@@ -1224,7 +1224,8 @@ export default function ChapterPage() {
             })
             const data = await res.json()
             const actual = data?.data?.subscribed ?? data?.subscribed
-            if (actual !== undefined) setIsSubscribed(actual)
+            if (!res.ok) setIsSubscribed(!next)
+            else if (actual !== undefined) setIsSubscribed(actual)
           } catch { setIsSubscribed(!next) }
         }}
         audioEnabled={audioEnabled}

@@ -277,7 +277,8 @@ export default function ContinuousScrollReader({
           try {
             const res = await fetch('/api/subscriptions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ authorId: work.authorId }) })
             const data = await res.json()
-            if (data?.data?.subscribed !== undefined) setIsSubscribed(data.data.subscribed)
+            if (!res.ok) setIsSubscribed(!next)
+            else if (data?.data?.subscribed !== undefined) setIsSubscribed(data.data.subscribed)
           } catch { setIsSubscribed(!next) }
         }}
         audioEnabled={false}
