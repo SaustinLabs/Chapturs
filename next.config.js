@@ -26,8 +26,8 @@ const nextConfig = {
     const csp = [
       "default-src 'self'",
       // unsafe-inline / unsafe-eval are required by Next.js inline scripts and Tiptap
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/",
-      "style-src 'self' 'unsafe-inline'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://static.cloudflareinsights.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       [
         "img-src 'self' data: blob:",
         'https://pub-505fbfcdba444803a75ae90dd308aa04.r2.dev',
@@ -38,9 +38,10 @@ const nextConfig = {
         'https://source.unsplash.com',
         'https://books.google.com',
         'https://books.googleusercontent.com',
+        'https://www.gutenberg.org',
       ].join(' '),
-      "font-src 'self'",
-      "connect-src 'self' https://www.google.com/recaptcha/",
+      "font-src 'self' https://fonts.gstatic.com",
+      "connect-src 'self' https://www.google.com/recaptcha/ https://cloudflareinsights.com",
       "frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/",
       "frame-ancestors 'none'",
       "base-uri 'self'",
@@ -115,6 +116,10 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'books.googleusercontent.com', // Google Books cover images
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.gutenberg.org', // Project Gutenberg cover images
       },
     ],
   },
