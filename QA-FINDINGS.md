@@ -169,3 +169,13 @@ Re-crawl after fixes: 16 routes 0 console errors / 0 page errors / 0 failed requ
 - **Dead link on Creator Dashboard** — "Ad Placements" ToolCard pointed at `/creator/ads` (404, prefetched on dashboard load → console error every visit). Repointed to `/creator/monetization` (has the Ad Settings tab).
 - Remaining probes: `/series`, `/worlds`, `/profile`, `/reader` bare paths 404 but nothing links to them (real routes are `/series/[id]`, `/worlds/[slug]`, `/profile/[username]`, `/reader/stats|settings`).
 - Final crawl: 19 real routes clean; only the probes above 404.
+
+
+## QA loop pass 5 — scheduling, polish, skeletons (2026-12-21, build 841abd6+)
+
+- **Weekly digest was built but never scheduled** — `/api/cron/weekly-digest` + reader-settings opt-in toggle existed; no `CRON_SECRET` in VPS env and no crontab. Also fixed its chapter links (`/story/{work}/chapter/{chapterNumber}` → section `id`, which is what the reader route expects). Wired: VPS crontab `0 14 * * 0` → `/usr/local/bin/chapturs-cron.sh digest`, secret in `/opt/chapturs/.env.production` (VPS-only, survives deploys since the workflow preserves non-managed keys). Verified end-to-end with a temporary reading session + opt-in: `{"eligible":1,"sent":1,"failed":0}` (test row + opt-in removed afterwards).
+- **Recommendation refresh**: same cron wrapper runs `signals` every 6h (`0 */6 * * *`) as a VPS-side backup to the GitHub Actions workflow (which was stuck queued). Verified: `{"processed":6}`.
+- **Uptime monitoring**: `chapturs-cron.sh health` every 5 min hits `/api/health`; on non-200 emails ADMIN_EMAIL via Resend with a 2h cooldown. (TASKS #76)
+- **Editor uploader panel had a literal backtick** rendered in the UI; editor header showed "0 words" because `statistics.wordCount` isn't maintained and `loadSpecificChapter` read non-existent `totalWords` / `sectionsCount` — now sums `section.wordCount` from the sections array. Verified: "5 chapters • 857 words", uploader panel renders file input, no console errors.
+- **Loading skeletons** (TASKS #75): shared `PageSkeleton` + `loading.tsx` for root, browse, search, trending, library, subscriptions, translations, notifications, story/[id], creator works/dashboard/fanart/analytics. Crawl of 11 routes: all 200, zero console/network issues.
+- TASKS.md updated: #28 ✅, #75 ✅, #76 ✅, #77 ✅, #78 ✅, #79 ✅.
