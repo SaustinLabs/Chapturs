@@ -339,6 +339,7 @@ export default function ChapterEditor({
 }: ChapterEditorProps) {
   const suppressSyncRef = useRef(false)
   const prevChapterKey = useRef(chapterKey)
+  const lastEmittedJsonRef = useRef<string | null>(null)
 
   const editor = useEditor({
     extensions: [
@@ -374,7 +375,9 @@ export default function ChapterEditor({
 
     onUpdate: ({ editor }) => {
       if (suppressSyncRef.current) return
-      onChange(editorJsonToBlocks(editor.getJSON()))
+      const blocks = editorJsonToBlocks(editor.getJSON())
+      lastEmittedJsonRef.current = JSON.stringify(blocks)
+      onChange(blocks)
     },
 
     editorProps: {
@@ -422,6 +425,21 @@ export default function ChapterEditor({
     editor.commands.setContent(blocksToHtml(initialBlocks), { emitUpdate: false })
     suppressSyncRef.current = false
   }, [chapterKey]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Sync when the parent loads/loads new blocks for the SAME chapter (e.g. an
+  // existing chapter fetched after mount, or content restored from the server).
+  // Skip echoes of our own onChange so typing never resets the cursor.
+  useEffect(() => {
+    if (!editor) return
+    const incomingJson = JSON.stringify(initialBlocks)
+    if (incomingJson === lastEmittedJsonRef.current) return
+    const currentJson = JSON.stringify(editorJsonToBlocks(editor.getJSON()))
+    if (incomingJson === currentJson) return
+    suppressSyncRef.current = true
+    editor.commands.setContent(blocksToHtml(initialBlocks), { emitUpdate: false })
+    suppressSyncRef.current = false
+    lastEmittedJsonRef.current = incomingJson
+  }, [editor, initialBlocks])
 
   const insertSpecialBlock = useCallback(
     (type: BlockType) => {
