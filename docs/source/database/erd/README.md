@@ -23,6 +23,7 @@ light up every FK it participates in; wheel = zoom, drag = pan.
 | `NORMALIZATION-AUDIT.md` | 3NF audit: workId/sectionId pairs, payouts, username copies, ORM impact |
 | `NORMALIZATION-MIGRATION.sql` | normalization DDL (kept as reference) |
 | `FIXES-APPLIED.md` | what changed in pass 1 + pass 2 and suggested next steps |
+| `PRUNE-REVIEW.md` | row-count + code-usage evidence for every consolidate/drop candidate (translations, suggestions, profiles, gamification, ads, living worlds) |
 
 ## Change log — normalization pass 1 (commit 89c885c)
 
@@ -69,6 +70,28 @@ Verification of pass 2: prisma validate/generate OK, `tsc --noEmit` clean, deplo
 `prisma migrate diff` against prod = empty, 177 FKs (12 composite), 2 CHECKs still present, 361 indexes,
 0 duplicate indexes, `block_comments` gone, `edit_suggestions.username` gone, `users.username` present,
 home + API 200.
+
+## Review-response notes (Gemini review, 2026-12-21)
+
+* "composite FK references sections(workId) which is not unique" — false against the live DB:
+  each is `(workId, sectionId) -> sections(workId, id)` (two columns), backed by UNIQUE index
+  `sections_workId_id_key (workId, id)`; all 12 composite FKs are `convalidated = true`.
+  No table has two FK constraints with the same name (PG enforces per-table uniqueness anyway).
+  The `ADD ... <name>` + `DROP CONSTRAINT <old_name>` pairs in the draft SQL are a drop of the old
+  plain workId/sectionId FKs plus one add of the composite — not duplicates.
+* "payouts bad FK to author_earnings(authorId)" — it targets `(authorId, id)`, not `authorId`;
+  `payouts_authorId_fkey -> authors` is the author identity FK and the composite locks the
+  earnings row to its owner. Both validated.
+* "reading_history/ad_impressions sectionId NOT NULL" — intentional; 119/119 and 7/7 rows already
+  had values, so zero data change was needed.
+* "cross-world FKs (canon_entries, canon_characters, lore_contradiction_flags)" — real gap, now
+  guarded in code: `verifySourcesInWorld()` in `src/lib/living-world/canon-repository.ts` rejects
+  any source work/section/canon entry that belongs to a different living world (all 3 tables empty
+  today), returned as 400 by the canon + contradictions routes.
+* "remaining workId+sectionId pairs are still 3NF violations" — they are locked (12 composite FKs
+  listed above); `workId` stays only where it is a real query key and is now composite-constrained.
+  Dropping it is a denormalization-perf tradeoff, not a correctness gap. `payouts.authorId` same.
+* "tables to consolidate/drop" — see PRUNE-REVIEW.md (row counts + code usage, no drops done).
 
 ## How the lines are drawn (why nothing overlaps)
 

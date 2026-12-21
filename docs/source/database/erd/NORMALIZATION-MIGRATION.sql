@@ -1,6 +1,21 @@
 -- ============================================================================
 -- Chapturs — normalization migration (composite FKs, XOR checks, two column drops)
--- GENERATED 2026-12-21 from the live schema + data audit. NOT APPLIED.
+-- GENERATED 2026-12-21 from the live schema + data audit. Reference draft only.
+--
+-- !! READ THIS BEFORE REVIEWING THE DDL BELOW !!
+-- This file is the pre-implementation DRAFT kept for provenance. What actually shipped went
+-- through prisma/schema.prisma + `prisma db push` (commits 89c885c + c89629f), not this script.
+-- Differences vs what is live now:
+--   * sections("workId","id") and author_earnings("authorId","id") UNIQUE indexes DO exist in prod
+--     (created by Prisma as `sections_workId_id_key` / `author_earnings_authorId_id_key`); every
+--     composite FK below is a single constraint with ONE name, validated (`convalidated = true`).
+--     The old plain <tbl>_workId_fkey / _sectionId_fkey constraints were dropped by the same
+--     migration (so `ADD` + `DROP` of different constraints, not duplicate names).
+--   * ad_impressions / reading_history: shipped as NOT NULL sectionId + composite FK (Prisma).
+--   * ad_placements / reading_sessions: the "nullable composite" DDL below was NOT applied;
+--     they stayed nullable with their original plain FKs plus app-level pair checks.
+--   * payouts: composite (authorId, earningsId) -> author_earnings(authorId, id) is live and
+--     validated; payouts_authorId_fkey -> authors(id) also remains (different target, not a conflict).
 -- Companion to NORMALIZATION-AUDIT.md. Run AFTER proposed-fk-constraints.sql
 -- (that file adds the plain FKs; this file replaces the redundant workId/sectionId
 --  pairs with composite FKs and removes two genuinely unused columns).

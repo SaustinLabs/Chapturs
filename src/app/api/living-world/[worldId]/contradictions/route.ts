@@ -56,7 +56,10 @@ export async function POST(req: NextRequest, { params }: Params) {
       sourceSectionId: body.sourceSectionId,
     })
     return NextResponse.json({ flag }, { status: 201 })
-  } catch {
+  } catch (err: any) {
+    if (err?.code === 'SOURCE_NOT_IN_WORLD') {
+      return NextResponse.json({ error: err.message }, { status: 400 })
+    }
     return NextResponse.json({ error: 'Failed to flag contradiction' }, { status: 500 })
   }
 }

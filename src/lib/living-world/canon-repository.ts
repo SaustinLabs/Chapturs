@@ -45,6 +45,31 @@ export type ContradictionSummary = Prisma.LoreContradictionFlagGetPayload<{
 
 // ── Canon Entries ─────────────────────────────────────────────────────────────
 
+// ── Cross-world guard ─────────────────────────────────────────────────────────
+// worldId + sourceWorkId/sourceSectionId (or firstAppearance*) can each be FK-valid on
+// their own while pointing at a work/section that belongs to a DIFFERENT living world.
+// Postgres can't express that with a plain FK, so every create/update checks it here.
+async function verifySourcesInWorld(
+  worldId: string,
+  refs: { workId?: string | null; sectionId?: string | null },
+): Promise<void> {
+  for (const [kind, id] of [['work', refs.workId], ['section', refs.sectionId]] as const) {
+    if (!id) continue
+    const row = kind === 'work'
+      ? await prisma.work.findUnique({ where: { id }, select: { livingWorldId: true } })
+      : await (async () => {
+          const s = await prisma.section.findUnique({ where: { id }, select: { work: { select: { livingWorldId: true } } } })
+          return s ? { livingWorldId: s.work.livingWorldId } : null
+        })()
+    if (!row) {
+      const err: any = new Error(`${kind} ${id} does not exist`); err.code = 'SOURCE_NOT_IN_WORLD'; throw err
+    }
+    if (row.livingWorldId !== worldId) {
+      const err: any = new Error(`${kind} ${id} belongs to a different living world`); err.code = 'SOURCE_NOT_IN_WORLD'; throw err
+    }
+  }
+}
+
 export async function createCanonEntry(data: {
   worldId: string
   entryType: string
@@ -55,6 +80,7 @@ export async function createCanonEntry(data: {
   createdById: string
   status?: string
 }): Promise<CanonEntrySummary> {
+  await verifySourcesInWorld(data.worldId, { workId: data.sourceWorkId, sectionId: data.sourceSectionId })
   return prisma.canonEntry.create({ data: { ...data, status: data.status ?? 'proposed' }, select: CANON_ENTRY_SELECT })
 }
 
@@ -69,6 +95,14 @@ export async function updateCanonEntry(
     sourceSectionId: string
   }>,
 ): Promise<CanonEntrySummary> {
+  if (data.sourceWorkId !== undefined || data.sourceSectionId !== undefined) {
+    const current = await prisma.canonEntry.findUnique({ where: { id: entryId }, select: { worldId: true } })
+    if (!current) throw new Error('Canon entry not found')
+    await verifySourcesInWorld(current.worldId, {
+      workId: data.sourceWorkId ?? null,
+      sectionId: data.sourceSectionId ?? null,
+    })
+  }
   return prisma.canonEntry.update({ where: { id: entryId }, data, select: CANON_ENTRY_SELECT })
 }
 
@@ -107,6 +141,13 @@ export async function flagContradiction(data: {
   sourceWorkId?: string
   sourceSectionId?: string
 }): Promise<ContradictionSummary> {
+  await verifySourcesInWorld(data.worldId, { workId: data.sourceWorkId, sectionId: data.sourceSectionId })
+  if (data.canonEntryId) {
+    const entry = await prisma.canonEntry.findUnique({ where: { id: data.canonEntryId }, select: { worldId: true } })
+    if (!entry || entry.worldId !== data.worldId) {
+      const err: any = new Error('canonEntryId belongs to a different living world'); err.code = 'SOURCE_NOT_IN_WORLD'; throw err
+    }
+  }
   return prisma.loreContradictionFlag.create({
     data: { ...data, status: 'open' },
     select: CONTRADICTION_SELECT,
@@ -164,6 +205,10 @@ export async function createCanonCharacter(data: {
   firstAppearanceSectionId?: string
   createdById: string
 }) {
+  await verifySourcesInWorld(data.worldId, {
+    workId: data.firstAppearanceWorkId,
+    sectionId: data.firstAppearanceSectionId,
+  })
   return prisma.canonCharacter.create({ data })
 }
 
