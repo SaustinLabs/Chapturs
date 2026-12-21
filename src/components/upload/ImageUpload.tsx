@@ -16,6 +16,9 @@ interface ImageUploadProps {
   className?: string
   label?: string
   hint?: string
+  /** Visual theme. 'auto' (default) = light surface with dark-mode variants;
+   *  'dark' = always-dark surfaces (e.g. dark-only pages, dark cards). */
+  variant?: 'auto' | 'dark'
 }
 
 interface UploadedImage {
@@ -50,6 +53,7 @@ export default function ImageUpload({
   className = '',
   label,
   hint,
+  variant = 'auto',
 }: ImageUploadProps) {
   const [uploading, setUploading] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -255,11 +259,36 @@ export default function ImageUpload({
     chapter: 'Any size, 1600px recommended. Max 6MB.',
   }
 
+  // Theme classes — light surfaces by default (with dark: variants for
+  // class-based dark mode); explicit dark palette when variant="dark".
+  const dark = variant === 'dark'
+  const c = {
+    label: dark ? 'text-gray-200' : 'text-gray-800 dark:text-gray-200',
+    warnCritical: dark
+      ? 'bg-red-900/20 border-red-700 text-red-400'
+      : 'bg-red-50 border-red-300 text-red-700 dark:bg-red-900/20 dark:border-red-700 dark:text-red-400',
+    warn: dark
+      ? 'bg-yellow-900/20 border-yellow-700 text-yellow-400'
+      : 'bg-yellow-50 border-yellow-300 text-yellow-800 dark:bg-yellow-900/20 dark:border-yellow-700 dark:text-yellow-400',
+    previewBg: dark ? 'bg-gray-800' : 'bg-gray-100 dark:bg-gray-800',
+    dropzone: dark
+      ? 'border-gray-600 hover:border-blue-500 hover:bg-gray-800/50'
+      : 'border-gray-400 hover:border-blue-500 hover:bg-blue-50 dark:border-gray-600 dark:hover:bg-gray-800/50',
+    icon: dark ? 'text-gray-400' : 'text-gray-600 dark:text-gray-400',
+    dropText: dark ? 'text-gray-200' : 'text-gray-800 dark:text-gray-200',
+    progressText: dark ? 'text-gray-300' : 'text-gray-700 dark:text-gray-300',
+    progressTrack: dark ? 'bg-gray-700' : 'bg-gray-200 dark:bg-gray-700',
+    error: dark
+      ? 'bg-red-900/20 border-red-700 text-red-400'
+      : 'bg-red-50 border-red-300 text-red-700 dark:bg-red-900/20 dark:border-red-700 dark:text-red-400',
+    hint: dark ? 'text-gray-400' : 'text-gray-600 dark:text-gray-400',
+  }
+
   return (
     <div className={`space-y-4 ${className}`}>
       {/* Label */}
       {label && (
-        <label className="block text-sm font-medium text-gray-200">
+        <label className={`block text-sm font-medium ${c.label}`}>
           {label}
         </label>
       )}
@@ -268,9 +297,7 @@ export default function ImageUpload({
       {usageWarning && usageWarning.level !== 'safe' && (
         <div
           className={`p-3 rounded-lg border text-sm ${
-            usageWarning.level === 'critical'
-              ? 'bg-red-900/20 border-red-700 text-red-400'
-              : 'bg-yellow-900/20 border-yellow-700 text-yellow-400'
+            usageWarning.level === 'critical' ? c.warnCritical : c.warn
           }`}
         >
           ⚠️ {usageWarning.message}
@@ -285,7 +312,7 @@ export default function ImageUpload({
             <img
               src={preview}
               alt="Preview"
-              className="w-full h-auto max-h-64 object-contain bg-gray-800 rounded-lg"
+              className={`w-full h-auto max-h-64 object-contain rounded-lg ${c.previewBg}`}
             />
             {!uploading && (
               <button
@@ -301,10 +328,10 @@ export default function ImageUpload({
           <button
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
-            className="w-full h-32 border-2 border-dashed border-gray-600 rounded-lg hover:border-blue-500 hover:bg-gray-800/50 transition-colors flex flex-col items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className={`w-full h-32 border-2 border-dashed rounded-lg transition-colors flex flex-col items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed ${c.dropzone}`}
           >
             <svg
-              className="w-8 h-8 text-gray-400"
+              className={`w-8 h-8 ${c.icon}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -316,7 +343,7 @@ export default function ImageUpload({
                 d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
               />
             </svg>
-            <span className="text-sm text-gray-300">
+            <span className={`text-sm font-medium ${c.dropText}`}>
               Click to upload {labels[entityType]}
             </span>
           </button>
@@ -334,11 +361,11 @@ export default function ImageUpload({
       {/* Progress Bar */}
       {uploading && (
         <div className="space-y-1">
-          <div className="flex items-center justify-between text-xs text-gray-400">
+          <div className={`flex items-center justify-between text-xs ${c.progressText}`}>
             <span>Uploading...</span>
             <span>{progress}%</span>
           </div>
-          <div className="w-full bg-gray-700 rounded-full h-2">
+          <div className={`w-full rounded-full h-2 ${c.progressTrack}`}>
             <div
               className="bg-blue-500 h-2 rounded-full transition-all duration-300"
               style={{ width: `${progress}%` }}
@@ -349,17 +376,17 @@ export default function ImageUpload({
 
       {/* Error */}
       {error && (
-        <div className="p-3 bg-red-900/20 border border-red-700 rounded-lg text-sm text-red-400">
+        <div className={`p-3 border rounded-lg text-sm ${c.error}`}>
           {error}
         </div>
       )}
 
       {/* Hint */}
       {hint && !error && (
-        <p className="text-xs text-gray-500">{hint}</p>
+        <p className={`text-xs ${c.hint}`}>{hint}</p>
       )}
       {!hint && !error && (
-        <p className="text-xs text-gray-500">{hints[entityType]}</p>
+        <p className={`text-xs ${c.hint}`}>{hints[entityType]}</p>
       )}
     </div>
   )

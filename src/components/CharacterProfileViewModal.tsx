@@ -410,7 +410,6 @@ export default function CharacterProfileViewModal({
                         console.error('Fanart upload error:', error)
                         toast.error(`Failed to upload fanart: ${error}`)
                       }}
-                      label="Upload Your Artwork"
                       hint="Any size, 1200px recommended. Max 8MB."
                     />
                   </div>

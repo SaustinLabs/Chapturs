@@ -586,15 +586,15 @@ export default function ChaptursReader({
 
       {fanArtCharacterOptions.length > 0 && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-white rounded-lg shadow-xl border border-gray-200 p-4">
+          <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-600 p-4 text-gray-900 dark:text-gray-100">
             <div className="flex items-start justify-between mb-3">
               <div>
-                <h3 className="text-base font-semibold text-gray-900">Choose Character</h3>
-                <p className="text-sm text-gray-600">Select who this fan art is for.</p>
+                <h3 className="text-base font-semibold text-gray-900 dark:text-white">Choose Character</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300">Select who this fan art is for.</p>
               </div>
               <button
                 onClick={() => setFanArtCharacterOptions([])}
-                className="p-1 text-gray-400 hover:text-gray-600"
+                className="p-1 text-gray-400 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
               >
                 <X size={16} />
               </button>

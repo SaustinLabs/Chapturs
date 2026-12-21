@@ -102,7 +102,7 @@ export default function CreatorEditor(props: CreatorEditorProps) {
 
         {showGlossaryModal && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-            <div className="bg-white p-6 rounded">
+            <div className="bg-white dark:bg-gray-800 dark:text-gray-100 p-6 rounded">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="text-lg">Add Glossary Entry</h3>
                 <button onClick={() => setShowGlossaryModal(false)}><X size={16} /></button>

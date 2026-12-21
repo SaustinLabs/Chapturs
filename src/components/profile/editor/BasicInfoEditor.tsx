@@ -55,6 +55,7 @@ export default function BasicInfoEditor({
         </label>
         <ImageUpload
           entityType="cover"
+          variant="dark"
           currentImage={coverImage}
           onUploadComplete={(image) => {
             onUpdate('coverImage', image.urls.optimized)
@@ -75,6 +76,7 @@ export default function BasicInfoEditor({
         </label>
         <ImageUpload
           entityType="profile"
+          variant="dark"
           currentImage={profileImage}
           onUploadComplete={(image) => {
             onUpdate('profileImage', image.urls.optimized)

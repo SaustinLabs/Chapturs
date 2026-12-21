@@ -351,6 +351,7 @@ export default function FanContentHub() {
           <form className="space-y-6" onSubmit={handleSubmit}>
             <ImageUpload
               entityType="fanart"
+              variant="dark"
               onUploadComplete={(image) => setImageUrl(image.urls.optimized)}
               onUploadError={(error) => setSubmitError(error)}
               label="Artwork Upload"

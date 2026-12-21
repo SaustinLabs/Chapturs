@@ -107,6 +107,7 @@ export default function TestUploadPage() {
           <div className="bg-gray-800 rounded-lg p-6">
             <h2 className="text-xl font-semibold mb-4">Test Profile Upload</h2>
             <ImageUpload
+              variant="dark"
               entityType="profile"
               onUploadComplete={(image) => {
                 console.log('Profile uploaded:', image)
@@ -122,6 +123,7 @@ export default function TestUploadPage() {
           <div className="bg-gray-800 rounded-lg p-6">
             <h2 className="text-xl font-semibold mb-4">Test Cover Upload</h2>
             <ImageUpload
+              variant="dark"
               entityType="cover"
               onUploadComplete={(image) => {
                 console.log('Cover uploaded:', image)
