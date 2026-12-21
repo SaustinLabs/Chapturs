@@ -22,6 +22,11 @@ const HEADING_RE = new RegExp(
   'i'
 )
 const NUMBERED_HEADING_RE = /^\s*(\d{1,3})[.)]\s+(.+)$/
+// Named front/back-matter sections commonly used as chapter breaks
+const SPECIAL_HEADING_RE = /^\s*(prologue|epilogue|interlude|afterword|preface|prelude|introduction|author'?s note)(\s*[:\u2014\u2013-]\s*.*)?$/i
+// "Chapter Alpha: First Wind" — a named (non-numbered) chapter heading; kept
+// narrow (short, Title-case, no sentence punctuation) to avoid splitting prose
+const NAMED_CHAPTER_RE = /^[Cc][Hh][Aa][Pp][Tt][Ee][Rr]\s+[A-Z0-9][^.!?]{0,50}$/
 
 function countWords(text: string): number {
   const trimmed = text.trim()
@@ -31,7 +36,9 @@ function countWords(text: string): number {
 
 function matchHeading(line: string): boolean {
   if (!line) return false
+  if (SPECIAL_HEADING_RE.test(line)) return true
   if (HEADING_RE.test(line)) return true
+  if (NAMED_CHAPTER_RE.test(line)) return true
   // "1. Chapter title" style headings — only short lines so numbered prose lists aren't split
   if (line.length <= 100 && NUMBERED_HEADING_RE.test(line)) return true
   return false

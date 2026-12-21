@@ -1488,26 +1488,24 @@ export default function ChapterPage() {
                 requestAnimationFrame(restoreSelectionHighlight)
               }
             },
-            ...((work?.languages && work.languages.length > 1)
-              ? [
-                  {
-                    id: 'suggest-translation',
-                    label: 'Suggest Translation',
-                    icon: <Globe size={14} />,
-                    onClick: () => {
-                      triggerHaptic(10)
-                      setTranslationPanelBlockId(section?.id || chapterId)
-                      setTranslationPanelAnchorText(selectedText)
-                      setShowTranslationPanel(true)
-                      clearSelection()
-                    },
-                    variant: (() => {
-                      const isViewingTranslation = targetLanguage !== (work?.languages?.[0] || 'en')
-                      return isViewingTranslation ? ('primary' as const) : undefined
-                    })()
-                  }
-                ]
-              : []),
+            // Always available: Work.languages is never populated (stays []) so
+            // gating on it hid this action for every work in production.
+            {
+              id: 'suggest-translation',
+              label: 'Suggest Translation',
+              icon: <Globe size={14} />,
+              onClick: () => {
+                triggerHaptic(10)
+                setTranslationPanelBlockId(section?.id || chapterId)
+                setTranslationPanelAnchorText(selectedText)
+                setShowTranslationPanel(true)
+                clearSelection()
+              },
+              variant: (() => {
+                const isViewingTranslation = targetLanguage !== (work?.languages?.[0] || 'en')
+                return isViewingTranslation ? ('primary' as const) : undefined
+              })()
+            },
             {
               id: 'fan-art',
               label: 'Submit Art',

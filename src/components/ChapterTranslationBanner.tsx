@@ -26,6 +26,9 @@ export default function ChapterTranslationBanner({
   const [suggestText, setSuggestText] = useState('')
   const [suggestError, setSuggestError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [suggestionThanks, setSuggestionThanks] = useState(false)
+  // Optimistic local rating so the stars light up immediately on click
+  const [myRating, setMyRating] = useState<number | null>(translationRating)
 
   if (targetLanguage === 'en') return null
 
@@ -52,6 +55,8 @@ export default function ChapterTranslationBanner({
       await onSuggestionSubmit(suggestText.trim())
       setSuggestText('')
       setShowSuggestForm(false)
+      setSuggestionThanks(true)
+      setTimeout(() => setSuggestionThanks(false), 5000)
     } catch {
       setSuggestError('Failed to submit suggestion.')
     } finally {
@@ -87,16 +92,23 @@ export default function ChapterTranslationBanner({
                 key={star}
                 onClick={async () => {
                   if (!session?.user?.id) return
+                  const prev = myRating
+                  setMyRating(star)
                   try {
-                    await fetch(`/api/fan-translations/${translationId}/rate`, {
+                    const res = await fetch(`/api/fan-translations/${translationId}/rate`, {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
                       body: JSON.stringify({ rating: star }),
                     })
-                  } catch { /* ignore */ }
+                    if (!res.ok) setMyRating(prev)
+                  } catch {
+                    setMyRating(prev)
+                  }
                 }}
+                aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
+                title={`Rate ${star} star${star > 1 ? 's' : ''}`}
                 className={`text-sm ${
-                  translationRating && star <= translationRating
+                  myRating && star <= myRating
                     ? 'text-yellow-500'
                     : 'text-gray-300 dark:text-gray-600'
                 } hover:text-yellow-400 transition-colors`}
@@ -116,6 +128,12 @@ export default function ChapterTranslationBanner({
         </div>
       )}
 
+      {suggestionThanks && !showSuggestForm && (
+        <p className="text-xs text-green-600 dark:text-green-400 text-center">
+          Thanks — your suggestion was sent for review.
+        </p>
+      )}
+
       {/* Suggestion form */}
       {showSuggestForm && (
         <div className="max-w-md mx-auto">
@@ -128,6 +146,11 @@ export default function ChapterTranslationBanner({
           />
           {suggestError && (
             <p className="text-xs text-red-500 mt-1">{suggestError}</p>
+          )}
+          {suggestionThanks && (
+            <p className="text-xs text-green-600 dark:text-green-400 mt-1">
+              Thanks — your suggestion was sent for review.
+            </p>
           )}
           <div className="flex justify-end gap-2 mt-2">
             <button
