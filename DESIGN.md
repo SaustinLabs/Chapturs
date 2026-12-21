@@ -379,5 +379,6 @@ use `bg-white/10 rounded-lg px-3 py-2`.
 
 - Minimum contrast: 4.5:1 for body text, 3:1 for large/bold text. `text-gray-400` on `bg-gray-800` is ~3.9:1 — use `dark:text-gray-300` for small copy on gray-800/700 surfaces; `dark:text-gray-400` is fine on gray-900/950.
 - Modal/panel surface in dark mode: `bg-gray-800`, border `border-gray-600`/`border-gray-700`, text `text-gray-100`; inputs `bg-gray-900 border-gray-600`.
+- Sidebar: body `bg-gray-900`, header band `bg-[#34343a]` (matches `TransparentChaptursPill.png` fill) ending at the border above the hub toggle; segmented hub toggle uses a sliding `bg-gray-700` indicator (green for contributor). App chrome comes from `<AppShell>` in the root layout — pages should NOT wrap themselves in `<AppLayout>` anymore (it is a passthrough).
 - `ImageUpload` is theme-aware: default (`variant="auto"`) = light surface with `dark:` variants; pass `variant="dark"` inside always-dark pages/cards (profile editor, FanContentHub, test-upload).
 
