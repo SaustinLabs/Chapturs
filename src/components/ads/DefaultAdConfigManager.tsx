@@ -223,7 +223,7 @@ export default function DefaultAdConfigManager({
         
         <div className="space-y-4">
           {Object.entries(config.defaultPlacements).map(([placement, enabled]) => (
-            <div key={placement} className="flex items-start justify-between p-4 bg-white border border-gray-200 rounded-lg">
+            <div key={placement} className="flex items-start justify-between p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
               <div className="flex-1">
                 <div className="flex items-center space-x-3 mb-2">
                   <button
@@ -267,7 +267,7 @@ export default function DefaultAdConfigManager({
         </h4>
         
         <div className="space-y-3">
-          <label className="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+          <label className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700">
             <div>
               <span className="font-medium text-gray-900 dark:text-gray-100">External Advertiser Ads</span>
               <p className="text-sm text-gray-600 dark:text-gray-400">Third-party advertisements from external companies</p>
@@ -283,7 +283,7 @@ export default function DefaultAdConfigManager({
             </button>
           </label>
           
-          <label className="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+          <label className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700">
             <div>
               <span className="font-medium text-gray-900 dark:text-gray-100">Creator Recommendations</span>
               <p className="text-sm text-gray-600 dark:text-gray-400">Story recommendations from fellow creators</p>
@@ -299,7 +299,7 @@ export default function DefaultAdConfigManager({
             </button>
           </label>
           
-          <label className="flex items-center justify-between p-3 bg-white border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+          <label className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700">
             <div>
               <span className="font-medium text-gray-900 dark:text-gray-100">Platform Promoted Content</span>
               <p className="text-sm text-gray-600 dark:text-gray-400">Platform-curated story recommendations and features</p>

@@ -275,7 +275,7 @@ export default function CreatorRecommendationSetup({
 
       {/* Step 1: Search for Stories */}
       {step === 'search' && (
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
           <h2 className="text-xl font-semibold text-gray-900 mb-4 dark:text-gray-100">Find a Story to Recommend</h2>
           
           <div className="relative mb-6">
@@ -344,7 +344,7 @@ export default function CreatorRecommendationSetup({
 
       {/* Step 2: Choose Template */}
       {step === 'template' && selectedWork && (
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
           <div className="flex items-center space-x-4 mb-6">
             <div className="w-16 h-20 bg-gradient-to-br from-blue-400 to-purple-500 rounded flex items-center justify-center text-white font-bold">
               {selectedWork.title.slice(0, 2).toUpperCase()}
@@ -405,7 +405,7 @@ export default function CreatorRecommendationSetup({
 
       {/* Step 3: Customize */}
       {step === 'customize' && selectedTemplate && (
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
           <h2 className="text-xl font-semibold text-gray-900 mb-6 dark:text-gray-100">Customize Your Recommendation</h2>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -595,7 +595,7 @@ export default function CreatorRecommendationSetup({
 
       {/* Step 4: Preview */}
       {step === 'preview' && (
-        <div className="bg-white rounded-lg border border-gray-200 p-6">
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
           <h2 className="text-xl font-semibold text-gray-900 mb-6 dark:text-gray-100">Preview Your Recommendation</h2>
           
           {/* Preview of the actual ad */}

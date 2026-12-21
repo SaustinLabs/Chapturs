@@ -466,7 +466,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
           </div>
 
           {/* Screen Content */}
-          <div className="bg-white h-[600px] flex flex-col">
+          <div className="bg-white dark:bg-gray-900 h-[600px] flex flex-col">
             {/* Chat Header */}
             <div className="bg-gray-100 px-4 py-3 border-b border-gray-200">
               <div className="flex items-center gap-3">
@@ -513,7 +513,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
 
             {/* Input Bar */}
             <div className="border-t border-gray-200 p-3 bg-gray-50">
-              <div className="flex items-center gap-2 bg-white rounded-full px-4 py-2 border border-gray-300">
+              <div className="flex items-center gap-2 bg-white dark:bg-gray-800 rounded-full px-4 py-2 border border-gray-300 dark:border-gray-600">
                 <span className="text-gray-500 dark:text-gray-400">iMessage</span>
               </div>
             </div>

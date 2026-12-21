@@ -9,7 +9,7 @@ export default function CreatorAgreementPage() {
 
         <div className="prose prose-gray max-w-none">
           <div className="bg-green-50 dark:bg-green-950/40 border-l-4 border-green-500 p-6 mb-8">
-            <h3 className="text-lg font-semibold text-green-900 mb-2">🎨 Built for Creators</h3>
+            <h3 className="text-lg font-semibold text-green-900 dark:text-green-200 mb-2">🎨 Built for Creators</h3>
             <p className="text-green-800 dark:text-green-200">
               This agreement is designed to protect <strong>your rights</strong> as a creator. You own your work, 
               you control your content, and you can leave anytime with your full catalog. Chapturs exists to 
