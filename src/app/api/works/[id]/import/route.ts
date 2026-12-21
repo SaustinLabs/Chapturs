@@ -184,15 +184,20 @@ export async function POST(
     })
     let currentChapterNum = (lastSection?.chapterNumber || 0) + 1
 
-    const sectionsToCreate = chapters.map((chapter) => ({
-      title: chapter.title.slice(0, 200),
-      // Canonical block shape used by ChapterBlockRenderer / the editor ({ type, text })
-      content: JSON.stringify([{ type: 'prose', text: chapter.content }]),
-      wordCount: countWords(chapter.content),
-      chapterNumber: currentChapterNum++,
-      workId,
-      status: 'draft',
-    }))
+    const { computeContentHash } = await import('@/lib/content-hash')
+    const sectionsToCreate = chapters.map((chapter) => {
+      const content = JSON.stringify([{ type: 'prose', text: chapter.content }])
+      return {
+        title: chapter.title.slice(0, 200),
+        // Canonical block shape used by ChapterBlockRenderer / the editor ({ type, text })
+        content,
+        contentHash: computeContentHash(content),
+        wordCount: countWords(chapter.content),
+        chapterNumber: currentChapterNum++,
+        workId,
+        status: 'draft',
+      }
+    })
 
     // Create many
     const created = await Promise.all(

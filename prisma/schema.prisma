@@ -363,6 +363,8 @@ model Section {
   workId             String
   title              String
   content            String // JSON object for different content types
+  // SHA-256 of normalised plain text — used for cross-work duplicate detection
+  contentHash        String?
   wordCount          Int?
   status             String    @default("draft") // 'draft', 'published', 'archived'
   publishedAt        DateTime?
@@ -414,6 +416,8 @@ model Section {
   contradictionsSourced    LoreContradictionFlag[] @relation("ContradictionSection")
 
   @@map("sections")
+
+  @@index([contentHash])
 }
 
 // SectionEditSuggestion model for collaborative editing proposals

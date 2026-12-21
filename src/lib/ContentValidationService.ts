@@ -254,27 +254,43 @@ export class ContentValidationService {
    * Check for duplicate content (exact matches)
    */
   private static async checkDuplicates(content: string, workId: string): Promise<ValidationResult> {
-    // Hash content for duplicate detection
-    const contentHash = this.hashContent(content)
+    const { computeContentHash } = await import('./content-hash')
+    const contentHash = computeContentHash(content)
 
-    // Check if this exact content exists
-    const existingSections = await prisma.section.findMany({
+    // Too short to be meaningfully compared (e.g. a 3-word test chapter)
+    if (!contentHash) {
+      return { passed: true, score: 1.0, details: { contentHash: null }, flags: [] }
+    }
+
+    // Compare against published chapters in OTHER works by OTHER authors.
+    // (A creator republishing their own text across their own works is not
+    // treated as plagiarism.)
+    const work = await prisma.work.findUnique({ where: { id: workId }, select: { authorId: true } })
+    const matches = await prisma.section.findMany({
       where: {
+        contentHash,
+        status: 'published',
         workId: { not: workId },
-        status: 'published'
+        ...(work?.authorId ? { work: { authorId: { not: work.authorId } } } : {}),
       },
-      select: { id: true, workId: true }
+      select: { id: true, workId: true, title: true, work: { select: { title: true } } },
+      take: 5,
     })
 
-    // TODO: In a real implementation, you'd store content hashes
-    // and check against them for exact duplicates
-
-    return {
-      passed: true, // Placeholder - would check hash database
-      score: 1.0,
-      details: { contentHash },
-      flags: []
+    if (matches.length > 0) {
+      return {
+        passed: false,
+        score: 0.1,
+        flags: ['duplicate_content'],
+        details: {
+          contentHash,
+          duplicates: matches.map(m => ({ sectionId: m.id, workId: m.workId, workTitle: m.work.title, chapterTitle: m.title })),
+          message: `This chapter's text matches "${matches[0].work.title}" by another author.`,
+        },
+      }
     }
+
+    return { passed: true, score: 1.0, details: { contentHash }, flags: [] }
   }
 
   /**

@@ -192,11 +192,13 @@ export default class DatabaseService {
     }
     let contentString: string;
     try { contentString = JSON.stringify(contentValue ?? []); } catch { contentString = '[]'; }
+    const { computeContentHash } = await import('@/lib/content-hash');
     const section = await prisma.section.create({
       data: {
         workId: data.workId,
         title: data.title,
         content: contentString,
+        contentHash: computeContentHash(contentString),
         wordCount: data.wordCount,
         status: data.status || 'draft',
         chapterNumber: nextChapterNumber,

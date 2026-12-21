@@ -182,11 +182,12 @@ export async function PATCH(request: NextRequest, props: RouteParams) {
     const contentChanged = normalizedIncomingContent !== null && normalizedIncomingContent !== normalizedPreviousContent
 
     // Update the section
+    const { computeContentHash } = await import('@/lib/content-hash')
     const updatedSection = await prisma.section.update({
       where: { id: sectionId },
       data: {
         ...(title !== undefined && { title }),
-        ...(content !== undefined && { content }),
+        ...(content !== undefined && { content, contentHash: computeContentHash(content) }),
         ...(wordCount !== undefined && { wordCount }),
         ...(status !== undefined && { status }),
         ...(earlyAccessUntil !== undefined && { earlyAccessUntil: earlyAccessUntil ? new Date(earlyAccessUntil) : null }),

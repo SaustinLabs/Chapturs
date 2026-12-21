@@ -102,10 +102,12 @@ export async function POST(
     return NextResponse.json({ error: 'Version not found' }, { status: 404 })
   }
 
+  const { computeContentHash } = await import('@/lib/content-hash')
   await prisma.section.update({
     where: { id: sectionId },
     data: {
       content: targetVersion.content,
+      contentHash: computeContentHash(targetVersion.content),
       updatedAt: new Date(),
     },
   })

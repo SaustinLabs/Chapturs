@@ -204,11 +204,13 @@ export async function runGutenbergImport(
       blocks: [{ type: 'prose', text: chapter.content.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>') }],
     })
 
+    const { computeContentHash } = await import('@/lib/content-hash')
     const section = await prisma.section.create({
       data: {
         workId: work.id,
         title: chapter.title,
         content,
+        contentHash: computeContentHash(content),
         wordCount: countWords(chapter.content),
         chapterNumber: i + 1,
         status: 'published',
