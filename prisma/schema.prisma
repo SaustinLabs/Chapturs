@@ -34,10 +34,6 @@ model User {
   userSignals            UserSignal[]
   userProfile            UserProfile?
   readingSessions        ReadingSession[]
-  recommendationCache    RecommendationCache[]
-  abTestGroup            ABTestGroup?
-  searchAnalytics        SearchAnalytic[]
-  recommendationFeedback RecommendationFeedback[]
 
   // Monetization relations
   adPlacements           AdPlacement[]
@@ -127,14 +123,12 @@ model User {
   // Normalization pass 2026-12: profile + reviewer/author refs that were bare strings until now
   translatorProfile            TranslatorProfile?
   qualityAssessmentsReviewed    QualityAssessment[]        @relation("QualityAssessmentReviewer")
-  qualityAssessmentHistory     QualityAssessmentHistory[] @relation("QualityAssessmentHistoryChangedBy")
   translationSuggestionsAuthor TranslationSuggestion[]   @relation("TranslationSuggestionAuthor")
   translationSuggestionsReview TranslationSuggestion[]   @relation("TranslationSuggestionReviewer")
   editSuggestionsAuthor        EditSuggestion[]          @relation("EditSuggestionAuthor")
   editSuggestionsReview        EditSuggestion[]          @relation("EditSuggestionReviewer")
   contentValidationsReviewed   ContentValidation[]       @relation("ContentValidationReviewer")
   translationVotes              TranslationVote[]
-  assessmentFeedbackSubmitted   AssessmentFeedback[]      @relation("AssessmentFeedbackSubmittedBy")
   imagesUploaded                Image[]                   @relation("ImageUploader")
   imagesModerated               Image[]                   @relation("ImageModerator")
   imageSubmissionsReviewed      ImageSubmission[]         @relation("ImageSubmissionReviewer")
@@ -287,12 +281,10 @@ model Work {
   // Recommendation system relations
   userSignals            UserSignal[]
   readingSessions        ReadingSession[]
-  recommendationCache    RecommendationCache[]
-  trendingMetric         TrendingMetric?
-  recommendationFeedback RecommendationFeedback[]
   similarityWork1        ContentSimilarity[]      @relation("SimilarityWork1")
   similarityWork2        ContentSimilarity[]      @relation("SimilarityWork2")
   semanticProfile        WorkSemanticProfile?
+  trendingMetric         TrendingMetric?
   authorRecommendations  AuthorRecommendation[]   @relation("WorkAuthorRecs")
   authorRecommendedBy    AuthorRecommendation[]   @relation("WorkAuthorRecsTarget")
 
@@ -302,7 +294,6 @@ model Work {
   defaultAdConfig       DefaultAdConfig?
   adImpressions         AdImpression[]
 
-  assessmentFeedback AssessmentFeedback[]
   // Content moderation relations
   contentValidations ContentValidation[]
   moderationQueue    ContentModerationQueue[]
@@ -407,7 +398,6 @@ model Section {
   translations            Translation[]
   translationSuggestions  TranslationSuggestion[]
   qualityAssessments      QualityAssessment[]
-  qualityAssessmentHistory QualityAssessmentHistory[]
   qualityAssessmentQueue  QualityAssessmentQueue[]
   editSuggestions         EditSuggestion[]
   adImpressions           AdImpression[]
@@ -830,8 +820,6 @@ model ReadingSession {
   work    Work     @relation(fields: [workId], references: [id], onDelete: Cascade)
   section Section? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
 
-  recommendationFeedback RecommendationFeedback[] @relation("RecommendationFeedbackSession")
-  searchAnalytics        SearchAnalytic[]         @relation("SearchAnalyticSession")
   userSignals            UserSignal[]             @relation("UserSignalSession")
 
   @@index([userId])
@@ -842,40 +830,8 @@ model ReadingSession {
 }
 
 // Recommendation Cache - Cache computed recommendations for performance
-model RecommendationCache {
-  id               String   @id @default(cuid())
-  userId           String
-  workId           String
-  score            Float
-  reasons          String? // JSON: Array of recommendation reasons
-  algorithmVersion String
-  expiresAt        DateTime
-  createdAt        DateTime @default(now())
-
-  // Relations
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  work Work @relation(fields: [workId], references: [id], onDelete: Cascade)
-
-  @@index([userId])
-  @@index([score(sort: Desc)])
-  @@index([expiresAt])
-  @@index([workId])
-  @@map("recommendation_cache")
-}
 
 // A/B Test Groups - Track which users are in which experiments
-model ABTestGroup {
-  userId         String   @id
-  experimentName String
-  groupName      String // 'control', 'treatment_a', etc.
-  assignedAt     DateTime @default(now())
-
-  // Relations
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([experimentName, groupName])
-  @@map("ab_test_groups")
-}
 
 // Content Similarity - Precomputed similarity scores between works
 model ContentSimilarity {
@@ -896,22 +852,6 @@ model ContentSimilarity {
 }
 
 // Trending Metrics - Track trending content for recommendations
-model TrendingMetric {
-  workId        String   @id
-  trendingScore Float
-  velocity1h    Float    @default(0) // Engagement in last hour
-  velocity24h   Float    @default(0) // Engagement in last 24h
-  velocity7d    Float    @default(0) // Engagement in last 7 days
-  peakTime      Int? // Hour of day when most active (0-23)
-  lastUpdated   DateTime @default(now())
-
-  // Relations
-  work Work @relation(fields: [workId], references: [id], onDelete: Cascade)
-
-  @@index([trendingScore(sort: Desc)])
-  @@index([velocity24h(sort: Desc)])
-  @@map("trending_metrics")
-}
 
 // LLM-extracted semantic profile for content-based similarity matching.
 // Populated as a side-effect of quality assessment — zero extra LLM cost.
@@ -950,50 +890,8 @@ model AuthorRecommendation {
 }
 
 // Search Analytics - Track search behavior for recommendation improvement
-model SearchAnalytic {
-  id             String   @id @default(cuid())
-  userId         String?
-  query          String
-  filters        String? // JSON
-  resultCount    Int      @default(0)
-  clickedResults String? // JSON: Array of clicked work IDs with positions
-  sessionId      String?
-  timestamp      DateTime @default(now())
-
-  // Relations
-  user    User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
-  session ReadingSession? @relation("SearchAnalyticSession", fields: [sessionId], references: [id], onDelete: SetNull)
-
-  @@index([userId])
-  @@index([query])
-  @@index([sessionId])
-  @@index([timestamp])
-  @@map("search_analytics")
-}
 
 // Recommendation Feedback - Track user interactions with recommendations
-model RecommendationFeedback {
-  id                   String   @id @default(cuid())
-  userId               String
-  workId               String
-  recommendationSource String // 'algorithmic', 'trending', etc.
-  action               String // 'view', 'like', 'skip', 'block'
-  recommendationRank   Int? // Position in recommendation list
-  sessionId            String?
-  timestamp            DateTime @default(now())
-
-  // Relations
-  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  work    Work           @relation(fields: [workId], references: [id], onDelete: Cascade)
-  session ReadingSession? @relation("RecommendationFeedbackSession", fields: [sessionId], references: [id], onDelete: SetNull)
-
-  @@index([userId])
-  @@index([workId])
-  @@index([recommendationSource])
-  @@index([action])
-  @@index([sessionId])
-  @@map("recommendation_feedback")
-}
 
 // Ad Placement model for creator monetization
 model AdPlacement {
@@ -1280,9 +1178,7 @@ model QualityAssessment {
   // Composite FK -> sections(workId, id); reviewer -> users
   section  Section @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
   reviewer User?   @relation("QualityAssessmentReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
-  history  QualityAssessmentHistory[]
 
-  feedback AssessmentFeedback[]
   @@unique([workId, sectionId])
   @@index([workId])
   @@index([overallScore(sort: Desc)])
@@ -1294,83 +1190,10 @@ model QualityAssessment {
 }
 
 // Assessment History - Track changes over time
-model QualityAssessmentHistory {
-  id           String @id @default(cuid())
-  workId       String
-  sectionId    String
-  assessmentId String // Reference to QualityAssessment
-
-  previousScore Float
-  newScore      Float
-  previousTier  String
-  newTier       String
-
-  changeReason String // 'rewrite', 'periodic_review', 'manual_override'
-  changedBy    String? // User ID if manual
-
-  createdAt DateTime @default(now())
-
-  section      Section           @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
-  assessment   QualityAssessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
-  changedByUser User?            @relation("QualityAssessmentHistoryChangedBy", fields: [changedBy], references: [id], onDelete: SetNull)
-
-  @@index([workId])
-  @@index([assessmentId])
-  @@index([createdAt])
-  @@index([changedBy])
-  @@map("quality_assessment_history")
-}
 
 // Prompt Templates for different assessment aspects
-model AssessmentPromptTemplate {
-  id     String  @id @default(cuid())
-  name   String  @unique
-  type   String // 'overall', 'genre_specific', 'aspect_focused'
-  genre  String? // Specific genre if genre_specific
-  aspect String? // Specific aspect if aspect_focused
-
-  prompt        String // The actual prompt template
-  systemMessage String? // System message for LLM
-
-  isActive Boolean @default(true)
-  version  String  @default("1.0")
-
-  // Performance metrics
-  avgProcessingTime Int? // Average processing time in ms
-  successRate       Float? // Success rate (0-1)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([type])
-  @@index([isActive])
-  @@map("assessment_prompt_templates")
-}
 
 // Assessment Feedback - Track human validation of LLM assessments
-model AssessmentFeedback {
-  id           String @id @default(cuid())
-  assessmentId String
-  workId       String
-
-  feedbackType String // 'too_harsh', 'too_lenient', 'accurate', 'missed_issues'
-  details      String? // Specific feedback
-
-  submittedBy String // User ID (admin/moderator)
-
-  createdAt DateTime @default(now())
-
-  assessment      QualityAssessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
-  work            Work              @relation(fields: [workId], references: [id], onDelete: Cascade)
-  submittedByUser User              @relation("AssessmentFeedbackSubmittedBy", fields: [submittedBy], references: [id], onDelete: NoAction)
-
-  @@index([assessmentId])
-  @@index([workId])
-  @@index([submittedBy])
-  @@index([feedbackType])
-  @@index([createdAt])
-  @@map("assessment_feedback")
-}
 
 // LLM Usage Tracking - Monitor costs and usage
 model LLMUsageLog {
@@ -2153,18 +1976,6 @@ model StripeEventLog {
 }
 
 // Premium subscription pool (tracks revenue to distribute to authors)
-model PremiumRevenuePool {
-  id                String   @id @default(cuid())
-  month             String // 'YYYY-MM' format
-  totalRevenue      Float // Total premium subscription revenue for the month
-  distributedAmount Float    @default(0) // How much has been distributed to authors
-  status            String   @default("open") // 'open' | 'calculating' | 'distributed'
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
-
-  @@unique([month])
-  @@map("premium_revenue_pools")
-}
 
 // ============================================================================
 // CONTENT REPORTING
@@ -2480,4 +2291,21 @@ model WorldCouncilVote {
   @@index([worldId, targetType, targetId])
   @@index([voterId])
   @@map("world_council_votes")
+}
+
+model TrendingMetric {
+  workId        String   @id
+  trendingScore Float
+  velocity1h    Float    @default(0) // Engagement in last hour
+  velocity24h   Float    @default(0) // Engagement in last 24h
+  velocity7d    Float    @default(0) // Engagement in last 7 days
+  peakTime      Int? // Hour of day when most active (0-23)
+  lastUpdated   DateTime @default(now())
+
+  // Relations
+  work Work @relation(fields: [workId], references: [id], onDelete: Cascade)
+
+  @@index([trendingScore(sort: Desc)])
+  @@index([velocity24h(sort: Desc)])
+  @@map("trending_metrics")
 }
