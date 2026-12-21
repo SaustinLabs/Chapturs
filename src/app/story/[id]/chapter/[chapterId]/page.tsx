@@ -398,7 +398,7 @@ export default function ChapterPage() {
   }, [readingSettings])
 
   // Detect user's preferred reading language once on mount.
-  // Priority: user profile preference → browser locale → 'en'
+  // Priority: ?lang= URL param → user profile preference → browser locale → 'en'
   useEffect(() => {
     const SUPPORTED = ['es', 'fr', 'de', 'ja', 'zh', 'pt', 'ko', 'it', 'ru', 'ar']
 
@@ -407,8 +407,14 @@ export default function ChapterPage() {
       if (SUPPORTED.includes(base)) {
         setTargetLanguage(base)
         setDetectedLanguage(base)
+        return true
       }
+      return false
     }
+
+    // Explicit ?lang= link (e.g. from translator profiles / shared links) wins
+    const urlLang = new URLSearchParams(window.location.search).get('lang')
+    if (urlLang && applyLang(urlLang)) return
 
     // Try to read user profile preference first (fire-and-forget)
     fetch('/api/user/profile')
