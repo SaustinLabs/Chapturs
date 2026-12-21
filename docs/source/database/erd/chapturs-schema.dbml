@@ -1,0 +1,1399 @@
+// Chapturs — live Supabase/Postgres schema (generated from pg_catalog, 2026-12-21)
+
+Table SectionEditSuggestion {
+  id text [pk, not null]
+  workId text [not null]
+  sectionId text [not null, ref: >sections.id]
+  proposedById text [not null, ref: >users.id]
+  proposedContent text [not null]
+  status text [not null, default: `'pending'::text`]
+  authorComment text
+  proposerComment text
+  reviewedById text [ref: >users.id]
+  reviewedAt timestamp(3)
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table _AdCampaignToAdPlacement {
+  A text [pk, not null, ref: >ad_campaigns.id]
+  B text [pk, not null, ref: >ad_placements.id]
+}
+
+Table ab_test_groups {
+  userId text [pk, not null, ref: >users.id]
+  experimentName text [not null]
+  groupName text [not null]
+  assignedAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table achievements {
+  id text [pk, not null]
+  key text [not null, unique]
+  title text [not null]
+  description text [not null]
+  badgeIcon text [not null]
+  pointValue int4 [not null, default: `0`]
+  tier text [not null, default: `'bronze'::text`]
+  category text [not null, default: `'author'::text`]
+  isActive bool [not null, default: `true`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table ad_campaigns {
+  id text [pk, not null]
+  name text [not null]
+  description text
+  advertiserId text [not null]
+  budget float8 [not null]
+  bidAmount float8 [not null]
+  targeting text [not null]
+  creative text [not null]
+  startDate timestamp(3) [not null]
+  endDate timestamp(3)
+  isActive bool [not null, default: `true`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table ad_impressions {
+  id text [pk, not null]
+  userId text [ref: >users.id]
+  authorId text [not null, ref: >authors.id]
+  workId text [not null, ref: >works.id]
+  sectionId text
+  placement text [not null]
+  adType text [not null]
+  revenue float8 [not null, default: `0`]
+  clicked bool [not null, default: `false`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table ad_placement_metrics {
+  id text [pk, not null]
+  placementId text [not null, unique, ref: >ad_placements.id]
+  impressions int4 [not null, default: `0`]
+  clicks int4 [not null, default: `0`]
+  conversions int4 [not null, default: `0`]
+  revenue float8 [not null, default: `0`]
+  ctr float8 [not null, default: `0`]
+  cpm float8 [not null, default: `0`]
+  cpc float8 [not null, default: `0`]
+  conversionRate float8 [not null, default: `0`]
+  viewabilityRate float8 [not null, default: `0`]
+  completionRate float8 [not null, default: `0`]
+  engagementTime int4 [not null, default: `0`]
+  dailyMetrics text [not null, default: `'{}'::text`]
+  weeklyMetrics text [not null, default: `'{}'::text`]
+  monthlyMetrics text [not null, default: `'{}'::text`]
+  lastUpdated timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table ad_placements {
+  id text [pk, not null]
+  workId text [not null, ref: >works.id]
+  sectionId text
+  placementType text [not null]
+  format text [not null]
+  position text [not null]
+  revenueShare float8 [not null, default: `0.7`]
+  targeting text [not null]
+  displaySettings text [not null]
+  creatorNotes text
+  isActive bool [not null, default: `true`]
+  requiresApproval bool [not null, default: `false`]
+  contentFilters text [not null, default: `'[]'::text`]
+  approvedAt timestamp(3)
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+  createdBy text [not null, ref: >users.id]
+}
+
+Table assessment_feedback {
+  id text [pk, not null]
+  assessmentId text [not null]
+  workId text [not null]
+  feedbackType text [not null]
+  details text
+  submittedBy text [not null]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table assessment_prompt_templates {
+  id text [pk, not null]
+  name text [not null, unique]
+  type text [not null]
+  genre text
+  aspect text
+  prompt text [not null]
+  systemMessage text
+  isActive bool [not null, default: `true`]
+  version text [not null, default: `'1.0'::text`]
+  avgProcessingTime int4
+  successRate float8
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table author_earnings {
+  id text [pk, not null]
+  authorId text [not null, unique, ref: >authors.id]
+  totalImpressions int4 [not null, default: `0`]
+  totalClicks int4 [not null, default: `0`]
+  totalRevenue float8 [not null, default: `0`]
+  premiumRevenue float8 [not null, default: `0`]
+  pendingPayout float8 [not null, default: `0`]
+  lifetimePayout float8 [not null, default: `0`]
+  lastCalculatedAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table author_recommendations {
+  id text [pk, not null]
+  workId text [not null, unique, ref: >works.id]
+  recommendedWorkId text [not null, unique, ref: >works.id]
+  sortOrder int4 [not null, default: `0`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table authors {
+  id text [pk, not null]
+  userId text [not null, unique, ref: >users.id]
+  socialLinks text
+  verified bool [not null, default: `false`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table block_comments {
+  id text [pk, not null]
+  workId text [not null]
+  sectionId text [not null]
+  blockId text [not null]
+  userId text [not null]
+  username text [not null]
+  text text [not null]
+  parentId text
+  likes int4 [not null, default: `0`]
+  isResolved bool [not null, default: `false`]
+  reactions text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table bookmarks {
+  id text [pk, not null]
+  userId text [not null, unique, ref: >users.id]
+  workId text [not null, unique, ref: >works.id]
+  bookmarkedAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  shelf text [not null, default: `'reading'::text`]
+}
+
+Table canon_characters {
+  id text [pk, not null]
+  worldId text [not null, unique, ref: >living_worlds.id]
+  name text [not null, unique]
+  aliases text
+  description text
+  traits text
+  firstAppearanceWorkId text
+  firstAppearanceSectionId text
+  status text [not null, default: `'active'::text`]
+  createdById text [not null, ref: >users.id]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table canon_entries {
+  id text [pk, not null]
+  worldId text [not null, ref: >living_worlds.id]
+  entryType text [not null]
+  title text [not null]
+  content text [not null]
+  sourceWorkId text [ref: >works.id]
+  sourceSectionId text [ref: >sections.id]
+  status text [not null, default: `'proposed'::text`]
+  createdById text [not null, ref: >users.id]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table chapter_reactions {
+  id text [pk, not null]
+  userId text [not null, unique, ref: >users.id]
+  sectionId text [not null, unique, ref: >sections.id]
+  workId text [not null, ref: >works.id]
+  emoji text [not null, unique]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table character_profiles {
+  id text [pk, not null]
+  workId text [not null, ref: >works.id]
+  name text [not null]
+  aliases text
+  role text
+  firstAppearance int4
+  imageUrl text
+  quickGlance text
+  physicalDescription text
+  age text
+  height text
+  appearanceNotes text
+  backstory text
+  personalityTraits text
+  motivations text
+  characterArc text
+  developmentTimeline text
+  authorNotes text
+  metadata text
+  categoryLabels text
+  allowUserSubmissions bool [not null, default: `false`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table character_relationships {
+  id text [pk, not null]
+  characterId text [not null, ref: >character_profiles.id]
+  relatedCharacterId text [not null, ref: >character_profiles.id]
+  relationshipType text [not null]
+  notes text
+  fromChapter int4
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table character_versions {
+  id text [pk, not null]
+  characterId text [not null, ref: >character_profiles.id]
+  description text
+  physicalDescription text
+  backstory text
+  personalityTraits text
+  motivations text
+  developmentNotes text
+  fromChapter int4 [not null]
+  toChapter int4
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table collaboration_activity {
+  id text [pk, not null]
+  workId text [not null, ref: >works.id]
+  userId text [not null, ref: >users.id]
+  action text [not null]
+  details text [not null]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table comment_likes {
+  id text [pk, not null]
+  commentId text [not null, unique, ref: >comments.id]
+  userId text [not null, unique, ref: >users.id]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table comment_reports {
+  id text [pk, not null]
+  commentId text [not null, ref: >comments.id]
+  userId text [not null, ref: >users.id]
+  reason text [not null]
+  details text
+  status text [not null, default: `'pending'::text`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table comments {
+  id text [pk, not null]
+  workId text [not null, ref: >works.id]
+  sectionId text [ref: >sections.id]
+  userId text [not null, ref: >users.id]
+  content text [not null]
+  parentId text [ref: >comments.id]
+  paragraphIndex int4
+  textStart int4
+  textEnd int4
+  highlightedText text
+  isEdited bool [not null, default: `false`]
+  isPinned bool [not null, default: `false`]
+  isHidden bool [not null, default: `false`]
+  editedAt timestamp(3)
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+  reactions text
+  featuredAt timestamp(3)
+  isFeatured bool [not null, default: `false`]
+  blockId text
+  isResolved bool [not null, default: `false`]
+}
+
+Table community_links {
+  id text [pk, not null]
+  slug text [not null, unique]
+  label text [not null]
+  description text
+  genres text
+  clickCount int4 [not null, default: `0`]
+  active bool [not null, default: `true`]
+  createdBy text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+  signupCount int4 [not null, default: `0`]
+}
+
+Table content_moderation_queue {
+  id text [pk, not null]
+  workId text [ref: >works.id]
+  sectionId text [ref: >sections.id]
+  priority text [not null, default: `'normal'::text`]
+  reason text [not null]
+  status text [not null, default: `'queued'::text`]
+  assignedTo text
+  assignedAt timestamp(3)
+  completedAt timestamp(3)
+  notes text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table content_reports {
+  id text [pk, not null]
+  reportedBy text [not null, ref: >users.id]
+  targetType text [not null]
+  targetId text [not null]
+  reason text [not null]
+  details text
+  status text [not null, default: `'pending'::text`]
+  reviewedBy text
+  reviewedAt timestamp(3)
+  reviewNotes text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table content_similarity {
+  workId1 text [pk, not null, ref: >works.id]
+  workId2 text [pk, not null, ref: >works.id]
+  similarityScore float8 [not null]
+  similarityType text [pk, not null]
+  computedAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table content_validations {
+  id text [pk, not null]
+  workId text [ref: >works.id]
+  sectionId text [ref: >sections.id]
+  validationType text [not null]
+  status text [not null, default: `'pending'::text`]
+  score float8
+  details text
+  reviewedBy text
+  reviewedAt timestamp(3)
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table contest_entries {
+  id text [pk, not null]
+  contestId text [not null, unique, ref: >contests.id]
+  workId text [not null, unique, ref: >works.id]
+  userId text [not null, ref: >users.id]
+  submittedAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  score float8
+  placement int4
+  prizeAmount float8
+  paidOut bool [not null, default: `false`]
+}
+
+Table contests {
+  id text [pk, not null]
+  title text [not null]
+  description text [not null]
+  rules text [not null]
+  startDate timestamp(3) [not null]
+  endDate timestamp(3) [not null]
+  submissionDeadline timestamp(3) [not null]
+  status text [not null, default: `'draft'::text`]
+  prizePool float8 [not null, default: `0`]
+  prizeSplit text [not null]
+  theme text
+  genres text
+  minWordCount int4
+  maxWordCount int4
+  judges text [not null]
+  createdBy text [not null]
+  adRevenueShare float8 [not null, default: `0`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table contributor_profiles {
+  id text [pk, not null]
+  userId text [not null, unique, ref: >users.id]
+  reputationScore int4 [not null, default: `0`]
+  languages text [not null, default: `'[]'::text`]
+  skills text [not null, default: `'[]'::text`]
+  portfolioLinks text [not null, default: `'[]'::text`]
+  badges text [not null, default: `'[]'::text`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table creator_fan_content_settings {
+  id text [pk, not null]
+  creatorId text [not null, unique, ref: >authors.id]
+  allowTier3Translations bool [not null, default: `true`]
+  allowTier3Audiobooks bool [not null, default: `true`]
+  defaultTranslationRevenueShare float8 [not null, default: `0.30`]
+  defaultAudiobookRevenueShare float8 [not null, default: `0.40`]
+  requireCustomDealApproval bool [not null, default: `false`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table creator_profiles {
+  id text [pk, not null]
+  authorId text [not null, unique, ref: >authors.id]
+  displayName text
+  bio text
+  profileImage text
+  coverImage text
+  featuredType text [not null, default: `'work'::text`]
+  featuredWorkId text
+  featuredBlockId text
+  accentColor text [not null, default: `'#3B82F6'::text`]
+  fontStyle text [not null, default: `'default'::text`]
+  backgroundStyle text [not null, default: `'solid'::text`]
+  customCSS text
+  profileViews int4 [not null, default: `0`]
+  lastViewedAt timestamp(3)
+  isPublished bool [not null, default: `false`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+  publishedAt timestamp(3)
+}
+
+Table creator_recommendations {
+  id text [pk, not null]
+  creatorId text [not null, ref: >users.id]
+  recommendedWorkId text [not null, ref: >works.id]
+  recommendedAuthorId text [not null, ref: >users.id]
+  template text [not null]
+  customMessage text
+  similarityReason text
+  personalRating int4 [default: `5`]
+  placementTargets text [not null]
+  displaySettings text [not null]
+  impressions int4 [not null, default: `0`]
+  clicks int4 [not null, default: `0`]
+  conversions int4 [not null, default: `0`]
+  revenue float8 [not null, default: `0`]
+  isActive bool [not null, default: `true`]
+  approvedByRecommendee bool [not null, default: `false`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table default_ad_configs {
+  id text [pk, not null]
+  workId text [not null, unique, ref: >works.id]
+  hasCustomPlacements bool [not null, default: `false`]
+  defaultSidebarRight bool [not null, default: `true`]
+  defaultSidebarLeft bool [not null, default: `false`]
+  defaultChapterEnd bool [not null, default: `true`]
+  defaultBetweenChapters bool [not null, default: `false`]
+  platformRevenueShare float8 [not null, default: `0.3`]
+  creatorRevenueShare float8 [not null, default: `0.7`]
+  allowExternalAds bool [not null, default: `true`]
+  allowCreatorRecs bool [not null, default: `true`]
+  allowPlatformAds bool [not null, default: `true`]
+  maxAdsPerSession int4 [not null, default: `5`]
+  minTimeBetweenAds int4 [not null, default: `30`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table edit_suggestions {
+  id text [pk, not null]
+  workId text [not null]
+  sectionId text [not null]
+  blockId text [not null]
+  type text [not null]
+  originalText text [not null]
+  suggestedText text [not null]
+  userId text [not null]
+  username text [not null]
+  reason text
+  status text [not null, default: `'pending'::text`]
+  reviewedBy text
+  reviewedAt timestamp(3)
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table fan_audiobooks {
+  id text [pk, not null]
+  workId text [not null, ref: >works.id]
+  chapterId text [not null, unique, ref: >sections.id]
+  tier text [not null, unique]
+  isOfficialHouseVersion bool [not null, default: `false`]
+  narratorId text [ref: >users.id]
+  audioUrl text [not null]
+  durationSeconds int4 [not null]
+  narratorNotes text
+  readabilityAvg float8 [not null, default: `0`]
+  comprehensionAvg float8 [not null, default: `0`]
+  polishAvg float8 [not null, default: `0`]
+  qualityOverall float8 [not null, default: `0`]
+  ratingCount int4 [not null, default: `0`]
+  status text [not null, default: `'active'::text`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table fan_content_votes {
+  id text [pk, not null]
+  userId text [not null, unique, ref: >users.id]
+  fanTranslationId text [unique, ref: >fan_translations.id]
+  fanAudiobookId text [unique, ref: >fan_audiobooks.id]
+  readabilityRating int4 [not null]
+  comprehensionRating int4 [not null]
+  polishRating int4 [not null]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table fan_translations {
+  id text [pk, not null]
+  workId text [not null, ref: >works.id]
+  chapterId text [not null, unique, ref: >sections.id]
+  languageCode text [not null, unique]
+  tier text [not null, unique]
+  isDefaultForLanguage bool [not null, default: `false`]
+  editCount int4 [not null, default: `0`]
+  translatorId text [ref: >users.id]
+  translatedTitle text [not null]
+  translatedContent text [not null]
+  translationNotes text
+  readabilityAvg float8 [not null, default: `0`]
+  comprehensionAvg float8 [not null, default: `0`]
+  polishAvg float8 [not null, default: `0`]
+  qualityOverall float8 [not null, default: `0`]
+  ratingCount int4 [not null, default: `0`]
+  status text [not null, default: `'active'::text`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table glossary_definition_versions {
+  id text [pk, not null]
+  glossaryEntryId text [not null, ref: >glossary_entries.id]
+  definition text [not null]
+  fromChapter int4 [not null]
+  toChapter int4
+  notes text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table glossary_entries {
+  id text [pk, not null]
+  workId text [not null, ref: >works.id]
+  term text [not null]
+  definition text [not null]
+  type text [not null, default: `'term'::text`]
+  category text
+  chapterIntroduced int4
+  aliases text
+  metadata text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table image_submissions {
+  id text [pk, not null]
+  characterId text [not null, ref: >character_profiles.id]
+  userId text [not null, ref: >users.id]
+  imageUrl text [not null]
+  artistName text [not null]
+  artistLink text
+  artistHandle text
+  notes text
+  status text [not null, default: `'pending'::text`]
+  reviewedAt timestamp(3)
+  reviewedBy text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table images {
+  id text [pk, not null]
+  filename text [not null]
+  filesize int4 [not null]
+  mimeType text [not null]
+  width int4
+  height int4
+  storageKey text [not null, unique]
+  publicUrl text [not null]
+  variants text
+  uploadedBy text [not null]
+  uploadedFor text
+  entityType text
+  status text [not null, default: `'pending'::text`]
+  altText text
+  moderatedBy text
+  moderatedAt timestamp(3)
+  moderationNotes text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table level_tiers {
+  id text [pk, not null]
+  level int4 [not null, unique]
+  minPoints int4 [not null]
+  title text [not null]
+  badge text [not null]
+}
+
+Table likes {
+  id text [pk, not null]
+  userId text [not null, unique, ref: >users.id]
+  workId text [not null, unique, ref: >works.id]
+  likedAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table living_worlds {
+  id text [pk, not null]
+  slug text [not null, unique]
+  title text [not null]
+  description text
+  theBeginning text
+  theEnd text
+  coverImage text
+  status text [not null, default: `'active'::text`]
+  founderId text [not null, ref: >users.id]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table llm_usage_logs {
+  id text [pk, not null]
+  service text [not null]
+  model text [not null]
+  promptTokens int4 [not null]
+  completionTokens int4 [not null]
+  totalTokens int4 [not null]
+  estimatedCost float8
+  duration int4
+  success bool [not null]
+  errorMessage text
+  metadata text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table lore_contradiction_flags {
+  id text [pk, not null]
+  worldId text [not null, ref: >living_worlds.id]
+  canonEntryId text [ref: >canon_entries.id]
+  description text [not null]
+  sourceWorkId text [ref: >works.id]
+  sourceSectionId text [ref: >sections.id]
+  status text [not null, default: `'open'::text`]
+  resolvedById text [ref: >users.id]
+  resolvedAt timestamp(3)
+  resolution text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table notifications {
+  id text [pk, not null]
+  userId text [not null, ref: >users.id]
+  type text [not null]
+  title text [not null]
+  message text [not null]
+  url text
+  isRead bool [not null, default: `false`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table payouts {
+  id text [pk, not null]
+  authorId text [not null, ref: >authors.id]
+  earningsId text [not null, ref: >author_earnings.id]
+  amount float8 [not null]
+  status text [not null, default: `'pending'::text`]
+  method text
+  transactionId text
+  processedAt timestamp(3)
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  failureReason text
+  idempotencyKey text [unique]
+  processedById text [ref: >users.id]
+  requestedAt timestamp(3)
+  requestedById text [ref: >users.id]
+}
+
+Table points_ledger {
+  id text [pk, not null]
+  userId text [not null, ref: >users.id]
+  eventType text [not null]
+  points int4 [not null]
+  sourceId text
+  metadata jsonb
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table premium_revenue_pools {
+  id text [pk, not null]
+  month text [not null, unique]
+  totalRevenue float8 [not null]
+  distributedAmount float8 [not null, default: `0`]
+  status text [not null, default: `'open'::text`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table profile_blocks {
+  id text [pk, not null]
+  profileId text [not null, ref: >creator_profiles.id]
+  type text [not null]
+  data text [not null]
+  gridX int4 [not null]
+  gridY int4 [not null]
+  width int4 [not null, default: `1`]
+  height int4 [not null, default: `1`]
+  title text
+  isVisible bool [not null, default: `true`]
+  order int4 [not null, default: `0`]
+  clickCount int4 [not null, default: `0`]
+  viewCount int4 [not null, default: `0`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table quality_assessment_history {
+  id text [pk, not null]
+  workId text [not null]
+  sectionId text [not null]
+  assessmentId text [not null]
+  previousScore float8 [not null]
+  newScore float8 [not null]
+  previousTier text [not null]
+  newTier text [not null]
+  changeReason text [not null]
+  changedBy text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table quality_assessment_queue {
+  id text [pk, not null]
+  workId text [not null]
+  sectionId text [not null]
+  priority text [not null, default: `'normal'::text`]
+  status text [not null, default: `'queued'::text`]
+  attempts int4 [not null, default: `0`]
+  lastAttempt timestamp(3)
+  completedAt timestamp(3)
+  retryAfter timestamp(3)
+  error text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table quality_assessments {
+  id text [pk, not null]
+  workId text [not null, unique]
+  sectionId text [not null, unique]
+  overallScore float8 [not null]
+  writingQuality float8 [not null]
+  storytelling float8 [not null]
+  characterization float8 [not null]
+  worldBuilding float8 [not null]
+  engagement float8 [not null]
+  originality float8 [not null]
+  qualityTier text [not null]
+  discoveryTags text [not null]
+  feedbackMessage text [not null]
+  boostMultiplier float8 [not null, default: `1.0`]
+  boostExpiry timestamp(3)
+  boostReason text
+  model text [not null]
+  version text [not null]
+  processingTime int4
+  tokenCount int4
+  status text [not null, default: `'active'::text`]
+  reviewedBy text
+  reviewNotes text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+  cumulativeReview text
+  cumulativeReviewChapterCount int4
+  cumulativeReviewUpdatedAt timestamp(3)
+  earlyReview text
+}
+
+Table reading_history {
+  id text [pk, not null]
+  userId text [not null, unique, ref: >users.id]
+  workId text [not null, unique, ref: >works.id]
+  sectionId text [ref: >sections.id]
+  progress float8 [not null, default: `0`]
+  lastReadAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table reading_list_items {
+  id text [pk, not null]
+  readingListId text [not null, unique, ref: >reading_lists.id]
+  workId text [not null, unique, ref: >works.id]
+  orderIndex int4 [not null, default: `0`]
+  note text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table reading_lists {
+  id text [pk, not null]
+  userId text [not null, ref: >users.id]
+  name text [not null]
+  description text
+  isPublic bool [not null, default: `true`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table reading_sessions {
+  id text [pk, not null]
+  userId text [not null, ref: >users.id]
+  workId text [not null, ref: >works.id]
+  sectionId text [ref: >sections.id]
+  sessionStart timestamp(3) [not null]
+  sessionEnd timestamp(3)
+  durationSeconds int4
+  wordsRead int4 [not null, default: `0`]
+  scrollDepth float8 [not null, default: `0`]
+  readingSpeed int4
+  interactions text
+  deviceType text
+  referrer text
+}
+
+Table recommendation_cache {
+  id text [pk, not null]
+  userId text [not null, ref: >users.id]
+  workId text [not null, ref: >works.id]
+  score float8 [not null]
+  reasons text
+  algorithmVersion text [not null]
+  expiresAt timestamp(3) [not null]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table recommendation_feedback {
+  id text [pk, not null]
+  userId text [not null, ref: >users.id]
+  workId text [not null, ref: >works.id]
+  recommendationSource text [not null]
+  action text [not null]
+  recommendationRank int4
+  sessionId text
+  timestamp timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table search_analytics {
+  id text [pk, not null]
+  userId text [ref: >users.id]
+  query text [not null]
+  filters text
+  resultCount int4 [not null, default: `0`]
+  clickedResults text
+  sessionId text
+  timestamp timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table section_locks {
+  id text [pk, not null]
+  sectionId text [not null, unique, ref: >sections.id]
+  userId text [not null, ref: >users.id]
+  acquiredAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  expiresAt timestamp(3) [not null]
+}
+
+Table section_presence {
+  id text [pk, not null]
+  sectionId text [not null, unique, ref: >sections.id]
+  userId text [not null, unique, ref: >users.id]
+  cursorAnchor int4
+  cursorHead int4
+  selection text
+  updatedAt timestamp(3) [not null]
+  expiresAt timestamp(3) [not null]
+}
+
+Table section_versions {
+  id text [pk, not null]
+  workId text [not null, ref: >works.id]
+  sectionId text [not null, unique, ref: >sections.id]
+  versionNumber int4 [not null, unique]
+  content text [not null]
+  source text [not null, default: `'manual_save'::text`]
+  summary text
+  createdById text [not null, ref: >users.id]
+  suggestionId text [ref: >SectionEditSuggestion.id]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table sections {
+  id text [pk, not null]
+  workId text [not null, ref: >works.id]
+  title text [not null]
+  content text [not null]
+  wordCount int4
+  status text [not null, default: `'draft'::text`]
+  publishedAt timestamp(3)
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+  viewCount int4 [not null, default: `0`]
+  scheduledPublishAt timestamp(3)
+  chapterNumber int4
+  defaultTranslationIdByLanguage text [not null, default: `'{}'::text`]
+  defaultAudiobookId text
+  earlyAccessUntil timestamp(3)
+  contentHash text
+}
+
+Table series {
+  id text [pk, not null]
+  authorId text [not null, ref: >authors.id]
+  title text [not null]
+  description text
+  coverImage text
+  status text [not null, default: `'ongoing'::text`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table series_volumes {
+  id text [pk, not null]
+  seriesId text [not null, ref: >series.id]
+  title text [not null]
+  description text
+  orderIndex int4 [not null, default: `0`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table series_works {
+  id text [pk, not null]
+  seriesId text [not null, unique, ref: >series.id]
+  workId text [not null, unique, ref: >works.id]
+  volumeId text [ref: >series_volumes.id]
+  orderIndex int4 [not null, default: `0`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table site_settings {
+  key text [pk, not null]
+  value text [not null]
+  type text [not null, default: `'string'::text`]
+  label text [not null]
+  description text
+  group text [not null, default: `'general'::text`]
+  updatedAt timestamp(3) [not null]
+  updatedBy text
+}
+
+Table stripe_event_logs {
+  id text [pk, not null]
+  eventId text [not null, unique]
+  eventType text [not null]
+  status text [not null, default: `'running'::text`]
+  errorMessage text
+  processedAt timestamp(3)
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table subscriptions {
+  id text [pk, not null]
+  userId text [not null, unique, ref: >users.id]
+  authorId text [not null, unique, ref: >authors.id]
+  notificationsEnabled bool [not null, default: `true`]
+  subscribedAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table tier3_deals {
+  id text [pk, not null]
+  workId text [not null, ref: >works.id]
+  creatorId text [not null, ref: >authors.id]
+  contributorId text [not null, ref: >users.id]
+  contentType text [not null, default: `'TRANSLATION'::text`]
+  languageCode text
+  revenueSharePercent float8 [not null]
+  exclusivityDuration int4
+  externalLinkAllow bool [not null, default: `true`]
+  status text [not null, default: `'pending_creator'::text`]
+  rejectionReason text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  acceptedAt timestamp(3)
+  expiresAt timestamp(3)
+}
+
+Table translation_suggestions {
+  id text [pk, not null]
+  translationId text
+  workId text [not null]
+  sectionId text [not null]
+  blockId text [not null]
+  sentenceId text [not null]
+  language text [not null]
+  originalText text [not null]
+  suggestedText text [not null]
+  reason text
+  userId text [not null]
+  votes int4 [not null, default: `0`]
+  status text [not null, default: `'pending'::text`]
+  reviewedBy text
+  reviewedAt timestamp(3)
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table translation_votes {
+  id text [pk, not null]
+  translationSuggestionId text [not null, unique]
+  userId text [not null, unique]
+  vote int4 [not null]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table translations {
+  id text [pk, not null]
+  workId text [not null]
+  sectionId text [not null]
+  blockId text [not null, unique]
+  sentenceId text [not null, unique]
+  language text [not null, unique]
+  text text [not null]
+  translatorId text
+  version int4 [not null, unique, default: `1`]
+  upvotes int4 [not null, default: `0`]
+  downvotes int4 [not null, default: `0`]
+  status text [not null, default: `'pending'::text`]
+  rank int4
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table translator_profiles {
+  id text [pk, not null]
+  userId text [not null, unique]
+  languages text [not null]
+  trustLevel text [not null, default: `'community'::text`]
+  translationCount int4 [not null, default: `0`]
+  approvalRate float8 [not null, default: `0.0`]
+  averageVotes float8 [not null, default: `0.0`]
+  badges text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table trending_metrics {
+  workId text [pk, not null, ref: >works.id]
+  trendingScore float8 [not null]
+  velocity1h float8 [not null, default: `0`]
+  velocity24h float8 [not null, default: `0`]
+  velocity7d float8 [not null, default: `0`]
+  peakTime int4
+  lastUpdated timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table user_achievements {
+  id text [pk, not null]
+  userId text [not null, unique, ref: >users.id]
+  achievementId text [not null, unique, ref: >achievements.id]
+  awardedAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  sourceId text
+  isFeatured bool [not null, default: `false`]
+}
+
+Table user_profiles {
+  userId text [pk, not null, ref: >users.id]
+  genreAffinities text
+  formatPreferences text
+  readingPatterns text
+  socialEngagement text
+  qualityPreference float8 [not null, default: `0.5`]
+  freshnessPreference float8 [not null, default: `0.5`]
+  diversityPreference float8 [not null, default: `0.3`]
+  lastUpdated timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table user_signals {
+  id text [pk, not null]
+  userId text [not null, ref: >users.id]
+  workId text [ref: >works.id]
+  authorId text [ref: >authors.id]
+  signalType text [not null]
+  value float8 [not null]
+  metadata text
+  sessionId text
+  deviceType text
+  timestamp timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table users {
+  id text [pk, not null]
+  email text [not null, unique]
+  username text [not null, unique]
+  displayName text
+  bio text
+  avatar text
+  verified bool [not null, default: `false`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+  adSupportLevel text [default: `'normal'::text`]
+  isPremium bool [not null, default: `false`]
+  role text [not null, default: `'user'::text`]
+  stripeCustomerId text
+  stripeSubscriptionId text
+  featuredCommentCount int4 [not null, default: `0`]
+  communityRef text
+  preferredLanguage text [default: `'en'::text`]
+  showAchievements bool [not null, default: `true`]
+  isContributor bool [not null, default: `false`]
+  weeklyDigestEnabled bool [not null, default: `false`]
+  bannerImage text
+}
+
+Table validation_rules {
+  id text [pk, not null]
+  name text [not null, unique]
+  type text [not null]
+  isActive bool [not null, default: `true`]
+  config text [not null]
+  severity text [not null, default: `'medium'::text`]
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table work_collaborators {
+  id text [pk, not null]
+  workId text [not null, unique, ref: >works.id]
+  userId text [not null, unique, ref: >users.id]
+  role text [not null]
+  permissions text [not null]
+  revenueShare float8 [not null, default: `0`]
+  invitedBy text [not null]
+  invitedAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  acceptedAt timestamp(3)
+  status text [not null, default: `'pending'::text`]
+}
+
+Table work_ratings {
+  id text [pk, not null]
+  workId text [not null, unique, ref: >works.id]
+  userId text [not null, unique, ref: >users.id]
+  overall int4 [not null, default: `0`]
+  writing int4
+  plot int4
+  characters int4
+  worldBuilding int4
+  pacing int4
+  review text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+}
+
+Table work_semantic_profiles {
+  workId text [pk, not null, ref: >works.id]
+  tone text [not null]
+  themes text [not null]
+  tropes text [not null]
+  pacing text [not null]
+  perspective text [not null]
+  audience text [not null]
+  allTags text [not null]
+  computedAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table works {
+  id text [pk, not null]
+  title text [not null]
+  description text [not null]
+  authorId text [not null, ref: >authors.id]
+  formatType text [not null]
+  coverImage text
+  status text [not null, default: `'draft'::text`]
+  maturityRating text [not null, default: `'PG'::text`]
+  genres text [not null]
+  tags text [not null]
+  statistics text [not null]
+  glossary text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+  updatedAt timestamp(3) [not null]
+  viewCount int4 [not null, default: `0`]
+  defaultTranslationByLanguage text [not null, default: `'{}'::text`]
+  officialAudiobookId text
+  aiUseDisclosure text [not null, default: `'none'::text`]
+  allowCrowdsourcedTranslations bool [not null, default: `true`]
+  livingWorldId text [ref: >living_worlds.id]
+  promotedBlurb text
+  promotedWorkId text
+}
+
+Table world_council_members {
+  worldId text [pk, not null, ref: >living_worlds.id]
+  userId text [pk, not null, ref: >users.id]
+  role text [not null, default: `'member'::text`]
+  joinedAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+Table world_council_votes {
+  id text [pk, not null]
+  worldId text [not null, unique, ref: >living_worlds.id]
+  voterId text [not null, unique, ref: >users.id]
+  targetType text [not null, unique]
+  targetId text [not null, unique]
+  vote text [not null, default: `'approve'::text`]
+  comment text
+  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
+}
+
+// ---- foreign key constraints ----
+Ref: SectionEditSuggestion.proposedById > users.id [delete: cascade]
+Ref: SectionEditSuggestion.reviewedById > users.id [delete: set null]
+Ref: SectionEditSuggestion.sectionId > sections.id [delete: cascade]
+Ref: _AdCampaignToAdPlacement.A > ad_campaigns.id [delete: cascade]
+Ref: _AdCampaignToAdPlacement.B > ad_placements.id [delete: cascade]
+Ref: ab_test_groups.userId > users.id [delete: cascade]
+Ref: ad_impressions.authorId > authors.id [delete: cascade]
+Ref: ad_impressions.userId > users.id [delete: set null]
+Ref: ad_impressions.workId > works.id [delete: cascade]
+Ref: ad_placement_metrics.placementId > ad_placements.id [delete: cascade]
+Ref: ad_placements.createdBy > users.id [delete: restrict]
+Ref: ad_placements.workId > works.id [delete: cascade]
+Ref: author_earnings.authorId > authors.id [delete: cascade]
+Ref: author_recommendations.recommendedWorkId > works.id [delete: cascade]
+Ref: author_recommendations.workId > works.id [delete: cascade]
+Ref: authors.userId > users.id [delete: cascade]
+Ref: bookmarks.userId > users.id [delete: cascade]
+Ref: bookmarks.workId > works.id [delete: cascade]
+Ref: canon_characters.createdById > users.id [delete: cascade]
+Ref: canon_characters.worldId > living_worlds.id [delete: cascade]
+Ref: canon_entries.createdById > users.id [delete: cascade]
+Ref: canon_entries.sourceSectionId > sections.id [delete: set null]
+Ref: canon_entries.sourceWorkId > works.id [delete: set null]
+Ref: canon_entries.worldId > living_worlds.id [delete: cascade]
+Ref: chapter_reactions.sectionId > sections.id [delete: cascade]
+Ref: chapter_reactions.userId > users.id [delete: cascade]
+Ref: chapter_reactions.workId > works.id [delete: cascade]
+Ref: character_profiles.workId > works.id [delete: cascade]
+Ref: character_relationships.characterId > character_profiles.id [delete: cascade]
+Ref: character_relationships.relatedCharacterId > character_profiles.id [delete: cascade]
+Ref: character_versions.characterId > character_profiles.id [delete: cascade]
+Ref: collaboration_activity.userId > users.id [delete: cascade]
+Ref: collaboration_activity.workId > works.id [delete: cascade]
+Ref: comment_likes.commentId > comments.id [delete: cascade]
+Ref: comment_likes.userId > users.id [delete: cascade]
+Ref: comment_reports.commentId > comments.id [delete: cascade]
+Ref: comment_reports.userId > users.id [delete: cascade]
+Ref: comments.parentId > comments.id [delete: cascade]
+Ref: comments.sectionId > sections.id [delete: cascade]
+Ref: comments.userId > users.id [delete: cascade]
+Ref: comments.workId > works.id [delete: cascade]
+Ref: content_moderation_queue.sectionId > sections.id [delete: cascade]
+Ref: content_moderation_queue.workId > works.id [delete: cascade]
+Ref: content_reports.reportedBy > users.id [delete: cascade]
+Ref: content_similarity.workId1 > works.id [delete: cascade]
+Ref: content_similarity.workId2 > works.id [delete: cascade]
+Ref: content_validations.sectionId > sections.id [delete: cascade]
+Ref: content_validations.workId > works.id [delete: cascade]
+Ref: contest_entries.contestId > contests.id [delete: cascade]
+Ref: contest_entries.userId > users.id [delete: cascade]
+Ref: contest_entries.workId > works.id [delete: cascade]
+Ref: contributor_profiles.userId > users.id [delete: cascade]
+Ref: creator_fan_content_settings.creatorId > authors.id [delete: cascade]
+Ref: creator_profiles.authorId > authors.id [delete: cascade]
+Ref: creator_recommendations.creatorId > users.id [delete: cascade]
+Ref: creator_recommendations.recommendedAuthorId > users.id [delete: cascade]
+Ref: creator_recommendations.recommendedWorkId > works.id [delete: cascade]
+Ref: default_ad_configs.workId > works.id [delete: cascade]
+Ref: fan_audiobooks.chapterId > sections.id [delete: cascade]
+Ref: fan_audiobooks.narratorId > users.id [delete: set null]
+Ref: fan_audiobooks.workId > works.id [delete: cascade]
+Ref: fan_content_votes.fanAudiobookId > fan_audiobooks.id [delete: cascade]
+Ref: fan_content_votes.fanTranslationId > fan_translations.id [delete: cascade]
+Ref: fan_content_votes.userId > users.id [delete: cascade]
+Ref: fan_translations.chapterId > sections.id [delete: cascade]
+Ref: fan_translations.translatorId > users.id [delete: set null]
+Ref: fan_translations.workId > works.id [delete: cascade]
+Ref: glossary_definition_versions.glossaryEntryId > glossary_entries.id [delete: cascade]
+Ref: glossary_entries.workId > works.id [delete: cascade]
+Ref: image_submissions.characterId > character_profiles.id [delete: cascade]
+Ref: image_submissions.userId > users.id [delete: cascade]
+Ref: likes.userId > users.id [delete: cascade]
+Ref: likes.workId > works.id [delete: cascade]
+Ref: living_worlds.founderId > users.id [delete: cascade]
+Ref: lore_contradiction_flags.canonEntryId > canon_entries.id [delete: set null]
+Ref: lore_contradiction_flags.resolvedById > users.id [delete: set null]
+Ref: lore_contradiction_flags.sourceSectionId > sections.id [delete: set null]
+Ref: lore_contradiction_flags.sourceWorkId > works.id [delete: set null]
+Ref: lore_contradiction_flags.worldId > living_worlds.id [delete: cascade]
+Ref: notifications.userId > users.id [delete: cascade]
+Ref: payouts.authorId > authors.id [delete: cascade]
+Ref: payouts.earningsId > author_earnings.id [delete: cascade]
+Ref: payouts.processedById > users.id [delete: set null]
+Ref: payouts.requestedById > users.id [delete: set null]
+Ref: points_ledger.userId > users.id [delete: cascade]
+Ref: profile_blocks.profileId > creator_profiles.id [delete: cascade]
+Ref: reading_history.sectionId > sections.id [delete: set null]
+Ref: reading_history.userId > users.id [delete: cascade]
+Ref: reading_history.workId > works.id [delete: cascade]
+Ref: reading_list_items.readingListId > reading_lists.id [delete: cascade]
+Ref: reading_list_items.workId > works.id [delete: cascade]
+Ref: reading_lists.userId > users.id [delete: cascade]
+Ref: reading_sessions.sectionId > sections.id [delete: set null]
+Ref: reading_sessions.userId > users.id [delete: cascade]
+Ref: reading_sessions.workId > works.id [delete: cascade]
+Ref: recommendation_cache.userId > users.id [delete: cascade]
+Ref: recommendation_cache.workId > works.id [delete: cascade]
+Ref: recommendation_feedback.userId > users.id [delete: cascade]
+Ref: recommendation_feedback.workId > works.id [delete: cascade]
+Ref: search_analytics.userId > users.id [delete: set null]
+Ref: section_locks.sectionId > sections.id [delete: cascade]
+Ref: section_locks.userId > users.id [delete: cascade]
+Ref: section_presence.sectionId > sections.id [delete: cascade]
+Ref: section_presence.userId > users.id [delete: cascade]
+Ref: section_versions.createdById > users.id [delete: cascade]
+Ref: section_versions.sectionId > sections.id [delete: cascade]
+Ref: section_versions.suggestionId > SectionEditSuggestion.id [delete: set null]
+Ref: section_versions.workId > works.id [delete: cascade]
+Ref: sections.workId > works.id [delete: cascade]
+Ref: series.authorId > authors.id [delete: cascade]
+Ref: series_volumes.seriesId > series.id [delete: cascade]
+Ref: series_works.seriesId > series.id [delete: cascade]
+Ref: series_works.volumeId > series_volumes.id [delete: set null]
+Ref: series_works.workId > works.id [delete: cascade]
+Ref: subscriptions.authorId > authors.id [delete: cascade]
+Ref: subscriptions.userId > users.id [delete: cascade]
+Ref: tier3_deals.contributorId > users.id [delete: cascade]
+Ref: tier3_deals.creatorId > authors.id [delete: cascade]
+Ref: tier3_deals.workId > works.id [delete: cascade]
+Ref: trending_metrics.workId > works.id [delete: cascade]
+Ref: user_achievements.achievementId > achievements.id [delete: restrict]
+Ref: user_achievements.userId > users.id [delete: cascade]
+Ref: user_profiles.userId > users.id [delete: cascade]
+Ref: user_signals.authorId > authors.id [delete: cascade]
+Ref: user_signals.userId > users.id [delete: cascade]
+Ref: user_signals.workId > works.id [delete: cascade]
+Ref: work_collaborators.userId > users.id [delete: cascade]
+Ref: work_collaborators.workId > works.id [delete: cascade]
+Ref: work_ratings.userId > users.id [delete: cascade]
+Ref: work_ratings.workId > works.id [delete: cascade]
+Ref: work_semantic_profiles.workId > works.id [delete: cascade]
+Ref: works.authorId > authors.id [delete: cascade]
+Ref: works.livingWorldId > living_worlds.id [delete: set null]
+Ref: world_council_members.userId > users.id [delete: cascade]
+Ref: world_council_members.worldId > living_worlds.id [delete: cascade]
+Ref: world_council_votes.voterId > users.id [delete: cascade]
+Ref: world_council_votes.worldId > living_worlds.id [delete: cascade]

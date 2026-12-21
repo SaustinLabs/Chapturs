@@ -1,0 +1,1852 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2684" height="1908" viewBox="0 0 2684 1908" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<style>.tbl rect.box{fill:#fff;stroke-width:1.2}.tbl text.nm{font-size:11.5px;font-weight:700;fill:#111827}.tbl text.cnt{font-size:9px;fill:#6b7280}.tbl text.cn{font-size:10.3px;fill:#1f2937}.tbl text.ct{font-size:9.2px;fill:#9ca3af}.tbl text.pk{font-weight:700;fill:#92400e}.tbl text.tag{font-size:7.5px;font-weight:700}.edge{fill:none;stroke-width:1.35;stroke-linejoin:round;opacity:0.82}.edge .hit{stroke:transparent;stroke-width:9;fill:none;pointer-events:stroke}</style>
+<rect x="0" y="0" width="2684" height="1908" fill="#fbfbfd"/>
+<text x="20.0" y="30" font-size="21" font-weight="700" fill="#0f172a">Chapturs — Supabase/Postgres ERD</text>
+<text x="20.0" y="48" font-size="11" fill="#475569">live production schema introspection (pg_catalog) · 92 tables · 983 columns · 137 FK constraints · RLS enabled on 0 tables · generated 2026-12-21</text>
+<rect x="20.0" y="66.0" width="11" height="11" rx="2" fill="#2563eb" opacity="0.85"/>
+<text x="36.0" y="76.0" font-size="10.5" fill="#334155">Accounts &amp; Creators (17)</text>
+<rect x="208.8" y="66.0" width="11" height="11" rx="2" fill="#d97706" opacity="0.85"/>
+<text x="224.8" y="76.0" font-size="10.5" fill="#334155">Works &amp; Publishing (14)</text>
+<rect x="391.4" y="66.0" width="11" height="11" rx="2" fill="#16a34a" opacity="0.85"/>
+<text x="407.4" y="76.0" font-size="10.5" fill="#334155">Reader Activity (14)</text>
+<rect x="555.4" y="66.0" width="11" height="11" rx="2" fill="#db2777" opacity="0.85"/>
+<text x="571.4" y="76.0" font-size="10.5" fill="#334155">Fan Content &amp; Translation (8)</text>
+<rect x="775.2" y="66.0" width="11" height="11" rx="2" fill="#7c3aed" opacity="0.85"/>
+<text x="791.2" y="76.0" font-size="10.5" fill="#334155">Characters &amp; Media (5)</text>
+<rect x="951.6" y="66.0" width="11" height="11" rx="2" fill="#0d9488" opacity="0.85"/>
+<text x="967.6" y="76.0" font-size="10.5" fill="#334155">Living Worlds (6)</text>
+<rect x="1097.0" y="66.0" width="11" height="11" rx="2" fill="#dc2626" opacity="0.85"/>
+<text x="1113.0" y="76.0" font-size="10.5" fill="#334155">Quality &amp; Moderation (10)</text>
+<rect x="1292.0" y="66.0" width="11" height="11" rx="2" fill="#65a30d" opacity="0.85"/>
+<text x="1308.0" y="76.0" font-size="10.5" fill="#334155">Discovery &amp; Signals (9)</text>
+<rect x="1474.6" y="66.0" width="11" height="11" rx="2" fill="#0891b2" opacity="0.85"/>
+<text x="1490.6" y="76.0" font-size="10.5" fill="#334155">Ads &amp; Revenue (6)</text>
+<rect x="1620.0" y="66.0" width="11" height="11" rx="2" fill="#9333ea" opacity="0.85"/>
+<text x="1636.0" y="76.0" font-size="10.5" fill="#334155">Contests &amp; Misc (3)</text>
+<text x="20.0" y="98" font-size="9.5" fill="#64748b">Solid lines = real PostgreSQL FOREIGN KEY constraints in the live DB. Arrow points child → parent (FK → referenced PK). Edge colour = domain of the referencing table. Grey dashed boxes are referenced tables that live in another domain.</text>
+<g id="edges">
+<g class="edge eK" data-src="SectionEditSuggestion" data-dst="users">
+<path class="hit" d="M 1250.0 1125.3 L 1266.0 1125.3 L 1266.0 1189.8 L 1356.0 1189.8 L 1356.0 1308.9 L 1250.0 1308.9"/><path d="M 1250.0 1125.3 L 1266.0 1125.3 L 1266.0 1189.8 L 1356.0 1189.8 L 1356.0 1308.9 L 1258.0 1308.9" stroke="#d97706"/><polygon points="1250.0,1308.9 1258.0,1305.3 1258.0,1312.5" fill="#d97706"/><title>SectionEditSuggestion.proposedById → users.id  [SectionEditSuggestion_proposedById_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="SectionEditSuggestion" data-dst="users">
+<path class="hit" d="M 1250.0 1146.0 L 1284.0 1146.0 L 1284.0 1207.8 L 1362.0 1207.8 L 1362.0 1312.5 L 1250.0 1312.5"/><path d="M 1250.0 1146.0 L 1284.0 1146.0 L 1284.0 1207.8 L 1362.0 1207.8 L 1362.0 1312.5 L 1258.0 1312.5" stroke="#d97706"/><polygon points="1250.0,1312.5 1258.0,1308.9 1258.0,1316.1" fill="#d97706"/><title>SectionEditSuggestion.reviewedById → users.id  [SectionEditSuggestion_reviewedById_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="SectionEditSuggestion" data-dst="sections">
+<path class="hit" d="M 1004.0 1126.8 L 922.0 1126.8 L 922.0 1055.8 L 934.0 1055.8 L 934.0 747.7 L 882.0 747.7"/><path d="M 1004.0 1126.8 L 922.0 1126.8 L 922.0 1055.8 L 934.0 1055.8 L 934.0 747.7 L 890.0 747.7" stroke="#d97706"/><polygon points="882.0,747.7 890.0,744.1 890.0,751.3" fill="#d97706"/><title>SectionEditSuggestion.sectionId → sections.id  [SectionEditSuggestion_sectionId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="_AdCampaignToAdPlacement" data-dst="ad_campaigns">
+<path class="hit" d="M 1926.0 308.5 L 1942.0 308.5 L 1942.0 352.0 L 1936.0 352.0 L 1936.0 301.0 L 2054.0 301.0"/><path d="M 1926.0 308.5 L 1942.0 308.5 L 1942.0 352.0 L 1936.0 352.0 L 1936.0 301.0 L 2046.0 301.0" stroke="#0891b2"/><polygon points="2054.0,301.0 2046.0,297.4 2046.0,304.6" fill="#0891b2"/><title>_AdCampaignToAdPlacement.A → ad_campaigns.id  [_AdCampaignToAdPlacement_A_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="_AdCampaignToAdPlacement" data-dst="ad_placements">
+<path class="hit" d="M 1680.0 308.5 L 1646.0 308.5 L 1646.0 358.0 L 1266.0 358.0 L 1266.0 402.4 L 1250.0 402.4"/><path d="M 1680.0 308.5 L 1646.0 308.5 L 1646.0 358.0 L 1266.0 358.0 L 1266.0 402.4 L 1258.0 402.4" stroke="#0891b2"/><polygon points="1250.0,402.4 1258.0,398.8 1258.0,406.0" fill="#0891b2"/><title>_AdCampaignToAdPlacement.B → ad_placements.id  [_AdCampaignToAdPlacement_B_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="ab_test_groups" data-dst="users">
+<path class="hit" d="M 882.0 1627.8 L 892.0 1627.8 L 892.0 1580.8 L 958.0 1580.8 L 958.0 1354.2 L 1004.0 1354.2"/><path d="M 882.0 1627.8 L 892.0 1627.8 L 892.0 1580.8 L 958.0 1580.8 L 958.0 1354.2 L 996.0 1354.2" stroke="#65a30d"/><polygon points="1004.0,1354.2 996.0,1350.6 996.0,1357.8" fill="#65a30d"/><title>ab_test_groups.userId → users.id  [ab_test_groups_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="ad_impressions" data-dst="authors">
+<path class="hit" d="M 2632.0 1125.3 L 2642.0 1125.3 L 2642.0 1183.8 L 2654.0 1183.8 L 2654.0 1470.2 L 2632.0 1470.2"/><path d="M 2632.0 1125.3 L 2642.0 1125.3 L 2642.0 1183.8 L 2654.0 1183.8 L 2654.0 1470.2 L 2640.0 1470.2" stroke="#0891b2"/><polygon points="2632.0,1470.2 2640.0,1466.6 2640.0,1473.8" fill="#0891b2"/><title>ad_impressions.authorId → authors.id  [ad_impressions_authorId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="ad_impressions" data-dst="users">
+<path class="hit" d="M 2386.0 1140.8 L 2310.0 1140.8 L 2310.0 1189.8 L 1368.0 1189.8 L 1368.0 1316.1 L 1250.0 1316.1"/><path d="M 2386.0 1140.8 L 2310.0 1140.8 L 2310.0 1189.8 L 1368.0 1189.8 L 1368.0 1316.1 L 1258.0 1316.1" stroke="#0891b2"/><polygon points="1250.0,1316.1 1258.0,1312.5 1258.0,1319.7" fill="#0891b2"/><title>ad_impressions.userId → users.id  [ad_impressions_userId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="ad_impressions" data-dst="works">
+<path class="hit" d="M 2386.0 1109.8 L 2328.0 1109.8 L 2328.0 1025.8 L 2346.0 1025.8 L 2346.0 786.0 L 2300.0 786.0"/><path d="M 2386.0 1109.8 L 2328.0 1109.8 L 2328.0 1025.8 L 2346.0 1025.8 L 2346.0 786.0 L 2308.0 786.0" stroke="#0891b2"/><polygon points="2300.0,786.0 2308.0,782.4 2308.0,789.6" fill="#0891b2"/><title>ad_impressions.workId → works.id  [ad_impressions_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="ad_placement_metrics" data-dst="ad_placements">
+<path class="hit" d="M 1390.0 308.5 L 1260.0 308.5 L 1260.0 352.0 L 1272.0 352.0 L 1272.0 414.1 L 1250.0 414.1"/><path d="M 1390.0 308.5 L 1260.0 308.5 L 1260.0 352.0 L 1272.0 352.0 L 1272.0 414.1 L 1258.0 414.1" stroke="#0891b2"/><polygon points="1250.0,414.1 1258.0,410.5 1258.0,417.7" fill="#0891b2"/><title>ad_placement_metrics.placementId → ad_placements.id  [ad_placement_metrics_placementId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="ad_placements" data-dst="users">
+<path class="hit" d="M 1250.0 437.6 L 1266.0 437.6 L 1266.0 495.0 L 1272.0 495.0 L 1272.0 1260.3 L 1250.0 1260.3"/><path d="M 1250.0 437.6 L 1266.0 437.6 L 1266.0 495.0 L 1272.0 495.0 L 1272.0 1260.3 L 1258.0 1260.3" stroke="#0891b2"/><polygon points="1250.0,1260.3 1258.0,1256.7 1258.0,1263.9" fill="#0891b2"/><title>ad_placements.createdBy → users.id  [ad_placements_createdBy_fkey]  ON DELETE RESTRICT</title></g>
+<g class="edge eK" data-src="ad_placements" data-dst="works">
+<path class="hit" d="M 1250.0 425.9 L 1260.0 425.9 L 1260.0 483.0 L 1954.0 483.0 L 1954.0 722.5 L 2054.0 722.5"/><path d="M 1250.0 425.9 L 1260.0 425.9 L 1260.0 483.0 L 1954.0 483.0 L 1954.0 722.5 L 2046.0 722.5" stroke="#0891b2"/><polygon points="2054.0,722.5 2046.0,718.9 2046.0,726.1" fill="#0891b2"/><title>ad_placements.workId → works.id  [ad_placements_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="author_earnings" data-dst="authors">
+<path class="hit" d="M 1636.0 1731.3 L 1646.0 1731.3 L 1646.0 1678.8 L 2328.0 1678.8 L 2328.0 1494.2 L 2386.0 1494.2"/><path d="M 1636.0 1731.3 L 1646.0 1731.3 L 1646.0 1678.8 L 2328.0 1678.8 L 2328.0 1494.2 L 2378.0 1494.2" stroke="#2563eb"/><polygon points="2386.0,1494.2 2378.0,1490.6 2378.0,1497.8" fill="#2563eb"/><title>author_earnings.authorId → authors.id  [author_earnings_authorId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="author_recommendations" data-dst="works">
+<path class="hit" d="M 2386.0 724.2 L 2310.0 724.2 L 2310.0 828.8 L 2322.0 828.8 L 2322.0 751.4 L 2300.0 751.4"/><path d="M 2386.0 724.2 L 2310.0 724.2 L 2310.0 828.8 L 2322.0 828.8 L 2322.0 751.4 L 2308.0 751.4" stroke="#65a30d"/><polygon points="2300.0,751.4 2308.0,747.8 2308.0,755.0" fill="#65a30d"/><title>author_recommendations.recommendedWorkId → works.id  [author_recommendations_recommendedWorkId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="author_recommendations" data-dst="works">
+<path class="hit" d="M 2386.0 747.8 L 2316.0 747.8 L 2316.0 834.8 L 2328.0 834.8 L 2328.0 760.1 L 2300.0 760.1"/><path d="M 2386.0 747.8 L 2316.0 747.8 L 2316.0 834.8 L 2328.0 834.8 L 2328.0 760.1 L 2308.0 760.1" stroke="#65a30d"/><polygon points="2300.0,760.1 2308.0,756.5 2308.0,763.7" fill="#65a30d"/><title>author_recommendations.workId → works.id  [author_recommendations_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="authors" data-dst="users">
+<path class="hit" d="M 2386.0 1475.4 L 2322.0 1475.4 L 2322.0 1401.8 L 1284.0 1401.8 L 1284.0 1339.6 L 1250.0 1339.6"/><path d="M 2386.0 1475.4 L 2322.0 1475.4 L 2322.0 1401.8 L 1284.0 1401.8 L 1284.0 1339.6 L 1258.0 1339.6" stroke="#2563eb"/><polygon points="1250.0,1339.6 1258.0,1336.0 1258.0,1343.2" fill="#2563eb"/><title>authors.userId → users.id  [authors_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="bookmarks" data-dst="users">
+<path class="hit" d="M 1680.0 1281.8 L 1646.0 1281.8 L 1646.0 1395.8 L 1266.0 1395.8 L 1266.0 1327.7 L 1250.0 1327.7"/><path d="M 1680.0 1281.8 L 1646.0 1281.8 L 1646.0 1395.8 L 1266.0 1395.8 L 1266.0 1327.7 L 1258.0 1327.7" stroke="#16a34a"/><polygon points="1250.0,1327.7 1258.0,1324.1 1258.0,1331.3" fill="#16a34a"/><title>bookmarks.userId → users.id  [bookmarks_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="bookmarks" data-dst="works">
+<path class="hit" d="M 1926.0 1281.8 L 1936.0 1281.8 L 1936.0 1195.8 L 2014.0 1195.8 L 2014.0 798.3 L 2054.0 798.3"/><path d="M 1926.0 1281.8 L 1936.0 1281.8 L 1936.0 1195.8 L 2014.0 1195.8 L 2014.0 798.3 L 2046.0 798.3" stroke="#16a34a"/><polygon points="2054.0,798.3 2046.0,794.7 2046.0,801.9" fill="#16a34a"/><title>bookmarks.workId → works.id  [bookmarks_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="canon_characters" data-dst="users">
+<path class="hit" d="M 272.0 1510.8 L 312.0 1510.8 L 312.0 1395.8 L 946.0 1395.8 L 946.0 1340.9 L 1004.0 1340.9"/><path d="M 272.0 1510.8 L 312.0 1510.8 L 312.0 1395.8 L 946.0 1395.8 L 946.0 1340.9 L 996.0 1340.9" stroke="#0d9488"/><polygon points="1004.0,1340.9 996.0,1337.3 996.0,1344.5" fill="#0d9488"/><title>canon_characters.createdById → users.id  [canon_characters_createdById_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="canon_characters" data-dst="living_worlds">
+<path class="hit" d="M 272.0 1479.8 L 306.0 1479.8 L 306.0 1395.8 L 300.0 1395.8 L 300.0 1293.5 L 322.0 1293.5"/><path d="M 272.0 1479.8 L 306.0 1479.8 L 306.0 1395.8 L 300.0 1395.8 L 300.0 1293.5 L 314.0 1293.5" stroke="#0d9488"/><polygon points="322.0,1293.5 314.0,1290.0 314.0,1297.1" fill="#0d9488"/><title>canon_characters.worldId → living_worlds.id  [canon_characters_worldId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="canon_entries" data-dst="users">
+<path class="hit" d="M 882.0 1161.7 L 892.0 1161.7 L 892.0 1189.8 L 922.0 1189.8 L 922.0 1311.4 L 1004.0 1311.4"/><path d="M 882.0 1161.7 L 892.0 1161.7 L 892.0 1189.8 L 922.0 1189.8 L 922.0 1311.4 L 996.0 1311.4" stroke="#0d9488"/><polygon points="1004.0,1311.4 996.0,1307.8 996.0,1315.0" fill="#0d9488"/><title>canon_entries.createdById → users.id  [canon_entries_createdById_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="canon_entries" data-dst="sections">
+<path class="hit" d="M 882.0 1103.9 L 910.0 1103.9 L 910.0 1043.8 L 940.0 1043.8 L 940.0 751.3 L 882.0 751.3"/><path d="M 882.0 1103.9 L 910.0 1103.9 L 910.0 1043.8 L 940.0 1043.8 L 940.0 751.3 L 890.0 751.3" stroke="#0d9488"/><polygon points="882.0,751.3 890.0,747.7 890.0,754.9" fill="#0d9488"/><title>canon_entries.sourceSectionId → sections.id  [canon_entries_sourceSectionId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="canon_entries" data-dst="works">
+<path class="hit" d="M 882.0 1123.2 L 916.0 1123.2 L 916.0 1049.8 L 2008.0 1049.8 L 2008.0 794.3 L 2054.0 794.3"/><path d="M 882.0 1123.2 L 916.0 1123.2 L 916.0 1049.8 L 2008.0 1049.8 L 2008.0 794.3 L 2046.0 794.3" stroke="#0d9488"/><polygon points="2054.0,794.3 2046.0,790.7 2046.0,797.9" fill="#0d9488"/><title>canon_entries.sourceWorkId → works.id  [canon_entries_sourceWorkId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="canon_entries" data-dst="living_worlds">
+<path class="hit" d="M 636.0 1133.1 L 584.0 1133.1 L 584.0 1189.8 L 590.0 1189.8 L 590.0 1281.8 L 568.0 1281.8"/><path d="M 636.0 1133.1 L 584.0 1133.1 L 584.0 1189.8 L 590.0 1189.8 L 590.0 1281.8 L 576.0 1281.8" stroke="#0d9488"/><polygon points="568.0,1281.8 576.0,1278.2 576.0,1285.4" fill="#0d9488"/><title>canon_entries.worldId → living_worlds.id  [canon_entries_worldId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="chapter_reactions" data-dst="sections">
+<path class="hit" d="M 568.0 725.3 L 578.0 725.3 L 578.0 840.8 L 590.0 840.8 L 590.0 742.6 L 636.0 742.6"/><path d="M 568.0 725.3 L 578.0 725.3 L 578.0 840.8 L 590.0 840.8 L 590.0 742.6 L 628.0 742.6" stroke="#16a34a"/><polygon points="636.0,742.6 628.0,739.0 628.0,746.2" fill="#16a34a"/><title>chapter_reactions.sectionId → sections.id  [chapter_reactions_sectionId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="chapter_reactions" data-dst="users">
+<path class="hit" d="M 568.0 776.7 L 608.0 776.7 L 608.0 846.8 L 976.0 846.8 L 976.0 1278.4 L 1004.0 1278.4"/><path d="M 568.0 776.7 L 608.0 776.7 L 608.0 846.8 L 976.0 846.8 L 976.0 1278.4 L 996.0 1278.4" stroke="#16a34a"/><polygon points="1004.0,1278.4 996.0,1274.8 996.0,1282.0" fill="#16a34a"/><title>chapter_reactions.userId → users.id  [chapter_reactions_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="chapter_reactions" data-dst="works">
+<path class="hit" d="M 568.0 751.0 L 596.0 751.0 L 596.0 828.8 L 1966.0 828.8 L 1966.0 766.9 L 2054.0 766.9"/><path d="M 568.0 751.0 L 596.0 751.0 L 596.0 828.8 L 1966.0 828.8 L 1966.0 766.9 L 2046.0 766.9" stroke="#16a34a"/><polygon points="2054.0,766.9 2046.0,763.3 2046.0,770.5" fill="#16a34a"/><title>chapter_reactions.workId → works.id  [chapter_reactions_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="character_profiles" data-dst="works">
+<path class="hit" d="M 882.0 555.5 L 892.0 555.5 L 892.0 644.0 L 1936.0 644.0 L 1936.0 741.7 L 2054.0 741.7"/><path d="M 882.0 555.5 L 892.0 555.5 L 892.0 644.0 L 1936.0 644.0 L 1936.0 741.7 L 2046.0 741.7" stroke="#7c3aed"/><polygon points="2054.0,741.7 2046.0,738.1 2046.0,745.3" fill="#7c3aed"/><title>character_profiles.workId → works.id  [character_profiles_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="character_relationships" data-dst="character_profiles">
+<path class="hit" d="M 568.0 551.2 L 584.0 551.2 L 584.0 644.0 L 602.0 644.0 L 602.0 554.9 L 636.0 554.9"/><path d="M 568.0 551.2 L 584.0 551.2 L 584.0 644.0 L 602.0 644.0 L 602.0 554.9 L 628.0 554.9" stroke="#7c3aed"/><polygon points="636.0,554.9 628.0,551.2 628.0,558.5" fill="#7c3aed"/><title>character_relationships.characterId → character_profiles.id  [character_relationships_characterId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="character_relationships" data-dst="character_profiles">
+<path class="hit" d="M 568.0 574.8 L 620.0 574.8 L 620.0 644.0 L 608.0 644.0 L 608.0 559.5 L 636.0 559.5"/><path d="M 568.0 574.8 L 620.0 574.8 L 620.0 644.0 L 608.0 644.0 L 608.0 559.5 L 628.0 559.5" stroke="#7c3aed"/><polygon points="636.0,559.5 628.0,555.9 628.0,563.1" fill="#7c3aed"/><title>character_relationships.relatedCharacterId → character_profiles.id  [character_relationships_relatedCharacterId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="character_versions" data-dst="character_profiles">
+<path class="hit" d="M 272.0 555.5 L 282.0 555.5 L 282.0 644.0 L 578.0 644.0 L 578.0 543.5 L 636.0 543.5"/><path d="M 272.0 555.5 L 282.0 555.5 L 282.0 644.0 L 578.0 644.0 L 578.0 543.5 L 628.0 543.5" stroke="#7c3aed"/><polygon points="636.0,543.5 628.0,539.9 628.0,547.1" fill="#7c3aed"/><title>character_versions.characterId → character_profiles.id  [character_versions_characterId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="collaboration_activity" data-dst="users">
+<path class="hit" d="M 1390.0 938.8 L 1260.0 938.8 L 1260.0 1019.8 L 1290.0 1019.8 L 1290.0 1290.9 L 1250.0 1290.9"/><path d="M 1390.0 938.8 L 1260.0 938.8 L 1260.0 1019.8 L 1290.0 1019.8 L 1290.0 1290.9 L 1258.0 1290.9" stroke="#d97706"/><polygon points="1250.0,1290.9 1258.0,1287.3 1258.0,1294.5" fill="#d97706"/><title>collaboration_activity.userId → users.id  [collaboration_activity_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="collaboration_activity" data-dst="works">
+<path class="hit" d="M 1636.0 938.8 L 1658.0 938.8 L 1658.0 852.8 L 1972.0 852.8 L 1972.0 770.5 L 2054.0 770.5"/><path d="M 1636.0 938.8 L 1658.0 938.8 L 1658.0 852.8 L 1972.0 852.8 L 1972.0 770.5 L 2046.0 770.5" stroke="#d97706"/><polygon points="2054.0,770.5 2046.0,766.9 2046.0,774.1" fill="#d97706"/><title>collaboration_activity.workId → works.id  [collaboration_activity_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="comment_likes" data-dst="comments">
+<path class="hit" d="M 1004.0 1487.8 L 988.0 1487.8 L 988.0 1389.8 L 916.0 1389.8 L 916.0 1318.8 L 882.0 1318.8"/><path d="M 1004.0 1487.8 L 988.0 1487.8 L 988.0 1389.8 L 916.0 1389.8 L 916.0 1318.8 L 890.0 1318.8" stroke="#16a34a"/><polygon points="882.0,1318.8 890.0,1315.2 890.0,1322.4" fill="#16a34a"/><title>comment_likes.commentId → comments.id  [comment_likes_commentId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="comment_likes" data-dst="users">
+<path class="hit" d="M 1250.0 1487.8 L 1344.0 1487.8 L 1344.0 1407.8 L 1290.0 1407.8 L 1290.0 1343.6 L 1250.0 1343.6"/><path d="M 1250.0 1487.8 L 1344.0 1487.8 L 1344.0 1407.8 L 1290.0 1407.8 L 1290.0 1343.6 L 1258.0 1343.6" stroke="#16a34a"/><polygon points="1250.0,1343.6 1258.0,1340.0 1258.0,1347.2" fill="#16a34a"/><title>comment_likes.userId → users.id  [comment_likes_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="comment_reports" data-dst="comments">
+<path class="hit" d="M 882.0 1476.0 L 982.0 1476.0 L 982.0 1401.8 L 934.0 1401.8 L 934.0 1331.3 L 882.0 1331.3"/><path d="M 882.0 1476.0 L 982.0 1476.0 L 982.0 1401.8 L 934.0 1401.8 L 934.0 1331.3 L 890.0 1331.3" stroke="#16a34a"/><polygon points="882.0,1331.3 890.0,1327.7 890.0,1334.9" fill="#16a34a"/><title>comment_reports.commentId → comments.id  [comment_reports_commentId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="comment_reports" data-dst="users">
+<path class="hit" d="M 882.0 1499.5 L 994.0 1499.5 L 994.0 1413.8 L 940.0 1413.8 L 940.0 1334.9 L 1004.0 1334.9"/><path d="M 882.0 1499.5 L 994.0 1499.5 L 994.0 1413.8 L 940.0 1413.8 L 940.0 1334.9 L 996.0 1334.9" stroke="#16a34a"/><polygon points="1004.0,1334.9 996.0,1331.3 996.0,1338.5" fill="#16a34a"/><title>comment_reports.userId → users.id  [comment_reports_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="comments" data-dst="comments">
+<path class="hit" d="M 882.0 1285.8 L 892.0 1285.8 L 892.0 1413.8 L 898.0 1413.8 L 898.0 1298.3 L 882.0 1298.3"/><path d="M 882.0 1285.8 L 892.0 1285.8 L 892.0 1413.8 L 898.0 1413.8 L 898.0 1298.3 L 890.0 1298.3" stroke="#16a34a"/><polygon points="882.0,1298.3 890.0,1294.7 890.0,1301.9" fill="#16a34a"/><title>comments.parentId → comments.id  [comments_parentId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="comments" data-dst="sections">
+<path class="hit" d="M 882.0 1265.2 L 898.0 1265.2 L 898.0 1195.8 L 946.0 1195.8 L 946.0 754.9 L 882.0 754.9"/><path d="M 882.0 1265.2 L 898.0 1265.2 L 898.0 1195.8 L 946.0 1195.8 L 946.0 754.9 L 890.0 754.9" stroke="#16a34a"/><polygon points="882.0,754.9 890.0,751.3 890.0,758.5" fill="#16a34a"/><title>comments.sectionId → sections.id  [comments_sectionId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="comments" data-dst="users">
+<path class="hit" d="M 882.0 1307.8 L 904.0 1307.8 L 904.0 1413.8 L 928.0 1413.8 L 928.0 1327.7 L 1004.0 1327.7"/><path d="M 882.0 1307.8 L 904.0 1307.8 L 904.0 1413.8 L 928.0 1413.8 L 928.0 1327.7 L 996.0 1327.7" stroke="#16a34a"/><polygon points="1004.0,1327.7 996.0,1324.1 996.0,1331.3" fill="#16a34a"/><title>comments.userId → users.id  [comments_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="comments" data-dst="works">
+<path class="hit" d="M 882.0 1274.8 L 910.0 1274.8 L 910.0 1201.8 L 2032.0 1201.8 L 2032.0 810.3 L 2054.0 810.3"/><path d="M 882.0 1274.8 L 910.0 1274.8 L 910.0 1201.8 L 2032.0 1201.8 L 2032.0 810.3 L 2046.0 810.3" stroke="#16a34a"/><polygon points="2054.0,810.3 2046.0,806.7 2046.0,813.9" fill="#16a34a"/><title>comments.workId → works.id  [comments_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="content_moderation_queue" data-dst="sections">
+<path class="hit" d="M 568.0 408.2 L 578.0 408.2 L 578.0 483.0 L 590.0 483.0 L 590.0 716.8 L 636.0 716.8"/><path d="M 568.0 408.2 L 578.0 408.2 L 578.0 483.0 L 590.0 483.0 L 590.0 716.8 L 628.0 716.8" stroke="#dc2626"/><polygon points="636.0,716.8 628.0,713.2 628.0,720.4" fill="#dc2626"/><title>content_moderation_queue.sectionId → sections.id  [content_moderation_queue_sectionId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="content_moderation_queue" data-dst="works">
+<path class="hit" d="M 568.0 431.8 L 584.0 431.8 L 584.0 489.0 L 1960.0 489.0 L 1960.0 726.5 L 2054.0 726.5"/><path d="M 568.0 431.8 L 584.0 431.8 L 584.0 489.0 L 1960.0 489.0 L 1960.0 726.5 L 2046.0 726.5" stroke="#dc2626"/><polygon points="2054.0,726.5 2046.0,722.9 2046.0,730.1" fill="#dc2626"/><title>content_moderation_queue.workId → works.id  [content_moderation_queue_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="content_reports" data-dst="users">
+<path class="hit" d="M 272.0 931.3 L 282.0 931.3 L 282.0 1019.8 L 952.0 1019.8 L 952.0 1282.0 L 1004.0 1282.0"/><path d="M 272.0 931.3 L 282.0 931.3 L 282.0 1019.8 L 952.0 1019.8 L 952.0 1282.0 L 996.0 1282.0" stroke="#dc2626"/><polygon points="1004.0,1282.0 996.0,1278.4 996.0,1285.6" fill="#dc2626"/><title>content_reports.reportedBy → users.id  [content_reports_reportedBy_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="content_similarity" data-dst="works">
+<path class="hit" d="M 2300.0 551.6 L 2322.0 551.6 L 2322.0 650.0 L 2340.0 650.0 L 2340.0 734.1 L 2300.0 734.1"/><path d="M 2300.0 551.6 L 2322.0 551.6 L 2322.0 650.0 L 2340.0 650.0 L 2340.0 734.1 L 2308.0 734.1" stroke="#65a30d"/><polygon points="2300.0,734.1 2308.0,730.5 2308.0,737.7" fill="#65a30d"/><title>content_similarity.workId1 → works.id  [content_similarity_workId1_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="content_similarity" data-dst="works">
+<path class="hit" d="M 2300.0 574.8 L 2328.0 574.8 L 2328.0 656.0 L 2346.0 656.0 L 2346.0 742.8 L 2300.0 742.8"/><path d="M 2300.0 574.8 L 2328.0 574.8 L 2328.0 656.0 L 2346.0 656.0 L 2346.0 742.8 L 2308.0 742.8" stroke="#65a30d"/><polygon points="2300.0,742.8 2308.0,739.2 2308.0,746.4" fill="#65a30d"/><title>content_similarity.workId2 → works.id  [content_similarity_workId2_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="content_validations" data-dst="sections">
+<path class="hit" d="M 272.0 408.2 L 282.0 408.2 L 282.0 471.0 L 596.0 471.0 L 596.0 728.9 L 636.0 728.9"/><path d="M 272.0 408.2 L 282.0 408.2 L 282.0 471.0 L 596.0 471.0 L 596.0 728.9 L 628.0 728.9" stroke="#dc2626"/><polygon points="636.0,728.9 628.0,725.3 628.0,732.5" fill="#dc2626"/><title>content_validations.sectionId → sections.id  [content_validations_sectionId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="content_validations" data-dst="works">
+<path class="hit" d="M 272.0 431.8 L 288.0 431.8 L 288.0 477.0 L 1966.0 477.0 L 1966.0 730.5 L 2054.0 730.5"/><path d="M 272.0 431.8 L 288.0 431.8 L 288.0 477.0 L 1966.0 477.0 L 1966.0 730.5 L 2046.0 730.5" stroke="#dc2626"/><polygon points="2054.0,730.5 2046.0,726.9 2046.0,734.1" fill="#dc2626"/><title>content_validations.workId → works.id  [content_validations_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="contest_entries" data-dst="contests">
+<path class="hit" d="M 882.0 406.8 L 898.0 406.8 L 898.0 352.0 L 892.0 352.0 L 892.0 301.0 L 1004.0 301.0"/><path d="M 882.0 406.8 L 898.0 406.8 L 898.0 352.0 L 892.0 352.0 L 892.0 301.0 L 996.0 301.0" stroke="#9333ea"/><polygon points="1004.0,301.0 996.0,297.4 996.0,304.6" fill="#9333ea"/><title>contest_entries.contestId → contests.id  [contest_entries_contestId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="contest_entries" data-dst="users">
+<path class="hit" d="M 882.0 448.2 L 898.0 448.2 L 898.0 483.0 L 904.0 483.0 L 904.0 1261.6 L 1004.0 1261.6"/><path d="M 882.0 448.2 L 898.0 448.2 L 898.0 483.0 L 904.0 483.0 L 904.0 1261.6 L 996.0 1261.6" stroke="#9333ea"/><polygon points="1004.0,1261.6 996.0,1258.0 996.0,1265.2" fill="#9333ea"/><title>contest_entries.userId → users.id  [contest_entries_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="contest_entries" data-dst="works">
+<path class="hit" d="M 882.0 427.5 L 892.0 427.5 L 892.0 471.0 L 1972.0 471.0 L 1972.0 734.5 L 2054.0 734.5"/><path d="M 882.0 427.5 L 892.0 427.5 L 892.0 471.0 L 1972.0 471.0 L 1972.0 734.5 L 2046.0 734.5" stroke="#9333ea"/><polygon points="2054.0,734.5 2046.0,730.9 2046.0,738.1" fill="#9333ea"/><title>contest_entries.workId → works.id  [contest_entries_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="contributor_profiles" data-dst="users">
+<path class="hit" d="M 1390.0 1635.3 L 1272.0 1635.3 L 1272.0 1580.8 L 1314.0 1580.8 L 1314.0 1359.5 L 1250.0 1359.5"/><path d="M 1390.0 1635.3 L 1272.0 1635.3 L 1272.0 1580.8 L 1314.0 1580.8 L 1314.0 1359.5 L 1258.0 1359.5" stroke="#2563eb"/><polygon points="1250.0,1359.5 1258.0,1355.9 1258.0,1363.0" fill="#2563eb"/><title>contributor_profiles.userId → users.id  [contributor_profiles_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="creator_fan_content_settings" data-dst="authors">
+<path class="hit" d="M 2632.0 1635.3 L 2648.0 1635.3 L 2648.0 1568.8 L 2642.0 1568.8 L 2642.0 1493.8 L 2632.0 1493.8"/><path d="M 2632.0 1635.3 L 2648.0 1635.3 L 2648.0 1568.8 L 2642.0 1568.8 L 2642.0 1493.8 L 2640.0 1493.8" stroke="#2563eb"/><polygon points="2632.0,1493.8 2640.0,1490.2 2640.0,1497.4" fill="#2563eb"/><title>creator_fan_content_settings.creatorId → authors.id  [creator_fan_content_settings_creatorId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="creator_profiles" data-dst="authors">
+<path class="hit" d="M 1926.0 1731.3 L 1936.0 1731.3 L 1936.0 1684.8 L 2334.0 1684.8 L 2334.0 1497.8 L 2386.0 1497.8"/><path d="M 1926.0 1731.3 L 1936.0 1731.3 L 1936.0 1684.8 L 2334.0 1684.8 L 2334.0 1497.8 L 2378.0 1497.8" stroke="#2563eb"/><polygon points="2386.0,1497.8 2378.0,1494.2 2378.0,1501.4" fill="#2563eb"/><title>creator_profiles.authorId → authors.id  [creator_profiles_authorId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="creator_recommendations" data-dst="users">
+<path class="hit" d="M 1390.0 1109.8 L 1260.0 1109.8 L 1260.0 1183.8 L 1374.0 1183.8 L 1374.0 1319.8 L 1250.0 1319.8"/><path d="M 1390.0 1109.8 L 1260.0 1109.8 L 1260.0 1183.8 L 1374.0 1183.8 L 1374.0 1319.8 L 1258.0 1319.8" stroke="#65a30d"/><polygon points="1250.0,1319.8 1258.0,1316.2 1258.0,1323.4" fill="#65a30d"/><title>creator_recommendations.creatorId → users.id  [creator_recommendations_creatorId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="creator_recommendations" data-dst="users">
+<path class="hit" d="M 1390.0 1140.8 L 1278.0 1140.8 L 1278.0 1195.8 L 1380.0 1195.8 L 1380.0 1323.8 L 1250.0 1323.8"/><path d="M 1390.0 1140.8 L 1278.0 1140.8 L 1278.0 1195.8 L 1380.0 1195.8 L 1380.0 1323.8 L 1258.0 1323.8" stroke="#65a30d"/><polygon points="1250.0,1323.8 1258.0,1320.2 1258.0,1327.3" fill="#65a30d"/><title>creator_recommendations.recommendedAuthorId → users.id  [creator_recommendations_recommendedAuthorId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="creator_recommendations" data-dst="works">
+<path class="hit" d="M 1636.0 1125.3 L 1652.0 1125.3 L 1652.0 1019.8 L 2002.0 1019.8 L 2002.0 790.3 L 2054.0 790.3"/><path d="M 1636.0 1125.3 L 1652.0 1125.3 L 1652.0 1019.8 L 2002.0 1019.8 L 2002.0 790.3 L 2046.0 790.3" stroke="#65a30d"/><polygon points="2054.0,790.3 2046.0,786.7 2046.0,793.9" fill="#65a30d"/><title>creator_recommendations.recommendedWorkId → works.id  [creator_recommendations_recommendedWorkId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="default_ad_configs" data-dst="works">
+<path class="hit" d="M 1926.0 412.5 L 1936.0 412.5 L 1936.0 501.0 L 1948.0 501.0 L 1948.0 718.5 L 2054.0 718.5"/><path d="M 1926.0 412.5 L 1936.0 412.5 L 1936.0 501.0 L 1948.0 501.0 L 1948.0 718.5 L 2046.0 718.5" stroke="#0891b2"/><polygon points="2054.0,718.5 2046.0,714.9 2046.0,722.1" fill="#0891b2"/><title>default_ad_configs.workId → works.id  [default_ad_configs_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="fan_audiobooks" data-dst="sections">
+<path class="hit" d="M 1004.0 578.0 L 898.0 578.0 L 898.0 650.0 L 910.0 650.0 L 910.0 714.6 L 882.0 714.6"/><path d="M 1004.0 578.0 L 898.0 578.0 L 898.0 650.0 L 910.0 650.0 L 910.0 714.6 L 890.0 714.6" stroke="#db2777"/><polygon points="882.0,714.6 890.0,711.0 890.0,718.2" fill="#db2777"/><title>fan_audiobooks.chapterId → sections.id  [fan_audiobooks_chapterId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="fan_audiobooks" data-dst="users">
+<path class="hit" d="M 1250.0 603.7 L 1284.0 603.7 L 1284.0 662.0 L 1302.0 662.0 L 1302.0 1268.2 L 1250.0 1268.2"/><path d="M 1250.0 603.7 L 1284.0 603.7 L 1284.0 662.0 L 1302.0 662.0 L 1302.0 1268.2 L 1258.0 1268.2" stroke="#db2777"/><polygon points="1250.0,1268.2 1258.0,1264.6 1258.0,1271.8" fill="#db2777"/><title>fan_audiobooks.narratorId → users.id  [fan_audiobooks_narratorId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="fan_audiobooks" data-dst="works">
+<path class="hit" d="M 1250.0 578.0 L 1278.0 578.0 L 1278.0 650.0 L 1978.0 650.0 L 1978.0 745.3 L 2054.0 745.3"/><path d="M 1250.0 578.0 L 1278.0 578.0 L 1278.0 650.0 L 1978.0 650.0 L 1978.0 745.3 L 2046.0 745.3" stroke="#db2777"/><polygon points="2054.0,745.3 2046.0,741.7 2046.0,748.9" fill="#db2777"/><title>fan_audiobooks.workId → works.id  [fan_audiobooks_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="fan_content_votes" data-dst="fan_audiobooks">
+<path class="hit" d="M 1680.0 549.8 L 1646.0 549.8 L 1646.0 656.0 L 1260.0 656.0 L 1260.0 552.3 L 1250.0 552.3"/><path d="M 1680.0 549.8 L 1646.0 549.8 L 1646.0 656.0 L 1260.0 656.0 L 1260.0 552.3 L 1258.0 552.3" stroke="#db2777"/><polygon points="1250.0,552.3 1258.0,548.7 1258.0,555.9" fill="#db2777"/><title>fan_content_votes.fanAudiobookId → fan_audiobooks.id  [fan_content_votes_fanAudiobookId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="fan_content_votes" data-dst="fan_translations">
+<path class="hit" d="M 1680.0 570.5 L 1658.0 570.5 L 1658.0 656.0 L 1652.0 656.0 L 1652.0 562.5 L 1636.0 562.5"/><path d="M 1680.0 570.5 L 1658.0 570.5 L 1658.0 656.0 L 1652.0 656.0 L 1652.0 562.5 L 1644.0 562.5" stroke="#db2777"/><polygon points="1636.0,562.5 1644.0,558.9 1644.0,566.1" fill="#db2777"/><title>fan_content_votes.fanTranslationId → fan_translations.id  [fan_content_votes_fanTranslationId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="fan_content_votes" data-dst="users">
+<path class="hit" d="M 1680.0 591.2 L 1664.0 591.2 L 1664.0 674.0 L 1296.0 674.0 L 1296.0 1264.2 L 1250.0 1264.2"/><path d="M 1680.0 591.2 L 1664.0 591.2 L 1664.0 674.0 L 1296.0 674.0 L 1296.0 1264.2 L 1258.0 1264.2" stroke="#db2777"/><polygon points="1250.0,1264.2 1258.0,1260.7 1258.0,1267.8" fill="#db2777"/><title>fan_content_votes.userId → users.id  [fan_content_votes_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="fan_translations" data-dst="sections">
+<path class="hit" d="M 1390.0 562.5 L 1266.0 562.5 L 1266.0 650.0 L 916.0 650.0 L 916.0 719.0 L 882.0 719.0"/><path d="M 1390.0 562.5 L 1266.0 562.5 L 1266.0 650.0 L 916.0 650.0 L 916.0 719.0 L 890.0 719.0" stroke="#db2777"/><polygon points="882.0,719.0 890.0,715.4 890.0,722.6" fill="#db2777"/><title>fan_translations.chapterId → sections.id  [fan_translations_chapterId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="fan_translations" data-dst="users">
+<path class="hit" d="M 1390.0 608.5 L 1290.0 608.5 L 1290.0 668.0 L 1308.0 668.0 L 1308.0 1272.2 L 1250.0 1272.2"/><path d="M 1390.0 608.5 L 1290.0 608.5 L 1290.0 668.0 L 1308.0 668.0 L 1308.0 1272.2 L 1258.0 1272.2" stroke="#db2777"/><polygon points="1250.0,1272.2 1258.0,1268.6 1258.0,1275.8" fill="#db2777"/><title>fan_translations.translatorId → users.id  [fan_translations_translatorId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="fan_translations" data-dst="works">
+<path class="hit" d="M 1636.0 608.5 L 1670.0 608.5 L 1670.0 656.0 L 1984.0 656.0 L 1984.0 748.9 L 2054.0 748.9"/><path d="M 1636.0 608.5 L 1670.0 608.5 L 1670.0 656.0 L 1984.0 656.0 L 1984.0 748.9 L 2046.0 748.9" stroke="#db2777"/><polygon points="2054.0,748.9 2046.0,745.3 2046.0,752.5" fill="#db2777"/><title>fan_translations.workId → works.id  [fan_translations_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="glossary_definition_versions" data-dst="glossary_entries">
+<path class="hit" d="M 2386.0 308.5 L 2310.0 308.5 L 2310.0 352.0 L 2316.0 352.0 L 2316.0 404.5 L 2300.0 404.5"/><path d="M 2386.0 308.5 L 2310.0 308.5 L 2310.0 352.0 L 2316.0 352.0 L 2316.0 404.5 L 2308.0 404.5" stroke="#db2777"/><polygon points="2300.0,404.5 2308.0,400.9 2308.0,408.1" fill="#db2777"/><title>glossary_definition_versions.glossaryEntryId → glossary_entries.id  [glossary_definition_versions_glossaryEntryId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="glossary_entries" data-dst="works">
+<path class="hit" d="M 2300.0 420.5 L 2310.0 420.5 L 2310.0 471.0 L 2316.0 471.0 L 2316.0 716.8 L 2300.0 716.8"/><path d="M 2300.0 420.5 L 2310.0 420.5 L 2310.0 471.0 L 2316.0 471.0 L 2316.0 716.8 L 2308.0 716.8" stroke="#db2777"/><polygon points="2300.0,716.8 2308.0,713.2 2308.0,720.4" fill="#db2777"/><title>glossary_entries.workId → works.id  [glossary_entries_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="image_submissions" data-dst="character_profiles">
+<path class="hit" d="M 568.0 1106.0 L 590.0 1106.0 L 590.0 1037.8 L 614.0 1037.8 L 614.0 567.5 L 636.0 567.5"/><path d="M 568.0 1106.0 L 590.0 1106.0 L 590.0 1037.8 L 614.0 1037.8 L 614.0 567.5 L 628.0 567.5" stroke="#7c3aed"/><polygon points="636.0,567.5 628.0,563.9 628.0,571.1" fill="#7c3aed"/><title>image_submissions.characterId → character_profiles.id  [image_submissions_characterId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="image_submissions" data-dst="users">
+<path class="hit" d="M 568.0 1129.5 L 578.0 1129.5 L 578.0 1183.8 L 916.0 1183.8 L 916.0 1301.9 L 1004.0 1301.9"/><path d="M 568.0 1129.5 L 578.0 1129.5 L 578.0 1183.8 L 916.0 1183.8 L 916.0 1301.9 L 996.0 1301.9" stroke="#7c3aed"/><polygon points="1004.0,1301.9 996.0,1298.3 996.0,1305.5" fill="#7c3aed"/><title>image_submissions.userId → users.id  [image_submissions_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="likes" data-dst="users">
+<path class="hit" d="M 1390.0 1283.7 L 1260.0 1283.7 L 1260.0 1389.8 L 1272.0 1389.8 L 1272.0 1331.7 L 1250.0 1331.7"/><path d="M 1390.0 1283.7 L 1260.0 1283.7 L 1260.0 1389.8 L 1272.0 1389.8 L 1272.0 1331.7 L 1258.0 1331.7" stroke="#16a34a"/><polygon points="1250.0,1331.7 1258.0,1328.1 1258.0,1335.3" fill="#16a34a"/><title>likes.userId → users.id  [likes_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="likes" data-dst="works">
+<path class="hit" d="M 1636.0 1285.4 L 1652.0 1285.4 L 1652.0 1183.8 L 2020.0 1183.8 L 2020.0 802.3 L 2054.0 802.3"/><path d="M 1636.0 1285.4 L 1652.0 1285.4 L 1652.0 1183.8 L 2020.0 1183.8 L 2020.0 802.3 L 2046.0 802.3" stroke="#16a34a"/><polygon points="2054.0,802.3 2046.0,798.7 2046.0,805.9" fill="#16a34a"/><title>likes.workId → works.id  [likes_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="living_worlds" data-dst="users">
+<path class="hit" d="M 568.0 1291.2 L 578.0 1291.2 L 578.0 1401.8 L 922.0 1401.8 L 922.0 1322.4 L 1004.0 1322.4"/><path d="M 568.0 1291.2 L 578.0 1291.2 L 578.0 1401.8 L 922.0 1401.8 L 922.0 1322.4 L 996.0 1322.4" stroke="#0d9488"/><polygon points="1004.0,1322.4 996.0,1318.8 996.0,1326.0" fill="#0d9488"/><title>living_worlds.founderId → users.id  [living_worlds_founderId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="lore_contradiction_flags" data-dst="canon_entries">
+<path class="hit" d="M 882.0 972.8 L 892.0 972.8 L 892.0 1031.8 L 928.0 1031.8 L 928.0 1142.4 L 882.0 1142.4"/><path d="M 882.0 972.8 L 892.0 972.8 L 892.0 1031.8 L 928.0 1031.8 L 928.0 1142.4 L 890.0 1142.4" stroke="#0d9488"/><polygon points="882.0,1142.4 890.0,1138.8 890.0,1146.0" fill="#0d9488"/><title>lore_contradiction_flags.canonEntryId → canon_entries.id  [lore_contradiction_flags_canonEntryId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="lore_contradiction_flags" data-dst="users">
+<path class="hit" d="M 882.0 995.8 L 898.0 995.8 L 898.0 1037.8 L 964.0 1037.8 L 964.0 1294.7 L 1004.0 1294.7"/><path d="M 882.0 995.8 L 898.0 995.8 L 898.0 1037.8 L 964.0 1037.8 L 964.0 1294.7 L 996.0 1294.7" stroke="#0d9488"/><polygon points="1004.0,1294.7 996.0,1291.1 996.0,1298.3" fill="#0d9488"/><title>lore_contradiction_flags.resolvedById → users.id  [lore_contradiction_flags_resolvedById_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="lore_contradiction_flags" data-dst="sections">
+<path class="hit" d="M 882.0 926.8 L 952.0 926.8 L 952.0 870.8 L 916.0 870.8 L 916.0 736.1 L 882.0 736.1"/><path d="M 882.0 926.8 L 952.0 926.8 L 952.0 870.8 L 916.0 870.8 L 916.0 736.1 L 890.0 736.1" stroke="#0d9488"/><polygon points="882.0,736.1 890.0,732.5 890.0,739.8" fill="#0d9488"/><title>lore_contradiction_flags.sourceSectionId → sections.id  [lore_contradiction_flags_sourceSectionId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="lore_contradiction_flags" data-dst="works">
+<path class="hit" d="M 882.0 949.8 L 958.0 949.8 L 958.0 858.8 L 1984.0 858.8 L 1984.0 778.4 L 2054.0 778.4"/><path d="M 882.0 949.8 L 958.0 949.8 L 958.0 858.8 L 1984.0 858.8 L 1984.0 778.4 L 2046.0 778.4" stroke="#0d9488"/><polygon points="2054.0,778.4 2046.0,774.8 2046.0,782.0" fill="#0d9488"/><title>lore_contradiction_flags.sourceWorkId → works.id  [lore_contradiction_flags_sourceWorkId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="lore_contradiction_flags" data-dst="living_worlds">
+<path class="hit" d="M 636.0 961.3 L 584.0 961.3 L 584.0 1031.8 L 596.0 1031.8 L 596.0 1272.4 L 568.0 1272.4"/><path d="M 636.0 961.3 L 584.0 961.3 L 584.0 1031.8 L 596.0 1031.8 L 596.0 1272.4 L 576.0 1272.4" stroke="#0d9488"/><polygon points="568.0,1272.4 576.0,1268.8 576.0,1276.0" fill="#0d9488"/><title>lore_contradiction_flags.worldId → living_worlds.id  [lore_contradiction_flags_worldId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="notifications" data-dst="users">
+<path class="hit" d="M 1680.0 1635.3 L 1652.0 1635.3 L 1652.0 1568.8 L 1320.0 1568.8 L 1320.0 1363.4 L 1250.0 1363.4"/><path d="M 1680.0 1635.3 L 1652.0 1635.3 L 1652.0 1568.8 L 1320.0 1568.8 L 1320.0 1363.4 L 1258.0 1363.4" stroke="#2563eb"/><polygon points="1250.0,1363.4 1258.0,1359.8 1258.0,1367.0" fill="#2563eb"/><title>notifications.userId → users.id  [notifications_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="payouts" data-dst="authors">
+<path class="hit" d="M 1926.0 1510.3 L 1936.0 1510.3 L 1936.0 1568.8 L 2316.0 1568.8 L 2316.0 1487.0 L 2386.0 1487.0"/><path d="M 1926.0 1510.3 L 1936.0 1510.3 L 1936.0 1568.8 L 2316.0 1568.8 L 2316.0 1487.0 L 2378.0 1487.0" stroke="#2563eb"/><polygon points="2386.0,1487.0 2378.0,1483.4 2378.0,1490.6" fill="#2563eb"/><title>payouts.authorId → authors.id  [payouts_authorId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="payouts" data-dst="author_earnings">
+<path class="hit" d="M 1680.0 1541.0 L 1646.0 1541.0 L 1646.0 1580.8 L 1658.0 1580.8 L 1658.0 1747.3 L 1636.0 1747.3"/><path d="M 1680.0 1541.0 L 1646.0 1541.0 L 1646.0 1580.8 L 1658.0 1580.8 L 1658.0 1747.3 L 1644.0 1747.3" stroke="#2563eb"/><polygon points="1636.0,1747.3 1644.0,1743.7 1644.0,1750.9" fill="#2563eb"/><title>payouts.earningsId → author_earnings.id  [payouts_earningsId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="payouts" data-dst="users">
+<path class="hit" d="M 1680.0 1479.6 L 1652.0 1479.6 L 1652.0 1419.8 L 1302.0 1419.8 L 1302.0 1351.5 L 1250.0 1351.5"/><path d="M 1680.0 1479.6 L 1652.0 1479.6 L 1652.0 1419.8 L 1302.0 1419.8 L 1302.0 1351.5 L 1258.0 1351.5" stroke="#2563eb"/><polygon points="1250.0,1351.5 1258.0,1347.9 1258.0,1355.1" fill="#2563eb"/><title>payouts.processedById → users.id  [payouts_processedById_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="payouts" data-dst="users">
+<path class="hit" d="M 1680.0 1510.3 L 1664.0 1510.3 L 1664.0 1425.8 L 1308.0 1425.8 L 1308.0 1355.5 L 1250.0 1355.5"/><path d="M 1680.0 1510.3 L 1664.0 1510.3 L 1664.0 1425.8 L 1308.0 1425.8 L 1308.0 1355.5 L 1258.0 1355.5" stroke="#2563eb"/><polygon points="1250.0,1355.5 1258.0,1351.9 1258.0,1359.1" fill="#2563eb"/><title>payouts.requestedById → users.id  [payouts_requestedById_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="points_ledger" data-dst="users">
+<path class="hit" d="M 272.0 1635.3 L 282.0 1635.3 L 282.0 1568.8 L 964.0 1568.8 L 964.0 1360.8 L 1004.0 1360.8"/><path d="M 272.0 1635.3 L 282.0 1635.3 L 282.0 1568.8 L 964.0 1568.8 L 964.0 1360.8 L 996.0 1360.8" stroke="#16a34a"/><polygon points="1004.0,1360.8 996.0,1357.2 996.0,1364.4" fill="#16a34a"/><title>points_ledger.userId → users.id  [points_ledger_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="profile_blocks" data-dst="creator_profiles">
+<path class="hit" d="M 2054.0 1739.3 L 1936.0 1739.3 L 1936.0 1782.8 L 1942.0 1782.8 L 1942.0 1747.3 L 1926.0 1747.3"/><path d="M 2054.0 1739.3 L 1936.0 1739.3 L 1936.0 1782.8 L 1942.0 1782.8 L 1942.0 1747.3 L 1934.0 1747.3" stroke="#2563eb"/><polygon points="1926.0,1747.3 1934.0,1743.7 1934.0,1750.9" fill="#2563eb"/><title>profile_blocks.profileId → creator_profiles.id  [profile_blocks_profileId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="reading_history" data-dst="sections">
+<path class="hit" d="M 1390.0 728.0 L 1260.0 728.0 L 1260.0 852.8 L 892.0 852.8 L 892.0 723.2 L 882.0 723.2"/><path d="M 1390.0 728.0 L 1260.0 728.0 L 1260.0 852.8 L 892.0 852.8 L 892.0 723.2 L 890.0 723.2" stroke="#16a34a"/><polygon points="882.0,723.2 890.0,719.6 890.0,726.9" fill="#16a34a"/><title>reading_history.sectionId → sections.id  [reading_history_sectionId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="reading_history" data-dst="users">
+<path class="hit" d="M 1390.0 759.0 L 1278.0 759.0 L 1278.0 846.8 L 1320.0 846.8 L 1320.0 1280.1 L 1250.0 1280.1"/><path d="M 1390.0 759.0 L 1278.0 759.0 L 1278.0 846.8 L 1320.0 846.8 L 1320.0 1280.1 L 1258.0 1280.1" stroke="#16a34a"/><polygon points="1250.0,1280.1 1258.0,1276.5 1258.0,1283.7" fill="#16a34a"/><title>reading_history.userId → users.id  [reading_history_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="reading_history" data-dst="works">
+<path class="hit" d="M 1636.0 743.5 L 1652.0 743.5 L 1652.0 846.8 L 1954.0 846.8 L 1954.0 759.7 L 2054.0 759.7"/><path d="M 1636.0 743.5 L 1652.0 743.5 L 1652.0 846.8 L 1954.0 846.8 L 1954.0 759.7 L 2046.0 759.7" stroke="#16a34a"/><polygon points="2054.0,759.7 2046.0,756.1 2046.0,763.3" fill="#16a34a"/><title>reading_history.workId → works.id  [reading_history_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="reading_list_items" data-dst="reading_lists">
+<path class="hit" d="M 1390.0 1491.4 L 1260.0 1491.4 L 1260.0 1568.8 L 1278.0 1568.8 L 1278.0 1643.3 L 1250.0 1643.3"/><path d="M 1390.0 1491.4 L 1260.0 1491.4 L 1260.0 1568.8 L 1278.0 1568.8 L 1278.0 1643.3 L 1258.0 1643.3" stroke="#16a34a"/><polygon points="1250.0,1643.3 1258.0,1639.7 1258.0,1646.9" fill="#16a34a"/><title>reading_list_items.readingListId → reading_lists.id  [reading_list_items_readingListId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="reading_list_items" data-dst="works">
+<path class="hit" d="M 1636.0 1487.8 L 1658.0 1487.8 L 1658.0 1395.8 L 2038.0 1395.8 L 2038.0 814.3 L 2054.0 814.3"/><path d="M 1636.0 1487.8 L 1658.0 1487.8 L 1658.0 1395.8 L 2038.0 1395.8 L 2038.0 814.3 L 2046.0 814.3" stroke="#16a34a"/><polygon points="2054.0,814.3 2046.0,810.7 2046.0,817.9" fill="#16a34a"/><title>reading_list_items.workId → works.id  [reading_list_items_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="reading_lists" data-dst="users">
+<path class="hit" d="M 1250.0 1627.3 L 1266.0 1627.3 L 1266.0 1574.8 L 1326.0 1574.8 L 1326.0 1367.4 L 1250.0 1367.4"/><path d="M 1250.0 1627.3 L 1266.0 1627.3 L 1266.0 1574.8 L 1326.0 1574.8 L 1326.0 1367.4 L 1258.0 1367.4" stroke="#16a34a"/><polygon points="1250.0,1367.4 1258.0,1363.8 1258.0,1371.0" fill="#16a34a"/><title>reading_lists.userId → users.id  [reading_lists_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="reading_sessions" data-dst="sections">
+<path class="hit" d="M 1004.0 744.1 L 928.0 744.1 L 928.0 858.8 L 898.0 858.8 L 898.0 727.5 L 882.0 727.5"/><path d="M 1004.0 744.1 L 928.0 744.1 L 928.0 858.8 L 898.0 858.8 L 898.0 727.5 L 890.0 727.5" stroke="#16a34a"/><polygon points="882.0,727.5 890.0,723.9 890.0,731.1" fill="#16a34a"/><title>reading_sessions.sectionId → sections.id  [reading_sessions_sectionId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="reading_sessions" data-dst="users">
+<path class="hit" d="M 1250.0 762.6 L 1284.0 762.6 L 1284.0 852.8 L 1326.0 852.8 L 1326.0 1287.3 L 1250.0 1287.3"/><path d="M 1250.0 762.6 L 1284.0 762.6 L 1284.0 852.8 L 1326.0 852.8 L 1326.0 1287.3 L 1258.0 1287.3" stroke="#16a34a"/><polygon points="1250.0,1287.3 1258.0,1283.7 1258.0,1290.9" fill="#16a34a"/><title>reading_sessions.userId → users.id  [reading_sessions_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="reading_sessions" data-dst="works">
+<path class="hit" d="M 1250.0 731.6 L 1266.0 731.6 L 1266.0 834.8 L 1960.0 834.8 L 1960.0 763.3 L 2054.0 763.3"/><path d="M 1250.0 731.6 L 1266.0 731.6 L 1266.0 834.8 L 1960.0 834.8 L 1960.0 763.3 L 2046.0 763.3" stroke="#16a34a"/><polygon points="2054.0,763.3 2046.0,759.7 2046.0,766.9" fill="#16a34a"/><title>reading_sessions.workId → works.id  [reading_sessions_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="recommendation_cache" data-dst="users">
+<path class="hit" d="M 2054.0 1117.8 L 1942.0 1117.8 L 1942.0 1213.8 L 1344.0 1213.8 L 1344.0 1301.7 L 1250.0 1301.7"/><path d="M 2054.0 1117.8 L 1942.0 1117.8 L 1942.0 1213.8 L 1344.0 1213.8 L 1344.0 1301.7 L 1258.0 1301.7" stroke="#65a30d"/><polygon points="1250.0,1301.7 1258.0,1298.1 1258.0,1305.3" fill="#65a30d"/><title>recommendation_cache.userId → users.id  [recommendation_cache_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="recommendation_cache" data-dst="works">
+<path class="hit" d="M 2300.0 1117.8 L 2334.0 1117.8 L 2334.0 1031.8 L 2340.0 1031.8 L 2340.0 777.4 L 2300.0 777.4"/><path d="M 2300.0 1117.8 L 2334.0 1117.8 L 2334.0 1031.8 L 2340.0 1031.8 L 2340.0 777.4 L 2308.0 777.4" stroke="#65a30d"/><polygon points="2300.0,777.4 2308.0,773.8 2308.0,781.0" fill="#65a30d"/><title>recommendation_cache.workId → works.id  [recommendation_cache_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="recommendation_feedback" data-dst="users">
+<path class="hit" d="M 1680.0 1117.8 L 1646.0 1117.8 L 1646.0 1219.8 L 1350.0 1219.8 L 1350.0 1305.3 L 1250.0 1305.3"/><path d="M 1680.0 1117.8 L 1646.0 1117.8 L 1646.0 1219.8 L 1350.0 1219.8 L 1350.0 1305.3 L 1258.0 1305.3" stroke="#65a30d"/><polygon points="1250.0,1305.3 1258.0,1301.7 1258.0,1308.9" fill="#65a30d"/><title>recommendation_feedback.userId → users.id  [recommendation_feedback_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="recommendation_feedback" data-dst="works">
+<path class="hit" d="M 1926.0 1121.4 L 1936.0 1121.4 L 1936.0 1025.8 L 1996.0 1025.8 L 1996.0 786.4 L 2054.0 786.4"/><path d="M 1926.0 1121.4 L 1936.0 1121.4 L 1936.0 1025.8 L 1996.0 1025.8 L 1996.0 786.4 L 2046.0 786.4" stroke="#65a30d"/><polygon points="2054.0,786.4 2046.0,782.8 2046.0,790.0" fill="#65a30d"/><title>recommendation_feedback.workId → works.id  [recommendation_feedback_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="search_analytics" data-dst="users">
+<path class="hit" d="M 568.0 1635.3 L 578.0 1635.3 L 578.0 1574.8 L 970.0 1574.8 L 970.0 1367.4 L 1004.0 1367.4"/><path d="M 568.0 1635.3 L 578.0 1635.3 L 578.0 1574.8 L 970.0 1574.8 L 970.0 1367.4 L 996.0 1367.4" stroke="#65a30d"/><polygon points="1004.0,1367.4 996.0,1363.8 996.0,1371.0" fill="#65a30d"/><title>search_analytics.userId → users.id  [search_analytics_userId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="section_locks" data-dst="sections">
+<path class="hit" d="M 272.0 724.2 L 282.0 724.2 L 282.0 828.8 L 584.0 828.8 L 584.0 734.0 L 636.0 734.0"/><path d="M 272.0 724.2 L 282.0 724.2 L 282.0 828.8 L 584.0 828.8 L 584.0 734.0 L 628.0 734.0" stroke="#d97706"/><polygon points="636.0,734.0 628.0,730.4 628.0,737.6" fill="#d97706"/><title>section_locks.sectionId → sections.id  [section_locks_sectionId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="section_locks" data-dst="users">
+<path class="hit" d="M 272.0 747.8 L 288.0 747.8 L 288.0 834.8 L 970.0 834.8 L 970.0 1268.8 L 1004.0 1268.8"/><path d="M 272.0 747.8 L 288.0 747.8 L 288.0 834.8 L 970.0 834.8 L 970.0 1268.8 L 996.0 1268.8" stroke="#d97706"/><polygon points="1004.0,1268.8 996.0,1265.2 996.0,1272.4" fill="#d97706"/><title>section_locks.userId → users.id  [section_locks_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="section_presence" data-dst="sections">
+<path class="hit" d="M 568.0 927.0 L 620.0 927.0 L 620.0 840.8 L 602.0 840.8 L 602.0 754.6 L 636.0 754.6"/><path d="M 568.0 927.0 L 620.0 927.0 L 620.0 840.8 L 602.0 840.8 L 602.0 754.6 L 628.0 754.6" stroke="#d97706"/><polygon points="636.0,754.6 628.0,751.0 628.0,758.2" fill="#d97706"/><title>section_presence.sectionId → sections.id  [section_presence_sectionId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="section_presence" data-dst="users">
+<path class="hit" d="M 568.0 950.5 L 578.0 950.5 L 578.0 1025.8 L 958.0 1025.8 L 958.0 1289.4 L 1004.0 1289.4"/><path d="M 568.0 950.5 L 578.0 950.5 L 578.0 1025.8 L 958.0 1025.8 L 958.0 1289.4 L 996.0 1289.4" stroke="#d97706"/><polygon points="1004.0,1289.4 996.0,1285.8 996.0,1293.0" fill="#d97706"/><title>section_presence.userId → users.id  [section_presence_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="section_versions" data-dst="users">
+<path class="hit" d="M 1250.0 992.0 L 1278.0 992.0 L 1278.0 1031.8 L 1338.0 1031.8 L 1338.0 1298.1 L 1250.0 1298.1"/><path d="M 1250.0 992.0 L 1278.0 992.0 L 1278.0 1031.8 L 1338.0 1031.8 L 1338.0 1298.1 L 1258.0 1298.1" stroke="#d97706"/><polygon points="1250.0,1298.1 1258.0,1294.5 1258.0,1301.7" fill="#d97706"/><title>section_versions.createdById → users.id  [section_versions_createdById_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="section_versions" data-dst="sections">
+<path class="hit" d="M 1004.0 961.3 L 964.0 961.3 L 964.0 876.8 L 922.0 876.8 L 922.0 740.5 L 882.0 740.5"/><path d="M 1004.0 961.3 L 964.0 961.3 L 964.0 876.8 L 922.0 876.8 L 922.0 740.5 L 890.0 740.5" stroke="#d97706"/><polygon points="882.0,740.5 890.0,736.9 890.0,744.1" fill="#d97706"/><title>section_versions.sectionId → sections.id  [section_versions_sectionId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="section_versions" data-dst="SectionEditSuggestion">
+<path class="hit" d="M 1250.0 961.3 L 1266.0 961.3 L 1266.0 1025.8 L 1284.0 1025.8 L 1284.0 1104.6 L 1250.0 1104.6"/><path d="M 1250.0 961.3 L 1266.0 961.3 L 1266.0 1025.8 L 1284.0 1025.8 L 1284.0 1104.6 L 1258.0 1104.6" stroke="#d97706"/><polygon points="1250.0,1104.6 1258.0,1101.0 1258.0,1108.2" fill="#d97706"/><title>section_versions.suggestionId → SectionEditSuggestion.id  [section_versions_suggestionId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="section_versions" data-dst="works">
+<path class="hit" d="M 1250.0 930.6 L 1290.0 930.6 L 1290.0 870.8 L 1990.0 870.8 L 1990.0 782.4 L 2054.0 782.4"/><path d="M 1250.0 930.6 L 1290.0 930.6 L 1290.0 870.8 L 1990.0 870.8 L 1990.0 782.4 L 2046.0 782.4" stroke="#d97706"/><polygon points="2054.0,782.4 2046.0,778.8 2046.0,786.0" fill="#d97706"/><title>section_versions.workId → works.id  [section_versions_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="sections" data-dst="works">
+<path class="hit" d="M 882.0 731.9 L 910.0 731.9 L 910.0 864.8 L 1936.0 864.8 L 1936.0 752.5 L 2054.0 752.5"/><path d="M 882.0 731.9 L 910.0 731.9 L 910.0 864.8 L 1936.0 864.8 L 1936.0 752.5 L 2046.0 752.5" stroke="#d97706"/><polygon points="2054.0,752.5 2046.0,748.9 2046.0,756.1" fill="#d97706"/><title>sections.workId → works.id  [sections_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="series" data-dst="authors">
+<path class="hit" d="M 2632.0 1282.3 L 2642.0 1282.3 L 2642.0 1389.8 L 2648.0 1389.8 L 2648.0 1482.0 L 2632.0 1482.0"/><path d="M 2632.0 1282.3 L 2642.0 1282.3 L 2642.0 1389.8 L 2648.0 1389.8 L 2648.0 1482.0 L 2640.0 1482.0" stroke="#d97706"/><polygon points="2632.0,1482.0 2640.0,1478.4 2640.0,1485.6" fill="#d97706"/><title>series.authorId → authors.id  [series_authorId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="series_volumes" data-dst="series">
+<path class="hit" d="M 2632.0 931.3 L 2642.0 931.3 L 2642.0 1019.8 L 2648.0 1019.8 L 2648.0 1266.3 L 2632.0 1266.3"/><path d="M 2632.0 931.3 L 2642.0 931.3 L 2642.0 1019.8 L 2648.0 1019.8 L 2648.0 1266.3 L 2640.0 1266.3" stroke="#d97706"/><polygon points="2632.0,1266.3 2640.0,1262.7 2640.0,1269.9" fill="#d97706"/><title>series_volumes.seriesId → series.id  [series_volumes_seriesId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="series_works" data-dst="series">
+<path class="hit" d="M 2300.0 967.0 L 2322.0 967.0 L 2322.0 1019.8 L 2358.0 1019.8 L 2358.0 1277.4 L 2386.0 1277.4"/><path d="M 2300.0 967.0 L 2322.0 967.0 L 2322.0 1019.8 L 2358.0 1019.8 L 2358.0 1277.4 L 2378.0 1277.4" stroke="#d97706"/><polygon points="2386.0,1277.4 2378.0,1273.8 2378.0,1281.0" fill="#d97706"/><title>series_works.seriesId → series.id  [series_works_seriesId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="series_works" data-dst="series_volumes">
+<path class="hit" d="M 2300.0 946.3 L 2316.0 946.3 L 2316.0 1019.8 L 2310.0 1019.8 L 2310.0 931.3 L 2386.0 931.3"/><path d="M 2300.0 946.3 L 2316.0 946.3 L 2316.0 1019.8 L 2310.0 1019.8 L 2310.0 931.3 L 2378.0 931.3" stroke="#d97706"/><polygon points="2386.0,931.3 2378.0,927.7 2378.0,934.9" fill="#d97706"/><title>series_works.volumeId → series_volumes.id  [series_works_volumeId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="series_works" data-dst="works">
+<path class="hit" d="M 2300.0 925.6 L 2370.0 925.6 L 2370.0 828.8 L 2334.0 828.8 L 2334.0 768.7 L 2300.0 768.7"/><path d="M 2300.0 925.6 L 2370.0 925.6 L 2370.0 828.8 L 2334.0 828.8 L 2334.0 768.7 L 2308.0 768.7" stroke="#d97706"/><polygon points="2300.0,768.7 2308.0,765.1 2308.0,772.3" fill="#d97706"/><title>series_works.workId → works.id  [series_works_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="subscriptions" data-dst="authors">
+<path class="hit" d="M 2300.0 1642.8 L 2346.0 1642.8 L 2346.0 1568.8 L 2322.0 1568.8 L 2322.0 1490.6 L 2386.0 1490.6"/><path d="M 2300.0 1642.8 L 2346.0 1642.8 L 2346.0 1568.8 L 2322.0 1568.8 L 2322.0 1490.6 L 2378.0 1490.6" stroke="#2563eb"/><polygon points="2386.0,1490.6 2378.0,1487.0 2378.0,1494.2" fill="#2563eb"/><title>subscriptions.authorId → authors.id  [subscriptions_authorId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="subscriptions" data-dst="users">
+<path class="hit" d="M 2054.0 1642.8 L 1942.0 1642.8 L 1942.0 1574.8 L 1332.0 1574.8 L 1332.0 1371.3 L 1250.0 1371.3"/><path d="M 2054.0 1642.8 L 1942.0 1642.8 L 1942.0 1574.8 L 1332.0 1574.8 L 1332.0 1371.3 L 1258.0 1371.3" stroke="#2563eb"/><polygon points="1250.0,1371.3 1258.0,1367.8 1258.0,1374.9" fill="#2563eb"/><title>subscriptions.userId → users.id  [subscriptions_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="tier3_deals" data-dst="users">
+<path class="hit" d="M 2054.0 1495.3 L 1942.0 1495.3 L 1942.0 1413.8 L 1296.0 1413.8 L 1296.0 1347.5 L 1250.0 1347.5"/><path d="M 2054.0 1495.3 L 1942.0 1495.3 L 1942.0 1413.8 L 1296.0 1413.8 L 1296.0 1347.5 L 1258.0 1347.5" stroke="#2563eb"/><polygon points="1250.0,1347.5 1258.0,1344.0 1258.0,1351.1" fill="#2563eb"/><title>tier3_deals.contributorId → users.id  [tier3_deals_contributorId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="tier3_deals" data-dst="authors">
+<path class="hit" d="M 2300.0 1510.8 L 2340.0 1510.8 L 2340.0 1574.8 L 2310.0 1574.8 L 2310.0 1479.8 L 2386.0 1479.8"/><path d="M 2300.0 1510.8 L 2340.0 1510.8 L 2340.0 1574.8 L 2310.0 1574.8 L 2310.0 1479.8 L 2378.0 1479.8" stroke="#2563eb"/><polygon points="2386.0,1479.8 2378.0,1476.2 2378.0,1483.4" fill="#2563eb"/><title>tier3_deals.creatorId → authors.id  [tier3_deals_creatorId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="tier3_deals" data-dst="works">
+<path class="hit" d="M 2300.0 1483.4 L 2328.0 1483.4 L 2328.0 1389.8 L 2364.0 1389.8 L 2364.0 812.0 L 2300.0 812.0"/><path d="M 2300.0 1483.4 L 2328.0 1483.4 L 2328.0 1389.8 L 2364.0 1389.8 L 2364.0 812.0 L 2308.0 812.0" stroke="#2563eb"/><polygon points="2300.0,812.0 2308.0,808.4 2308.0,815.6" fill="#2563eb"/><title>tier3_deals.workId → works.id  [tier3_deals_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="trending_metrics" data-dst="works">
+<path class="hit" d="M 2386.0 548.0 L 2310.0 548.0 L 2310.0 644.0 L 2334.0 644.0 L 2334.0 727.9 L 2300.0 727.9"/><path d="M 2386.0 548.0 L 2310.0 548.0 L 2310.0 644.0 L 2334.0 644.0 L 2334.0 727.9 L 2308.0 727.9" stroke="#65a30d"/><polygon points="2300.0,727.9 2308.0,724.2 2308.0,731.5" fill="#65a30d"/><title>trending_metrics.workId → works.id  [trending_metrics_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="user_achievements" data-dst="achievements">
+<path class="hit" d="M 636.0 1746.8 L 584.0 1746.8 L 584.0 1782.8 L 578.0 1782.8 L 578.0 1739.3 L 568.0 1739.3"/><path d="M 636.0 1746.8 L 584.0 1746.8 L 584.0 1782.8 L 578.0 1782.8 L 578.0 1739.3 L 576.0 1739.3" stroke="#16a34a"/><polygon points="568.0,1739.3 576.0,1735.7 576.0,1742.9" fill="#16a34a"/><title>user_achievements.achievementId → achievements.id  [user_achievements_achievementId_fkey]  ON DELETE RESTRICT</title></g>
+<g class="edge eK" data-src="user_achievements" data-dst="users">
+<path class="hit" d="M 882.0 1746.8 L 892.0 1746.8 L 892.0 1678.8 L 976.0 1678.8 L 976.0 1374.0 L 1004.0 1374.0"/><path d="M 882.0 1746.8 L 892.0 1746.8 L 892.0 1678.8 L 976.0 1678.8 L 976.0 1374.0 L 996.0 1374.0" stroke="#16a34a"/><polygon points="1004.0,1374.0 996.0,1370.4 996.0,1377.6" fill="#16a34a"/><title>user_achievements.userId → users.id  [user_achievements_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="user_profiles" data-dst="users">
+<path class="hit" d="M 1250.0 1731.8 L 1260.0 1731.8 L 1260.0 1678.8 L 1338.0 1678.8 L 1338.0 1375.3 L 1250.0 1375.3"/><path d="M 1250.0 1731.8 L 1260.0 1731.8 L 1260.0 1678.8 L 1338.0 1678.8 L 1338.0 1375.3 L 1258.0 1375.3" stroke="#2563eb"/><polygon points="1250.0,1375.3 1258.0,1371.7 1258.0,1378.9" fill="#2563eb"/><title>user_profiles.userId → users.id  [user_profiles_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="user_signals" data-dst="authors">
+<path class="hit" d="M 2300.0 1304.8 L 2310.0 1304.8 L 2310.0 1389.8 L 2316.0 1389.8 L 2316.0 1470.9 L 2386.0 1470.9"/><path d="M 2300.0 1304.8 L 2310.0 1304.8 L 2310.0 1389.8 L 2316.0 1389.8 L 2316.0 1470.9 L 2378.0 1470.9" stroke="#65a30d"/><polygon points="2386.0,1470.9 2378.0,1467.3 2378.0,1474.5" fill="#65a30d"/><title>user_signals.authorId → authors.id  [user_signals_authorId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="user_signals" data-dst="users">
+<path class="hit" d="M 2054.0 1289.3 L 1936.0 1289.3 L 1936.0 1389.8 L 1278.0 1389.8 L 1278.0 1335.6 L 1250.0 1335.6"/><path d="M 2054.0 1289.3 L 1936.0 1289.3 L 1936.0 1389.8 L 1278.0 1389.8 L 1278.0 1335.6 L 1258.0 1335.6" stroke="#65a30d"/><polygon points="1250.0,1335.6 1258.0,1332.0 1258.0,1339.2" fill="#65a30d"/><title>user_signals.userId → users.id  [user_signals_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="user_signals" data-dst="works">
+<path class="hit" d="M 2300.0 1273.8 L 2316.0 1273.8 L 2316.0 1183.8 L 2352.0 1183.8 L 2352.0 794.7 L 2300.0 794.7"/><path d="M 2300.0 1273.8 L 2316.0 1273.8 L 2316.0 1183.8 L 2352.0 1183.8 L 2352.0 794.7 L 2308.0 794.7" stroke="#65a30d"/><polygon points="2300.0,794.7 2308.0,791.1 2308.0,798.3" fill="#65a30d"/><title>user_signals.workId → works.id  [user_signals_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="work_collaborators" data-dst="users">
+<path class="hit" d="M 1680.0 736.0 L 1646.0 736.0 L 1646.0 876.8 L 1314.0 876.8 L 1314.0 1276.1 L 1250.0 1276.1"/><path d="M 1680.0 736.0 L 1646.0 736.0 L 1646.0 876.8 L 1314.0 876.8 L 1314.0 1276.1 L 1258.0 1276.1" stroke="#d97706"/><polygon points="1250.0,1276.1 1258.0,1272.5 1258.0,1279.7" fill="#d97706"/><title>work_collaborators.userId → users.id  [work_collaborators_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="work_collaborators" data-dst="works">
+<path class="hit" d="M 1926.0 738.1 L 1942.0 738.1 L 1942.0 864.8 L 1948.0 864.8 L 1948.0 756.1 L 2054.0 756.1"/><path d="M 1926.0 738.1 L 1942.0 738.1 L 1942.0 864.8 L 1948.0 864.8 L 1948.0 756.1 L 2046.0 756.1" stroke="#d97706"/><polygon points="2054.0,756.1 2046.0,752.5 2046.0,759.7" fill="#d97706"/><title>work_collaborators.workId → works.id  [work_collaborators_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="work_ratings" data-dst="users">
+<path class="hit" d="M 1680.0 942.4 L 1646.0 942.4 L 1646.0 1019.8 L 1332.0 1019.8 L 1332.0 1294.5 L 1250.0 1294.5"/><path d="M 1680.0 942.4 L 1646.0 942.4 L 1646.0 1019.8 L 1332.0 1019.8 L 1332.0 1294.5 L 1258.0 1294.5" stroke="#d97706"/><polygon points="1250.0,1294.5 1258.0,1290.9 1258.0,1298.1" fill="#d97706"/><title>work_ratings.userId → users.id  [work_ratings_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="work_ratings" data-dst="works">
+<path class="hit" d="M 1926.0 938.8 L 2044.0 938.8 L 2044.0 828.8 L 1978.0 828.8 L 1978.0 774.4 L 2054.0 774.4"/><path d="M 1926.0 938.8 L 2044.0 938.8 L 2044.0 828.8 L 1978.0 828.8 L 1978.0 774.4 L 2046.0 774.4" stroke="#d97706"/><polygon points="2054.0,774.4 2046.0,770.8 2046.0,778.0" fill="#d97706"/><title>work_ratings.workId → works.id  [work_ratings_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="work_semantic_profiles" data-dst="works">
+<path class="hit" d="M 1636.0 405.0 L 1646.0 405.0 L 1646.0 495.0 L 1942.0 495.0 L 1942.0 714.5 L 2054.0 714.5"/><path d="M 1636.0 405.0 L 1646.0 405.0 L 1646.0 495.0 L 1942.0 495.0 L 1942.0 714.5 L 2046.0 714.5" stroke="#d97706"/><polygon points="2054.0,714.5 2046.0,710.9 2046.0,718.1" fill="#d97706"/><title>work_semantic_profiles.workId → works.id  [work_semantic_profiles_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="works" data-dst="authors">
+<path class="hit" d="M 2300.0 803.3 L 2358.0 803.3 L 2358.0 834.8 L 2376.0 834.8 L 2376.0 1466.5 L 2386.0 1466.5"/><path d="M 2300.0 803.3 L 2358.0 803.3 L 2358.0 834.8 L 2376.0 834.8 L 2376.0 1466.5 L 2378.0 1466.5" stroke="#d97706"/><polygon points="2386.0,1466.5 2378.0,1462.9 2378.0,1470.1" fill="#d97706"/><title>works.authorId → authors.id  [works_authorId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="works" data-dst="living_worlds">
+<path class="hit" d="M 2054.0 806.3 L 2026.0 806.3 L 2026.0 840.8 L 626.0 840.8 L 626.0 1263.0 L 568.0 1263.0"/><path d="M 2054.0 806.3 L 2026.0 806.3 L 2026.0 840.8 L 626.0 840.8 L 626.0 1263.0 L 576.0 1263.0" stroke="#d97706"/><polygon points="568.0,1263.0 576.0,1259.4 576.0,1266.6" fill="#d97706"/><title>works.livingWorldId → living_worlds.id  [works_livingWorldId_fkey]  ON DELETE SET NULL</title></g>
+<g class="edge eK" data-src="world_council_members" data-dst="users">
+<path class="hit" d="M 272.0 1282.3 L 294.0 1282.3 L 294.0 1389.8 L 910.0 1389.8 L 910.0 1315.0 L 1004.0 1315.0"/><path d="M 272.0 1282.3 L 294.0 1282.3 L 294.0 1389.8 L 910.0 1389.8 L 910.0 1315.0 L 996.0 1315.0" stroke="#0d9488"/><polygon points="1004.0,1315.0 996.0,1311.4 996.0,1318.6" fill="#0d9488"/><title>world_council_members.userId → users.id  [world_council_members_userId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="world_council_members" data-dst="living_worlds">
+<path class="hit" d="M 272.0 1266.3 L 282.0 1266.3 L 282.0 1389.8 L 288.0 1389.8 L 288.0 1270.0 L 322.0 1270.0"/><path d="M 272.0 1266.3 L 282.0 1266.3 L 282.0 1389.8 L 288.0 1389.8 L 288.0 1270.0 L 314.0 1270.0" stroke="#0d9488"/><polygon points="322.0,1270.0 314.0,1266.5 314.0,1273.6" fill="#0d9488"/><title>world_council_members.worldId → living_worlds.id  [world_council_members_worldId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="world_council_votes" data-dst="users">
+<path class="hit" d="M 568.0 1522.0 L 596.0 1522.0 L 596.0 1407.8 L 952.0 1407.8 L 952.0 1347.5 L 1004.0 1347.5"/><path d="M 568.0 1522.0 L 596.0 1522.0 L 596.0 1407.8 L 952.0 1407.8 L 952.0 1347.5 L 996.0 1347.5" stroke="#0d9488"/><polygon points="1004.0,1347.5 996.0,1344.0 996.0,1351.1" fill="#0d9488"/><title>world_council_votes.voterId → users.id  [world_council_votes_voterId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge eK" data-src="world_council_votes" data-dst="living_worlds">
+<path class="hit" d="M 568.0 1483.5 L 590.0 1483.5 L 590.0 1407.8 L 584.0 1407.8 L 584.0 1300.6 L 568.0 1300.6"/><path d="M 568.0 1483.5 L 590.0 1483.5 L 590.0 1407.8 L 584.0 1407.8 L 584.0 1300.6 L 576.0 1300.6" stroke="#0d9488"/><polygon points="568.0,1300.6 576.0,1297.0 576.0,1304.2" fill="#0d9488"/><title>world_council_votes.worldId → living_worlds.id  [world_council_votes_worldId_fkey]  ON DELETE CASCADE</title></g>
+</g>
+<g id="tables">
+<g class="tbl" id="t-SectionEditSuggestion" data-t="SectionEditSuggestion" transform="translate(1004.0,1065.8)">
+<rect class="box" x="0" y="0" width="246" height="93" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">SectionEditSuggestion</text>
+<text class="cnt" x="238" y="17" text-anchor="end">12c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">sectionId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">proposedById</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">reviewedById</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-_AdCampaignToAdPlacement" data-t="_AdCampaignToAdPlacement" transform="translate(1680.0,264.0)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#0891b2"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#dceff4"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#dceff4"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#0891b2" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">_AdCampaignToAdPlacement</text>
+<text class="cnt" x="238" y="17" text-anchor="end">2c</text>
+<text class="cn pk" x="8" y="39.5">A</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<rect x="186.0" y="31.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="196.0" y="39.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn pk" x="8" y="54.5">B</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#92400e">PK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-ab_test_groups" data-t="ab_test_groups" transform="translate(636.0,1590.8)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#65a30d"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e9f2dd"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e9f2dd"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#65a30d" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">ab_test_groups</text>
+<text class="cnt" x="238" y="17" text-anchor="end">4c</text>
+<text class="cn pk" x="8" y="39.5">userId</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<rect x="186.0" y="31.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="196.0" y="39.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-achievements" data-t="achievements" transform="translate(322.0,1694.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">achievements</text>
+<text class="cnt" x="238" y="17" text-anchor="end">10c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">key</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-ad_campaigns" data-t="ad_campaigns" transform="translate(2054.0,264.0)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#0891b2"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#dceff4"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#dceff4"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#0891b2" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">ad_campaigns</text>
+<text class="cnt" x="238" y="17" text-anchor="end">13c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-ad_impressions" data-t="ad_impressions" transform="translate(2386.0,1065.8)">
+<rect class="box" x="0" y="0" width="246" height="93" rx="5" stroke="#0891b2"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#dceff4"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#dceff4"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#0891b2" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">ad_impressions</text>
+<text class="cnt" x="238" y="17" text-anchor="end">10c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">authorId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">workId</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-ad_placement_metrics" data-t="ad_placement_metrics" transform="translate(1390.0,264.0)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#0891b2"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#dceff4"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#dceff4"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#0891b2" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">ad_placement_metrics</text>
+<text class="cnt" x="238" y="17" text-anchor="end">17c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">placementId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-ad_placements" data-t="ad_placements" transform="translate(1004.0,368.0)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#0891b2"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#dceff4"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#dceff4"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#0891b2" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">ad_placements</text>
+<text class="cnt" x="238" y="17" text-anchor="end">17c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">createdBy</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-assessment_feedback" data-t="assessment_feedback" transform="translate(322.0,264.0)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#dc2626"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#fae0e0"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#fae0e0"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#dc2626" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">assessment_feedback</text>
+<text class="cnt" x="238" y="17" text-anchor="end">7c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-assessment_prompt_templates" data-t="assessment_prompt_templates" transform="translate(1004.0,130.0)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#dc2626"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#fae0e0"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#fae0e0"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#dc2626" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">assessment_prompt_templates</text>
+<text class="cnt" x="238" y="17" text-anchor="end">13c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">name</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-author_earnings" data-t="author_earnings" transform="translate(1390.0,1694.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">author_earnings</text>
+<text class="cnt" x="238" y="17" text-anchor="end">11c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">authorId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-author_recommendations" data-t="author_recommendations" transform="translate(2386.0,684.0)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#65a30d"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e9f2dd"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e9f2dd"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#65a30d" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">author_recommendations</text>
+<text class="cnt" x="238" y="17" text-anchor="end">5c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">recommendedWorkId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-authors" data-t="authors" transform="translate(2386.0,1435.8)">
+<rect class="box" x="0" y="0" width="246" height="66.4" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">authors</text>
+<text class="cnt" x="238" y="17" text-anchor="end">6c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-block_comments" data-t="block_comments" transform="translate(26.0,1694.8)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">block_comments</text>
+<text class="cnt" x="238" y="17" text-anchor="end">13c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-bookmarks" data-t="bookmarks" transform="translate(1680.0,1229.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">bookmarks</text>
+<text class="cnt" x="238" y="17" text-anchor="end">5c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">workId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-canon_characters" data-t="canon_characters" transform="translate(26.0,1435.8)">
+<rect class="box" x="0" y="0" width="246" height="93" rx="5" stroke="#0d9488"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#ddf0ee"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#ddf0ee"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#0d9488" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">canon_characters</text>
+<text class="cnt" x="238" y="17" text-anchor="end">12c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">worldId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">name</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">createdById</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-canon_entries" data-t="canon_entries" transform="translate(636.0,1065.8)">
+<rect class="box" x="0" y="0" width="246" height="108" rx="5" stroke="#0d9488"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#ddf0ee"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#ddf0ee"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#0d9488" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">canon_entries</text>
+<text class="cnt" x="238" y="17" text-anchor="end">11c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">worldId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">sourceWorkId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">sourceSectionId</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="99.5">createdById</text>
+<rect x="164.0" y="91.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="99.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="99.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-chapter_reactions" data-t="chapter_reactions" transform="translate(322.0,684.0)">
+<rect class="box" x="0" y="0" width="246" height="108" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">chapter_reactions</text>
+<text class="cnt" x="238" y="17" text-anchor="end">6c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">sectionId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">workId</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="99.5">emoji</text>
+<rect x="164.0" y="91.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="99.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="99.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-character_profiles" data-t="character_profiles" transform="translate(636.0,511.0)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#7c3aed"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#ece3fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#ece3fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#7c3aed" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">character_profiles</text>
+<text class="cnt" x="238" y="17" text-anchor="end">23c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-character_relationships" data-t="character_relationships" transform="translate(322.0,511.0)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#7c3aed"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#ece3fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#ece3fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#7c3aed" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">character_relationships</text>
+<text class="cnt" x="238" y="17" text-anchor="end">8c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">characterId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">relatedCharacterId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-character_versions" data-t="character_versions" transform="translate(26.0,511.0)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#7c3aed"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#ece3fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#ece3fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#7c3aed" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">character_versions</text>
+<text class="cnt" x="238" y="17" text-anchor="end">11c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">characterId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-collaboration_activity" data-t="collaboration_activity" transform="translate(1390.0,886.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">collaboration_activity</text>
+<text class="cnt" x="238" y="17" text-anchor="end">6c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">userId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-comment_likes" data-t="comment_likes" transform="translate(1004.0,1435.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">comment_likes</text>
+<text class="cnt" x="238" y="17" text-anchor="end">4c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">commentId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">userId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-comment_reports" data-t="comment_reports" transform="translate(636.0,1435.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">comment_reports</text>
+<text class="cnt" x="238" y="17" text-anchor="end">7c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">commentId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">userId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-comments" data-t="comments" transform="translate(636.0,1229.8)">
+<rect class="box" x="0" y="0" width="246" height="108" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">comments</text>
+<text class="cnt" x="238" y="17" text-anchor="end">21c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">sectionId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">userId</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="99.5">parentId</text>
+<rect x="164.0" y="91.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="99.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="99.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-community_links" data-t="community_links" transform="translate(636.0,1798.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">community_links</text>
+<text class="cnt" x="238" y="17" text-anchor="end">11c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">slug</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-content_moderation_queue" data-t="content_moderation_queue" transform="translate(322.0,368.0)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#dc2626"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#fae0e0"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#fae0e0"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#dc2626" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">content_moderation_queue</text>
+<text class="cnt" x="238" y="17" text-anchor="end">12c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">sectionId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-content_reports" data-t="content_reports" transform="translate(26.0,886.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#dc2626"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#fae0e0"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#fae0e0"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#dc2626" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">content_reports</text>
+<text class="cnt" x="238" y="17" text-anchor="end">12c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">reportedBy</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-content_similarity" data-t="content_similarity" transform="translate(2054.0,511.0)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#65a30d"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e9f2dd"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e9f2dd"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#65a30d" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">content_similarity</text>
+<text class="cnt" x="238" y="17" text-anchor="end">5c</text>
+<text class="cn pk" x="8" y="39.5">workId1</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<rect x="186.0" y="31.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="196.0" y="39.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn pk" x="8" y="54.5">workId2</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#92400e">PK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn pk" x="8" y="69.5">similarityType</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-content_validations" data-t="content_validations" transform="translate(26.0,368.0)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#dc2626"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#fae0e0"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#fae0e0"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#dc2626" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">content_validations</text>
+<text class="cnt" x="238" y="17" text-anchor="end">11c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">sectionId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-contest_entries" data-t="contest_entries" transform="translate(636.0,368.0)">
+<rect class="box" x="0" y="0" width="246" height="93" rx="5" stroke="#9333ea"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#efe2fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#efe2fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#9333ea" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">contest_entries</text>
+<text class="cnt" x="238" y="17" text-anchor="end">9c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">contestId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">workId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">userId</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-contests" data-t="contests" transform="translate(1004.0,264.0)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#9333ea"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#efe2fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#efe2fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#9333ea" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">contests</text>
+<text class="cnt" x="238" y="17" text-anchor="end">19c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-contributor_profiles" data-t="contributor_profiles" transform="translate(1390.0,1590.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">contributor_profiles</text>
+<text class="cnt" x="238" y="17" text-anchor="end">9c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-creator_fan_content_settings" data-t="creator_fan_content_settings" transform="translate(2386.0,1590.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">creator_fan_content_settings</text>
+<text class="cnt" x="238" y="17" text-anchor="end">9c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">creatorId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-creator_profiles" data-t="creator_profiles" transform="translate(1680.0,1694.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">creator_profiles</text>
+<text class="cnt" x="238" y="17" text-anchor="end">19c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">authorId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-creator_recommendations" data-t="creator_recommendations" transform="translate(1390.0,1065.8)">
+<rect class="box" x="0" y="0" width="246" height="93" rx="5" stroke="#65a30d"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e9f2dd"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e9f2dd"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#65a30d" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">creator_recommendations</text>
+<text class="cnt" x="238" y="17" text-anchor="end">18c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">creatorId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">recommendedWorkId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">recommendedAuthorId</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-default_ad_configs" data-t="default_ad_configs" transform="translate(1680.0,368.0)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#0891b2"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#dceff4"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#dceff4"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#0891b2" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">default_ad_configs</text>
+<text class="cnt" x="238" y="17" text-anchor="end">16c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-edit_suggestions" data-t="edit_suggestions" transform="translate(2386.0,368.0)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">edit_suggestions</text>
+<text class="cnt" x="238" y="17" text-anchor="end">15c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-fan_audiobooks" data-t="fan_audiobooks" transform="translate(1004.0,511.0)">
+<rect class="box" x="0" y="0" width="246" height="108" rx="5" stroke="#db2777"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9e0eb"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9e0eb"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#db2777" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">fan_audiobooks</text>
+<text class="cnt" x="238" y="17" text-anchor="end">17c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">chapterId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">tier</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="99.5">narratorId</text>
+<rect x="164.0" y="91.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="99.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="99.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-fan_content_votes" data-t="fan_content_votes" transform="translate(1680.0,511.0)">
+<rect class="box" x="0" y="0" width="246" height="93" rx="5" stroke="#db2777"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9e0eb"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9e0eb"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#db2777" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">fan_content_votes</text>
+<text class="cnt" x="238" y="17" text-anchor="end">9c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">fanTranslationId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">fanAudiobookId</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="76.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="84.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-fan_translations" data-t="fan_translations" transform="translate(1390.0,511.0)">
+<rect class="box" x="0" y="0" width="246" height="123" rx="5" stroke="#db2777"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9e0eb"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9e0eb"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#db2777" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">fan_translations</text>
+<text class="cnt" x="238" y="17" text-anchor="end">19c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">chapterId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">languageCode</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="99.5">tier</text>
+<rect x="164.0" y="91.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="99.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="99.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="114.5">translatorId</text>
+<rect x="164.0" y="106.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="114.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="114.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-glossary_definition_versions" data-t="glossary_definition_versions" transform="translate(2386.0,264.0)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#db2777"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9e0eb"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9e0eb"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#db2777" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">glossary_definition_versions</text>
+<text class="cnt" x="238" y="17" text-anchor="end">7c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">glossaryEntryId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-glossary_entries" data-t="glossary_entries" transform="translate(2054.0,368.0)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#db2777"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9e0eb"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9e0eb"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#db2777" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">glossary_entries</text>
+<text class="cnt" x="238" y="17" text-anchor="end">11c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-image_submissions" data-t="image_submissions" transform="translate(322.0,1065.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#7c3aed"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#ece3fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#ece3fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#7c3aed" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">image_submissions</text>
+<text class="cnt" x="238" y="17" text-anchor="end">13c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">characterId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">userId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-images" data-t="images" transform="translate(26.0,1065.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#7c3aed"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#ece3fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#ece3fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#7c3aed" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">images</text>
+<text class="cnt" x="238" y="17" text-anchor="end">19c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">storageKey</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-level_tiers" data-t="level_tiers" transform="translate(26.0,1798.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">level_tiers</text>
+<text class="cnt" x="238" y="17" text-anchor="end">5c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">level</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">int</text>
+</g>
+<g class="tbl" id="t-likes" data-t="likes" transform="translate(1390.0,1229.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">likes</text>
+<text class="cnt" x="238" y="17" text-anchor="end">4c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">workId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-living_worlds" data-t="living_worlds" transform="translate(322.0,1229.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#0d9488"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#ddf0ee"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#ddf0ee"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#0d9488" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">living_worlds</text>
+<text class="cnt" x="238" y="17" text-anchor="end">11c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">slug</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">founderId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-llm_usage_logs" data-t="llm_usage_logs" transform="translate(636.0,130.0)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#dc2626"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#fae0e0"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#fae0e0"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#dc2626" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">llm_usage_logs</text>
+<text class="cnt" x="238" y="17" text-anchor="end">12c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-lore_contradiction_flags" data-t="lore_contradiction_flags" transform="translate(636.0,886.8)">
+<rect class="box" x="0" y="0" width="246" height="123" rx="5" stroke="#0d9488"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#ddf0ee"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#ddf0ee"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#0d9488" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">lore_contradiction_flags</text>
+<text class="cnt" x="238" y="17" text-anchor="end">11c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">worldId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">canonEntryId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">sourceWorkId</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="99.5">sourceSectionId</text>
+<rect x="164.0" y="91.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="99.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="99.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="114.5">resolvedById</text>
+<rect x="164.0" y="106.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="114.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="114.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-notifications" data-t="notifications" transform="translate(1680.0,1590.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">notifications</text>
+<text class="cnt" x="238" y="17" text-anchor="end">8c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-payouts" data-t="payouts" transform="translate(1680.0,1435.8)">
+<rect class="box" x="0" y="0" width="246" height="123" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">payouts</text>
+<text class="cnt" x="238" y="17" text-anchor="end">14c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">authorId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">earningsId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">idempotencyKey</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="99.5">processedById</text>
+<rect x="164.0" y="91.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="99.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="99.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="114.5">requestedById</text>
+<rect x="164.0" y="106.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="114.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="114.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-points_ledger" data-t="points_ledger" transform="translate(26.0,1590.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">points_ledger</text>
+<text class="cnt" x="238" y="17" text-anchor="end">7c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-premium_revenue_pools" data-t="premium_revenue_pools" transform="translate(322.0,1798.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">premium_revenue_pools</text>
+<text class="cnt" x="238" y="17" text-anchor="end">7c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">month</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-profile_blocks" data-t="profile_blocks" transform="translate(2054.0,1694.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">profile_blocks</text>
+<text class="cnt" x="238" y="17" text-anchor="end">15c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">profileId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-quality_assessment_history" data-t="quality_assessment_history" transform="translate(26.0,130.0)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#dc2626"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#fae0e0"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#fae0e0"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#dc2626" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">quality_assessment_history</text>
+<text class="cnt" x="238" y="17" text-anchor="end">11c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-quality_assessment_queue" data-t="quality_assessment_queue" transform="translate(26.0,264.0)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#dc2626"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#fae0e0"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#fae0e0"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#dc2626" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">quality_assessment_queue</text>
+<text class="cnt" x="238" y="17" text-anchor="end">12c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-quality_assessments" data-t="quality_assessments" transform="translate(636.0,264.0)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#dc2626"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#fae0e0"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#fae0e0"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#dc2626" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">quality_assessments</text>
+<text class="cnt" x="238" y="17" text-anchor="end">29c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">sectionId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-reading_history" data-t="reading_history" transform="translate(1390.0,684.0)">
+<rect class="box" x="0" y="0" width="246" height="93" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">reading_history</text>
+<text class="cnt" x="238" y="17" text-anchor="end">6c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">workId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">sectionId</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-reading_list_items" data-t="reading_list_items" transform="translate(1390.0,1435.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">reading_list_items</text>
+<text class="cnt" x="238" y="17" text-anchor="end">6c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">readingListId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">workId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-reading_lists" data-t="reading_lists" transform="translate(1004.0,1590.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">reading_lists</text>
+<text class="cnt" x="238" y="17" text-anchor="end">7c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-reading_sessions" data-t="reading_sessions" transform="translate(1004.0,684.0)">
+<rect class="box" x="0" y="0" width="246" height="93" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">reading_sessions</text>
+<text class="cnt" x="238" y="17" text-anchor="end">13c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">workId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">sectionId</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-recommendation_cache" data-t="recommendation_cache" transform="translate(2054.0,1065.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#65a30d"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e9f2dd"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e9f2dd"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#65a30d" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">recommendation_cache</text>
+<text class="cnt" x="238" y="17" text-anchor="end">8c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">workId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-recommendation_feedback" data-t="recommendation_feedback" transform="translate(1680.0,1065.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#65a30d"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e9f2dd"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e9f2dd"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#65a30d" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">recommendation_feedback</text>
+<text class="cnt" x="238" y="17" text-anchor="end">8c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">workId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-search_analytics" data-t="search_analytics" transform="translate(322.0,1590.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#65a30d"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e9f2dd"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e9f2dd"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#65a30d" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">search_analytics</text>
+<text class="cnt" x="238" y="17" text-anchor="end">8c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-section_locks" data-t="section_locks" transform="translate(26.0,684.0)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">section_locks</text>
+<text class="cnt" x="238" y="17" text-anchor="end">5c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">sectionId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">userId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-section_presence" data-t="section_presence" transform="translate(322.0,886.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">section_presence</text>
+<text class="cnt" x="238" y="17" text-anchor="end">8c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">sectionId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">userId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-section_versions" data-t="section_versions" transform="translate(1004.0,886.8)">
+<rect class="box" x="0" y="0" width="246" height="123" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">section_versions</text>
+<text class="cnt" x="238" y="17" text-anchor="end">10c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">sectionId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">versionNumber</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">int</text>
+<text class="cn" x="8" y="99.5">createdById</text>
+<rect x="164.0" y="91.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="99.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="99.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="114.5">suggestionId</text>
+<rect x="164.0" y="106.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="114.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="114.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-sections" data-t="sections" transform="translate(636.0,684.0)">
+<rect class="box" x="0" y="0" width="246" height="74.0" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">sections</text>
+<text class="cnt" x="238" y="17" text-anchor="end">16c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-series" data-t="series" transform="translate(2386.0,1229.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">series</text>
+<text class="cnt" x="238" y="17" text-anchor="end">8c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">authorId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-series_volumes" data-t="series_volumes" transform="translate(2386.0,886.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">series_volumes</text>
+<text class="cnt" x="238" y="17" text-anchor="end">7c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">seriesId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-series_works" data-t="series_works" transform="translate(2054.0,886.8)">
+<rect class="box" x="0" y="0" width="246" height="93" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">series_works</text>
+<text class="cnt" x="238" y="17" text-anchor="end">6c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">seriesId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">workId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">volumeId</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-site_settings" data-t="site_settings" transform="translate(1390.0,130.0)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#9333ea"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#efe2fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#efe2fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#9333ea" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">site_settings</text>
+<text class="cnt" x="238" y="17" text-anchor="end">8c</text>
+<text class="cn pk" x="8" y="39.5">key</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-stripe_event_logs" data-t="stripe_event_logs" transform="translate(1004.0,1798.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">stripe_event_logs</text>
+<text class="cnt" x="238" y="17" text-anchor="end">7c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">eventId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-subscriptions" data-t="subscriptions" transform="translate(2054.0,1590.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">subscriptions</text>
+<text class="cnt" x="238" y="17" text-anchor="end">5c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">authorId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-tier3_deals" data-t="tier3_deals" transform="translate(2054.0,1435.8)">
+<rect class="box" x="0" y="0" width="246" height="93" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">tier3_deals</text>
+<text class="cnt" x="238" y="17" text-anchor="end">14c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">creatorId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">contributorId</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-translation_suggestions" data-t="translation_suggestions" transform="translate(2054.0,130.0)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#db2777"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9e0eb"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9e0eb"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#db2777" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">translation_suggestions</text>
+<text class="cnt" x="238" y="17" text-anchor="end">17c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-translation_votes" data-t="translation_votes" transform="translate(1680.0,130.0)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#db2777"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9e0eb"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9e0eb"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#db2777" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">translation_votes</text>
+<text class="cnt" x="238" y="17" text-anchor="end">5c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">translationSuggestionId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">userId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-translations" data-t="translations" transform="translate(2386.0,130.0)">
+<rect class="box" x="0" y="0" width="246" height="108" rx="5" stroke="#db2777"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9e0eb"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9e0eb"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#db2777" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">translations</text>
+<text class="cnt" x="238" y="17" text-anchor="end">15c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">blockId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">sentenceId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">language</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="99.5">version</text>
+<rect x="164.0" y="91.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="99.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="99.5" text-anchor="end">int</text>
+</g>
+<g class="tbl" id="t-translator_profiles" data-t="translator_profiles" transform="translate(2386.0,1694.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">translator_profiles</text>
+<text class="cnt" x="238" y="17" text-anchor="end">10c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-trending_metrics" data-t="trending_metrics" transform="translate(2386.0,511.0)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#65a30d"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e9f2dd"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e9f2dd"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#65a30d" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">trending_metrics</text>
+<text class="cnt" x="238" y="17" text-anchor="end">7c</text>
+<text class="cn pk" x="8" y="39.5">workId</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<rect x="186.0" y="31.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="196.0" y="39.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-user_achievements" data-t="user_achievements" transform="translate(636.0,1694.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#16a34a"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#def2e5"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#def2e5"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#16a34a" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">user_achievements</text>
+<text class="cnt" x="238" y="17" text-anchor="end">6c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">achievementId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-user_profiles" data-t="user_profiles" transform="translate(1004.0,1694.8)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">user_profiles</text>
+<text class="cnt" x="238" y="17" text-anchor="end">9c</text>
+<text class="cn pk" x="8" y="39.5">userId</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<rect x="186.0" y="31.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="196.0" y="39.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-user_signals" data-t="user_signals" transform="translate(2054.0,1229.8)">
+<rect class="box" x="0" y="0" width="246" height="93" rx="5" stroke="#65a30d"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e9f2dd"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e9f2dd"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#65a30d" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">user_signals</text>
+<text class="cnt" x="238" y="17" text-anchor="end">10c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">workId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">authorId</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-users" data-t="users" transform="translate(1004.0,1229.8)">
+<rect class="box" x="0" y="0" width="246" height="150.0" rx="5" stroke="#2563eb"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#e0e9fc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#e0e9fc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#2563eb" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">users</text>
+<text class="cnt" x="238" y="17" text-anchor="end">21c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">email</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">username</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-validation_rules" data-t="validation_rules" transform="translate(322.0,130.0)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#dc2626"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#fae0e0"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#fae0e0"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#dc2626" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">validation_rules</text>
+<text class="cnt" x="238" y="17" text-anchor="end">8c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">name</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-work_collaborators" data-t="work_collaborators" transform="translate(1680.0,684.0)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">work_collaborators</text>
+<text class="cnt" x="238" y="17" text-anchor="end">10c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">userId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-work_ratings" data-t="work_ratings" transform="translate(1680.0,886.8)">
+<rect class="box" x="0" y="0" width="246" height="78" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">work_ratings</text>
+<text class="cnt" x="238" y="17" text-anchor="end">12c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">workId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">userId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-work_semantic_profiles" data-t="work_semantic_profiles" transform="translate(1390.0,368.0)">
+<rect class="box" x="0" y="0" width="246" height="48" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">work_semantic_profiles</text>
+<text class="cnt" x="238" y="17" text-anchor="end">9c</text>
+<text class="cn pk" x="8" y="39.5">workId</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<rect x="186.0" y="31.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="196.0" y="39.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-works" data-t="works" transform="translate(2054.0,684.0)">
+<rect class="box" x="0" y="0" width="246" height="134.8" rx="5" stroke="#d97706"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#f9ebdc"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#f9ebdc"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#d97706" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">works</text>
+<text class="cnt" x="238" y="17" text-anchor="end">22c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">authorId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">livingWorldId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-world_council_members" data-t="world_council_members" transform="translate(26.0,1229.8)">
+<rect class="box" x="0" y="0" width="246" height="63" rx="5" stroke="#0d9488"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#ddf0ee"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#ddf0ee"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#0d9488" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">world_council_members</text>
+<text class="cnt" x="238" y="17" text-anchor="end">4c</text>
+<text class="cn pk" x="8" y="39.5">worldId</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<rect x="186.0" y="31.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="196.0" y="39.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn pk" x="8" y="54.5">userId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#92400e">PK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+</g>
+<g class="tbl" id="t-world_council_votes" data-t="world_council_votes" transform="translate(322.0,1435.8)">
+<rect class="box" x="0" y="0" width="246" height="108" rx="5" stroke="#0d9488"/>
+<rect x="0" y="0" width="246" height="26" rx="5" fill="#ddf0ee"/>
+<rect x="0" y="13.0" width="246" height="13.0" fill="#ddf0ee"/>
+<line x1="0" y1="26" x2="246" y2="26" stroke="#0d9488" stroke-width="1"/>
+<text class="nm" x="8" y="17.5">world_council_votes</text>
+<text class="cnt" x="238" y="17" text-anchor="end">8c</text>
+<text class="cn pk" x="8" y="39.5">id</text>
+<rect x="164.0" y="31.3" width="20" height="10" rx="2" fill="#fef3c7"/><text class="tag" x="174.0" y="39.2" text-anchor="middle" fill="#92400e">PK</text>
+<text class="ct" x="238" y="39.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="54.5">worldId</text>
+<rect x="164.0" y="46.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="54.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="46.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="54.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="54.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="69.5">voterId</text>
+<rect x="164.0" y="61.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="174.0" y="69.2" text-anchor="middle" fill="#1d4ed8">FK</text>
+<rect x="186.0" y="61.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="196.0" y="69.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="69.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="84.5">targetType</text>
+<rect x="164.0" y="76.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="84.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="84.5" text-anchor="end">str</text>
+<text class="cn" x="8" y="99.5">targetId</text>
+<rect x="164.0" y="91.3" width="20" height="10" rx="2" fill="#f3e8ff"/><text class="tag" x="174.0" y="99.2" text-anchor="middle" fill="#7e22ce">UQ</text>
+<text class="ct" x="238" y="99.5" text-anchor="end">str</text>
+</g>
+</g>
+</svg>

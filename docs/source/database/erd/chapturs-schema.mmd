@@ -1,0 +1,555 @@
+erDiagram
+  SectionEditSuggestion {
+    text id PK
+    text sectionId FK
+    text proposedById FK
+    text reviewedById FK
+  }
+  _AdCampaignToAdPlacement {
+    text A PK
+    text B PK
+    text A FK
+    text B FK
+  }
+  ab_test_groups {
+    text userId PK
+    text userId FK
+  }
+  achievements {
+    text id PK
+  }
+  ad_campaigns {
+    text id PK
+  }
+  ad_impressions {
+    text id PK
+    text userId FK
+    text authorId FK
+    text workId FK
+  }
+  ad_placement_metrics {
+    text id PK
+    text placementId FK
+  }
+  ad_placements {
+    text id PK
+    text workId FK
+    text createdBy FK
+  }
+  assessment_feedback {
+    text id PK
+  }
+  assessment_prompt_templates {
+    text id PK
+  }
+  author_earnings {
+    text id PK
+    text authorId FK
+  }
+  author_recommendations {
+    text id PK
+    text workId FK
+    text recommendedWorkId FK
+  }
+  authors {
+    text id PK
+    text userId FK
+  }
+  block_comments {
+    text id PK
+  }
+  bookmarks {
+    text id PK
+    text userId FK
+    text workId FK
+  }
+  canon_characters {
+    text id PK
+    text worldId FK
+    text createdById FK
+  }
+  canon_entries {
+    text id PK
+    text worldId FK
+    text sourceWorkId FK
+    text sourceSectionId FK
+    text createdById FK
+  }
+  chapter_reactions {
+    text id PK
+    text userId FK
+    text sectionId FK
+    text workId FK
+  }
+  character_profiles {
+    text id PK
+    text workId FK
+  }
+  character_relationships {
+    text id PK
+    text characterId FK
+    text relatedCharacterId FK
+  }
+  character_versions {
+    text id PK
+    text characterId FK
+  }
+  collaboration_activity {
+    text id PK
+    text workId FK
+    text userId FK
+  }
+  comment_likes {
+    text id PK
+    text commentId FK
+    text userId FK
+  }
+  comment_reports {
+    text id PK
+    text commentId FK
+    text userId FK
+  }
+  comments {
+    text id PK
+    text workId FK
+    text sectionId FK
+    text userId FK
+    text parentId FK
+  }
+  community_links {
+    text id PK
+  }
+  content_moderation_queue {
+    text id PK
+    text workId FK
+    text sectionId FK
+  }
+  content_reports {
+    text id PK
+    text reportedBy FK
+  }
+  content_similarity {
+    text workId1 PK
+    text workId2 PK
+    text similarityType PK
+    text workId1 FK
+    text workId2 FK
+  }
+  content_validations {
+    text id PK
+    text workId FK
+    text sectionId FK
+  }
+  contest_entries {
+    text id PK
+    text contestId FK
+    text workId FK
+    text userId FK
+  }
+  contests {
+    text id PK
+  }
+  contributor_profiles {
+    text id PK
+    text userId FK
+  }
+  creator_fan_content_settings {
+    text id PK
+    text creatorId FK
+  }
+  creator_profiles {
+    text id PK
+    text authorId FK
+  }
+  creator_recommendations {
+    text id PK
+    text creatorId FK
+    text recommendedWorkId FK
+    text recommendedAuthorId FK
+  }
+  default_ad_configs {
+    text id PK
+    text workId FK
+  }
+  edit_suggestions {
+    text id PK
+  }
+  fan_audiobooks {
+    text id PK
+    text workId FK
+    text chapterId FK
+    text narratorId FK
+  }
+  fan_content_votes {
+    text id PK
+    text userId FK
+    text fanTranslationId FK
+    text fanAudiobookId FK
+  }
+  fan_translations {
+    text id PK
+    text workId FK
+    text chapterId FK
+    text translatorId FK
+  }
+  glossary_definition_versions {
+    text id PK
+    text glossaryEntryId FK
+  }
+  glossary_entries {
+    text id PK
+    text workId FK
+  }
+  image_submissions {
+    text id PK
+    text characterId FK
+    text userId FK
+  }
+  images {
+    text id PK
+  }
+  level_tiers {
+    text id PK
+  }
+  likes {
+    text id PK
+    text userId FK
+    text workId FK
+  }
+  living_worlds {
+    text id PK
+    text founderId FK
+  }
+  llm_usage_logs {
+    text id PK
+  }
+  lore_contradiction_flags {
+    text id PK
+    text worldId FK
+    text canonEntryId FK
+    text sourceWorkId FK
+    text sourceSectionId FK
+    text resolvedById FK
+  }
+  notifications {
+    text id PK
+    text userId FK
+  }
+  payouts {
+    text id PK
+    text authorId FK
+    text earningsId FK
+    text processedById FK
+    text requestedById FK
+  }
+  points_ledger {
+    text id PK
+    text userId FK
+  }
+  premium_revenue_pools {
+    text id PK
+  }
+  profile_blocks {
+    text id PK
+    text profileId FK
+  }
+  quality_assessment_history {
+    text id PK
+  }
+  quality_assessment_queue {
+    text id PK
+  }
+  quality_assessments {
+    text id PK
+  }
+  reading_history {
+    text id PK
+    text userId FK
+    text workId FK
+    text sectionId FK
+  }
+  reading_list_items {
+    text id PK
+    text readingListId FK
+    text workId FK
+  }
+  reading_lists {
+    text id PK
+    text userId FK
+  }
+  reading_sessions {
+    text id PK
+    text userId FK
+    text workId FK
+    text sectionId FK
+  }
+  recommendation_cache {
+    text id PK
+    text userId FK
+    text workId FK
+  }
+  recommendation_feedback {
+    text id PK
+    text userId FK
+    text workId FK
+  }
+  search_analytics {
+    text id PK
+    text userId FK
+  }
+  section_locks {
+    text id PK
+    text sectionId FK
+    text userId FK
+  }
+  section_presence {
+    text id PK
+    text sectionId FK
+    text userId FK
+  }
+  section_versions {
+    text id PK
+    text workId FK
+    text sectionId FK
+    text createdById FK
+    text suggestionId FK
+  }
+  sections {
+    text id PK
+    text workId FK
+  }
+  series {
+    text id PK
+    text authorId FK
+  }
+  series_volumes {
+    text id PK
+    text seriesId FK
+  }
+  series_works {
+    text id PK
+    text seriesId FK
+    text workId FK
+    text volumeId FK
+  }
+  site_settings {
+    text key PK
+  }
+  stripe_event_logs {
+    text id PK
+  }
+  subscriptions {
+    text id PK
+    text userId FK
+    text authorId FK
+  }
+  tier3_deals {
+    text id PK
+    text workId FK
+    text creatorId FK
+    text contributorId FK
+  }
+  translation_suggestions {
+    text id PK
+  }
+  translation_votes {
+    text id PK
+  }
+  translations {
+    text id PK
+  }
+  translator_profiles {
+    text id PK
+  }
+  trending_metrics {
+    text workId PK
+    text workId FK
+  }
+  user_achievements {
+    text id PK
+    text userId FK
+    text achievementId FK
+  }
+  user_profiles {
+    text userId PK
+    text userId FK
+  }
+  user_signals {
+    text id PK
+    text userId FK
+    text workId FK
+    text authorId FK
+  }
+  users {
+    text id PK
+  }
+  validation_rules {
+    text id PK
+  }
+  work_collaborators {
+    text id PK
+    text workId FK
+    text userId FK
+  }
+  work_ratings {
+    text id PK
+    text workId FK
+    text userId FK
+  }
+  work_semantic_profiles {
+    text workId PK
+    text workId FK
+  }
+  works {
+    text id PK
+    text authorId FK
+    text livingWorldId FK
+  }
+  world_council_members {
+    text worldId PK
+    text userId PK
+    text worldId FK
+    text userId FK
+  }
+  world_council_votes {
+    text id PK
+    text worldId FK
+    text voterId FK
+  }
+  SectionEditSuggestion }|--|| users : "proposedById"
+  SectionEditSuggestion }|--|| users : "reviewedById"
+  SectionEditSuggestion }|--|| sections : "sectionId"
+  _AdCampaignToAdPlacement }|--|| ad_campaigns : "A"
+  _AdCampaignToAdPlacement }|--|| ad_placements : "B"
+  ab_test_groups }|--|| users : "userId"
+  ad_impressions }|--|| authors : "authorId"
+  ad_impressions }|--|| users : "userId"
+  ad_impressions }|--|| works : "workId"
+  ad_placement_metrics }|--|| ad_placements : "placementId"
+  ad_placements }|--|| users : "createdBy"
+  ad_placements }|--|| works : "workId"
+  author_earnings }|--|| authors : "authorId"
+  author_recommendations }|--|| works : "recommendedWorkId"
+  author_recommendations }|--|| works : "workId"
+  authors }|--|| users : "userId"
+  bookmarks }|--|| users : "userId"
+  bookmarks }|--|| works : "workId"
+  canon_characters }|--|| users : "createdById"
+  canon_characters }|--|| living_worlds : "worldId"
+  canon_entries }|--|| users : "createdById"
+  canon_entries }|--|| sections : "sourceSectionId"
+  canon_entries }|--|| works : "sourceWorkId"
+  canon_entries }|--|| living_worlds : "worldId"
+  chapter_reactions }|--|| sections : "sectionId"
+  chapter_reactions }|--|| users : "userId"
+  chapter_reactions }|--|| works : "workId"
+  character_profiles }|--|| works : "workId"
+  character_relationships }|--|| character_profiles : "characterId"
+  character_relationships }|--|| character_profiles : "relatedCharacterId"
+  character_versions }|--|| character_profiles : "characterId"
+  collaboration_activity }|--|| users : "userId"
+  collaboration_activity }|--|| works : "workId"
+  comment_likes }|--|| comments : "commentId"
+  comment_likes }|--|| users : "userId"
+  comment_reports }|--|| comments : "commentId"
+  comment_reports }|--|| users : "userId"
+  comments }|--|| comments : "parentId"
+  comments }|--|| sections : "sectionId"
+  comments }|--|| users : "userId"
+  comments }|--|| works : "workId"
+  content_moderation_queue }|--|| sections : "sectionId"
+  content_moderation_queue }|--|| works : "workId"
+  content_reports }|--|| users : "reportedBy"
+  content_similarity }|--|| works : "workId1"
+  content_similarity }|--|| works : "workId2"
+  content_validations }|--|| sections : "sectionId"
+  content_validations }|--|| works : "workId"
+  contest_entries }|--|| contests : "contestId"
+  contest_entries }|--|| users : "userId"
+  contest_entries }|--|| works : "workId"
+  contributor_profiles }|--|| users : "userId"
+  creator_fan_content_settings }|--|| authors : "creatorId"
+  creator_profiles }|--|| authors : "authorId"
+  creator_recommendations }|--|| users : "creatorId"
+  creator_recommendations }|--|| users : "recommendedAuthorId"
+  creator_recommendations }|--|| works : "recommendedWorkId"
+  default_ad_configs }|--|| works : "workId"
+  fan_audiobooks }|--|| sections : "chapterId"
+  fan_audiobooks }|--|| users : "narratorId"
+  fan_audiobooks }|--|| works : "workId"
+  fan_content_votes }|--|| fan_audiobooks : "fanAudiobookId"
+  fan_content_votes }|--|| fan_translations : "fanTranslationId"
+  fan_content_votes }|--|| users : "userId"
+  fan_translations }|--|| sections : "chapterId"
+  fan_translations }|--|| users : "translatorId"
+  fan_translations }|--|| works : "workId"
+  glossary_definition_versions }|--|| glossary_entries : "glossaryEntryId"
+  glossary_entries }|--|| works : "workId"
+  image_submissions }|--|| character_profiles : "characterId"
+  image_submissions }|--|| users : "userId"
+  likes }|--|| users : "userId"
+  likes }|--|| works : "workId"
+  living_worlds }|--|| users : "founderId"
+  lore_contradiction_flags }|--|| canon_entries : "canonEntryId"
+  lore_contradiction_flags }|--|| users : "resolvedById"
+  lore_contradiction_flags }|--|| sections : "sourceSectionId"
+  lore_contradiction_flags }|--|| works : "sourceWorkId"
+  lore_contradiction_flags }|--|| living_worlds : "worldId"
+  notifications }|--|| users : "userId"
+  payouts }|--|| authors : "authorId"
+  payouts }|--|| author_earnings : "earningsId"
+  payouts }|--|| users : "processedById"
+  payouts }|--|| users : "requestedById"
+  points_ledger }|--|| users : "userId"
+  profile_blocks }|--|| creator_profiles : "profileId"
+  reading_history }|--|| sections : "sectionId"
+  reading_history }|--|| users : "userId"
+  reading_history }|--|| works : "workId"
+  reading_list_items }|--|| reading_lists : "readingListId"
+  reading_list_items }|--|| works : "workId"
+  reading_lists }|--|| users : "userId"
+  reading_sessions }|--|| sections : "sectionId"
+  reading_sessions }|--|| users : "userId"
+  reading_sessions }|--|| works : "workId"
+  recommendation_cache }|--|| users : "userId"
+  recommendation_cache }|--|| works : "workId"
+  recommendation_feedback }|--|| users : "userId"
+  recommendation_feedback }|--|| works : "workId"
+  search_analytics }|--|| users : "userId"
+  section_locks }|--|| sections : "sectionId"
+  section_locks }|--|| users : "userId"
+  section_presence }|--|| sections : "sectionId"
+  section_presence }|--|| users : "userId"
+  section_versions }|--|| users : "createdById"
+  section_versions }|--|| sections : "sectionId"
+  section_versions }|--|| SectionEditSuggestion : "suggestionId"
+  section_versions }|--|| works : "workId"
+  sections }|--|| works : "workId"
+  series }|--|| authors : "authorId"
+  series_volumes }|--|| series : "seriesId"
+  series_works }|--|| series : "seriesId"
+  series_works }|--|| series_volumes : "volumeId"
+  series_works }|--|| works : "workId"
+  subscriptions }|--|| authors : "authorId"
+  subscriptions }|--|| users : "userId"
+  tier3_deals }|--|| users : "contributorId"
+  tier3_deals }|--|| authors : "creatorId"
+  tier3_deals }|--|| works : "workId"
+  trending_metrics }|--|| works : "workId"
+  user_achievements }|--|| achievements : "achievementId"
+  user_achievements }|--|| users : "userId"
+  user_profiles }|--|| users : "userId"
+  user_signals }|--|| authors : "authorId"
+  user_signals }|--|| users : "userId"
+  user_signals }|--|| works : "workId"
+  work_collaborators }|--|| users : "userId"
+  work_collaborators }|--|| works : "workId"
+  work_ratings }|--|| users : "userId"
+  work_ratings }|--|| works : "workId"
+  work_semantic_profiles }|--|| works : "workId"
+  works }|--|| authors : "authorId"
+  works }|--|| living_worlds : "livingWorldId"
+  world_council_members }|--|| users : "userId"
+  world_council_members }|--|| living_worlds : "worldId"
+  world_council_votes }|--|| users : "voterId"
+  world_council_votes }|--|| living_worlds : "worldId"

@@ -1,0 +1,148 @@
+{
+ "accounts-creators": {
+  "domain": "Accounts & Creators",
+  "tables": 17,
+  "ghosts": [
+   "works"
+  ],
+  "crossings": 33,
+  "dims": [
+   1960,
+   1035
+  ],
+  "cols": 180
+ },
+ "works-publishing": {
+  "domain": "Works & Publishing",
+  "tables": 14,
+  "ghosts": [
+   "authors",
+   "living_worlds",
+   "users"
+  ],
+  "crossings": 58,
+  "dims": [
+   1996,
+   1095
+  ],
+  "cols": 146
+ },
+ "reader-activity": {
+  "domain": "Reader Activity",
+  "tables": 14,
+  "ghosts": [
+   "sections",
+   "users",
+   "works"
+  ],
+  "crossings": 77,
+  "dims": [
+   1630,
+   1062
+  ],
+  "cols": 115
+ },
+ "fan-content-translation": {
+  "domain": "Fan Content & Translation",
+  "tables": 8,
+  "ghosts": [
+   "sections",
+   "users",
+   "works"
+  ],
+  "crossings": 17,
+  "dims": [
+   1786,
+   814
+  ],
+  "cols": 100
+ },
+ "characters-media": {
+  "domain": "Characters & Media",
+  "tables": 5,
+  "ghosts": [
+   "users",
+   "works"
+  ],
+  "crossings": 7,
+  "dims": [
+   1624,
+   898
+  ],
+  "cols": 74
+ },
+ "living-worlds": {
+  "domain": "Living Worlds",
+  "tables": 6,
+  "ghosts": [
+   "sections",
+   "users",
+   "works"
+  ],
+  "crossings": 48,
+  "dims": [
+   1834,
+   637
+  ],
+  "cols": 57
+ },
+ "quality-moderation": {
+  "domain": "Quality & Moderation",
+  "tables": 10,
+  "ghosts": [
+   "sections",
+   "users",
+   "works"
+  ],
+  "crossings": 4,
+  "dims": [
+   1882,
+   1122
+  ],
+  "cols": 127
+ },
+ "discovery-signals": {
+  "domain": "Discovery & Signals",
+  "tables": 9,
+  "ghosts": [
+   "authors",
+   "users",
+   "works"
+  ],
+  "crossings": 36,
+  "dims": [
+   1744,
+   670
+  ],
+  "cols": 73
+ },
+ "ads-revenue": {
+  "domain": "Ads & Revenue",
+  "tables": 6,
+  "ghosts": [
+   "authors",
+   "users",
+   "works"
+  ],
+  "crossings": 5,
+  "dims": [
+   1738,
+   673
+  ],
+  "cols": 75
+ },
+ "contests-misc": {
+  "domain": "Contests & Misc",
+  "tables": 3,
+  "ghosts": [
+   "users",
+   "works"
+  ],
+  "crossings": 1,
+  "dims": [
+   1570,
+   494
+  ],
+  "cols": 36
+ }
+}
