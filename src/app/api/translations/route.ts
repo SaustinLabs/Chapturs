@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
     const rows = await prisma.fanTranslation.findMany({
       where,
       include: {
-        chapter: {
+        section: {
           select: {
             title: true,
             workId: true,
@@ -69,9 +69,9 @@ export async function GET(request: NextRequest) {
       createdAt: r.createdAt,
       updatedAt: r.updatedAt,
       section: {
-        title: r.chapter?.title ?? '',
-        workId: r.chapter?.workId ?? r.workId,
-        work: { title: r.chapter?.work?.title ?? '' }
+        title: r.section?.title ?? '',
+        workId: r.section?.workId ?? r.workId,
+        work: { title: r.section?.work?.title ?? '' }
       }
     }))
 

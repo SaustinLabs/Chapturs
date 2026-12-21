@@ -42,7 +42,7 @@ export async function GET(
     const row = await prisma.fanTranslation.findUnique({
       where: { id },
       include: {
-        chapter: {
+        section: {
           select: {
             id: true,
             title: true,
@@ -77,11 +77,11 @@ export async function GET(
       content: parseContent(row.translatedContent),
       rawTranslatedContent: row.translatedContent,
       section: {
-        id: row.chapter?.id ?? row.chapterId,
-        title: row.chapter?.title ?? '',
-        workId: row.chapter?.workId ?? row.workId,
-        work: { title: row.chapter?.work?.title ?? '' },
-        content: parseContent(row.chapter?.content)
+        id: row.section?.id ?? row.chapterId,
+        title: row.section?.title ?? '',
+        workId: row.section?.workId ?? row.workId,
+        work: { title: row.section?.work?.title ?? '' },
+        content: parseContent(row.section?.content)
       }
     }
 
