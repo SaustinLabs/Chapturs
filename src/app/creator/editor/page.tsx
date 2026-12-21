@@ -915,7 +915,7 @@ export default function CreatorEditorPage() {
                   formatType={formatType}
                   workId={draftId || workId} // Use draftId for new drafts, workId for existing works
                   onUploadComplete={handleUploadComplete}
-                  maxFileSize={100} // 100MB
+                  maxFileSize={20} // server caps parse-document at 20MB
                 />
               </div>
             </div>

@@ -35,16 +35,45 @@ export async function POST(request: NextRequest) {
     if (name.endsWith('.docx')) {
       // mammoth extracts text from .docx (Word 2007+)
       const mammoth = (await import('mammoth')).default
-      const result = await mammoth.extractRawText({ buffer })
-      return NextResponse.json({ text: result.value, warnings: result.messages.map(m => m.message) })
+      try {
+        const result = await mammoth.extractRawText({ buffer })
+        return NextResponse.json({ text: result.value, warnings: result.messages.map(m => m.message) })
+      } catch (err) {
+        console.error('[parse-document] docx parse failed:', err)
+        return NextResponse.json(
+          { error: 'Could not read this .docx file. It may be corrupted or not a real Word document.' },
+          { status: 400 }
+        )
+      }
     }
 
     if (name.endsWith('.pdf')) {
-      // pdf-parse extracts text from text-based PDFs
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
-      const pdfParse = require('pdf-parse') as (buf: Buffer) => Promise<{ text: string; numpages: number }>
-      const data = await pdfParse(buffer)
-      return NextResponse.json({ text: data.text, pageCount: data.numpages })
+      // pdf-parse v2: class API (the old `pdfParse(buffer)` call style silently
+      // fails against v2 and pdfjs needs a browser-ish global in Node).
+      const { PDFParse } = await import('pdf-parse')
+      let parser: InstanceType<typeof PDFParse> | null = null
+      try {
+        parser = new PDFParse({ data: buffer })
+        const result = await parser.getText()
+        // Strip pdf-parse's per-page footer ("-- 1 of 3 --")
+        const text = (result?.text || '').replace(/\n+-- \d+ of \d+ --\n*/g, '\n').trimEnd()
+        if (!text.trim()) {
+          return NextResponse.json(
+            { error: 'No readable text found in this PDF. It may be a scanned image PDF.' },
+            { status: 422 }
+          )
+        }
+        const pageCount = Array.isArray((result as any)?.pages) ? (result as any).pages.length : (result as any)?.total ?? null
+        return NextResponse.json({ text, pageCount })
+      } catch (err) {
+        console.error('[parse-document] pdf parse failed:', err)
+        return NextResponse.json(
+          { error: 'Could not read this PDF. It may be corrupted or password-protected.' },
+          { status: 400 }
+        )
+      } finally {
+        try { await (parser as any)?.destroy?.() } catch { /* ignore */ }
+      }
     }
 
     return NextResponse.json(

@@ -55,7 +55,7 @@ export default function AdvancedUploader({
   workId,
   onUploadComplete,
   onSectionSelect,
-  maxFileSize = 50,
+  maxFileSize = 20,
   allowedFormats
 }: AdvancedUploaderProps) {
   const { toast } = useToast()
