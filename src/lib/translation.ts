@@ -36,6 +36,10 @@ async function callTranslationLLM(systemPrompt: string, userContent: string): Pr
         { role: 'user', content: userContent },
       ],
       max_tokens: 8192,
+      // Translation models that "think" (deepseek-v4.1-flash etc.) burn thousands of
+      // tokens reasoning per chunk: 25s+ per request, and can end with empty content.
+      // Turn reasoning off for translation — same output, sub-second responses.
+      reasoning: { enabled: false },
     }),
   })
 
