@@ -17,7 +17,6 @@ export default async function ContributorPublicProfilePage({ params }: PageProps
   const user = await prisma.user.findUnique({
     where: { username },
     include: {
-      contributorProfile: true,
       translationsSubmitted: {
         take: 5,
         orderBy: { createdAt: 'desc' },
@@ -34,12 +33,13 @@ export default async function ContributorPublicProfilePage({ params }: PageProps
     }
   });
 
-  if (!user || (!user.isContributor && !user.contributorProfile)) {
+  if (!user || !user.isContributor) {
     notFound();
   }
 
-  const profile = user.contributorProfile;
-  const languages: string[] = profile?.languages ? JSON.parse(profile.languages) : [];
+  // Contributor stats/settings live on users now (contributor_profiles merged 2026-12)
+  const profile = user;
+  const languages: string[] = profile.languages ? JSON.parse(profile.languages) : [];
   const activeAchievements = user.userAchievements.map(ua => ua.achievement);
 
   return (

@@ -70,7 +70,7 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions/[id] - PATCH', () => 
       author: { userId: dbUserId },
     })
 
-    ;(prisma.sectionEditSuggestion.findUnique as jest.Mock).mockResolvedValueOnce(null)
+    ;(prisma.editSuggestion.findUnique as jest.Mock).mockResolvedValueOnce(null)
 
     const { req, res } = createMocks({
       method: 'PATCH',
@@ -90,7 +90,7 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions/[id] - PATCH', () => 
       author: { userId: dbUserId },
     })
 
-    ;(prisma.sectionEditSuggestion.findUnique as jest.Mock).mockResolvedValueOnce({
+    ;(prisma.editSuggestion.findUnique as jest.Mock).mockResolvedValueOnce({
       id: suggestionId,
       status: 'accepted',
     })
@@ -121,7 +121,7 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions/[id] - PATCH', () => 
       author: { userId: dbUserId },
     })
 
-    ;(prisma.sectionEditSuggestion.findUnique as jest.Mock).mockResolvedValueOnce({
+    ;(prisma.editSuggestion.findUnique as jest.Mock).mockResolvedValueOnce({
       id: suggestionId,
       status: 'pending',
       proposedContent: 'updated content',
@@ -132,7 +132,7 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions/[id] - PATCH', () => 
       content: 'updated content',
     })
 
-    ;(prisma.sectionEditSuggestion.update as jest.Mock).mockResolvedValueOnce(updatedSuggestion)
+    ;(prisma.editSuggestion.update as jest.Mock).mockResolvedValueOnce(updatedSuggestion)
 
     const { req, res } = createMocks({
       method: 'PATCH',
@@ -166,12 +166,12 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions/[id] - PATCH', () => 
       author: { userId: dbUserId },
     })
 
-    ;(prisma.sectionEditSuggestion.findUnique as jest.Mock).mockResolvedValueOnce({
+    ;(prisma.editSuggestion.findUnique as jest.Mock).mockResolvedValueOnce({
       id: suggestionId,
       status: 'pending',
     })
 
-    ;(prisma.sectionEditSuggestion.update as jest.Mock).mockResolvedValueOnce(updatedSuggestion)
+    ;(prisma.editSuggestion.update as jest.Mock).mockResolvedValueOnce(updatedSuggestion)
 
     const { req, res } = createMocks({
       method: 'PATCH',

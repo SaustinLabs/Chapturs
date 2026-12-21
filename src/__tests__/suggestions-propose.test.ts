@@ -117,7 +117,7 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions - POST', () => {
       ],
     })
 
-    ;(prisma.sectionEditSuggestion.create as jest.Mock).mockResolvedValueOnce(suggestionsData)
+    ;(prisma.editSuggestion.create as jest.Mock).mockResolvedValueOnce(suggestionsData)
 
     const { req, res } = createMocks({
       method: 'POST',
@@ -150,7 +150,7 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions - POST', () => {
       collaborators: [],
     })
 
-    ;(prisma.sectionEditSuggestion.create as jest.Mock).mockResolvedValueOnce(suggestionsData)
+    ;(prisma.editSuggestion.create as jest.Mock).mockResolvedValueOnce(suggestionsData)
 
     const { req, res } = createMocks({
       method: 'POST',

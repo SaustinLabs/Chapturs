@@ -60,8 +60,8 @@ export async function POST(req: NextRequest) {
             let json = JSON.parse(fanTranslation.translatedContent);
             
             // Increment reputation for the person who originally suggested it
-            await tx.contributorProfile.update({
-              where: { userId: suggestion.userId },
+            await tx.user.update({
+              where: { id: suggestion.userId },
               data: { reputationScore: { increment: 10 } }
             });
 

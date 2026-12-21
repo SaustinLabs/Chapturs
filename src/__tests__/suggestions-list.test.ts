@@ -71,7 +71,7 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions - GET', () => {
       },
     ]
 
-    ;(prisma.sectionEditSuggestion.findMany as jest.Mock).mockResolvedValueOnce(suggestions)
+    ;(prisma.editSuggestion.findMany as jest.Mock).mockResolvedValueOnce(suggestions)
 
     const { req, res } = createMocks({ method: 'GET' })
 
@@ -97,7 +97,7 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions - GET', () => {
       },
     ]
 
-    ;(prisma.sectionEditSuggestion.findMany as jest.Mock).mockResolvedValueOnce(suggestions)
+    ;(prisma.editSuggestion.findMany as jest.Mock).mockResolvedValueOnce(suggestions)
 
     const { req, res } = createMocks({ method: 'GET', query: { status: 'accepted' } })
 
@@ -116,14 +116,14 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions - GET', () => {
     })
 
     const suggestion = { id: 'sug1', status: 'pending' }
-    ;(prisma.sectionEditSuggestion.findMany as jest.Mock).mockResolvedValueOnce([suggestion])
+    ;(prisma.editSuggestion.findMany as jest.Mock).mockResolvedValueOnce([suggestion])
 
     const { req, res } = createMocks({ method: 'GET', query: { take: '10', skip: '0' } })
 
     await GET(req as any, { params: Promise.resolve({ id: workId, sectionId }) })
 
     expect(res._getStatusCode()).toBe(200)
-    expect(prisma.sectionEditSuggestion.findMany as jest.Mock).toHaveBeenCalledWith(
+    expect(prisma.editSuggestion.findMany as jest.Mock).toHaveBeenCalledWith(
       expect.objectContaining({
         take: 10,
         skip: 0,
@@ -138,7 +138,7 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions - GET', () => {
       collaborators: [],
     })
 
-    ;(prisma.sectionEditSuggestion.findMany as jest.Mock).mockResolvedValueOnce([])
+    ;(prisma.editSuggestion.findMany as jest.Mock).mockResolvedValueOnce([])
 
     const { req, res } = createMocks({ method: 'GET' })
 

@@ -98,8 +98,6 @@ model User {
   chapterReactions ChapterReaction[]
 
   // Section edit suggestions (collaboration)
-  sectionEditSuggestionsProposed SectionEditSuggestion[] @relation("SectionEditSuggestionProposer")
-  sectionEditSuggestionsReviewed SectionEditSuggestion[] @relation("SectionEditSuggestionReviewer")
   sectionVersions                SectionVersion[]
   sectionPresences               SectionPresence[]
 
@@ -116,7 +114,12 @@ model User {
 
   // Contributor Hub
   isContributor      Boolean             @default(false)
-  contributorProfile ContributorProfile?
+  // Contributor stats/settings (formerly the 1:1 ContributorProfile table — merged 2026-12)
+  reputationScore    Int                 @default(0)
+  languages          String              @default("[]") // JSON array
+  skills             String              @default("[]") // JSON array
+  portfolioLinks     String              @default("[]") // JSON array
+  badges             String              @default("[]") // JSON array
 
   // Weekly digest opt-in (off by default — user must enable in settings)
   weeklyDigestEnabled Boolean @default(false)
@@ -158,6 +161,24 @@ model Author {
   id          String   @id @default(cuid())
   userId      String   @unique
   socialLinks String? // JSON string
+
+  // Profile (formerly the 1:1 CreatorProfile table — merged 2026-12)
+  displayName     String?
+  bio             String? // Markdown-enabled bio text
+  profileImage    String? // Custom profile image (overrides user avatar)
+  coverImage      String? // Optional banner/header image
+  featuredType    String  @default("work") // "work" | "block" | "none"
+  featuredWorkId  String?
+  featuredBlockId String?
+  accentColor     String  @default("#3B82F6")
+  fontStyle       String  @default("default")
+  backgroundStyle String  @default("solid")
+  customCSS       String?
+  profileViews    Int       @default(0)
+  lastViewedAt    DateTime?
+  isPublished     Boolean   @default(false)
+  publishedAt     DateTime?
+  profileConfigured Boolean @default(false) // true once PATCH /api/creator/profile ran (was "creatorProfile row exists")
   verified    Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -173,8 +194,8 @@ model Author {
   // Recommendation system relations
   userSignals UserSignal[]
 
-  // Creator Profile (v0.1)
-  creatorProfile CreatorProfile?
+  featuredWork Work?          @relation("AuthorFeaturedWork", fields: [featuredWorkId], references: [id], onDelete: SetNull)
+  profileBlocks ProfileBlock[] @relation("AuthorProfileBlocks")
 
   // Fan content settings
   fanContentSettings CreatorFanContentSettings?
@@ -183,49 +204,11 @@ model Author {
   // Series
   series Series[]
 
+  @@index([featuredWorkId])
   @@map("authors")
 }
 
 // Creator Profile model (v0.1) - Customizable public profile for creators
-model CreatorProfile {
-  id       String @id @default(cuid())
-  authorId String @unique
-
-  // Display Info
-  displayName  String?
-  bio          String? // Markdown-enabled bio text
-  profileImage String? // Custom profile image (overrides user avatar)
-  coverImage   String? // Optional banner/header image
-
-  // Featured Content
-  featuredType    String  @default("work") // "work" | "block" | "none"
-  featuredWorkId  String? // If using a work as featured content
-  featuredBlockId String? // If using a block as featured content (e.g., video)
-
-  // Customization (constrained to maintain platform elegance)
-  accentColor     String  @default("#3B82F6") // Blue - from curated palette
-  fontStyle       String  @default("default") // "default" | "serif" | "modern"
-  backgroundStyle String  @default("solid") // "solid" | "gradient" | "pattern"
-  customCSS       String? // Advanced: minimal custom styling (future v0.6+)
-
-  // Analytics
-  profileViews Int       @default(0)
-  lastViewedAt DateTime?
-
-  // Metadata
-  isPublished Boolean   @default(false) // Draft vs published state
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  publishedAt DateTime?
-
-  // Relations
-  author Author         @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  blocks ProfileBlock[]
-  featuredWork Work?    @relation("CreatorProfileFeaturedWork", fields: [featuredWorkId], references: [id], onDelete: SetNull)
-
-  @@index([featuredWorkId])
-  @@map("creator_profiles")
-}
 
 // Profile Block model (v0.1) - Individual content blocks on creator profiles
 model ProfileBlock {
@@ -256,35 +239,13 @@ model ProfileBlock {
   updatedAt DateTime @updatedAt
 
   // Relations
-  profile CreatorProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  author Author @relation("AuthorProfileBlocks", fields: [profileId], references: [id], onDelete: Cascade)
 
   @@index([profileId, order])
   @@map("profile_blocks")
 }
 
 // Contributor Profile model - For translators, fan-artists, audio narrators
-model ContributorProfile {
-  id     String @id @default(cuid())
-  userId String @unique
-
-  // Stats
-  reputationScore Int @default(0)
-
-  // Customization
-  languages      String @default("[]") // JSON array
-  skills         String @default("[]") // JSON array
-  portfolioLinks String @default("[]") // JSON array
-  badges         String @default("[]") // JSON array
-
-  // Metadata
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  // Relations
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@map("contributor_profiles")
-}
 
 // Work model (main content - novels, articles, comics, etc.)
 model Work {
@@ -365,7 +326,7 @@ model Work {
   seriesMemberships SeriesWork[]
 
   // Creator profile featuring this work
-  creatorProfilesFeaturing CreatorProfile[] @relation("CreatorProfileFeaturedWork")
+  authorsFeaturing Author[] @relation("AuthorFeaturedWork") // author profile featured-work pick
 
   // Living World affiliation
   livingWorldId String?
@@ -439,7 +400,6 @@ model Section {
   lock SectionLock?
 
   // Section edit suggestions
-  sectionEditSuggestions SectionEditSuggestion[]
   sectionVersions        SectionVersion[]
   sectionPresences       SectionPresence[]
 
@@ -467,30 +427,6 @@ model Section {
 }
 
 // SectionEditSuggestion model for collaborative editing proposals
-model SectionEditSuggestion {
-  id              String    @id @default(cuid())
-  sectionId       String
-  proposedById    String
-  proposedContent String
-  status          String    @default("pending") // 'pending', 'accepted', 'rejected', 'retracted'
-  authorComment   String?
-  proposerComment String?
-  reviewedById    String?
-  reviewedAt      DateTime?
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
-
-  // Relations
-  section        Section          @relation(fields: [sectionId], references: [id], onDelete: Cascade)
-  proposer       User             @relation("SectionEditSuggestionProposer", fields: [proposedById], references: [id], onDelete: Cascade)
-  reviewer       User?            @relation("SectionEditSuggestionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
-  SectionVersion SectionVersion[]
-
-  @@index([sectionId])
-  @@index([status])
-  @@index([proposedById])
-  @@index([reviewedById])
-}
 
 // Immutable version history for each section with per-author attribution
 model SectionVersion {
@@ -508,7 +444,7 @@ model SectionVersion {
   // workId + sectionId are one composite FK -> sections(workId, id); the pair can never disagree
   section    Section                @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
   createdBy  User                   @relation(fields: [createdById], references: [id], onDelete: Cascade)
-  suggestion SectionEditSuggestion? @relation(fields: [suggestionId], references: [id], onDelete: SetNull)
+  suggestion EditSuggestion?       @relation(fields: [suggestionId], references: [id], onDelete: SetNull)
 
   @@unique([sectionId, versionNumber])
   @@index([workId, sectionId, createdAt])
@@ -1084,7 +1020,6 @@ model AdPlacement {
   section            Section?            @relation(fields: [sectionId], references: [id], onDelete: SetNull)
   creator            User                @relation(fields: [createdBy], references: [id])
   performanceMetrics AdPlacementMetrics?
-  campaigns          AdCampaign[]
 
   @@index([workId])
   @@index([createdBy])
@@ -1122,29 +1057,6 @@ model AdPlacementMetrics {
 }
 
 // Ad Campaigns for targeted advertising
-model AdCampaign {
-  id           String    @id @default(cuid())
-  name         String
-  description  String?
-  advertiserId String // External advertiser ID
-  budget       Float
-  bidAmount    Float
-  targeting    String // JSON: targeting criteria
-  creative     String // JSON: ad creative data
-  startDate    DateTime
-  endDate      DateTime?
-  isActive     Boolean   @default(true)
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-
-  // Relations
-  placements AdPlacement[]
-
-  @@index([isActive])
-  @@index([startDate])
-  @@index([endDate])
-  @@map("ad_campaigns")
-}
 
 // Creator Recommendations for cross-promotion
 model CreatorRecommendation {
@@ -1605,7 +1517,7 @@ model EditSuggestion {
   id        String @id @default(cuid())
   workId    String
   sectionId String
-  blockId   String
+  blockId   String? // null for whole-section proposals (type = 'section')
 
   type          String // 'typo', 'grammar', 'style', 'factual'
   originalText  String
@@ -1617,6 +1529,7 @@ model EditSuggestion {
   status     String    @default("pending") // 'pending', 'approved', 'rejected'
   reviewedBy String? // Author or moderator user ID
   reviewedAt DateTime?
+  authorComment String? // Reviewer's note back to the proposer (formerly SectionEditSuggestion.authorComment)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1624,6 +1537,7 @@ model EditSuggestion {
   section  Section @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
   author   User    @relation("EditSuggestionAuthor", fields: [userId], references: [id], onDelete: NoAction)
   reviewer User?   @relation("EditSuggestionReviewer", fields: [reviewedBy], references: [id], onDelete: SetNull)
+  sectionVersions SectionVersion[]
 
   @@index([workId])
   @@index([sectionId])

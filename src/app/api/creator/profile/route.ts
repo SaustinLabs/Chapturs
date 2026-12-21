@@ -45,12 +45,8 @@ export async function GET() {
       include: {
         authorProfile: {
           include: {
-            creatorProfile: {
-              include: {
-                blocks: {
-                  orderBy: { order: 'asc' }
-                }
-              }
+            profileBlocks: {
+              orderBy: { order: 'asc' }
             }
           }
         }
@@ -61,9 +57,11 @@ export async function GET() {
       return NextResponse.json({ error: 'Author not found' }, { status: 404 })
     }
 
-    const profile = user.authorProfile.creatorProfile
+    // Profile fields live on `authors` now (creator_profiles merged 2026-12)
+    const profile = user.authorProfile
+    const blocks = profile.profileBlocks ?? []
 
-    if (!profile) {
+    if (!profile.profileConfigured) {
       return NextResponse.json({
         displayName: user.displayName || '',
         bio: '',
@@ -89,7 +87,7 @@ export async function GET() {
       fontStyle: profile.fontStyle,
       backgroundStyle: profile.backgroundStyle,
       isPublished: profile.isPublished,
-      blocks: profile.blocks.map(b => ({
+      blocks: blocks.map(b => ({
         ...b,
         data: typeof b.data === 'string' ? JSON.parse(b.data || '{}') : b.data,
       }))
@@ -150,18 +148,18 @@ export async function PATCH(request: NextRequest) {
       updateData.publishedAt = new Date()
     }
 
-    // Upsert creator profile
-    const profile = await prisma.creatorProfile.upsert({
-      where: { authorId: author.id },
-      update: updateData,
-      create: {
-        authorId: author.id,
+    // Profile fields live on `authors` now (creator_profiles merged 2026-12);
+    // profileConfigured preserves the old "creatorProfile row exists" semantics for public pages.
+    const profile = await prisma.author.update({
+      where: { id: author.id },
+      data: {
         ...updateData,
-        publishedAt: data.isPublished ? new Date() : null,
-      }
+        profileConfigured: true,
+        ...(data.isPublished ? { publishedAt: new Date() } : {}),
+      },
     })
 
-    // Handle blocks if provided
+    // Handle blocks if provided (profile_blocks.profileId now points at authors.id)
     if (data.blocks && Array.isArray(data.blocks)) {
       // Delete existing blocks
       await prisma.profileBlock.deleteMany({

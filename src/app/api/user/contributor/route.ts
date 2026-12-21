@@ -19,21 +19,8 @@ export async function PATCH(req: NextRequest) {
       data: { isContributor: Boolean(isContributor) }
     });
     
-    // If they turned it on and don't have a profile yet, initialize one
-    if (user.isContributor) {
-      const existingProfile = await prisma.contributorProfile.findUnique({
-        where: { userId: user.id }
-      });
-      
-      if (!existingProfile) {
-        await prisma.contributorProfile.create({
-          data: {
-            userId: user.id
-          }
-        });
-      }
-    }
-    
+    // Contributor stats/settings live on users now (contributor_profiles merged 2026-12),
+    // so enabling the Contributor Hub needs no profile-row bootstrap.
     return NextResponse.json({ success: true, isContributor: user.isContributor });
   } catch (error) {
     console.error('Error updating contributor status:', error);

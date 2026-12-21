@@ -35,7 +35,7 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions/[id] - DELETE', () =>
   })
 
   it('should return 404 when suggestion does not exist', async () => {
-    ;(prisma.sectionEditSuggestion.findUnique as jest.Mock).mockResolvedValueOnce(null)
+    ;(prisma.editSuggestion.findUnique as jest.Mock).mockResolvedValueOnce(null)
 
     const { req, res } = createMocks({ method: 'DELETE' })
 
@@ -47,7 +47,7 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions/[id] - DELETE', () =>
   })
 
   it('should return 403 when user is not the proposer', async () => {
-    ;(prisma.sectionEditSuggestion.findUnique as jest.Mock).mockResolvedValueOnce({
+    ;(prisma.editSuggestion.findUnique as jest.Mock).mockResolvedValueOnce({
       id: suggestionId,
       proposedById: 'otherUser',
       status: 'pending',
@@ -63,7 +63,7 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions/[id] - DELETE', () =>
   })
 
   it('should return 400 when suggestion is not pending', async () => {
-    ;(prisma.sectionEditSuggestion.findUnique as jest.Mock).mockResolvedValueOnce({
+    ;(prisma.editSuggestion.findUnique as jest.Mock).mockResolvedValueOnce({
       id: suggestionId,
       proposedById: dbUserId,
       status: 'accepted',
@@ -79,14 +79,14 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions/[id] - DELETE', () =>
   })
 
   it('should retract a pending suggestion owned by the user', async () => {
-    ;(prisma.sectionEditSuggestion.findUnique as jest.Mock).mockResolvedValueOnce({
+    ;(prisma.editSuggestion.findUnique as jest.Mock).mockResolvedValueOnce({
       id: suggestionId,
       proposedById: dbUserId,
       status: 'pending',
       workId,
     })
 
-    ;(prisma.sectionEditSuggestion.update as jest.Mock).mockResolvedValueOnce({
+    ;(prisma.editSuggestion.update as jest.Mock).mockResolvedValueOnce({
       id: suggestionId,
       status: 'retracted',
     })
@@ -98,7 +98,7 @@ describe('/api/works/[id]/sections/[sectionId]/suggestions/[id] - DELETE', () =>
     })
 
     expect(res._getStatusCode()).toBe(204)
-    expect(prisma.sectionEditSuggestion.update as jest.Mock).toHaveBeenCalledWith(
+    expect(prisma.editSuggestion.update as jest.Mock).toHaveBeenCalledWith(
       expect.objectContaining({
         data: { status: 'retracted' },
       })

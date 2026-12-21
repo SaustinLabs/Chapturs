@@ -56,6 +56,12 @@ async function logActivity(
     .catch(() => {})
 }
 
+// Section suggestions are rows in edit_suggestions with type = 'section'
+// (merged from the old SectionEditSuggestion table, 2026-12). API vocabulary is kept:
+//   api 'accepted' <-> stored 'approved'   (edit_suggestions' block-suggestion vocabulary)
+const toApiStatus = (s: string) => (s === 'approved' ? 'accepted' : s)
+const toDbStatus = (s: string) => (s === 'accepted' ? 'approved' : s)
+
 /**
  * POST - Propose a new edit suggestion for a section
  */
@@ -88,16 +94,28 @@ export async function POST(
   }
 
   try {
-    const suggestion = await prisma.sectionEditSuggestion.create({
+    const section = await prisma.section.findUnique({
+      where: { id: sectionId },
+      select: { workId: true, content: true },
+    })
+    if (!section || section.workId !== workId) {
+      return NextResponse.json({ error: 'Section not found in this work' }, { status: 404 })
+    }
+
+    const suggestion = await prisma.editSuggestion.create({
       data: {
+        workId,
         sectionId,
-        proposedById: dbUserId,
-        proposedContent,
-        proposerComment: proposerComment || null,
+        blockId: null,
+        type: 'section',
+        originalText: section.content ?? '',
+        suggestedText: proposedContent,
+        userId: dbUserId,
+        reason: proposerComment || null,
         status: 'pending',
       },
       include: {
-        proposer: { select: { id: true, username: true, displayName: true } },
+        author: { select: { id: true, username: true, displayName: true } },
       },
     })
 
@@ -111,10 +129,10 @@ export async function POST(
       {
         id: suggestion.id,
         sectionId: suggestion.sectionId,
-        proposedBy: suggestion.proposer,
-        proposedContent: suggestion.proposedContent,
-        proposerComment: suggestion.proposerComment,
-        status: suggestion.status,
+        proposedBy: suggestion.author,
+        proposedContent: suggestion.suggestedText,
+        proposerComment: suggestion.reason,
+        status: toApiStatus(suggestion.status),
         createdAt: suggestion.createdAt,
       },
       { status: 201 }
@@ -159,16 +177,18 @@ export async function GET(
 
   try {
     const where = {
+      workId,
       sectionId,
-      status: status === 'all' ? undefined : status,
+      type: 'section',
+      status: status === 'all' ? undefined : toDbStatus(status),
     }
 
     const [total, suggestions] = await Promise.all([
-      prisma.sectionEditSuggestion.count({ where }),
-      prisma.sectionEditSuggestion.findMany({
+      prisma.editSuggestion.count({ where }),
+      prisma.editSuggestion.findMany({
         where,
         include: {
-          proposer: { select: { id: true, username: true, displayName: true } },
+          author: { select: { id: true, username: true, displayName: true } },
           reviewer: { select: { id: true, username: true, displayName: true } },
         },
         orderBy: { createdAt: 'desc' },
@@ -180,12 +200,12 @@ export async function GET(
     const mappedSuggestions = suggestions.map((suggestion) => ({
       id: suggestion.id,
       sectionId: suggestion.sectionId,
-      proposedBy: suggestion.proposer,
+      proposedBy: suggestion.author,
       reviewedBy: suggestion.reviewer,
-      proposedContent: suggestion.proposedContent,
-      proposerComment: suggestion.proposerComment,
+      proposedContent: suggestion.suggestedText,
+      proposerComment: suggestion.reason,
       authorComment: suggestion.authorComment,
-      status: suggestion.status,
+      status: toApiStatus(suggestion.status),
       createdAt: suggestion.createdAt,
       reviewedAt: suggestion.reviewedAt,
     }))

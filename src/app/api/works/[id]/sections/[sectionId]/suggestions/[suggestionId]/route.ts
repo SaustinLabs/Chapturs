@@ -27,6 +27,10 @@ async function logActivity(
     .catch(() => {})
 }
 
+// See ../route.ts: section suggestions live in edit_suggestions (type='section').
+const toApiStatus = (s: string) => (s === 'approved' ? 'accepted' : s)
+const toDbStatus = (s: string) => (s === 'accepted' ? 'approved' : s)
+
 /**
  * PATCH - Accept/reject a suggestion
  */
@@ -65,11 +69,16 @@ export async function PATCH(
   }
 
   try {
-    const suggestion = await prisma.sectionEditSuggestion.findUnique({
+    const suggestion = await prisma.editSuggestion.findUnique({
       where: { id: suggestionId },
     })
 
-    if (!suggestion) {
+    if (
+      !suggestion ||
+      suggestion.workId !== workId ||
+      suggestion.sectionId !== sectionId ||
+      suggestion.type !== 'section'
+    ) {
       return NextResponse.json({ error: 'Suggestion not found' }, { status: 404 })
     }
 
@@ -79,6 +88,8 @@ export async function PATCH(
         { status: 400 }
       )
     }
+
+    const proposedContent = suggestion.suggestedText
 
     // If accepting, update the section content
     if (status === 'accepted') {
@@ -93,14 +104,14 @@ export async function PATCH(
 
       await prisma.section.update({
         where: { id: sectionId },
-        data: { content: suggestion.proposedContent, updatedAt: new Date() },
+        data: { content: proposedContent, updatedAt: new Date() },
       })
 
       await recordSectionVersion({
         workId,
         sectionId,
-        content: suggestion.proposedContent,
-        createdById: suggestion.proposedById,
+        content: proposedContent,
+        createdById: suggestion.userId,
         source: 'suggestion_accept',
         summary: 'Accepted collaborator suggestion',
         suggestionId: suggestion.id,
@@ -114,17 +125,17 @@ export async function PATCH(
       })
     }
 
-    // Update suggestion status
-    const updated = await prisma.sectionEditSuggestion.update({
+    // Update suggestion status (stored vocabulary: pending | approved | rejected | retracted)
+    const updated = await prisma.editSuggestion.update({
       where: { id: suggestionId },
       data: {
-        status,
-        reviewedById: dbUserId,
+        status: toDbStatus(status),
+        reviewedBy: dbUserId,
         reviewedAt: new Date(),
         authorComment: authorComment || null,
       },
       include: {
-        proposer: { select: { id: true, username: true, displayName: true } },
+        author: { select: { id: true, username: true, displayName: true } },
         reviewer: { select: { id: true, username: true, displayName: true } },
       },
     })
@@ -133,16 +144,16 @@ export async function PATCH(
     logActivity(workId, dbUserId, `suggestion_${status}`, {
       sectionId,
       suggestionId,
-      proposedById: suggestion.proposedById,
+      proposedById: suggestion.userId,
     })
 
     return NextResponse.json({
       id: updated.id,
       sectionId: updated.sectionId,
-      proposedBy: updated.proposer,
+      proposedBy: updated.author,
       reviewedBy: updated.reviewer,
-      proposedContent: updated.proposedContent,
-      status: updated.status,
+      proposedContent: updated.suggestedText,
+      status: toApiStatus(updated.status),
       authorComment: updated.authorComment,
       reviewedAt: updated.reviewedAt,
     })
@@ -169,23 +180,23 @@ export async function DELETE(
   }
 
   const dbUserId = await resolveDbUserId(session)
-  const { id: workId, suggestionId } = await params
+  const { id: workId, sectionId, suggestionId } = await params
 
   try {
-    const suggestion = await prisma.sectionEditSuggestion.findUnique({
+    const suggestion = await prisma.editSuggestion.findUnique({
       where: { id: suggestionId },
     })
 
-    if (!suggestion) {
+    if (!suggestion || suggestion.workId !== workId || suggestion.sectionId !== sectionId) {
       return NextResponse.json({ error: 'Suggestion not found' }, { status: 404 })
     }
 
     // Only proposer can retract pending suggestions
-    if (suggestion.proposedById !== dbUserId || suggestion.status !== 'pending') {
+    if (suggestion.userId !== dbUserId || suggestion.status !== 'pending') {
       return NextResponse.json({ error: 'Cannot retract this suggestion' }, { status: 403 })
     }
 
-    await prisma.sectionEditSuggestion.update({
+    await prisma.editSuggestion.update({
       where: { id: suggestionId },
       data: { status: 'retracted' },
     })

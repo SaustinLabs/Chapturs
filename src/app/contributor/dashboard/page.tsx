@@ -12,7 +12,7 @@ export default async function ContributorDashboardPage() {
 
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { isContributor: true },
+    select: { isContributor: true, reputationScore: true },
   });
 
   if (!user?.isContributor) {
@@ -31,9 +31,6 @@ export default async function ContributorDashboardPage() {
     );
   }
 
-  const profile = await prisma.contributorProfile.findUnique({
-    where: { userId: session.user.id },
-  });
 
   return (
     <AppLayout>
@@ -51,7 +48,7 @@ export default async function ContributorDashboardPage() {
             </div>
             <div>
               <p className="text-sm font-medium text-blue-100">Reputation Score</p>
-              <p className="text-2xl font-bold">{profile?.reputationScore || 0}</p>
+              <p className="text-2xl font-bold">{user?.reputationScore || 0}</p>
             </div>
           </div>
         </div>

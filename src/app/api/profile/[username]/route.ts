@@ -48,38 +48,36 @@ export async function GET(request: Request, props: RouteParams) {
       )
     }
 
-    // Fetch author profile (with CreatorProfile and blocks)
+    // Fetch author profile (profile fields + blocks live on authors/profile_blocks since the
+    // creator_profiles merge, 2026-12)
     const author = await prisma.author.findUnique({
       where: { userId: user.id },
       select: {
         id: true,
         verified: true,
-        creatorProfile: {
+        profileConfigured: true,
+        bio: true,
+        profileImage: true,
+        coverImage: true,
+        featuredType: true,
+        featuredWorkId: true,
+        accentColor: true,
+        fontStyle: true,
+        backgroundStyle: true,
+        isPublished: true,
+        profileBlocks: {
+          where: { isVisible: true },
+          orderBy: { order: 'asc' },
           select: {
-            bio: true,
-            profileImage: true,
-            coverImage: true,
-            featuredType: true,
-            featuredWorkId: true,
-            accentColor: true,
-            fontStyle: true,
-            backgroundStyle: true,
-            isPublished: true,
-            blocks: {
-              where: { isVisible: true },
-              orderBy: { order: 'asc' },
-              select: {
-                id: true,
-                type: true,
-                data: true,
-                gridX: true,
-                gridY: true,
-                width: true,
-                height: true,
-                title: true,
-                order: true,
-              },
-            },
+            id: true,
+            type: true,
+            data: true,
+            gridX: true,
+            gridY: true,
+            width: true,
+            height: true,
+            title: true,
+            order: true,
           },
         },
         _count: {
@@ -147,18 +145,19 @@ export async function GET(request: Request, props: RouteParams) {
           sections: w._count.sections,
         },
       })),
-      profile: author?.creatorProfile
+      // Only expose a profile once the author has configured one (old semantics: creatorProfile row existed)
+      profile: author?.profileConfigured
         ? {
-            bio: author.creatorProfile.bio,
-            profileImage: author.creatorProfile.profileImage,
-            coverImage: author.creatorProfile.coverImage,
-            featuredType: author.creatorProfile.featuredType,
-            featuredWorkId: author.creatorProfile.featuredWorkId,
-            accentColor: author.creatorProfile.accentColor,
-            fontStyle: author.creatorProfile.fontStyle,
-            backgroundStyle: author.creatorProfile.backgroundStyle,
-            isPublished: author.creatorProfile.isPublished,
-            blocks: author.creatorProfile.blocks.map(b => ({
+            bio: author.bio,
+            profileImage: author.profileImage,
+            coverImage: author.coverImage,
+            featuredType: author.featuredType,
+            featuredWorkId: author.featuredWorkId,
+            accentColor: author.accentColor,
+            fontStyle: author.fontStyle,
+            backgroundStyle: author.backgroundStyle,
+            isPublished: author.isPublished,
+            blocks: author.profileBlocks.map(b => ({
               ...b,
               data: (() => { try { return JSON.parse(b.data) } catch { return {} } })(),
             })),
