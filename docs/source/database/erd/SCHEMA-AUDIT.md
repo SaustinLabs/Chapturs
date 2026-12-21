@@ -198,6 +198,9 @@ Also **3 duplicate indexes** (plain + unique on the same column — drop the pla
 
 ## 6. Suggested order of attack
 
+Dry run already done: the whole SQL file was executed against prod inside `BEGIN … ROLLBACK` — 52 constraints added and the 49 clean ones validated with **zero errors**; FK count went 137 → 189 → 137 after rollback. The SQL is known-good; applying it is a conscious decision (and it's 52 one-liners + 49 validates).
+
+
 1. Run `proposed-fk-constraints.sql` (all `NOT VALID`, inside one transaction) — instant, enforces
    new writes immediately.
 2. Clean the 4 orphan references (§2), then run the `VALIDATE CONSTRAINT` lines for those 3.
