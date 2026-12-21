@@ -211,3 +211,11 @@ Head engineer rewrote chunks of the schema (composite FKs on sections pairs, mer
 - Selecting text in a chapter shows the fixed toolbar within the viewport, anchored just under the selection (Comment / Suggest Edit / Suggest Translation / Submit Art at top≈selection bottom + 10). Clicking Comment opens the quick-comment panel; posting creates a comment (201) with the selected text. Test comment deleted afterwards.
 - Admin pages all render clean (settings, users, reports, payouts, contests, community-links, validation-rules, living-world, bootstrap).
 - CI: deploy workflow now runs `npx prisma validate` before `prisma db push`.
+
+
+## QA loop pass 9 — mobile audit, DNS/email health, notification bounce fix (2026-12-21)
+
+- **Mobile audit (TASKS #73):** emulated 390×844 (mobile:true) on 26 signed-in routes (home, browse, search, trending, story, chapter, translations, library, subscriptions, notifications, reader stats/settings, creator works/dashboard/monetization/fanart/analytics/editor, profile, about, features, contests, founding-creators, contributor board): zero horizontal overflow, zero console errors. Mobile chapter bar verified: Chapters sheet opens (chapter list), Glossary sheet opens (Characters/Terms counts), Display Settings opens, reactions/Prev/Next present.
+- **DNS + email (TASKS #6):** chapturs.com MX → Cloudflare Email Routing, SPF ok, Resend DKIM `resend._domainkey` present, `send.chapturs.com` MX/TXT present, Resend domain status `verified` (sending enabled). **No DMARC record** — recommend `v=DMARC1; p=none; rua=...` when Sam has Cloudflare DNS access. Resend email log shows digest + uptime alert delivered.
+- **Notification bounce fix:** Resend log showed comment/subscription notification emails going to `bot-imports@chapturs.com` (the Chapturs Classics author account) and bouncing/suppressing. `sendEmail()` in `src/lib/email.ts` now no-ops for any `@chapturs.com` recipient.
+- Note: later digests/comment tests from QA generated notification emails to bot account — the guard stops future bounces.

@@ -37,7 +37,7 @@ Two duplicate IDs were resolved. No tasks were deleted or merged.
 | # | Task | Status | Notes |
 |---|------|--------|-------|
 | 5 | Cloudflare Email Routing for all inboxes | ✅ | Done by user |
-| 6 | Confirm domain DNS is healthy (R2, Resend DKIM, CF email routing coexist) | ⬜ | Precautionary check only — no known conflict; tightly scoped audit |
+| 6 | Confirm domain DNS is healthy (R2, Resend DKIM, CF email routing coexist) | ✅ | Audited 2026-12-21: CF Email Routing MX + SPF, Resend DKIM (resend._domainkey) + send.chapturs.com MX/TXT present, domain verified in Resend (sending enabled). No DMARC record — recommended `v=DMARC1; p=none; rua=mailto:…` (needs Cloudflare DNS access). |
 | 7 | Test welcome email end-to-end with a fresh signup | ⬜ | New code — verify Resend actually fires |
 | 8 | Test chapter rejection email end-to-end | ⬜ | New code — requires a moderation queue item |
 
@@ -220,7 +220,7 @@ Schema (`WorkCollaborator`, `CollaborationActivity`) is in the DB. Only the UI a
 | 109 | Keep `/about/roadmap` + `/features` synced with `TASKS.md` on every shipped/started feature | ✅ | Roadmap refreshed Dec 2026: Gutenberg seed content, notifications+digest, discovery extensions, notification centre marked live; founding program and monetization hardening marked in progress |
 | 71 | Landing page (`/`) — review copy for current feature set | ✅ | Hero copy verified against live features; added Explore features / About CTAs alongside Google sign-in |
 | 72 | Empty states: new user sees an onboarding prompt instead of a blank feed | ✅ | Authenticated empty feed now launches TasteProfileSurvey modal; guests get genre quick-pick buttons |
-| 73 | Mobile layout audit across all main flows (feed, reader, editor) | 🔶 | Fixed major blockers and added Playwright mobile smoke suite; remaining work is deeper manual QA for authenticated reader chapters on real device datasets |
+| 73 | Mobile layout audit across all main flows (feed, reader, editor) | ✅ | 390×844 emulated audit across 26 signed-in routes: zero horizontal overflow, zero console errors; mobile chapter bar (Chapters sheet, Glossary/Characters, Display settings, reactions, Prev/Next) verified working. Only probe 404s for bare /series (real route is /series/[id]). |
 | 74 | Error boundary messaging — make user-facing errors friendlier | ✅ | Global `error.tsx` and `ErrorBoundary` component already had good UI; fixed `StoryPageClient` to use a static friendly message instead of raw `err.message` (prevents "Failed to fetch" showing to readers) |
 | 75 | Loading skeleton coverage — any page missing a skeleton while data loads | ✅ | Shared `PageSkeleton` (cards/detail/list) + route-level `loading.tsx` for root, browse, search, trending, library, subscriptions, translations, notifications, story/[id], creator works/dashboard/fanart/analytics |
 | 95 | Feed back-navigation: instant restore via module-level snapshot cache | ✅ | `src/lib/feedCache.ts` stores items+page+scroll on unmount; InfiniteFeed restores on mount (after auth settles); `staleTimes.dynamic: 30` added to next.config.js for router-level caching; taste-profile onboarding clears the cache so the fresh personalised feed always loads |

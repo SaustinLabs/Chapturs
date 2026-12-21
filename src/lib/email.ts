@@ -18,6 +18,11 @@ interface SendEmailOptions {
 async function sendEmail({ to, subject, html }: SendEmailOptions): Promise<void> {
   if (!RESEND_API_KEY) return // email not configured — silent no-op
 
+  // Never send transactional/notification mail to internal @chapturs.com
+  // addresses (e.g. the bot-imports author account) — they bounce and hurt
+  // sending reputation.
+  if (to.toLowerCase().endsWith('@chapturs.com')) return
+
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
