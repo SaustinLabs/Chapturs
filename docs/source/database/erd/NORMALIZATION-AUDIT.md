@@ -1,6 +1,6 @@
 # Chapturs — normalization audit (workId/sectionId pairs, denormalization, 1NF)
 
-> **STATUS (2026-12-21): APPLIED to production** via commit 89c885c (Prisma schema + `prisma db push`
+> **STATUS (2026-12-21): APPLIED to production — pass 1 (89c885c) + pass 2 (c89629f)** via commit 89c885c (Prisma schema + `prisma db push`
 > through the deploy pipeline) plus one raw-SQL step for the two CHECK constraints.
 > What actually landed, vs the draft below:
 > - composite FKs added for `section_versions`, `quality_assessments`, `quality_assessment_queue`,

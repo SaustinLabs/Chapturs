@@ -15,12 +15,12 @@
 <path class="hit" d="M 562.0 174.5 L 572.0 174.5 L 572.0 434.0 L 856.0 434.0 L 856.0 190.6 L 896.0 190.6"/><path d="M 562.0 174.5 L 572.0 174.5 L 572.0 434.0 L 856.0 434.0 L 856.0 190.6 L 888.0 190.6" stroke="#0891b2"/><polygon points="896.0,190.6 888.0,187.0 888.0,194.2" fill="#0891b2"/><title>_AdCampaignToAdPlacement.B → ad_placements.id  [_AdCampaignToAdPlacement_B_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="ad_impressions" data-dst="authors">
 <path class="hit" d="M 846.0 592.5 L 862.0 592.5 L 862.0 643.0 L 856.0 643.0 L 856.0 487.0 L 896.0 487.0"/><path d="M 846.0 592.5 L 862.0 592.5 L 862.0 643.0 L 856.0 643.0 L 856.0 487.0 L 888.0 487.0" stroke="#0891b2"/><polygon points="896.0,487.0 888.0,483.4 888.0,490.6" fill="#0891b2"/><title>ad_impressions.authorId → authors.id  [ad_impressions_authorId_fkey]  ON DELETE CASCADE</title></g>
-<g class="edge e" data-src="ad_impressions" data-dst="sections">
-<path class="hit" d="M 594.0 516.5 L 578.0 516.5 L 578.0 643.0 L 288.0 643.0 L 288.0 491.2 L 278.0 491.2"/><path d="M 594.0 516.5 L 578.0 516.5 L 578.0 643.0 L 288.0 643.0 L 288.0 491.2 L 286.0 491.2" stroke="#0891b2"/><polygon points="278.0,491.2 286.0,487.6 286.0,494.9" fill="#0891b2"/><title>ad_impressions.sectionId → sections.id  [ad_impressions_sectionId_fkey]  ON DELETE SET NULL</title></g>
 <g class="edge e" data-src="ad_impressions" data-dst="users">
-<path class="hit" d="M 594.0 592.5 L 584.0 592.5 L 584.0 649.0 L 572.0 649.0 L 572.0 491.2 L 562.0 491.2"/><path d="M 594.0 592.5 L 584.0 592.5 L 584.0 649.0 L 572.0 649.0 L 572.0 491.2 L 570.0 491.2" stroke="#0891b2"/><polygon points="562.0,491.2 570.0,487.6 570.0,494.9" fill="#0891b2"/><title>ad_impressions.userId → users.id  [ad_impressions_userId_fkey]  ON DELETE SET NULL</title></g>
+<path class="hit" d="M 594.0 516.5 L 578.0 516.5 L 578.0 649.0 L 572.0 649.0 L 572.0 491.2 L 562.0 491.2"/><path d="M 594.0 516.5 L 578.0 516.5 L 578.0 649.0 L 572.0 649.0 L 572.0 491.2 L 570.0 491.2" stroke="#0891b2"/><polygon points="562.0,491.2 570.0,487.6 570.0,494.9" fill="#0891b2"/><title>ad_impressions.userId → users.id  [ad_impressions_userId_fkey]  ON DELETE SET NULL</title></g>
 <g class="edge e" data-src="ad_impressions" data-dst="works">
 <path class="hit" d="M 846.0 516.5 L 886.0 516.5 L 886.0 428.0 L 1164.0 428.0 L 1164.0 171.2 L 1180.0 171.2"/><path d="M 846.0 516.5 L 886.0 516.5 L 886.0 428.0 L 1164.0 428.0 L 1164.0 171.2 L 1172.0 171.2" stroke="#0891b2"/><polygon points="1180.0,171.2 1172.0,167.7 1172.0,174.8" fill="#0891b2"/><title>ad_impressions.workId → works.id  [ad_impressions_workId_fkey]  ON DELETE CASCADE</title></g>
+<g class="edge e" data-src="ad_impressions" data-dst="sections">
+<path class="hit" d="M 594.0 592.5 L 584.0 592.5 L 584.0 643.0 L 288.0 643.0 L 288.0 491.2 L 278.0 491.2"/><path d="M 594.0 592.5 L 584.0 592.5 L 584.0 643.0 L 288.0 643.0 L 288.0 491.2 L 286.0 491.2" stroke="#0891b2"/><polygon points="278.0,491.2 286.0,487.6 286.0,494.9" fill="#0891b2"/><title>ad_impressions.workId,sectionId → sections.workId,id  [ad_impressions_workId_sectionId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="ad_placement_metrics" data-dst="ad_placements">
 <path class="hit" d="M 846.0 287.0 L 868.0 287.0 L 868.0 434.0 L 862.0 434.0 L 862.0 254.9 L 896.0 254.9"/><path d="M 846.0 287.0 L 868.0 287.0 L 868.0 434.0 L 862.0 434.0 L 862.0 254.9 L 888.0 254.9" stroke="#0891b2"/><polygon points="896.0,254.9 888.0,251.3 888.0,258.5" fill="#0891b2"/><title>ad_placement_metrics.placementId → ad_placements.id  [ad_placement_metrics_placementId_fkey]  ON DELETE CASCADE</title></g>
 <g class="edge e" data-src="ad_placements" data-dst="users">
@@ -195,7 +195,6 @@
 <rect x="157.7" y="76.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="167.7" y="84.2" text-anchor="middle" fill="#1d4ed8">FK</text>
 <text class="ct" x="244" y="84.5" text-anchor="end">str</text>
 <text class="cn" x="8" y="99.5">sectionId</text>
-<rect x="157.7" y="91.3" width="20" height="10" rx="2" fill="#dbeafe"/><text class="tag" x="167.7" y="99.2" text-anchor="middle" fill="#1d4ed8">FK</text>
 <text class="ct" x="244" y="99.5" text-anchor="end">str</text>
 <text class="cn" x="8" y="114.5">placement</text>
 <text class="ct" x="244" y="114.5" text-anchor="end">str</text>

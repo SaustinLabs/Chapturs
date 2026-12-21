@@ -26,7 +26,7 @@ DOMAINS = {
                            'series', 'series_volumes', 'series_works', 'work_semantic_profiles', 'work_ratings'],
     'Reader Activity': ['reading_history', 'reading_sessions', 'reading_lists', 'reading_list_items', 'bookmarks',
                         'likes', 'chapter_reactions', 'comments', 'comment_likes', 'comment_reports',
-                        'block_comments', 'user_achievements', 'achievements', 'points_ledger'],
+                        'user_achievements', 'achievements', 'points_ledger'],
     'Fan Content & Translation': ['fan_translations', 'fan_audiobooks', 'fan_content_votes', 'translations',
                                   'translation_suggestions', 'translation_votes', 'glossary_entries',
                                   'glossary_definition_versions'],

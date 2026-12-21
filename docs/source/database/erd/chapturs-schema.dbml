@@ -60,7 +60,7 @@ Table ad_impressions {
   userId text [ref: >users.id]
   authorId text [not null, ref: >authors.id]
   workId text [not null, ref: >works.id]
-  sectionId text [ref: >sections.id]
+  sectionId text [not null]
   placement text [not null]
   adType text [not null]
   revenue float8 [not null, default: `0`]
@@ -110,11 +110,11 @@ Table ad_placements {
 
 Table assessment_feedback {
   id text [pk, not null]
-  assessmentId text [not null]
-  workId text [not null]
+  assessmentId text [not null, ref: >quality_assessments.id]
+  workId text [not null, ref: >works.id]
   feedbackType text [not null]
   details text
-  submittedBy text [not null]
+  submittedBy text [not null, ref: >users.id]
   createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
 }
 
@@ -165,22 +165,6 @@ Table authors {
   updatedAt timestamp(3) [not null]
 }
 
-Table block_comments {
-  id text [pk, not null]
-  workId text [not null]
-  sectionId text [not null]
-  blockId text [not null]
-  userId text [not null]
-  username text [not null]
-  text text [not null]
-  parentId text
-  likes int4 [not null, default: `0`]
-  isResolved bool [not null, default: `false`]
-  reactions text
-  createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
-  updatedAt timestamp(3) [not null]
-}
-
 Table bookmarks {
   id text [pk, not null]
   userId text [not null, unique, ref: >users.id]
@@ -196,8 +180,8 @@ Table canon_characters {
   aliases text
   description text
   traits text
-  firstAppearanceWorkId text
-  firstAppearanceSectionId text
+  firstAppearanceWorkId text [ref: >works.id]
+  firstAppearanceSectionId text [ref: >sections.id]
   status text [not null, default: `'active'::text`]
   createdById text [not null, ref: >users.id]
   createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
@@ -335,7 +319,7 @@ Table community_links {
   genres text
   clickCount int4 [not null, default: `0`]
   active bool [not null, default: `true`]
-  createdBy text
+  createdBy text [ref: >users.id]
   createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
   updatedAt timestamp(3) [not null]
   signupCount int4 [not null, default: `0`]
@@ -348,7 +332,7 @@ Table content_moderation_queue {
   priority text [not null, default: `'normal'::text`]
   reason text [not null]
   status text [not null, default: `'queued'::text`]
-  assignedTo text
+  assignedTo text [ref: >users.id]
   assignedAt timestamp(3)
   completedAt timestamp(3)
   notes text
@@ -364,7 +348,7 @@ Table content_reports {
   reason text [not null]
   details text
   status text [not null, default: `'pending'::text`]
-  reviewedBy text
+  reviewedBy text [ref: >users.id]
   reviewedAt timestamp(3)
   reviewNotes text
   createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
@@ -421,7 +405,7 @@ Table contests {
   minWordCount int4
   maxWordCount int4
   judges text [not null]
-  createdBy text [not null]
+  createdBy text [not null, ref: >users.id]
   adRevenueShare float8 [not null, default: `0`]
   createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
   updatedAt timestamp(3) [not null]
@@ -459,7 +443,7 @@ Table creator_profiles {
   profileImage text
   coverImage text
   featuredType text [not null, default: `'work'::text`]
-  featuredWorkId text
+  featuredWorkId text [ref: >works.id]
   featuredBlockId text
   accentColor text [not null, default: `'#3B82F6'::text`]
   fontStyle text [not null, default: `'default'::text`]
@@ -522,7 +506,6 @@ Table edit_suggestions {
   originalText text [not null]
   suggestedText text [not null]
   userId text [not null, ref: >users.id]
-  username text [not null]
   reason text
   status text [not null, default: `'pending'::text`]
   reviewedBy text [ref: >users.id]
@@ -620,7 +603,7 @@ Table image_submissions {
   notes text
   status text [not null, default: `'pending'::text`]
   reviewedAt timestamp(3)
-  reviewedBy text
+  reviewedBy text [ref: >users.id]
   createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
   updatedAt timestamp(3) [not null]
 }
@@ -635,12 +618,12 @@ Table images {
   storageKey text [not null, unique]
   publicUrl text [not null]
   variants text
-  uploadedBy text [not null]
+  uploadedBy text [not null, ref: >users.id]
   uploadedFor text
   entityType text
   status text [not null, default: `'pending'::text`]
   altText text
-  moderatedBy text
+  moderatedBy text [ref: >users.id]
   moderatedAt timestamp(3)
   moderationNotes text
   createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
@@ -836,7 +819,7 @@ Table reading_history {
   id text [pk, not null]
   userId text [not null, unique, ref: >users.id]
   workId text [not null, unique, ref: >works.id]
-  sectionId text [ref: >sections.id]
+  sectionId text [not null]
   progress float8 [not null, default: `0`]
   lastReadAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
 }
@@ -894,7 +877,7 @@ Table recommendation_feedback {
   recommendationSource text [not null]
   action text [not null]
   recommendationRank int4
-  sessionId text
+  sessionId text [ref: >reading_sessions.id]
   timestamp timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
 }
 
@@ -905,7 +888,7 @@ Table search_analytics {
   filters text
   resultCount int4 [not null, default: `0`]
   clickedResults text
-  sessionId text
+  sessionId text [ref: >reading_sessions.id]
   timestamp timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
 }
 
@@ -955,7 +938,7 @@ Table sections {
   scheduledPublishAt timestamp(3)
   chapterNumber int4
   defaultTranslationIdByLanguage text [not null, default: `'{}'::text`]
-  defaultAudiobookId text
+  defaultAudiobookId text [ref: >fan_audiobooks.id]
   earlyAccessUntil timestamp(3)
   contentHash text
 }
@@ -998,7 +981,7 @@ Table site_settings {
   description text
   group text [not null, default: `'general'::text`]
   updatedAt timestamp(3) [not null]
-  updatedBy text
+  updatedBy text [ref: >users.id]
 }
 
 Table stripe_event_logs {
@@ -1059,8 +1042,8 @@ Table translation_suggestions {
 
 Table translation_votes {
   id text [pk, not null]
-  translationSuggestionId text [not null, unique]
-  userId text [not null, unique]
+  translationSuggestionId text [not null, unique, ref: >translation_suggestions.id]
+  userId text [not null, unique, ref: >users.id]
   vote int4 [not null]
   createdAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
 }
@@ -1135,7 +1118,7 @@ Table user_signals {
   signalType text [not null]
   value float8 [not null]
   metadata text
-  sessionId text
+  sessionId text [ref: >reading_sessions.id]
   deviceType text
   timestamp timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
 }
@@ -1182,7 +1165,7 @@ Table work_collaborators {
   role text [not null]
   permissions text [not null]
   revenueShare float8 [not null, default: `0`]
-  invitedBy text [not null]
+  invitedBy text [not null, ref: >users.id]
   invitedAt timestamp(3) [not null, default: `CURRENT_TIMESTAMP`]
   acceptedAt timestamp(3)
   status text [not null, default: `'pending'::text`]
@@ -1232,12 +1215,12 @@ Table works {
   updatedAt timestamp(3) [not null]
   viewCount int4 [not null, default: `0`]
   defaultTranslationByLanguage text [not null, default: `'{}'::text`]
-  officialAudiobookId text
+  officialAudiobookId text [ref: >fan_audiobooks.id]
   aiUseDisclosure text [not null, default: `'none'::text`]
   allowCrowdsourcedTranslations bool [not null, default: `true`]
   livingWorldId text [ref: >living_worlds.id]
   promotedBlurb text
-  promotedWorkId text
+  promotedWorkId text [ref: >works.id]
 }
 
 Table world_council_members {
@@ -1266,13 +1249,16 @@ Ref: _AdCampaignToAdPlacement.A > ad_campaigns.id [delete: cascade]
 Ref: _AdCampaignToAdPlacement.B > ad_placements.id [delete: cascade]
 Ref: ab_test_groups.userId > users.id [delete: cascade]
 Ref: ad_impressions.authorId > authors.id [delete: cascade]
-Ref: ad_impressions.sectionId > sections.id [delete: set null]
 Ref: ad_impressions.userId > users.id [delete: set null]
 Ref: ad_impressions.workId > works.id [delete: cascade]
+Ref: ad_impressions.(workId, sectionId) > sections.(workId, id) [delete: cascade]
 Ref: ad_placement_metrics.placementId > ad_placements.id [delete: cascade]
 Ref: ad_placements.createdBy > users.id [delete: restrict]
 Ref: ad_placements.sectionId > sections.id [delete: set null]
 Ref: ad_placements.workId > works.id [delete: cascade]
+Ref: assessment_feedback.assessmentId > quality_assessments.id [delete: cascade]
+Ref: assessment_feedback.submittedBy > users.id
+Ref: assessment_feedback.workId > works.id [delete: cascade]
 Ref: author_earnings.authorId > authors.id [delete: cascade]
 Ref: author_recommendations.recommendedWorkId > works.id [delete: cascade]
 Ref: author_recommendations.workId > works.id [delete: cascade]
@@ -1280,6 +1266,8 @@ Ref: authors.userId > users.id [delete: cascade]
 Ref: bookmarks.userId > users.id [delete: cascade]
 Ref: bookmarks.workId > works.id [delete: cascade]
 Ref: canon_characters.createdById > users.id [delete: cascade]
+Ref: canon_characters.firstAppearanceSectionId > sections.id [delete: set null]
+Ref: canon_characters.firstAppearanceWorkId > works.id [delete: set null]
 Ref: canon_characters.worldId > living_worlds.id [delete: cascade]
 Ref: canon_entries.createdById > users.id [delete: cascade]
 Ref: canon_entries.sourceSectionId > sections.id [delete: set null]
@@ -1301,9 +1289,12 @@ Ref: comments.parentId > comments.id [delete: cascade]
 Ref: comments.sectionId > sections.id [delete: cascade]
 Ref: comments.userId > users.id [delete: cascade]
 Ref: comments.workId > works.id [delete: cascade]
+Ref: community_links.createdBy > users.id [delete: set null]
+Ref: content_moderation_queue.assignedTo > users.id [delete: set null]
 Ref: content_moderation_queue.sectionId > sections.id [delete: cascade]
 Ref: content_moderation_queue.workId > works.id [delete: cascade]
 Ref: content_reports.reportedBy > users.id [delete: cascade]
+Ref: content_reports.reviewedBy > users.id [delete: set null]
 Ref: content_similarity.workId1 > works.id [delete: cascade]
 Ref: content_similarity.workId2 > works.id [delete: cascade]
 Ref: content_validations.reviewedBy > users.id [delete: set null]
@@ -1312,9 +1303,11 @@ Ref: content_validations.workId > works.id [delete: cascade]
 Ref: contest_entries.contestId > contests.id [delete: cascade]
 Ref: contest_entries.userId > users.id [delete: cascade]
 Ref: contest_entries.workId > works.id [delete: cascade]
+Ref: contests.createdBy > users.id
 Ref: contributor_profiles.userId > users.id [delete: cascade]
 Ref: creator_fan_content_settings.creatorId > authors.id [delete: cascade]
 Ref: creator_profiles.authorId > authors.id [delete: cascade]
+Ref: creator_profiles.featuredWorkId > works.id [delete: set null]
 Ref: creator_recommendations.creatorId > users.id [delete: cascade]
 Ref: creator_recommendations.recommendedAuthorId > users.id [delete: cascade]
 Ref: creator_recommendations.recommendedWorkId > works.id [delete: cascade]
@@ -1332,7 +1325,10 @@ Ref: fan_translations.(workId, chapterId) > sections.(workId, id) [delete: casca
 Ref: glossary_definition_versions.glossaryEntryId > glossary_entries.id [delete: cascade]
 Ref: glossary_entries.workId > works.id [delete: cascade]
 Ref: image_submissions.characterId > character_profiles.id [delete: cascade]
+Ref: image_submissions.reviewedBy > users.id [delete: set null]
 Ref: image_submissions.userId > users.id [delete: cascade]
+Ref: images.moderatedBy > users.id [delete: set null]
+Ref: images.uploadedBy > users.id
 Ref: likes.userId > users.id [delete: cascade]
 Ref: likes.workId > works.id [delete: cascade]
 Ref: living_worlds.founderId > users.id [delete: cascade]
@@ -1342,8 +1338,8 @@ Ref: lore_contradiction_flags.sourceSectionId > sections.id [delete: set null]
 Ref: lore_contradiction_flags.sourceWorkId > works.id [delete: set null]
 Ref: lore_contradiction_flags.worldId > living_worlds.id [delete: cascade]
 Ref: notifications.userId > users.id [delete: cascade]
-Ref: payouts.(authorId, earningsId) > author_earnings.(authorId, id) [delete: cascade]
 Ref: payouts.authorId > authors.id [delete: cascade]
+Ref: payouts.(authorId, earningsId) > author_earnings.(authorId, id) [delete: cascade]
 Ref: payouts.earningsId > author_earnings.id [delete: cascade]
 Ref: payouts.processedById > users.id [delete: set null]
 Ref: payouts.requestedById > users.id [delete: set null]
@@ -1355,8 +1351,8 @@ Ref: quality_assessment_history.(workId, sectionId) > sections.(workId, id) [del
 Ref: quality_assessment_queue.(workId, sectionId) > sections.(workId, id) [delete: cascade]
 Ref: quality_assessments.reviewedBy > users.id [delete: set null]
 Ref: quality_assessments.(workId, sectionId) > sections.(workId, id) [delete: cascade]
-Ref: reading_history.sectionId > sections.id [delete: set null]
 Ref: reading_history.userId > users.id [delete: cascade]
+Ref: reading_history.(workId, sectionId) > sections.(workId, id) [delete: cascade]
 Ref: reading_history.workId > works.id [delete: cascade]
 Ref: reading_list_items.readingListId > reading_lists.id [delete: cascade]
 Ref: reading_list_items.workId > works.id [delete: cascade]
@@ -1366,8 +1362,10 @@ Ref: reading_sessions.userId > users.id [delete: cascade]
 Ref: reading_sessions.workId > works.id [delete: cascade]
 Ref: recommendation_cache.userId > users.id [delete: cascade]
 Ref: recommendation_cache.workId > works.id [delete: cascade]
+Ref: recommendation_feedback.sessionId > reading_sessions.id [delete: set null]
 Ref: recommendation_feedback.userId > users.id [delete: cascade]
 Ref: recommendation_feedback.workId > works.id [delete: cascade]
+Ref: search_analytics.sessionId > reading_sessions.id [delete: set null]
 Ref: search_analytics.userId > users.id [delete: set null]
 Ref: section_locks.sectionId > sections.id [delete: cascade]
 Ref: section_locks.userId > users.id [delete: cascade]
@@ -1376,12 +1374,14 @@ Ref: section_presence.userId > users.id [delete: cascade]
 Ref: section_versions.createdById > users.id [delete: cascade]
 Ref: section_versions.suggestionId > SectionEditSuggestion.id [delete: set null]
 Ref: section_versions.(workId, sectionId) > sections.(workId, id) [delete: cascade]
+Ref: sections.defaultAudiobookId > fan_audiobooks.id [delete: set null]
 Ref: sections.workId > works.id [delete: cascade]
 Ref: series.authorId > authors.id [delete: cascade]
 Ref: series_volumes.seriesId > series.id [delete: cascade]
 Ref: series_works.seriesId > series.id [delete: cascade]
 Ref: series_works.volumeId > series_volumes.id [delete: set null]
 Ref: series_works.workId > works.id [delete: cascade]
+Ref: site_settings.updatedBy > users.id [delete: set null]
 Ref: subscriptions.authorId > authors.id [delete: cascade]
 Ref: subscriptions.userId > users.id [delete: cascade]
 Ref: tier3_deals.contributorId > users.id [delete: cascade]
@@ -1392,6 +1392,8 @@ Ref: translation_suggestions.reviewedBy > users.id [delete: set null]
 Ref: translation_suggestions.translationId > translations.id [delete: cascade]
 Ref: translation_suggestions.userId > users.id
 Ref: translation_suggestions.(workId, sectionId) > sections.(workId, id) [delete: cascade]
+Ref: translation_votes.translationSuggestionId > translation_suggestions.id [delete: cascade]
+Ref: translation_votes.userId > users.id
 Ref: translations.translatorId > translator_profiles.id [delete: set null]
 Ref: translations.(workId, sectionId) > sections.(workId, id) [delete: cascade]
 Ref: translator_profiles.userId > users.id [delete: cascade]
@@ -1400,8 +1402,10 @@ Ref: user_achievements.achievementId > achievements.id [delete: restrict]
 Ref: user_achievements.userId > users.id [delete: cascade]
 Ref: user_profiles.userId > users.id [delete: cascade]
 Ref: user_signals.authorId > authors.id [delete: cascade]
+Ref: user_signals.sessionId > reading_sessions.id [delete: set null]
 Ref: user_signals.userId > users.id [delete: cascade]
 Ref: user_signals.workId > works.id [delete: cascade]
+Ref: work_collaborators.invitedBy > users.id
 Ref: work_collaborators.userId > users.id [delete: cascade]
 Ref: work_collaborators.workId > works.id [delete: cascade]
 Ref: work_ratings.userId > users.id [delete: cascade]
@@ -1409,6 +1413,8 @@ Ref: work_ratings.workId > works.id [delete: cascade]
 Ref: work_semantic_profiles.workId > works.id [delete: cascade]
 Ref: works.authorId > authors.id [delete: cascade]
 Ref: works.livingWorldId > living_worlds.id [delete: set null]
+Ref: works.officialAudiobookId > fan_audiobooks.id [delete: set null]
+Ref: works.promotedWorkId > works.id [delete: set null]
 Ref: world_council_members.userId > users.id [delete: cascade]
 Ref: world_council_members.worldId > living_worlds.id [delete: cascade]
 Ref: world_council_votes.voterId > users.id [delete: cascade]

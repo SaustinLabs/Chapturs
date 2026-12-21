@@ -1,5 +1,19 @@
 # Fix log + suggested next steps — 2026-12-21
 
+> ## PASS 2 APPLIED (commit c89629f, deployed) — see README "Change log — normalization pass 2" for the full list
+> - `edit_suggestions.username` column dropped (APIs derive `username` from the author relation; `users.username` kept)
+> - `block_comments` table dropped (deprecated, 0 rows, unused)
+> - remaining 25 proposed FKs applied (+ `content_moderation_queue.assignedTo → users`)
+> - nullable pass: `ad_impressions.sectionId` + `reading_history.sectionId` → NOT NULL + composite FKs (12 composite total)
+> - index pass: 62 indexes added (all FK columns leading-indexed; 0 left), 3 duplicate indexes dropped, 1 obsolete dropped
+> - bugs fixed: PATCH /api/edit-suggestions invalid `include work`; trackReadingProgress unique-violation on section change (→ upsert);
+>   trackReadingSession never wrote reading_sessions (→ creates row); ads/impression requires chapterId
+> - post-deploy state: 177 FKs, 12 composite, 2 CHECKs, 361 indexes, migrate diff empty, tsc clean, home 200
+> - STILL OPEN from the list below: `ad_placements.sectionId` / `reading_sessions.sectionId` stay nullable by design;
+>   6 tables with no FK at all (assessment_prompt_templates, level_tiers, llm_usage_logs, premium_revenue_pools,
+>   stripe_event_logs, validation_rules — nothing to constrain); content-anchor blockId/sentenceId; polymorphic targetId/sourceId;
+>   RLS off on purpose; chapterId vs sectionId naming.
+
 ## What was fixed and shipped (commit 89c885c → deployed to prod)
 
 ### Database (applied through `prisma db push` in the deploy pipeline, plus raw SQL for CHECKs)

@@ -1,6 +1,6 @@
 # Chapturs — Supabase schema audit
 
-> **STATUS (2026-12-21): partially APPLIED.** This pass (commit 89c885c + raw SQL checks) applied:
+> **STATUS (2026-12-21): APPLIED in full (pass 1 89c885c, pass 2 c89629f). Remaining: 6 tables with no FK candidates, polymorphic ids, RLS (deferred).** This pass (commit 89c885c + raw SQL checks) applied:
 > `translator_profiles.userId → users` and 15 other plain FKs on the tables in scope (§1a/1b/1c/1d
 > subset: translations, translation_suggestions, quality_*, edit_suggestions, ad_*sectionId,
 > content_validations.reviewedBy, translator_profiles), 10 composite FKs, 2 XOR CHECKs, and the

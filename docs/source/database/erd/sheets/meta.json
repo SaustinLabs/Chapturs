@@ -5,10 +5,10 @@
   "ghosts": [
    "works"
   ],
-  "crossings": 26,
+  "crossings": 43,
   "dims": [
-   1966,
-   1143
+   1942,
+   1164
   ],
   "cols": 180
  },
@@ -17,30 +17,31 @@
   "tables": 14,
   "ghosts": [
    "authors",
+   "fan_audiobooks",
    "living_worlds",
    "users"
   ],
-  "crossings": 75,
+  "crossings": 100,
   "dims": [
-   2014,
-   1038
+   2020,
+   1101
   ],
-  "cols": 145
+  "cols": 144
  },
  "reader-activity": {
   "domain": "Reader Activity",
-  "tables": 14,
+  "tables": 13,
   "ghosts": [
    "sections",
    "users",
    "works"
   ],
-  "crossings": 68,
+  "crossings": 57,
   "dims": [
-   1636,
-   966
+   1630,
+   1011
   ],
-  "cols": 114
+  "cols": 101
  },
  "fan-content-translation": {
   "domain": "Fan Content & Translation",
@@ -51,10 +52,10 @@
    "users",
    "works"
   ],
-  "crossings": 29,
+  "crossings": 37,
   "dims": [
-   1834,
-   841
+   1822,
+   835
   ],
   "cols": 101
  },
@@ -65,10 +66,10 @@
    "users",
    "works"
   ],
-  "crossings": 7,
+  "crossings": 12,
   "dims": [
-   1624,
-   898
+   1648,
+   745
   ],
   "cols": 74
  },
@@ -80,9 +81,9 @@
    "users",
    "works"
   ],
-  "crossings": 48,
+  "crossings": 65,
   "dims": [
-   1834,
+   1840,
    637
   ],
   "cols": 57
@@ -95,10 +96,10 @@
    "users",
    "works"
   ],
-  "crossings": 17,
+  "crossings": 33,
   "dims": [
-   1930,
-   1128
+   1936,
+   1083
   ],
   "cols": 127
  },
@@ -107,13 +108,14 @@
   "tables": 9,
   "ghosts": [
    "authors",
+   "reading_sessions",
    "users",
    "works"
   ],
-  "crossings": 36,
+  "crossings": 42,
   "dims": [
-   1744,
-   670
+   1774,
+   780
   ],
   "cols": 73
  },
@@ -126,7 +128,7 @@
    "users",
    "works"
   ],
-  "crossings": 11,
+  "crossings": 12,
   "dims": [
    1756,
    679
@@ -140,9 +142,9 @@
    "users",
    "works"
   ],
-  "crossings": 1,
+  "crossings": 4,
   "dims": [
-   1570,
+   1576,
    494
   ],
   "cols": 36
