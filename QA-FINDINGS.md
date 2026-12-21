@@ -157,3 +157,15 @@ Re-crawl after fixes: 16 routes 0 console errors / 0 page errors / 0 failed requ
 - Missing/typo env: `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` missing (GitHub secret is misspelled `NEXT_PUBLIC_RECAPTCH_SITE_KEY`); `NEXT_PUBLIC_ADSENSE_PUB_ID` missing (only SLOT_ID secret exists) → AdSense can't render.
 - `LLM_TRANSLATION_MODEL` still not in the workflow's managed-keys list (lives only in VPS env).
 - Resend verified (domain `chapturs.com` verified, key valid 200, EMAIL_FROM `notifications@chapturs.com`); pm2-logrotate active (10M × 5); VPS 1.9 GB RAM ~628 MB used, disk 50%.
+
+
+## QA loop pass 4 — creator publish visibility, catalog cleanup, dead 404s (2026-12-21, build 83e2792+)
+
+- **Publishing a chapter on a draft work left the work invisible** — the editor creates chapters as drafts then PATCHes them to `published`, but only the POST /sections path auto-set `work.status='published'` (and only when sections count === 1). Search/browse filter `status != 'draft'`, so a new creator could publish chapters and never appear. PATCH route now flips a draft work to `published` on first published chapter. Verified live (UI publish → work published → anon search finds it, story page lists chapters).
+- **`premium_enabled` flipped to false on prod** (was true with an `sk_test_` Stripe key).
+- **Pride and Prejudice chapter titles corrupted** — 61 sections titled `Chapter II:` … `Chapter I: ]` (Gutenberg footnote artefacts from an older import). Cleaned prod data (61 rows) + sanitised subtitles in `splitIntoChapters` for future imports. Verified reader shows "Chapter I", "Chapter II".
+- **Author avatar 400 on story pages** — `/_next/image?url=/default-avatar.png` failed: the file didn't exist in `public/`, AND the standalone server on the VPS has no `public/` dir (nginx serves top-level `public/` directly, but `/_next/image` proxies to Node). Added `default-avatar.png` (160px indigo/violet silhouette), rsynced `public/` into `.next/standalone/public/` in the deploy workflow. Verified no 4xx on story/chapter/browse/works.
+- **Missing placeholder images** (`/placeholder-comic-page.jpg`, `/placeholder-bg.jpg`) added.
+- **Dead link on Creator Dashboard** — "Ad Placements" ToolCard pointed at `/creator/ads` (404, prefetched on dashboard load → console error every visit). Repointed to `/creator/monetization` (has the Ad Settings tab).
+- Remaining probes: `/series`, `/worlds`, `/profile`, `/reader` bare paths 404 but nothing links to them (real routes are `/series/[id]`, `/worlds/[slug]`, `/profile/[username]`, `/reader/stats|settings`).
+- Final crawl: 19 real routes clean; only the probes above 404.

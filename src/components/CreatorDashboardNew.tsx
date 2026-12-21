@@ -362,7 +362,7 @@ export default function CreatorDashboardNew({
             icon={<BarChart3 className="text-orange-500" />}
             title="Ad Placements"
             description="Revenue optimization"
-            href="/creator/ads"
+            href="/creator/monetization"
           />
         </div>
       </div>
