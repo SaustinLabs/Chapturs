@@ -14,6 +14,7 @@ const nextConfig = {
     '/api/upload/parse-document': [
       './node_modules/@napi-rs/canvas/**',
       './node_modules/@napi-rs/canvas-linux-x64-gnu/**',
+      './node_modules/pdfjs-dist/**',
     ],
   },
   eslint: {
