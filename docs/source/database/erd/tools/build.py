@@ -558,10 +558,10 @@ def render_dbml():
         lines.append('')
     lines.append('// ---- foreign key constraints ----')
     for e in EDGES:
-        if len(e['cols']) != 1:
-            continue
         act = {'c': 'delete: cascade', 'n': 'delete: set null', 'r': 'delete: restrict'}.get(e['ondelete'], '')
-        lines.append(f'Ref: {e["src"]}.{e["cols"][0]} > {e["dst"]}.{e["dstcols"][0]}' + (f' [{act}]' if act else ''))
+        src = e['src'] + '.' + (e['cols'][0] if len(e['cols']) == 1 else '(' + ', '.join(e['cols']) + ')')
+        dst = e['dst'] + '.' + (e['dstcols'][0] if len(e['dstcols']) == 1 else '(' + ', '.join(e['dstcols']) + ')')
+        lines.append(f'Ref: {src} > {dst}' + (f' [{act}]' if act else ''))
     return '\n'.join(lines)
 
 def render_mermaid():

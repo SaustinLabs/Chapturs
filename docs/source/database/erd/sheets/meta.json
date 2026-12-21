@@ -5,10 +5,10 @@
   "ghosts": [
    "works"
   ],
-  "crossings": 33,
+  "crossings": 26,
   "dims": [
-   1960,
-   1035
+   1966,
+   1143
   ],
   "cols": 180
  },
@@ -20,12 +20,12 @@
    "living_worlds",
    "users"
   ],
-  "crossings": 58,
+  "crossings": 75,
   "dims": [
-   1996,
-   1095
+   2014,
+   1038
   ],
-  "cols": 146
+  "cols": 145
  },
  "reader-activity": {
   "domain": "Reader Activity",
@@ -35,27 +35,28 @@
    "users",
    "works"
   ],
-  "crossings": 77,
+  "crossings": 68,
   "dims": [
-   1630,
-   1062
+   1636,
+   966
   ],
-  "cols": 115
+  "cols": 114
  },
  "fan-content-translation": {
   "domain": "Fan Content & Translation",
   "tables": 8,
   "ghosts": [
    "sections",
+   "translator_profiles",
    "users",
    "works"
   ],
-  "crossings": 17,
+  "crossings": 29,
   "dims": [
-   1786,
-   814
+   1834,
+   841
   ],
-  "cols": 100
+  "cols": 101
  },
  "characters-media": {
   "domain": "Characters & Media",
@@ -94,10 +95,10 @@
    "users",
    "works"
   ],
-  "crossings": 4,
+  "crossings": 17,
   "dims": [
-   1882,
-   1122
+   1930,
+   1128
   ],
   "cols": 127
  },
@@ -121,13 +122,14 @@
   "tables": 6,
   "ghosts": [
    "authors",
+   "sections",
    "users",
    "works"
   ],
-  "crossings": 5,
+  "crossings": 11,
   "dims": [
-   1738,
-   673
+   1756,
+   679
   ],
   "cols": 75
  },

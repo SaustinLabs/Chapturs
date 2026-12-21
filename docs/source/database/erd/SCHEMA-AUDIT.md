@@ -1,5 +1,16 @@
 # Chapturs — Supabase schema audit
 
+> **STATUS (2026-12-21): partially APPLIED.** This pass (commit 89c885c + raw SQL checks) applied:
+> `translator_profiles.userId → users` and 15 other plain FKs on the tables in scope (§1a/1b/1c/1d
+> subset: translations, translation_suggestions, quality_*, edit_suggestions, ad_*sectionId,
+> content_validations.reviewedBy, translator_profiles), 10 composite FKs, 2 XOR CHECKs, and the
+> `translationId`/`fanTranslationId` split (see NORMALIZATION-AUDIT.md status block + README for
+> the exact list). `translation_suggestions.translationId` is confirmed POLYMORPHIC (handled by
+> the split — the `→ translations` FK proposal in this document is obsolete). The remaining
+> proposed constraints in `proposed-fk-constraints.sql` (images, contests, site_settings,
+> work_collaborators, ad_campaigns, canon_characters, creator_profiles, works, sections, block_comments…)
+> and the index/RLS items in §4/§5 are NOT yet applied.
+
 Generated 2026-12-21 from the live production database (read-only: pg_catalog introspection + data probes).
 Companion to the ERD set in this folder. Trigger: `translator_profiles.userId` is `UNIQUE` but has no FK.
 

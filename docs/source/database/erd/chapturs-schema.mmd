@@ -26,6 +26,7 @@ erDiagram
     text userId FK
     text authorId FK
     text workId FK
+    text sectionId FK
   }
   ad_placement_metrics {
     text id PK
@@ -34,6 +35,7 @@ erDiagram
   ad_placements {
     text id PK
     text workId FK
+    text sectionId FK
     text createdBy FK
   }
   assessment_feedback {
@@ -79,7 +81,6 @@ erDiagram
     text id PK
     text userId FK
     text sectionId FK
-    text workId FK
   }
   character_profiles {
     text id PK
@@ -139,6 +140,7 @@ erDiagram
     text id PK
     text workId FK
     text sectionId FK
+    text reviewedBy FK
   }
   contest_entries {
     text id PK
@@ -173,11 +175,11 @@ erDiagram
   }
   edit_suggestions {
     text id PK
+    text userId FK
+    text reviewedBy FK
   }
   fan_audiobooks {
     text id PK
-    text workId FK
-    text chapterId FK
     text narratorId FK
   }
   fan_content_votes {
@@ -188,8 +190,6 @@ erDiagram
   }
   fan_translations {
     text id PK
-    text workId FK
-    text chapterId FK
     text translatorId FK
   }
   glossary_definition_versions {
@@ -255,12 +255,15 @@ erDiagram
   }
   quality_assessment_history {
     text id PK
+    text assessmentId FK
+    text changedBy FK
   }
   quality_assessment_queue {
     text id PK
   }
   quality_assessments {
     text id PK
+    text reviewedBy FK
   }
   reading_history {
     text id PK
@@ -309,8 +312,6 @@ erDiagram
   }
   section_versions {
     text id PK
-    text workId FK
-    text sectionId FK
     text createdById FK
     text suggestionId FK
   }
@@ -351,15 +352,21 @@ erDiagram
   }
   translation_suggestions {
     text id PK
+    text translationId FK
+    text userId FK
+    text reviewedBy FK
+    text fanTranslationId FK
   }
   translation_votes {
     text id PK
   }
   translations {
     text id PK
+    text translatorId FK
   }
   translator_profiles {
     text id PK
+    text userId FK
   }
   trending_metrics {
     text workId PK
@@ -423,10 +430,12 @@ erDiagram
   _AdCampaignToAdPlacement }|--|| ad_placements : "B"
   ab_test_groups }|--|| users : "userId"
   ad_impressions }|--|| authors : "authorId"
+  ad_impressions }|--|| sections : "sectionId"
   ad_impressions }|--|| users : "userId"
   ad_impressions }|--|| works : "workId"
   ad_placement_metrics }|--|| ad_placements : "placementId"
   ad_placements }|--|| users : "createdBy"
+  ad_placements }|--|| sections : "sectionId"
   ad_placements }|--|| works : "workId"
   author_earnings }|--|| authors : "authorId"
   author_recommendations }|--|| works : "recommendedWorkId"
@@ -442,7 +451,6 @@ erDiagram
   canon_entries }|--|| living_worlds : "worldId"
   chapter_reactions }|--|| sections : "sectionId"
   chapter_reactions }|--|| users : "userId"
-  chapter_reactions }|--|| works : "workId"
   character_profiles }|--|| works : "workId"
   character_relationships }|--|| character_profiles : "characterId"
   character_relationships }|--|| character_profiles : "relatedCharacterId"
@@ -462,6 +470,7 @@ erDiagram
   content_reports }|--|| users : "reportedBy"
   content_similarity }|--|| works : "workId1"
   content_similarity }|--|| works : "workId2"
+  content_validations }|--|| users : "reviewedBy"
   content_validations }|--|| sections : "sectionId"
   content_validations }|--|| works : "workId"
   contest_entries }|--|| contests : "contestId"
@@ -474,15 +483,16 @@ erDiagram
   creator_recommendations }|--|| users : "recommendedAuthorId"
   creator_recommendations }|--|| works : "recommendedWorkId"
   default_ad_configs }|--|| works : "workId"
-  fan_audiobooks }|--|| sections : "chapterId"
+  edit_suggestions }|--|| users : "reviewedBy"
+  edit_suggestions }|--|| users : "userId"
+  edit_suggestions }|--|| sections : "workId"
   fan_audiobooks }|--|| users : "narratorId"
-  fan_audiobooks }|--|| works : "workId"
+  fan_audiobooks }|--|| sections : "workId"
   fan_content_votes }|--|| fan_audiobooks : "fanAudiobookId"
   fan_content_votes }|--|| fan_translations : "fanTranslationId"
   fan_content_votes }|--|| users : "userId"
-  fan_translations }|--|| sections : "chapterId"
   fan_translations }|--|| users : "translatorId"
-  fan_translations }|--|| works : "workId"
+  fan_translations }|--|| sections : "workId"
   glossary_definition_versions }|--|| glossary_entries : "glossaryEntryId"
   glossary_entries }|--|| works : "workId"
   image_submissions }|--|| character_profiles : "characterId"
@@ -496,12 +506,19 @@ erDiagram
   lore_contradiction_flags }|--|| works : "sourceWorkId"
   lore_contradiction_flags }|--|| living_worlds : "worldId"
   notifications }|--|| users : "userId"
+  payouts }|--|| author_earnings : "authorId"
   payouts }|--|| authors : "authorId"
   payouts }|--|| author_earnings : "earningsId"
   payouts }|--|| users : "processedById"
   payouts }|--|| users : "requestedById"
   points_ledger }|--|| users : "userId"
   profile_blocks }|--|| creator_profiles : "profileId"
+  quality_assessment_history }|--|| quality_assessments : "assessmentId"
+  quality_assessment_history }|--|| users : "changedBy"
+  quality_assessment_history }|--|| sections : "workId"
+  quality_assessment_queue }|--|| sections : "workId"
+  quality_assessments }|--|| users : "reviewedBy"
+  quality_assessments }|--|| sections : "workId"
   reading_history }|--|| sections : "sectionId"
   reading_history }|--|| users : "userId"
   reading_history }|--|| works : "workId"
@@ -521,9 +538,8 @@ erDiagram
   section_presence }|--|| sections : "sectionId"
   section_presence }|--|| users : "userId"
   section_versions }|--|| users : "createdById"
-  section_versions }|--|| sections : "sectionId"
   section_versions }|--|| SectionEditSuggestion : "suggestionId"
-  section_versions }|--|| works : "workId"
+  section_versions }|--|| sections : "workId"
   sections }|--|| works : "workId"
   series }|--|| authors : "authorId"
   series_volumes }|--|| series : "seriesId"
@@ -535,6 +551,14 @@ erDiagram
   tier3_deals }|--|| users : "contributorId"
   tier3_deals }|--|| authors : "creatorId"
   tier3_deals }|--|| works : "workId"
+  translation_suggestions }|--|| fan_translations : "fanTranslationId"
+  translation_suggestions }|--|| users : "reviewedBy"
+  translation_suggestions }|--|| translations : "translationId"
+  translation_suggestions }|--|| users : "userId"
+  translation_suggestions }|--|| sections : "workId"
+  translations }|--|| translator_profiles : "translatorId"
+  translations }|--|| sections : "workId"
+  translator_profiles }|--|| users : "userId"
   trending_metrics }|--|| works : "workId"
   user_achievements }|--|| achievements : "achievementId"
   user_achievements }|--|| users : "userId"

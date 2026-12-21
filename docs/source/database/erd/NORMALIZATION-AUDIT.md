@@ -1,5 +1,32 @@
 # Chapturs — normalization audit (workId/sectionId pairs, denormalization, 1NF)
 
+> **STATUS (2026-12-21): APPLIED to production** via commit 89c885c (Prisma schema + `prisma db push`
+> through the deploy pipeline) plus one raw-SQL step for the two CHECK constraints.
+> What actually landed, vs the draft below:
+> - composite FKs added for `section_versions`, `quality_assessments`, `quality_assessment_queue`,
+>   `quality_assessment_history`, `translations`, `translation_suggestions`, `edit_suggestions`,
+>   `fan_translations`, `fan_audiobooks` (all `(workId, sectionId|chapterId) → sections(workId,id)`)
+>   and `payouts (authorId, earningsId) → author_earnings(authorId, id)`; new unique indexes
+>   `sections_workId_id_key` and `author_earnings_authorId_id_key`; the superseded plain FKs dropped.
+> - `SectionEditSuggestion.workId` and `chapter_reactions.workId` dropped (code + schema updated).
+> - `translation_suggestions.fanTranslationId` added (backfilled from the 2 live rows);
+>   `translationId` now only → `translations.id`; `/api/translations/suggestions` POST repaired
+>   (loads parent translation, fills all NOT NULL columns); fan-translations suggest route writes
+>   `fanTranslationId`.
+> - 16 new plain FKs (translator_profiles.userId, translation_suggestions userId/reviewedBy,
+>   edit_suggestions userId/reviewedBy, translations.translatorId, quality_assessments.reviewedBy,
+>   quality_assessment_history assessmentId/changedBy, content_validations.reviewedBy,
+>   ad_impressions.sectionId, ad_placements.sectionId).
+> - XOR CHECKs (content_validations, content_moderation_queue) applied as raw SQL (Prisma ignores
+>   CHECKs; `migrate diff` stays empty). Orphan queue row deleted.
+> - DIVERGENCE from §2/§5: the nullable-sectionId composite FKs (`ad_impressions`, `ad_placements`,
+>   `reading_history`, `reading_sessions`) were **not** added as raw SQL, because the deploy pipeline
+>   runs `prisma db push` and Prisma cannot model mixed-arity composites (they would be dropped as
+>   drift on the next deploy). Plain sectionId FKs were added for ad_impressions/ad_placements and
+>   app-level guards now reject mismatched pairs in `/api/reading-progress` and `/api/ads/impression`.
+> - Verification: prisma validate/generate OK, `tsc --noEmit` clean, deploy db push applied,
+>   post-deploy `prisma migrate diff` empty, pm2 reloaded, `/` + API 200.
+
 Generated 2026-12-21, same pass as `SCHEMA-AUDIT.md`. Live production DB, read-only.
 Data probes + code reading (Next.js app routes). Companion DDL: `NORMALIZATION-MIGRATION.sql`
 (dry-run verified inside BEGIN … ROLLBACK; nothing applied).
