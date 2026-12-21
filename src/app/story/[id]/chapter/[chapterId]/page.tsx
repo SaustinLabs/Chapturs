@@ -1257,7 +1257,7 @@ export default function ChapterPage() {
 
       <div className="max-w-2xl mx-auto pb-28 md:pb-0">
         {/* Slim sticky reading progress bar */}
-        <div className="sticky top-14 z-20 -mx-6 md:mx-0">
+        <div className="sticky top-14 z-20 -mx-3 sm:-mx-4 md:mx-0">
           <div className="h-[3px] bg-gray-200/60 dark:bg-gray-700/60">
             <div
               className="h-[3px] bg-gradient-to-r from-blue-500 to-emerald-500 transition-all duration-200"

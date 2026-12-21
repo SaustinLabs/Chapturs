@@ -46,22 +46,22 @@ export default function TranslationHub() {
 
   return (
     <AppLayout>
-      <div className="max-w-6xl mx-auto p-6">
-        <div className="flex justify-between items-end mb-12">
+      <div className="max-w-6xl mx-auto p-4 sm:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-end mb-8 sm:mb-12">
           <div>
-            <h1 className="text-4xl font-black text-gray-900 dark:text-white mb-2">Translation Hub</h1>
+            <h1 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-white mb-2">Translation Hub</h1>
             <p className="text-gray-500 dark:text-gray-400">Help us make stories accessible to everyone.</p>
           </div>
-          <div className="flex bg-gray-100 dark:bg-gray-800 p-1 rounded-2xl">
+          <div className="flex w-fit bg-gray-100 dark:bg-gray-800 p-1 rounded-2xl">
             <button
               onClick={() => setFilter('pending')}
-              className={`px-6 py-2 rounded-xl text-sm font-bold transition ${filter === 'pending' ? 'bg-white dark:bg-gray-700 shadow-sm text-blue-600' : 'text-gray-500'}`}
+              className={`px-4 sm:px-6 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap ${filter === 'pending' ? 'bg-white dark:bg-gray-700 shadow-sm text-blue-600' : 'text-gray-500'}`}
             >
               Needs Review
             </button>
             <button
               onClick={() => setFilter('reviewed')}
-              className={`px-6 py-2 rounded-xl text-sm font-bold transition ${filter === 'reviewed' ? 'bg-white dark:bg-gray-700 shadow-sm text-green-600' : 'text-gray-500'}`}
+              className={`px-4 sm:px-6 py-2 rounded-xl text-sm font-bold transition whitespace-nowrap ${filter === 'reviewed' ? 'bg-white dark:bg-gray-700 shadow-sm text-green-600' : 'text-gray-500'}`}
             >
               Completed
             </button>
@@ -86,15 +86,15 @@ export default function TranslationHub() {
         ) : (
           <div className="grid gap-6">
             {translations.map(t => (
-              <div key={t.id} className="group bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-all duration-300 flex items-center justify-between">
-                <div className="flex items-center space-x-6">
-                  <div className="w-16 h-16 bg-blue-50 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-400 font-black text-xl uppercase">
+              <div key={t.id} className="group bg-white dark:bg-gray-800 p-4 sm:p-6 rounded-3xl border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-all duration-300 flex items-center justify-between gap-3">
+                <div className="flex items-center space-x-3 sm:space-x-6 min-w-0">
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 flex-shrink-0 bg-blue-50 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-400 font-black text-xl uppercase">
                     {t.language}
                   </div>
-                  <div>
-                    <h3 className="text-lg font-black text-gray-900 dark:text-white group-hover:text-blue-600 transition-colors">{t.section.title}</h3>
-                    <p className="text-sm text-gray-400 font-bold uppercase tracking-widest">{t.section.work.title}</p>
-                    <div className="flex items-center space-x-4 mt-2 text-xs text-gray-400">
+                  <div className="min-w-0">
+                    <h3 className="text-base sm:text-lg font-black text-gray-900 dark:text-white group-hover:text-blue-600 transition-colors break-words">{t.section.title}</h3>
+                    <p className="text-sm text-gray-400 font-bold uppercase tracking-widest break-words">{t.section.work.title}</p>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-xs text-gray-400">
                       <span className="flex items-center gap-1">
                         <ClockIcon className="w-3.5 h-3.5" />
                         Updated {new Date(t.updatedAt).toLocaleDateString()}
@@ -107,7 +107,7 @@ export default function TranslationHub() {
                 </div>
                 <a
                   href={`/translations/review/${t.id}`}
-                  className="bg-gray-900 dark:bg-white text-white dark:text-gray-900 p-4 rounded-2xl hover:scale-110 transition active:scale-95 shadow-lg"
+                  className="flex-shrink-0 bg-gray-900 dark:bg-white text-white dark:text-gray-900 p-3 sm:p-4 rounded-2xl hover:scale-110 transition active:scale-95 shadow-lg"
                 >
                   <ArrowRightIcon className="w-6 h-6" />
                 </a>
