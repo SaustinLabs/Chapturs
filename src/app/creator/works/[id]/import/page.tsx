@@ -11,22 +11,26 @@ export default function BulkImportPage() {
   const [text, setText] = useState('')
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState<number | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
   const handleImport = async () => {
     if (!text.trim()) return
     setLoading(true)
+    setError(null)
     try {
       const res = await fetch(`/api/works/${id}/import`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text })
       })
+      const data = await res.json().catch(() => ({}))
       if (res.ok) {
-        const data = await res.json()
-        setSuccess(data.data.count)
+        setSuccess(data?.data?.count ?? 0)
+      } else {
+        setError(data?.error || data?.message || `Import failed (HTTP ${res.status})`)
       }
     } catch (e) {
-      console.error('Import failed')
+      setError('Import failed — please check your connection and try again.')
     } finally {
       setLoading(false)
     }
@@ -46,10 +50,10 @@ export default function BulkImportPage() {
             <h2 className="text-2xl font-black text-green-900 dark:text-green-100 mb-2">Import Successful!</h2>
             <p className="text-green-700 dark:text-green-300 mb-8">Generated {success} draft chapters from your text.</p>
             <button
-              onClick={() => router.push(`/creator/works/${id}`)}
+              onClick={() => router.push(`/creator/work/${id}/chapters`)}
               className="bg-green-600 text-white px-8 py-3 rounded-2xl font-black hover:bg-green-700 transition shadow-lg shadow-green-500/20"
             >
-              Go to Workspace
+              Go to Chapters
             </button>
           </div>
         ) : (
@@ -62,6 +66,11 @@ export default function BulkImportPage() {
                 value={text}
                 onChange={e => setText(e.target.value)}
               />
+              {error && (
+                <div className="mt-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm font-semibold rounded-2xl px-5 py-3">
+                  {error}
+                </div>
+              )}
               <div className="mt-6 flex items-center justify-between">
                 <div className="text-xs text-gray-400 font-bold">
                   Pro-tip: Start each chapter with "Chapter [Number]" or "Section [Number]" for best results.

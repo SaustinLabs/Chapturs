@@ -12,6 +12,105 @@ import {
   ApiErrorType
 } from '@/lib/api/errorHandling'
 
+
+interface ImportChapter { title: string; content: string }
+
+const HEADING_RE = new RegExp(
+  '^\\s*(chapter|ch\\.?|part|section|book)\\s+' +
+  '(\\d{1,4}|[ivxlcdm]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)' +
+  '\\b(.*)$',
+  'i'
+)
+const NUMBERED_HEADING_RE = /^\s*(\d{1,3})[.)]\s+(.+)$/
+
+function countWords(text: string): number {
+  const trimmed = text.trim()
+  if (!trimmed) return 0
+  return trimmed.split(/\s+/).length
+}
+
+function matchHeading(line: string): boolean {
+  if (!line) return false
+  if (HEADING_RE.test(line)) return true
+  // "1. Chapter title" style headings — only short lines so numbered prose lists aren't split
+  if (line.length <= 100 && NUMBERED_HEADING_RE.test(line)) return true
+  return false
+}
+
+/**
+ * Split a manuscript into chapters using line-based heading detection.
+ * Keeps the full heading line as the chapter title ("Chapter 1: The Beginning")
+ * and preserves any text before the first heading as a "Front Matter" chapter.
+ */
+function splitManuscript(text: string): ImportChapter[] {
+  const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/)
+  const chapters: ImportChapter[] = []
+  let preamble: string[] = []
+  let current: { title: string; lines: string[] } | null = null
+
+  const flush = () => {
+    if (!current) return
+    const content = current.lines.join('\n').trim()
+    if (content) chapters.push({ title: current.title, content })
+    current = null
+  }
+
+  for (const line of lines) {
+    if (matchHeading(line.trim())) {
+      flush()
+      current = { title: line.trim(), lines: [] }
+    } else if (current) {
+      current.lines.push(line)
+    } else {
+      preamble.push(line)
+    }
+  }
+  flush()
+
+  if (chapters.length === 0) {
+    const body = text.trim()
+    return body ? [{ title: 'Imported Chapter', content: body }] : []
+  }
+
+  const pre = preamble.join('\n').trim()
+  if (pre) chapters.unshift({ title: 'Front Matter', content: pre })
+  return chapters
+}
+
+/**
+ * Split with a user-supplied regex. Works with or without capture groups:
+ * the matched delimiter ends the previous chapter and titles the next one
+ * (capture group 1 is used as the title if present, otherwise "Chapter N").
+ */
+function splitWithPattern(text: string, pattern: string): ImportChapter[] {
+  let re: RegExp
+  try {
+    re = new RegExp(pattern, 'gmi')
+  } catch {
+    throw new ApiError('Invalid split pattern', 400, ApiErrorType.VALIDATION_ERROR)
+  }
+
+  const matches = [...text.matchAll(re)]
+  if (matches.length === 0) return []
+
+  const chapters: ImportChapter[] = []
+  const preamble = text.slice(0, matches[0].index ?? 0).trim()
+  if (preamble) chapters.push({ title: 'Front Matter', content: preamble })
+
+  let n = 0
+  for (let i = 0; i < matches.length; i++) {
+    const m = matches[i]
+    const start = (m.index ?? 0) + m[0].length
+    const end = i + 1 < matches.length ? (matches[i + 1].index ?? text.length) : text.length
+    const body = text.slice(start, end).trim()
+    n++
+    if (!body) continue
+    const captured = m.slice(1).find((g) => typeof g === 'string' && g.trim())?.trim()
+    chapters.push({ title: captured || `Chapter ${n}`, content: body })
+  }
+  return chapters
+}
+
 /**
  * POST /api/works/[id]/import
  * Bulk import chapters from a single text file/input
@@ -59,56 +158,34 @@ export async function POST(
     }
     const body = await request.json()
     const { text, splitPattern } = body
-    if (!text) {
+    if (typeof text !== 'string' || !text.trim()) {
       throw new ApiError('No text provided for import', 400, ApiErrorType.VALIDATION_ERROR)
     }
 
-    // Default split pattern: Looking for "Chapter [N]" or similar
-    const regex = splitPattern ? new RegExp(splitPattern, 'mi') : /^(?:Chapter|Section|Part)\s+(\d+|[IVXLC]+)/mi
-    
-    // Split the text. We keep the delimiters to know the chapter titles/numbers.
-    const parts = text.split(regex)
-    // parts[0] is intro text before first chapter
-    // chunks will be title, content, title, content...
-    
-    const sectionsToCreate: any[] = []
-    let currentChapterNum = 1
+    const chapters = splitPattern
+      ? splitWithPattern(text, splitPattern)
+      : splitManuscript(text)
+
+    if (chapters.length === 0) {
+      throw new ApiError('Could not find any chapters to import', 400, ApiErrorType.VALIDATION_ERROR)
+    }
 
     // Fetch highest existing chapter number to continue
     const lastSection = await prisma.section.findFirst({
       where: { workId },
       orderBy: { chapterNumber: 'desc' }
     })
-    if (lastSection) currentChapterNum = (lastSection.chapterNumber || 0) + 1
+    let currentChapterNum = (lastSection?.chapterNumber || 0) + 1
 
-    // Simple heuristic parser
-    // If regex matches groups, they appear in the split array
-    // This is a basic version: we'll treat the whole text as one if no split found
-    if (parts.length <= 1) {
-       sectionsToCreate.push({
-         title: 'Imported Chapter',
-         content: JSON.stringify([{ type: 'prose', data: { text: text.trim() } }]),
-         chapterNumber: currentChapterNum,
-         workId,
-         status: 'draft'
-       })
-    } else {
-      // Index 0 is prepended text, then chapterNum, then text, then chapterNum...
-      for (let i = 1; i < parts.length; i += 2) {
-        const title = `Chapter ${parts[i]}`
-        const content = parts[i + 1]?.trim() || ''
-        
-        if (content) {
-          sectionsToCreate.push({
-            title,
-            content: JSON.stringify([{ type: 'prose', data: { text: content } }]),
-            chapterNumber: currentChapterNum++,
-            workId,
-            status: 'draft'
-          })
-        }
-      }
-    }
+    const sectionsToCreate = chapters.map((chapter) => ({
+      title: chapter.title.slice(0, 200),
+      // Canonical block shape used by ChapterBlockRenderer / the editor ({ type, text })
+      content: JSON.stringify([{ type: 'prose', text: chapter.content }]),
+      wordCount: countWords(chapter.content),
+      chapterNumber: currentChapterNum++,
+      workId,
+      status: 'draft',
+    }))
 
     // Create many
     const created = await Promise.all(

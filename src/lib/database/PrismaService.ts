@@ -143,6 +143,8 @@ export default class DatabaseService {
       wordCount: section.wordCount || 0,
       estimatedReadTime: Math.ceil((section.wordCount || 0) / 200),
       publishedAt: section.publishedAt?.toISOString(),
+      createdAt: section.createdAt?.toISOString(),
+      updatedAt: section.updatedAt?.toISOString(),
       isPublished: section.status === 'published',
       status: section.status,
     }));
