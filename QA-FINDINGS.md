@@ -329,3 +329,31 @@ Ask: reopening a book (paginated chapter view or continuous "endless" scroll) sh
 **Verified on prod**: guest read counted once (30→31) and did not double on reload (dedupe); `curl` bot UA → ignored; browser UA with `readMs:500` → ignored (no-proof); `readMs:3000` → counted (QA bench 9→10); repeat → dedupe; spoofed `X-Forwarded-For`/`X-Real-IP` + fresh UA → ignored (nginx real-IP wins). Redis counters after test: counted 2, bot 1, no-proof 1, dedupe 3. Logs show each blocked reason.
 
 **Known remaining gaps (not done)**: `/api/ads/impression` still uses an in-memory 100/hr limiter with no UA/dwell checks (impressions feed creator revenue — worth the same treatment); Cloudflare Bot Fight Mode / Turnstile on auth + write endpoints would add edge-level bot filtering; no per-account velocity check for signed-in users mass-viewing many works (daily IP cap covers the IP side).
+
+
+## QA loop pass 19 — ad / revenue distribution deep audit (2026-12-22)
+
+**State found (basically a stub):**
+- `POST /api/ads/impression` inserted `AdImpression` rows with `revenue: 0` and a comment promising "updated later by revenue reconciliation job" — **no such job existed anywhere**. 214 impressions in prod, $0 revenue, all `settledAt`-less.
+- `AuthorEarnings` was **never written**. The only writer in the whole codebase was admin payout completion (`decrement pendingPayout / increment lifetimePayout`). So creator earnings pages showed $0 and `POST /api/creator/payouts/request` always 404'd ("Author earnings not found"). 0 rows in `author_earnings`, 0 payouts.
+- Revenue shares were only configured per `WorkCollaborator.revenueShare` (settable via the collaborators edit UI) but **nothing read it** — no split logic existed. No translator/fanfic attribution at all (fanfic authors are normal work authors so they were implicitly the only payee).
+- Creator analytics "Ad Revenue by Section" read `AdPlacementMetrics` — a table that only gets rows when a creator manually configures placements; impressions never touch it → always $0 chart. Creator earnings monthly chart read gross `AdImpression.revenue` (always 0).
+- Impressions: `authorId` was taken from the client payload, no UA/dedupe check (only an in-memory 100/hr limiter), and the continuous-scroll reader never fired impressions at all → endless-mode ad revenue = 0.
+- Premium pool ("distributed by reading time" on the landing page) has **no implementation**: Stripe webhook only flips `isPremium`, no invoice/revenue records are stored, `ReadingSession` is never written by the reader (0 rows), so reading-time allocation can't be computed yet. Tips ("95/5") have no model at all — landing copy overstates both.
+
+**Built — ad revenue settlement + distribution engine:**
+- Schema: `AdImpression.language`, `AdImpression.settledAt`; new `RevenueSplit` ledger (impressionId, workId, sectionId, payeeUserId/payeeAuthorId, role `owner|collaborator|translator`, sharePct, amount; unique (impressionId, payeeUserId, role)).
+- `src/lib/revenue/settlement.ts`: each pending platform impression is valued at `ads_ecpm_usd / 1000` (default $2.00 eCPM, admin-editable setting); creator share = work `DefaultAdConfig.creatorRevenueShare` or `ad_creator_share_pct` (default 70%); inside the creator pool: credited fan-translator (`translator_revenue_share_pct`, default 20%, only when the impression's `language` has an active `FanTranslation` with `translatorId`), then active `WorkCollaborator` rows take `revenueShare`% of the remaining pool (clamped to 100%), owner author takes the rest. Every payee gets a `RevenueSplit` row + their `AuthorEarnings` (`totalRevenue`/`pendingPayout`) credited; wallets auto-created (`Author` row lazily created for collaborators/translators without one). Impressions are claimed atomically (`settledAt null → now`) and split rows are unique → re-running can't double-pay. Self-views (reader == work owner) and non-`platform` impressions settle at $0 with no splits.
+- `POST /api/cron/settle-ad-revenue` (CRON_SECRET bearer); VPS cron every 10 min (`chapturs-cron.sh settle`).
+- `/api/ads/impression` hardened: bot-UA filter, per-IP burst 60/min, per-viewer 100/h, one impression per viewer+section+placement per 10 min (participates in same Redis/fallback counter), `authorId`/section ownership resolved from DB (client `authorId` ignored), accepts + stores `language`.
+- Readers: both paginated and continuous-scroll now fire the impression after the 3s dwell alongside the view, tagged with the current `targetLanguage`.
+- Creator analytics adRevenue → per-section sums from `RevenueSplit` for the creator; `/api/creator/earnings` monthly chart → `RevenueSplit` by month, `revenueShare` reflects the setting; admin settings gains `ads_ecpm_usd`, `ad_creator_share_pct`, `translator_revenue_share_pct` (Monetization group).
+
+**Verified live:** legacy 214 impressions settled — 184 settled at $0.002 gross each (gross $0.368, creator pool $0.2576, platform $0.1104), 30 zeroed (self-views / non-platform), 184 owner splits, 3 wallets credited, re-run → inspected 0. Synthetic split test (QA work, collaborator @ 25%, translator @ 20%, FR translation): plain impression → owner 75% / collab 25% ($0.00105 / $0.00035); FR impression → translator 20% / collab 20% / owner 60% ($0.00028 / $0.00028 / $0.00084), sums exact; self-view → $0; creator-promo → $0; cleanup restored wallets to pre-test values. `GET /api/creator/earnings` + monetization page return the wallet (Sam: 2 impressions, $0 — all self-views); cron script returns `inspected:0` on an already-settled queue.
+
+**Still open (needs product decisions / bigger builds):**
+- Premium pool: needs Stripe invoice/payment capture + reader `ReadingSession` recording (client currently never POSTs /api/reading-sessions) before reading-time distribution can exist.
+- Real ad revenue: eCPM is a model; wiring AdSense/network earnings reports into settlement (per-day RPM) would make it actual revenue.
+- Payouts: admin manual `approve → complete`; no Stripe Connect / automated transfer. `creator_payouts` flag still off.
+- Revenue split for tips/donations doesn't exist (no tip model).
+- Collaborator revenue shares are editable only after invite in the collaborators UI — add a share field to the invite form eventually.
