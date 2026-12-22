@@ -246,9 +246,9 @@ export default function LibraryPage() {
             {filteredItems.map((item) => (
               <div
                 key={item.id}
-                className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-lg transition-shadow"
+                className="min-w-0 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 hover:shadow-lg transition-shadow"
               >
-                <div className="flex items-start gap-4">
+                <div className="flex items-start gap-4 min-w-0">
                   {/* Cover image (bookmarks only) */}
                   {item.type === 'bookmark' && item.workId && (
                     <div className="flex-shrink-0">
@@ -267,7 +267,7 @@ export default function LibraryPage() {
                       )}
                     </div>
                   )}
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <div className="flex items-center mb-2">
                       {item.type === 'subscription' ? (
                         <UserIcon className="w-5 h-5 text-blue-600 mr-2 dark:text-blue-400" />
@@ -351,7 +351,7 @@ export default function LibraryPage() {
                             console.error('Failed to update shelf:', err)
                           }
                         }}
-                        className="px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 cursor-pointer"
+                        className="px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 cursor-pointer min-w-0 max-w-[150px]"
                       >
                         <option value="reading">Reading</option>
                         <option value="want_to_read">Want to Read</option>
