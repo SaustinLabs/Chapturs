@@ -655,6 +655,7 @@ export default function ChapterPage() {
       return
     }
     resumeAttemptedRef.current = true
+    console.log('[resume] effect start chapterId=', chapterId)
 
     let cancelled = false
     let frames = 0
@@ -669,7 +670,9 @@ export default function ChapterPage() {
       const vh = window.innerHeight
       const docTop = el.getBoundingClientRect().top + window.scrollY
       const y = docTop + target.frac * Math.max(1, h - vh)
+      console.log('[resume] applying', { docTop, h, vh, frac: target.frac, y })
       window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'auto' })
+      console.log('[resume] after scrollTo scrollY=', window.scrollY)
       window.dispatchEvent(new Event('scroll'))
       return true
     }
@@ -683,6 +686,7 @@ export default function ChapterPage() {
     fetch(`/api/reading-progress?workId=${storyId}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
+        console.log('[resume] fetched', JSON.stringify(data), 'chapterId=', chapterId, 'cancelled=', cancelled)
         if (cancelled) return
         if (data && data.sectionId === chapterId) {
           const frac = typeof data.scrollFraction === 'number' ? data.scrollFraction : null
