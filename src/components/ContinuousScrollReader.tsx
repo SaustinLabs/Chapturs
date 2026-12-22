@@ -259,9 +259,17 @@ export default function ContinuousScrollReader({
     }
     let best: { idx: number; el: HTMLElement } | null = null
     const preferredIdx = currentVisibleIndexRef.current
-    if (preferredIdx >= 0 && allSections[preferredIdx] && loadedSectionsRef.current[preferredIdx]) {
+    if (preferredIdx >= 0 && allSections[preferredIdx]) {
       const el = elFor(preferredIdx)
-      if (el && intersects(el)) best = { idx: preferredIdx, el }
+      if (el && intersects(el)) {
+        if (!loadedSectionsRef.current[preferredIdx]) {
+          // The chapter the URL points at is still a spinner placeholder: bookmark
+          // the start of that chapter so reopening lands on it (not the previous
+          // chapter's tail).
+          return { sectionId: allSections[preferredIdx].id, progress: 0, scrollFraction: 0 }
+        }
+        best = { idx: preferredIdx, el }
+      }
     }
     if (!best) {
       const blocks = Array.from(document.querySelectorAll('[data-chapter-index]')) as HTMLElement[]
