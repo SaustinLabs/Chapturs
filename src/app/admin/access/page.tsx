@@ -27,7 +27,7 @@ export default function AdminAccessPage() {
   const load = useCallback(async () => {
     try {
       const res = await fetch('/api/admin/access')
-      if (res.status === 403) { router.replace('/admin/verify'); return }
+      if (res.status === 403) { router.replace('/admin-verify'); return }
       if (!res.ok) throw new Error('Failed to load')
       setData(await res.json())
     } catch {

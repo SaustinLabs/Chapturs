@@ -14,17 +14,17 @@ export default auth(function middleware(req) {
 
   // /api/admin/* — must be signed in; the route handlers run the full
   // whitelist + emailed-code 2FA gate (DB-backed, see lib/admin/guard.ts).
-  if (pathname.startsWith('/api/admin')) {
+  if (pathname === '/api/admin' || pathname.startsWith('/api/admin/')) {
     if (!req.auth) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
     return NextResponse.next()
   }
 
-  // /admin/* — must be signed in; the admin layout then enforces the DB
-  // whitelist (owner ADMIN_EMAIL + admin_access table) and the emailed-code
-  // 2FA session before any admin page renders.
-  if (pathname.startsWith('/admin')) {
+  // /admin + /admin-verify — must be signed in. The admin layout (and the
+  // verify page's own API calls) then enforce the DB whitelist and the emailed
+  // code 2FA session before any admin page renders.
+  if (pathname === '/admin-verify' || pathname.startsWith('/admin-verify/') || pathname === '/admin' || pathname.startsWith('/admin/')) {
     if (!req.auth) {
       const url = new URL('/auth/signin', req.url)
       url.searchParams.set('callbackUrl', pathname)
@@ -50,7 +50,9 @@ export default auth(function middleware(req) {
 export const config = {
   // https://nextjs.org/docs/app/building-your-application/routing/middleware#matcher
   matcher: [
+    '/admin',
     '/admin/:path*',
+    '/admin-verify',
     '/api/admin/:path*',
     '/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|.*\\.[^/]+$).*)',
   ],

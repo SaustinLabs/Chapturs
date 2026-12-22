@@ -34,6 +34,7 @@ const NO_SHELL_PREFIXES = [
   '/test-upload',
   '/test',
   '/creator/living-world',
+  '/admin-verify',
 ]
 
 export function isNoShellRoute(pathname: string) {

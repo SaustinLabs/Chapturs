@@ -42,7 +42,7 @@ export async function denyUnlessVerifiedAdmin(): Promise<NextResponse | null> {
   }
   if (!gate.verified) {
     return NextResponse.json(
-      { error: 'Admin verification required. Enter the code emailed to you at /admin/verify.', code: 'ADMIN_2FA_REQUIRED' },
+      { error: 'Admin verification required. Enter the code emailed to you at /admin-verify.', code: 'ADMIN_2FA_REQUIRED' },
       { status: 403 }
     )
   }
