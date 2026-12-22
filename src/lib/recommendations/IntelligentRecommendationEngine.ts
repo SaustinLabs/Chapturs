@@ -154,7 +154,7 @@ export class IntelligentRecommendationEngine {
       const genreScore = this.calculateGenreAffinity(work.genres, userAnalytics.genreAffinities)
       if (genreScore > 0.3) {
         score += genreScore * 0.4
-        reasons.push(`Matches your interest in ${work.genres.join(', ')}`)
+        reasons.push(`Matches your interest in ${this.asStringArray(work.genres).join(', ')}`)
       }
       
       // Format preference matching
@@ -611,7 +611,7 @@ export class IntelligentRecommendationEngine {
     
   const excludedIds = userHistory.map((h: any) => h.workId)
     
-    return prisma.work.findMany({
+    const rows: any[] = await prisma.work.findMany({
       where: {
         id: { notIn: excludedIds },
         status: { in: ['published', 'ongoing', 'completed'] },
@@ -636,7 +636,19 @@ export class IntelligentRecommendationEngine {
       },
       take: 100,
       orderBy: { viewCount: 'desc' }
-    }) as any
+    })
+
+    // DB rows carry `genres`/`tags` as JSON strings and a flat author shape —
+    // normalise them into the Work shape the ranking code expects (arrays).
+    const works: Work[] = []
+    for (const row of rows) {
+      try {
+        works.push(this.transformWorkForFeed(row) as Work)
+      } catch {
+        // skip rows with broken author relations
+      }
+    }
+    return works
   }
 
   private static async getFallbackRecommendations(limit: number): Promise<FeedItem[]> {
@@ -786,13 +798,14 @@ export class IntelligentRecommendationEngine {
   }
   
   private static calculateGenreAffinity(workGenres: string[], userAffinities: Map<string, number>): number {
-    if (workGenres.length === 0) return 0
+    const genres = this.asStringArray(workGenres)
+    if (genres.length === 0) return 0
     
     let totalAffinity = 0
-    for (const genre of workGenres) {
+    for (const genre of genres) {
       totalAffinity += userAffinities.get(genre) || 0.1
     }
-    return totalAffinity / workGenres.length
+    return totalAffinity / genres.length
   }
   
   private static async calculateAuthorAffinity(userId: string, authorId: string): Promise<number> {
@@ -892,10 +905,22 @@ export class IntelligentRecommendationEngine {
     return results
   }
   
+  private static asStringArray(value: unknown): string[] {
+    if (Array.isArray(value)) return value.filter((v): v is string => typeof v === 'string')
+    if (typeof value === 'string') {
+      const parsed = this.safeJsonParse(value, null)
+      if (Array.isArray(parsed)) return parsed.filter((v): v is string => typeof v === 'string')
+      return value.split(',').map((v) => v.trim()).filter(Boolean)
+    }
+    return []
+  }
+
   private static calculateContentSimilarity(work1: Work, work2: Work): number {
     // Calculate similarity based on genres, tags, format, etc.
-    const genreOverlap = work1.genres.filter(g => work2.genres.includes(g)).length
-    const genreSimilarity = genreOverlap / Math.max(work1.genres.length, work2.genres.length, 1)
+    const g1 = this.asStringArray(work1.genres)
+    const g2 = this.asStringArray(work2.genres)
+    const genreOverlap = g1.filter(g => g2.includes(g)).length
+    const genreSimilarity = genreOverlap / Math.max(g1.length, g2.length, 1)
     
     const formatSimilarity = work1.formatType === work2.formatType ? 0.3 : 0
     

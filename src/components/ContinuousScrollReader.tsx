@@ -14,6 +14,7 @@ import { useToast } from '@/components/ui/Toast'
 import { useSession } from 'next-auth/react'
 import { Section, Work } from '@/types'
 import DataService from '@/lib/api/DataService'
+import { readLocalBookmark, writeLocalBookmark, canResumeBookmark } from '@/lib/readerBookmark'
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -63,7 +64,7 @@ export default function ContinuousScrollReader({
   onTogglePaginated,
 }: ContinuousScrollReaderProps) {
   const router = useRouter()
-  const { data: session } = useSession()
+  const { data: session, status: sessionStatus } = useSession()
   const { toast } = useToast()
 
   // ── Reader settings ──────────────────────────────────────────────────────
@@ -291,10 +292,13 @@ export default function ContinuousScrollReader({
   }, [allSections])
 
   useEffect(() => {
-    if (!session?.user?.id || !resumeReady) return
+    if (!resumeReady) return
     const save = () => {
       const b = computeBookmark()
       if (!b) return
+      // Guests keep the bookmark locally; signed-in readers persist server-side too.
+      writeLocalBookmark(storyId, b)
+      if (!session?.user?.id) return
       fetch('/api/reading-progress', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -304,6 +308,8 @@ export default function ContinuousScrollReader({
     const flush = () => {
       const b = computeBookmark()
       if (!b) return
+      writeLocalBookmark(storyId, b)
+      if (!session?.user?.id) return
       try {
         navigator.sendBeacon?.('/api/reading-progress', new Blob([JSON.stringify({ workId: storyId, ...b })], { type: 'application/json' }))
       } catch { /* ignore */ }
@@ -329,7 +335,8 @@ export default function ContinuousScrollReader({
   useEffect(() => () => { (resumeCancelRef.current)?.() }, [])
   useEffect(() => {
     if (resumeAttemptedRef.current) return
-    if (!session?.user?.id || !storyId || !initialChapterId || initialIndex < 0) return
+    if (sessionStatus === 'loading') return
+    if (!storyId || !initialChapterId || initialIndex < 0) return
     resumeAttemptedRef.current = true
     let cancelled = false
     let frames = 0
@@ -358,14 +365,24 @@ export default function ContinuousScrollReader({
       if (++frames < 360) requestAnimationFrame(tick)
     }
 
-    fetch(`/api/reading-progress?workId=${storyId}`)
-      .then((r) => (r.ok ? r.json() : null))
+    // Resume bookmark: server (signed in) or localStorage (guest / offline).
+    const resolveBookmark = async () => {
+      const local = readLocalBookmark(storyId)
+      if (session?.user?.id) {
+        try {
+          const r = await fetch(`/api/reading-progress?workId=${storyId}`)
+          const data = r.ok ? await r.json() : null
+          if (canResumeBookmark(data, initialChapterId)) return data
+        } catch { /* fall through */ }
+      }
+      if (canResumeBookmark(local, initialChapterId)) return local
+      return null
+    }
+
+    resolveBookmark()
       .then((data) => {
-        if (cancelled || !data || data.sectionId !== initialChapterId) return
-        const frac = typeof data.scrollFraction === 'number' ? data.scrollFraction : null
-        if (frac === null || frac < 0.02) return
-        if (typeof data.progress === 'number' && data.progress >= 96) return
-        target = { frac }
+        if (cancelled || !data || !canResumeBookmark(data, initialChapterId)) return
+        target = { frac: data.scrollFraction }
         requestAnimationFrame(tick)
         toast.info('Resumed where you left off')
       })
@@ -375,7 +392,7 @@ export default function ContinuousScrollReader({
       })
 
     return () => { /* cleanup happens on unmount via resumeCancelRef */ }
-  }, [session?.user?.id, storyId, initialChapterId, initialIndex, toast])
+  }, [session?.user?.id, sessionStatus, storyId, initialChapterId, initialIndex, toast])
 
   // ── Font size helpers ────────────────────────────────────────────────────
   const getFontSizeClass = () => {

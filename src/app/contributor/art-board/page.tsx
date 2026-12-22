@@ -13,7 +13,7 @@ export default async function ArtBountyBoardPage() {
       cp."workId",
       w.title as "workTitle"
     FROM character_profiles cp
-    JOIN "Work" w ON cp."workId" = w.id
+    JOIN works w ON cp."workId" = w.id
     WHERE cp."imageUrl" IS NULL 
       AND w.status = 'published'
       AND cp."allowUserSubmissions" = true

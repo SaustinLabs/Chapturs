@@ -15,6 +15,7 @@ import TranslationSubmissionForm from '@/components/TranslationSubmissionForm'
 import TranslationPanel from '@/components/TranslationPanel'
 import ImageUpload from '@/components/upload/ImageUpload'
 import { useToast } from '@/components/ui/Toast'
+import { readLocalBookmark, writeLocalBookmark, canResumeBookmark } from '@/lib/readerBookmark'
 import CharacterProfileViewModal from '@/components/CharacterProfileViewModal'
 import { Work, Section } from '@/types'
 import DataService from '@/lib/api/DataService'
@@ -90,7 +91,7 @@ const FONT_FAMILY_OPTIONS = [
 export default function ChapterPage() {
   const params = useParams()
   const router = useRouter()
-  const { data: session } = useSession()
+  const { data: session, status: sessionStatus } = useSession()
   const storyId = params?.id as string
   const chapterId = params?.chapterId as string
   
@@ -595,7 +596,7 @@ export default function ChapterPage() {
   }, [section?.id])
 
   useEffect(() => {
-    if (!session?.user?.id || !storyId || !chapterId || loading) return
+    if (!storyId || !chapterId || loading) return
     // Hold saves until the resume-bookmark check has resolved, otherwise the
     // initial progress=0 sample overwrites the saved spot before we can jump to it.
     if (!resumeReady) return
@@ -603,14 +604,19 @@ export default function ChapterPage() {
     if (progressSaveTimerRef.current) clearTimeout(progressSaveTimerRef.current)
 
     progressSaveTimerRef.current = setTimeout(() => {
+      const progress = Math.round(readingProgress)
+      const scrollFraction = Math.round(scrollFractionRef.current * 1000) / 1000
+      // Guests: keep the bookmark locally so reading resumes on this device.
+      writeLocalBookmark(storyId, { sectionId: chapterId, progress, scrollFraction })
+      if (!session?.user?.id) return
       fetch('/api/reading-progress', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           workId: storyId,
           sectionId: chapterId,
-          progress: Math.round(readingProgress),
-          scrollFraction: Math.round(scrollFractionRef.current * 1000) / 1000,
+          progress,
+          scrollFraction,
         }),
       }).catch(() => {})
     }, 1000)
@@ -623,15 +629,14 @@ export default function ChapterPage() {
   // Flush the bookmark the moment the tab is hidden/closed, so an interruption
   // mid-chapter still resumes at the right line.
   useEffect(() => {
-    if (!session?.user?.id || !storyId || !chapterId || !resumeReady) return
+    if (!storyId || !chapterId || !resumeReady) return
     const flush = () => {
       try {
-        const payload = JSON.stringify({
-          workId: storyId,
-          sectionId: chapterId,
-          progress: Math.round(readingProgressRef.current),
-          scrollFraction: Math.round(scrollFractionRef.current * 1000) / 1000,
-        })
+        const progress = Math.round(readingProgressRef.current)
+        const scrollFraction = Math.round(scrollFractionRef.current * 1000) / 1000
+        writeLocalBookmark(storyId, { sectionId: chapterId, progress, scrollFraction })
+        if (!session?.user?.id) return
+        const payload = JSON.stringify({ workId: storyId, sectionId: chapterId, progress, scrollFraction })
         navigator.sendBeacon?.('/api/reading-progress', new Blob([payload], { type: 'application/json' }))
       } catch { /* ignore */ }
     }
@@ -655,8 +660,8 @@ export default function ChapterPage() {
   }, [])
 
   useEffect(() => {
-    if (loading || !section || scrollMode) return
-    if (!session?.user?.id || !storyId || !chapterId) return
+    if (loading || !section || scrollMode || sessionStatus === 'loading') return
+    if (!storyId || !chapterId) return
     if (resumeSectionIdRef.current === null) resumeSectionIdRef.current = chapterId
     if (resumeAttemptedRef.current || resumeSectionIdRef.current !== chapterId) return
     resumeAttemptedRef.current = true
@@ -689,17 +694,28 @@ export default function ChapterPage() {
       if (++frames < 240) requestAnimationFrame(tick)
     }
 
-    fetch(`/api/reading-progress?workId=${storyId}`)
-      .then((r) => (r.ok ? r.json() : null))
+    // Resolve the resume bookmark: server-side (signed in) or localStorage
+    // (guest / offline fallback), preferring whichever matches this chapter.
+    const resolveBookmark = async () => {
+      const local = readLocalBookmark(storyId)
+      if (session?.user?.id) {
+        try {
+          const r = await fetch(`/api/reading-progress?workId=${storyId}`)
+          const data = r.ok ? await r.json() : null
+          if (canResumeBookmark(data, chapterId)) return data
+        } catch { /* fall through to local */ }
+      }
+      if (canResumeBookmark(local, chapterId)) return local
+      return null
+    }
+
+    resolveBookmark()
       .then((data) => {
         if (cancelled) return
-        if (data && data.sectionId === chapterId) {
-          const frac = typeof data.scrollFraction === 'number' ? data.scrollFraction : null
-          if (frac !== null && frac >= 0.02 && !(typeof data.progress === 'number' && data.progress >= 96)) {
-            target = { frac }
-            requestAnimationFrame(tick)
-            toast.info('Resumed where you left off')
-          }
+        if (data && canResumeBookmark(data, chapterId)) {
+          target = { frac: data.scrollFraction }
+          requestAnimationFrame(tick)
+          toast.info('Resumed where you left off')
         }
       })
       .catch(() => {})
@@ -709,7 +725,7 @@ export default function ChapterPage() {
       })
 
     return () => { /* cleanup happens on unmount via resumeCancelRef */ }
-  }, [loading, section, scrollMode, session?.user?.id, storyId, chapterId])
+  }, [loading, section, scrollMode, session?.user?.id, sessionStatus, storyId, chapterId])
 
   useEffect(() => {
     if (loading || !section) return
