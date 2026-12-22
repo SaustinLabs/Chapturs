@@ -321,21 +321,6 @@ export default function ChapterPage() {
                 body: JSON.stringify({ workId: storyId, sectionId: fullSection.id }),
               }).catch(() => {})
 
-
-              // Track ad impression for creator revenue — fire and forget
-              if (workData?.authorId) {
-                fetch('/api/ads/impression', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    type: 'platform',
-                    authorId: workData.authorId,
-                    workId: storyId,
-                    placement: 'inline',
-                    chapterId,
-                  }),
-                }).catch(() => {})
-              }
             }
           }
         }
@@ -636,6 +621,22 @@ export default function ChapterPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sectionId, readMs: 3000 }),
       }).catch(() => {})
+      // Ad impression for creator revenue, tagged with the language being read
+      // so translated reads can credit the fan-translator at settlement.
+      if (work?.authorId) {
+        fetch('/api/ads/impression', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'platform',
+            authorId: work.authorId,
+            workId: storyId,
+            placement: 'inline',
+            chapterId: sectionId,
+            language: targetLanguage,
+          }),
+        }).catch(() => {})
+      }
     }
     timer = setTimeout(fire, 3000)
     const onVisibility = () => {
@@ -649,7 +650,7 @@ export default function ChapterPage() {
       if (timer) clearTimeout(timer)
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [loading, section?.id, storyId])
+  }, [loading, section?.id, storyId, work?.authorId, targetLanguage])
 
   // Flush the bookmark the moment the tab is hidden/closed, so an interruption
   // mid-chapter still resumes at the right line.

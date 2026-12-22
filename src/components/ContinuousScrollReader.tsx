@@ -238,11 +238,25 @@ export default function ContinuousScrollReader({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sectionId: visibleSectionId, readMs: 3000 }),
       }).catch(() => {})
+      if (work?.authorId) {
+        fetch('/api/ads/impression', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'platform',
+            authorId: work.authorId,
+            workId: storyId,
+            placement: 'inline',
+            chapterId: visibleSectionId,
+            language: targetLanguage,
+          }),
+        }).catch(() => {})
+      }
     }, 3000)
     return () => {
       if (viewTimerRef.current) clearTimeout(viewTimerRef.current)
     }
-  }, [visibleSectionId, resumeReady, storyId])
+  }, [visibleSectionId, resumeReady, storyId, work?.authorId, targetLanguage])
 
   // Update URL when visible chapter changes (debounced)
   useEffect(() => {

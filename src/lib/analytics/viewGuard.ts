@@ -89,6 +89,11 @@ async function bump(key: string, windowSec: number): Promise<number> {
   return entry.count
 }
 
+/** Fixed-window counter (exported so other integrity checks, e.g. ad impressions, share the same Redis/fallback logic). */
+export async function bumpWindow(key: string, windowSec: number): Promise<number> {
+  return bump(key, windowSec)
+}
+
 async function peek(key: string): Promise<number> {
   const redis = getRedis()
   if (redis) {

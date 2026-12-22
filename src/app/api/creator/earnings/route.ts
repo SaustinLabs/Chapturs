@@ -3,6 +3,7 @@ export const runtime = 'nodejs'
 import { NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/database/PrismaService'
+import { getAdCreatorSharePct } from '@/lib/settings'
 
 /**
  * GET /api/creator/earnings
@@ -49,29 +50,34 @@ export async function GET() {
     return NextResponse.json({ error: 'Author not found' }, { status: 404 })
   }
 
-  // Monthly earnings from ad impressions (last 6 months)
+  // Monthly earnings for this creator — credited RevenueSplit amounts (their share
+  // of settled ad revenue across works they own, collaborate on, or translated).
   const sixMonthsAgo = new Date()
   sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6)
 
-  const monthlyImpressions = await prisma.adImpression.groupBy({
-    by: ['createdAt'],
+  const monthlySplits = await prisma.revenueSplit.findMany({
     where: {
-      authorId: author.id,
+      payeeAuthorId: author.id,
       createdAt: { gte: sixMonthsAgo },
     },
-    _sum: { revenue: true },
+    select: { createdAt: true, amount: true },
   })
 
-  // Aggregate by month label (YYYY-MM)
   const byMonth: Record<string, number> = {}
-  for (const row of monthlyImpressions) {
+  for (const row of monthlySplits) {
     const month = row.createdAt.toISOString().slice(0, 7)
-    byMonth[month] = (byMonth[month] || 0) + (row._sum.revenue || 0)
+    byMonth[month] = (byMonth[month] || 0) + Number(row.amount || 0)
   }
+
+  // Also credit earnings accrued from authoring before split-ledger settlement ran
+  // (legacy totalRevenue with no split rows): fold nothing extra here — the split
+  // ledger is the source of truth from settlement onwards.
 
   const monthlyEarnings = Object.entries(byMonth)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([month, revenue]) => ({ month, revenue: parseFloat(revenue.toFixed(2)) }))
+
+  const creatorSharePct = await getAdCreatorSharePct().catch(() => 70)
 
   return NextResponse.json({
     earnings: author.earnings ?? {
@@ -85,7 +91,7 @@ export async function GET() {
     },
     payouts: author.payouts,
     monthlyEarnings,
-    revenueShare: 0.7,
+    revenueShare: creatorSharePct / 100,
     minimumPayout: 10,
   })
 }

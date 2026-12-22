@@ -25,6 +25,9 @@ const DEFAULT_SETTINGS = [
   { key: 'premium_enabled',       value: 'false',  type: 'boolean', label: 'Premium Subscriptions',      description: 'Enable the premium subscription tier for readers.', group: 'monetization' },
   { key: 'ads_enabled',           value: 'true',   type: 'boolean', label: 'Show Advertisements',        description: 'Display AdSense ad units across the site.', group: 'monetization' },
   { key: 'creator_payouts',       value: 'false',  type: 'boolean', label: 'Creator Payouts',            description: 'Enable the revenue payout system for creators.', group: 'monetization' },
+  { key: 'ads_ecpm_usd',          value: '2.00',   type: 'number',  label: 'Ad eCPM (USD)',              description: 'Modeled ad revenue per 1,000 impressions. Each settled impression is valued at eCPM/1000 (USD).', group: 'monetization' },
+  { key: 'ad_creator_share_pct',  value: '70',     type: 'number',  label: 'Creator Ad Share (%)',       description: 'Share of platform ad revenue paid to the creator pool (default 70%). The rest is kept by Chapturs. Per-work ad configs can override this.', group: 'monetization' },
+  { key: 'translator_revenue_share_pct', value: '20', type: 'number', label: 'Translator Share (%)',    description: 'Share of the creator pool granted to the credited fan-translator when a chapter is read in a translated language (default 20%).', group: 'monetization' },
   // Email Addresses
   { key: 'email_hello',    value: 'hello@chapturs.com',    type: 'string', label: 'General Inquiries',    description: 'Main contact address shown on the contact page.',                        group: 'email' },
   { key: 'email_support',  value: 'support@chapturs.com',  type: 'string', label: 'Support',              description: 'Reader and creator support requests.',                                 group: 'email' },

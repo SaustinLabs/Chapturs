@@ -136,36 +136,30 @@ export async function GET(req: NextRequest) {
       };
     });
 
-    // Calculate ad revenue from actual metrics
-    const adRevenue = await Promise.all(
-      works.map(async (work) => {
-        const sections = work.sections;
-        const revenue: number[] = [];
+    // Ad revenue per section — the creator's share from the RevenueSplit ledger
+    // (settled impressions: owner + collaborator + translator credits where they apply).
+    const sectionIds = works.flatMap((w: any) => (w.sections || []).map((s: any) => s.id))
+    const splitRows = sectionIds.length
+      ? await prisma.revenueSplit.findMany({
+          where: { payeeAuthorId: authorId, sectionId: { in: sectionIds } },
+          select: { sectionId: true, amount: true },
+        })
+      : []
+    const revenueBySection = new Map<string, number>()
+    for (const row of splitRows) {
+      revenueBySection.set(row.sectionId, (revenueBySection.get(row.sectionId) || 0) + Number(row.amount || 0))
+    }
 
-        for (const section of sections) {
-          const metrics = await prisma.adPlacementMetrics.findMany({
-            where: {
-              placement: {
-                workId: work.id,
-                sectionId: section.id,
-                isActive: true
-              }
-            },
-            select: {
-              revenue: true
-            }
-          });
-
-          const sectionRevenue = metrics.reduce((sum: number, metric: any) => sum + metric.revenue, 0);
-          revenue.push(parseFloat(sectionRevenue.toFixed(2)));
-        }
-
-        return {
-          chapter: work.title,
-          revenue: revenue.length > 0 ? revenue : sections.map(() => 0)
-        };
-      })
-    );
+    const adRevenue = works.map((work: any) => {
+      const sections = work.sections || []
+      const revenue = sections.map((section: any) =>
+        parseFloat((revenueBySection.get(section.id) || 0).toFixed(4))
+      )
+      return {
+        chapter: work.title,
+        revenue: revenue.length > 0 ? revenue : [],
+      }
+    })
 
     const consumptionStats = {
       totalReads,

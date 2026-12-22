@@ -40,6 +40,7 @@ model User {
   creatorRecommendations CreatorRecommendation[]
   recommendedBy          CreatorRecommendation[] @relation("RecommendedAuthor")
   adImpressions          AdImpression[]
+  revenueSplits          RevenueSplit[] @relation("RevenueSplitPayeeUser")
   payoutRequests         Payout[]                @relation("PayoutRequestedBy")
   payoutProcessActions   Payout[]                @relation("PayoutProcessedBy")
 
@@ -182,6 +183,7 @@ model Author {
   works         Work[]
   subscriptions Subscription[]
   adImpressions AdImpression[]
+  revenueSplits RevenueSplit[] @relation("RevenueSplitPayeeAuthor")
   earnings      AuthorEarnings?
   payouts       Payout[]
 
@@ -1930,8 +1932,10 @@ model AdImpression {
   sectionId String  // Which chapter (was nullable until 2026-12 normalization; 119/119 rows section-scoped)
   placement String // 'sidebar' | 'inline' | 'interstitial' | 'video-support'
   adType    String // 'platform' | 'creator-promo' | 'video'
-  revenue   Float    @default(0) // Revenue generated from this impression
+  revenue   Float    @default(0) // Gross ad revenue assigned to this impression at settlement (USD)
   clicked   Boolean  @default(false)
+  language  String?  // Language the chapter was rendered in when the impression fired (null/'en' = original)
+  settledAt DateTime? // When the revenue settlement job assigned revenue + split rows (null = pending)
   createdAt DateTime @default(now())
 
   // Relations
@@ -1939,12 +1943,40 @@ model AdImpression {
   author  Author   @relation(fields: [authorId], references: [id], onDelete: Cascade)
   work    Work     @relation(fields: [workId], references: [id], onDelete: Cascade)
   section Section @relation(fields: [workId, sectionId], references: [workId, id], onDelete: Cascade)
+  splits  RevenueSplit[]
 
   @@index([authorId])
   @@index([userId])
   @@index([workId, sectionId])
   @@index([createdAt])
+  @@index([settledAt])
   @@map("ad_impressions")
+}
+
+// Per-impression revenue split ledger: who got paid what from each settled impression.
+// Owner = the work's author; collaborators = active WorkCollaborator rows with a revenueShare;
+// translator = the user credited with the fan translation in the language being read.
+model RevenueSplit {
+  id            String   @id @default(cuid())
+  impressionId  String
+  workId        String
+  sectionId     String
+  payeeUserId   String
+  payeeAuthorId String
+  role          String // 'owner' | 'collaborator' | 'translator'
+  sharePct      Float // percent of this impression's creator pool
+  amount        Float // USD credited to the payee (sum of amounts + platform share = impression.revenue)
+  createdAt     DateTime @default(now())
+
+  impression  AdImpression @relation(fields: [impressionId], references: [id], onDelete: Cascade)
+  payeeUser   User         @relation("RevenueSplitPayeeUser", fields: [payeeUserId], references: [id], onDelete: Cascade)
+  payeeAuthor Author       @relation("RevenueSplitPayeeAuthor", fields: [payeeAuthorId], references: [id], onDelete: Cascade)
+
+  @@unique([impressionId, payeeUserId, role])
+  @@index([payeeAuthorId, createdAt])
+  @@index([payeeUserId, createdAt])
+  @@index([workId, createdAt])
+  @@map("revenue_splits")
 }
 
 // Author earnings summary
