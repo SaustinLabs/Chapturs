@@ -152,6 +152,7 @@ export default function ChapterPage() {
   const { toast } = useToast()
   const [selectionRects, setSelectionRects] = useState<Array<{ top: number; left: number; width: number; height: number }>>([])
   const [readingProgress, setReadingProgress] = useState(0)
+  const [resumeReady, setResumeReady] = useState(false)
   const [showMobileGlossary, setShowMobileGlossary] = useState(false)
   const [mobileGlossaryTab, setMobileGlossaryTab] = useState<'characters' | 'terms'>('characters')
   const [mobileGlossaryQuery, setMobileGlossaryQuery] = useState('')
@@ -594,6 +595,9 @@ export default function ChapterPage() {
 
   useEffect(() => {
     if (!session?.user?.id || !storyId || !chapterId || loading) return
+    // Hold saves until the resume-bookmark check has resolved, otherwise the
+    // initial progress=0 sample overwrites the saved spot before we can jump to it.
+    if (!resumeReady) return
 
     if (progressSaveTimerRef.current) clearTimeout(progressSaveTimerRef.current)
 
@@ -613,12 +617,12 @@ export default function ChapterPage() {
     return () => {
       if (progressSaveTimerRef.current) clearTimeout(progressSaveTimerRef.current)
     }
-  }, [readingProgress, session?.user?.id, storyId, chapterId, loading])
+  }, [readingProgress, resumeReady, session?.user?.id, storyId, chapterId, loading])
 
   // Flush the bookmark the moment the tab is hidden/closed, so an interruption
   // mid-chapter still resumes at the right line.
   useEffect(() => {
-    if (!session?.user?.id || !storyId || !chapterId) return
+    if (!session?.user?.id || !storyId || !chapterId || !resumeReady) return
     const flush = () => {
       try {
         const payload = JSON.stringify({
@@ -637,7 +641,7 @@ export default function ChapterPage() {
       window.removeEventListener('pagehide', flush)
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [session?.user?.id, storyId, chapterId])
+  }, [session?.user?.id, storyId, chapterId, resumeReady])
 
   // Resume bookmark: on opening a chapter with saved progress, jump back to the
   // exact spot (same fraction of the chapter body). Only for the chapter opened
@@ -646,12 +650,16 @@ export default function ChapterPage() {
     if (loading || !section || scrollMode) return
     if (!session?.user?.id || !storyId || !chapterId) return
     if (resumeSectionIdRef.current === null) resumeSectionIdRef.current = chapterId
-    if (resumeAttemptedRef.current || resumeSectionIdRef.current !== chapterId) return
+    if (resumeAttemptedRef.current || resumeSectionIdRef.current !== chapterId) {
+      setResumeReady(true)
+      return
+    }
     resumeAttemptedRef.current = true
 
     let cancelled = false
     let frames = 0
     let target: { frac: number } | null = null
+    let readyTimer: ReturnType<typeof setTimeout> | null = null
 
     const apply = () => {
       const el = chapterContentRef.current
@@ -675,17 +683,26 @@ export default function ChapterPage() {
     fetch(`/api/reading-progress?workId=${storyId}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (cancelled || !data || data.sectionId !== chapterId) return
-        const frac = typeof data.scrollFraction === 'number' ? data.scrollFraction : null
-        if (frac === null || frac < 0.02) return
-        if (typeof data.progress === 'number' && data.progress >= 96) return
-        target = { frac }
-        requestAnimationFrame(tick)
-        toast.info('Resumed where you left off')
+        if (cancelled) return
+        if (data && data.sectionId === chapterId) {
+          const frac = typeof data.scrollFraction === 'number' ? data.scrollFraction : null
+          if (frac !== null && frac >= 0.02 && !(typeof data.progress === 'number' && data.progress >= 96)) {
+            target = { frac }
+            requestAnimationFrame(tick)
+            toast.info('Resumed where you left off')
+          }
+        }
       })
       .catch(() => {})
+      .finally(() => {
+        // Allow periodic bookmark saves to resume once the jump had its chance.
+        if (!cancelled) readyTimer = setTimeout(() => setResumeReady(true), target ? 900 : 0)
+      })
 
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+      if (readyTimer) clearTimeout(readyTimer)
+    }
   }, [loading, section, scrollMode, session?.user?.id, storyId, chapterId])
 
   useEffect(() => {

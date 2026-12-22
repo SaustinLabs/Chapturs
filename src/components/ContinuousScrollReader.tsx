@@ -87,6 +87,7 @@ export default function ContinuousScrollReader({
   const [isLiked, setIsLiked] = useState(false)
   const [isSubscribed, setIsSubscribed] = useState(false)
   const [showComments, setShowComments] = useState(false)
+  const [resumeReady, setResumeReady] = useState(false)
 
   useEffect(() => {
     if (!work) return
@@ -212,6 +213,7 @@ export default function ContinuousScrollReader({
 
   // Update URL when visible chapter changes (debounced)
   useEffect(() => {
+    if (!resumeReady) return
     const timer = setTimeout(() => {
       const sec = allSections[currentVisibleIndex]
       if (sec) {
@@ -219,7 +221,7 @@ export default function ContinuousScrollReader({
       }
     }, 500)
     return () => clearTimeout(timer)
-  }, [currentVisibleIndex, allSections, storyId, router])
+  }, [currentVisibleIndex, allSections, storyId, router, resumeReady])
 
   // ── Reading-progress bookmark (continuous mode) ───────────────────────────
   // Stores the visible chapter + the fraction of the viewport within that
@@ -231,14 +233,25 @@ export default function ContinuousScrollReader({
   const scrollSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const computeBookmark = useCallback(() => {
-    const idx = currentVisibleIndexRef.current
-    const sec = allSections[idx]
-    if (!sec || idx < 0) return null
-    const el = document.querySelector(`[data-chapter-index="${idx}"]`) as HTMLElement | null
-    if (!el) return null
-    const h = el.offsetHeight
+    // Pick the loaded chapter block that currently occupies most of the viewport
+    // (unloaded placeholders above the start chapter must not count).
     const vh = window.innerHeight
-    const docTop = el.getBoundingClientRect().top + window.scrollY
+    const blocks = Array.from(document.querySelectorAll('[data-chapter-index]')) as HTMLElement[]
+    let best: { idx: number; el: HTMLElement } | null = null
+    for (const el of blocks) {
+      const idx = parseInt(el.dataset.chapterIndex || '-1', 10)
+      if (idx < 0 || !allSections[idx] || !loadedSectionsRef.current[idx]) continue
+      const r = el.getBoundingClientRect()
+      if (r.bottom <= 0 || r.top >= vh) continue
+      const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0)
+      if (!best || visible > (() => { const br = best!.el.getBoundingClientRect(); return Math.min(br.bottom, vh) - Math.max(br.top, 0) })()) {
+        best = { idx, el }
+      }
+    }
+    if (!best) return null
+    const sec = allSections[best.idx]
+    const h = best.el.offsetHeight
+    const docTop = best.el.getBoundingClientRect().top + window.scrollY
     const span = Math.max(1, h - vh)
     const frac = Math.min(1, Math.max(0, (window.scrollY - docTop) / span))
     const progress = Math.min(100, Math.max(0, Math.round(((window.scrollY + vh - docTop) / (h + vh)) * 100)))
@@ -246,7 +259,7 @@ export default function ContinuousScrollReader({
   }, [allSections])
 
   useEffect(() => {
-    if (!session?.user?.id) return
+    if (!session?.user?.id || !resumeReady) return
     const save = () => {
       const b = computeBookmark()
       if (!b) return
@@ -277,7 +290,7 @@ export default function ContinuousScrollReader({
       document.removeEventListener('visibilitychange', onVisibility)
       if (scrollSaveTimerRef.current) clearTimeout(scrollSaveTimerRef.current)
     }
-  }, [session?.user?.id, storyId, computeBookmark])
+  }, [session?.user?.id, storyId, computeBookmark, resumeReady])
 
   const resumeAttemptedRef = useRef(false)
   useEffect(() => {
@@ -287,6 +300,7 @@ export default function ContinuousScrollReader({
     let cancelled = false
     let frames = 0
     let target: { frac: number } | null = null
+    let readyTimer: ReturnType<typeof setTimeout> | null = null
 
     const apply = () => {
       if (!target) return false
@@ -318,8 +332,14 @@ export default function ContinuousScrollReader({
         toast.info('Resumed where you left off')
       })
       .catch(() => {})
+      .finally(() => {
+        if (!cancelled) readyTimer = setTimeout(() => setResumeReady(true), target ? 900 : 0)
+      })
 
-    return () => { cancelled = true }
+    return () => {
+      cancelled = true
+      if (readyTimer) clearTimeout(readyTimer)
+    }
   }, [session?.user?.id, storyId, initialChapterId, initialIndex, toast])
 
   // ── Font size helpers ────────────────────────────────────────────────────
