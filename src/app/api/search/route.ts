@@ -1,3 +1,4 @@
+import { workStatistics } from '@/lib/workStats'
 export const runtime = 'nodejs'
 
 import { NextRequest } from 'next/server'
@@ -91,17 +92,15 @@ export async function GET(request: NextRequest) {
             avatar: work.author.user.avatar,
             verified: work.author.verified,
           },
-          statistics: {
+          statistics: workStatistics(work.statistics, work.viewCount, {
             bookmarks: work._count.bookmarks,
             likes: work._count.likes,
             sections: work._count.sections,
-            views: work.viewCount,
             subscribers: 0,
             comments: 0,
             averageRating: 0,
             ratingCount: 0,
-            ...safeJsonParse(work.statistics, {}),
-          },
+          }),
           createdAt: work.createdAt,
           updatedAt: work.updatedAt,
         },

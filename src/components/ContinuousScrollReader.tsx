@@ -227,6 +227,14 @@ export default function ContinuousScrollReader({
     const timer = setTimeout(() => {
       const sec = allSections[currentVisibleIndex]
       if (sec) {
+        if (!viewedSectionsRef.current.has(sec.id)) {
+          viewedSectionsRef.current.add(sec.id)
+          fetch(`/api/works/${storyId}/view`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sectionId: sec.id }),
+          }).catch(() => {})
+        }
         // history.replaceState (not router.replace): keep the shareable URL in
         // sync with the visible chapter WITHOUT triggering a Next navigation —
         // a router replace re-runs loadData on chapterId change, remounts the
@@ -244,6 +252,9 @@ export default function ContinuousScrollReader({
   // chapter's body, and (on load) scrolls back to that exact spot.
   const currentVisibleIndexRef = useRef(currentVisibleIndex)
   useEffect(() => { currentVisibleIndexRef.current = currentVisibleIndex }, [currentVisibleIndex])
+  // Chapters this session has already reported a view for (server also
+  // de-dupes one view per user/IP per work per 30 minutes).
+  const viewedSectionsRef = useRef<Set<string>>(new Set())
   const loadedSectionsRef = useRef(loadedSections)
   useEffect(() => { loadedSectionsRef.current = loadedSections }, [loadedSections])
   const scrollSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)

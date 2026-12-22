@@ -1,3 +1,4 @@
+import { workStatistics } from '@/lib/workStats'
 export const runtime = 'nodejs'
 
 import { NextResponse } from 'next/server'
@@ -104,6 +105,8 @@ export async function GET(request: Request, props: RouteParams) {
         status: true,
         genres: true,
         tags: true,
+        viewCount: true,
+        statistics: true,
         createdAt: true,
         _count: {
           select: {
@@ -139,11 +142,11 @@ export async function GET(request: Request, props: RouteParams) {
         ...w,
         genres: parseStringArray(w.genres),
         tags: parseStringArray(w.tags),
-        statistics: {
+        statistics: workStatistics(w.statistics, (w as any).viewCount, {
           likes: w._count.likes,
           bookmarks: w._count.bookmarks,
           sections: w._count.sections,
-        },
+        }),
       })),
       // Only expose a profile once the author has configured one (old semantics: creatorProfile row existed)
       profile: author?.profileConfigured

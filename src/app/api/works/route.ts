@@ -1,3 +1,4 @@
+import { workStatistics } from '@/lib/workStats'
 export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -246,7 +247,7 @@ export async function GET(request: NextRequest) {
             maturityRating: work.maturityRating,
             genres: typeof work.genres === 'string' ? JSON.parse(work.genres) : (work.genres || []),
             tags: typeof work.tags === 'string' ? JSON.parse(work.tags) : (work.tags || []),
-            statistics: typeof work.statistics === 'string' ? JSON.parse(work.statistics) : (work.statistics || {}),
+            statistics: workStatistics(work.statistics, work.viewCount),
             createdAt: work.createdAt,
             updatedAt: work.updatedAt,
             sections: work.sections || [], // Include actual sections array

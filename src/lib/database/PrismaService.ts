@@ -1,3 +1,4 @@
+import { workStatistics } from '@/lib/workStats'
 import { PrismaClient } from '@prisma/client'
 import { Work, FeedItem, Author, User } from '@/types'
 
@@ -265,7 +266,8 @@ export default class DatabaseService {
       aiUseDisclosure: (work as any).aiUseDisclosure ?? 'none',
       genres: JSON.parse((work as any).genres || '[]'),
       tags: JSON.parse((work as any).tags || '[]'),
-      statistics: JSON.parse((work as any).statistics || '{}'),
+      statistics: workStatistics((work as any).statistics, (work as any).viewCount),
+      viewCount: (work as any).viewCount ?? 0,
       createdAt: work.createdAt,
       updatedAt: work.updatedAt,
       languages: [],

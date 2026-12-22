@@ -77,7 +77,7 @@ async function getDashboardStats(userId: string): Promise<DashboardStats | null>
           typeof work.statistics === 'string'
             ? JSON.parse(work.statistics || '{}')
             : work.statistics || {}
-        totalReads += (stats as any).views || 0
+        totalReads += (work as any).viewCount || (stats as any).views || 0
       } catch {
         /* malformed JSON — skip */
       }

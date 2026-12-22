@@ -771,7 +771,7 @@ export class IntelligentRecommendationEngine {
       statistics: {
         bookmarks: work._count.bookmarks,
         likes: work._count.likes,
-        views: 0,
+        views: (work as any).viewCount ?? 0,
         uniqueReaders: 0,
         subscribers: 0,
         comments: 0,

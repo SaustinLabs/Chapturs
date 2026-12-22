@@ -268,7 +268,7 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
   }
 
   const stats = {
-    views: story.statistics?.views ?? 0,
+    views: story.statistics?.views ?? (story as any).viewCount ?? 0,
     subscribers: story.statistics?.subscribers ?? 0,
     bookmarks: story.statistics?.bookmarks ?? 0,
     averageRating: story.statistics?.averageRating ?? 0,

@@ -1,3 +1,4 @@
+import { workStatistics } from '@/lib/workStats'
 export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -229,7 +230,7 @@ export async function GET(request: NextRequest) {
               chapterCount,
               firstSectionId,
               statistics: {
-                views: statistics.views || work.viewCount || 0,
+                views: work.viewCount || statistics.views || 0,
                 subscribers: statistics.subscribers || 0,
                 averageRating: statistics.averageRating || 0,
                 ratingCount: statistics.ratingCount || 0,
