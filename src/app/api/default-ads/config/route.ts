@@ -11,6 +11,12 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/database/PrismaService'
 
+// Work.authorId references Author.id (not User.id) — resolve the author row first.
+async function getAuthorId(userId: string): Promise<string | null> {
+  const author = await prisma.author.findUnique({ where: { userId }, select: { id: true } })
+  return author?.id ?? null
+}
+
 // GET /api/default-ads/config - Get default ad configuration for a work
 export async function GET(request: NextRequest) {
   try {
@@ -27,10 +33,12 @@ export async function GET(request: NextRequest) {
     }
 
     // Verify user owns the work
+    const authorId = await getAuthorId(session.user.id)
+    if (!authorId) return NextResponse.json({ error: 'No author profile found' }, { status: 404 })
     const work = await prisma.work.findFirst({
       where: {
         id: workId,
-        authorId: session.user.id
+        authorId
       }
     })
 
@@ -99,10 +107,12 @@ export async function POST(request: NextRequest) {
     }
 
     // Verify user owns the work
+    const authorId = await getAuthorId(session.user.id)
+    if (!authorId) return NextResponse.json({ error: 'No author profile found' }, { status: 404 })
     const work = await prisma.work.findFirst({
       where: {
         id: workId,
-        authorId: session.user.id
+        authorId
       }
     })
 
@@ -172,9 +182,11 @@ export async function PUT(request: NextRequest) {
     }
 
     // Get all user's works
+    const authorId = await getAuthorId(session.user.id)
+    if (!authorId) return NextResponse.json({ error: 'No author profile found' }, { status: 404 })
     const works = await prisma.work.findMany({
       where: {
-        authorId: session.user.id
+        authorId
       },
       select: {
         id: true,

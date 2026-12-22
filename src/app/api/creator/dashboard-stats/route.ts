@@ -22,6 +22,7 @@ export async function GET() {
         works: {
           select: {
             id: true,
+            viewCount: true,
             statistics: true,
             _count: {
               select: {

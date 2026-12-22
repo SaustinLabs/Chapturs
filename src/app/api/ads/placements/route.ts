@@ -22,6 +22,12 @@ import {
 
 import { prisma } from '@/lib/database/PrismaService'
 
+// Work.authorId references Author.id — resolve the signed-in user's author row once.
+async function getAuthorId(userId: string): Promise<string | null> {
+  const author = await prisma.author.findUnique({ where: { userId }, select: { id: true } })
+  return author?.id ?? null
+}
+
 // GET /api/ads/placements - Get ad placements for a work/section
 export async function GET(request: NextRequest) {
   try {
@@ -39,10 +45,12 @@ export async function GET(request: NextRequest) {
     }
 
     // Verify user owns the work
+    const authorId = await getAuthorId(session.user.id)
+    if (!authorId) return NextResponse.json({ error: 'No author profile found' }, { status: 404 })
     const work = await prisma.work.findFirst({
       where: {
         id: workId,
-        authorId: session.user.id
+        authorId
       }
     })
 
@@ -112,10 +120,12 @@ export async function POST(request: NextRequest) {
     }
 
     // Verify user owns the work
+    const authorId = await getAuthorId(session.user.id)
+    if (!authorId) return NextResponse.json({ error: 'No author profile found' }, { status: 404 })
     const work = await prisma.work.findFirst({
       where: {
         id: workId,
-        authorId: session.user.id
+        authorId
       }
     })
 

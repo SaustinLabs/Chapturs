@@ -40,6 +40,7 @@ async function getDashboardStats(userId: string): Promise<DashboardStats | null>
         works: {
           select: {
             id: true,
+            viewCount: true,
             statistics: true,
             _count: {
               select: {

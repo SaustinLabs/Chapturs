@@ -11,12 +11,21 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  // using shared prisma from PrismaService
+  // Work.authorId references Author.id (not the User id in the session) —
+  // resolve the author record first or every analytics query returns empty.
+  const author = await prisma.author.findUnique({
+    where: { userId: session.user.id },
+    select: { id: true },
+  });
+  if (!author) {
+    return NextResponse.json({ error: 'No author profile found' }, { status: 404 });
+  }
+  const authorId = author.id;
 
   try {
     // Get creator's works with basic info
     const works = await prisma.work.findMany({
-      where: { authorId: session.user.id },
+      where: { authorId },
       select: {
         id: true,
         title: true,
@@ -39,14 +48,14 @@ export async function GET(req: NextRequest) {
     const [workStats, likeStats, bookmarkStats, subscriptionStats, readingStats] = await Promise.all([
       // Basic work stats
       prisma.work.findMany({
-        where: { authorId: session.user.id },
+        where: { authorId },
         select: { id: true, viewCount: true, title: true }
       }),
       // Likes count
       prisma.like.count({
         where: {
           work: {
-            authorId: session.user.id
+            authorId
           }
         }
       }),
@@ -54,21 +63,21 @@ export async function GET(req: NextRequest) {
       prisma.bookmark.count({
         where: {
           work: {
-            authorId: session.user.id
+            authorId
           }
         }
       }),
       // Subscriptions count (to the author)
       prisma.subscription.count({
         where: {
-          authorId: session.user.id
+          authorId
         }
       }),
       // Reading sessions for ads/consumption
       prisma.readingSession.findMany({
         where: {
           work: {
-            authorId: session.user.id
+            authorId
           }
         }
       })
