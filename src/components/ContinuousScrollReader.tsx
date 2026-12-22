@@ -174,9 +174,8 @@ export default function ContinuousScrollReader({
     }
   }, [allSections, loadedSections, storyId])
 
-  // Preload adjacent sections
+  // Preload the next section (earlier chapters are not rendered in scroll mode)
   useEffect(() => {
-    loadSection(initialIndex - 1)
     loadSection(initialIndex + 1)
   }, [initialIndex, loadSection])
 
@@ -189,7 +188,8 @@ export default function ContinuousScrollReader({
       (entries) => {
         if (entries[0].isIntersecting) {
           // Load next unloaded section
-          const nextUnloaded = loadedSections.findIndex((s, i) => s === null && i > 0)
+          const startIdx = Math.max(0, initialIndex)
+          const nextUnloaded = loadedSections.findIndex((s, i) => s === null && i >= startIdx)
           if (nextUnloaded >= 0) loadSection(nextUnloaded)
         }
       },
@@ -198,7 +198,7 @@ export default function ContinuousScrollReader({
 
     observer.observe(sentinel)
     return () => observer.disconnect()
-  }, [loadedSections, loadSection])
+  }, [loadedSections, loadSection, initialIndex])
 
   // Track visible chapter for URL update
   useEffect(() => {
@@ -226,11 +226,17 @@ export default function ContinuousScrollReader({
     const timer = setTimeout(() => {
       const sec = allSections[currentVisibleIndex]
       if (sec) {
-        router.replace(`/story/${storyId}/chapter/${sec.id}?mode=scroll`, { scroll: false })
+        // history.replaceState (not router.replace): keep the shareable URL in
+        // sync with the visible chapter WITHOUT triggering a Next navigation —
+        // a router replace re-runs loadData on chapterId change, remounts the
+        // reader and throws away the scroll position.
+        try {
+          window.history.replaceState(null, '', `/story/${storyId}/chapter/${sec.id}?mode=scroll`)
+        } catch { /* ignore */ }
       }
     }, 500)
     return () => clearTimeout(timer)
-  }, [currentVisibleIndex, allSections, storyId, router, resumeReady])
+  }, [currentVisibleIndex, allSections, storyId, resumeReady])
 
   // ── Reading-progress bookmark (continuous mode) ───────────────────────────
   // Stores the visible chapter + the fraction of the viewport within that
@@ -379,8 +385,7 @@ export default function ContinuousScrollReader({
   })
 
   // ── Render ───────────────────────────────────────────────────────────────
-  const loadedCount = loadedSections.filter((s) => s !== null).length
-  const allLoaded = loadedCount >= allSections.length
+  const allLoaded = allSections.every((_, i) => i < Math.max(0, initialIndex) || loadedSections[i] !== null)
 
   return (
     <div className="min-h-screen">
@@ -449,7 +454,8 @@ export default function ContinuousScrollReader({
           </button>
         </div>
 
-        {allSections.map((sec, index) => {
+        {allSections.slice(Math.max(0, initialIndex)).map((sec, rel) => {
+          const index = Math.max(0, initialIndex) + rel
           const section = loadedSections[index]
           const isVisible = index >= currentVisibleIndex - 2 && index <= currentVisibleIndex + 5
 
