@@ -47,7 +47,7 @@ module.exports = {
         ...fileEnv,
         NODE_ENV: 'production',
         PORT: 3000,
-        HOSTNAME: '0.0.0.0',
+        HOSTNAME: '127.0.0.1', // nginx proxies from loopback — never expose Next directly
       },
       // Restart policy: don't spin-loop on a broken deploy
       restart_delay: 3000,

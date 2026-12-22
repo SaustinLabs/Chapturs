@@ -321,12 +321,6 @@ export default function ChapterPage() {
                 body: JSON.stringify({ workId: storyId, sectionId: fullSection.id }),
               }).catch(() => {})
 
-              // Track view — fire and forget
-              fetch(`/api/works/${storyId}/view`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ sectionId: chapterId })
-              }).catch(() => {})
 
               // Track ad impression for creator revenue — fire and forget
               if (workData?.authorId) {
@@ -625,6 +619,37 @@ export default function ChapterPage() {
       if (progressSaveTimerRef.current) clearTimeout(progressSaveTimerRef.current)
     }
   }, [readingProgress, resumeReady, session?.user?.id, storyId, chapterId, loading])
+
+  // Count a view only after a short real dwell on the chapter (anti-bot proof-of-read).
+  const viewedSectionIdsRef = useRef<Set<string>>(new Set())
+  useEffect(() => {
+    const sectionId = section?.id
+    if (loading || !sectionId || !storyId) return
+    if (viewedSectionIdsRef.current.has(sectionId)) return
+    let timer: ReturnType<typeof setTimeout> | null = null
+    const fire = () => {
+      if (viewedSectionIdsRef.current.has(sectionId)) return
+      if (document.visibilityState !== 'visible') return
+      viewedSectionIdsRef.current.add(sectionId)
+      fetch(`/api/works/${storyId}/view`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sectionId, readMs: 3000 }),
+      }).catch(() => {})
+    }
+    timer = setTimeout(fire, 3000)
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible' && !viewedSectionIdsRef.current.has(sectionId)) {
+        if (timer) clearTimeout(timer)
+        timer = setTimeout(fire, 1000)
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      if (timer) clearTimeout(timer)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [loading, section?.id, storyId])
 
   // Flush the bookmark the moment the tab is hidden/closed, so an interruption
   // mid-chapter still resumes at the right line.

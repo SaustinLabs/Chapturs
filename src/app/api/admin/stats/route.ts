@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/database/PrismaService'
 import { auth } from '@/auth'
 import { denyUnlessVerifiedAdmin } from '@/lib/admin/guard'
+import { getViewGuardSummary } from '@/lib/analytics/viewGuard'
 import { 
   createErrorResponse, 
   createSuccessResponse, 
@@ -49,6 +50,8 @@ export async function GET(request: NextRequest) {
       })
     ])
 
+    const viewGuard = await getViewGuardSummary().catch(() => null)
+
     const stats = {
       overview: {
         totalUsers,
@@ -58,6 +61,9 @@ export async function GET(request: NextRequest) {
         pendingReports,
         newUsersThisWeek
       },
+      // Today's view-integrity counters (counted vs blocked by reason) —
+      // spikes in 'bot'/'burst'/'ip-cap' mean someone is trying to inflate views.
+      viewGuard,
       timestamp: new Date().toISOString()
     }
 

@@ -1,21 +1,26 @@
 export const runtime = 'nodejs'
 
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/database/PrismaService'
 import { auth } from '@/auth'
-import { 
-  createErrorResponse, 
-  createSuccessResponse, 
+import {
+  createErrorResponse,
+  createSuccessResponse,
   generateRequestId,
-  checkRateLimit,
   ApiError,
-  ApiErrorType
 } from '@/lib/api/errorHandling'
 import { awardPoints, POINTS_EVENT_TYPE } from '@/lib/achievements/points'
+import { evaluateView } from '@/lib/analytics/viewGuard'
 
 /**
  * POST /api/works/[id]/view
- * Atomic increment for work and section view counts with rate limiting
+ * Counts a view only when the request looks like a real read:
+ *   - not a bot/script user agent
+ *   - the reader reports >= 2s dwell on the chapter (body.readMs)
+ *   - within the per-IP burst, per-viewer-per-work 30-min unique window and
+ *     per-IP daily caps (see src/lib/analytics/viewGuard.ts)
+ * Returns 200 with { incremented: false } when a view is ignored — never an
+ * error, so bots can't probe which signal caught them.
  */
 export async function POST(
   request: NextRequest,
@@ -25,49 +30,38 @@ export async function POST(
   const { id: workId } = await params
 
   try {
-    // 1. Identify user/session for rate limiting
     const session = await auth()
-    const userId = session?.user?.id
-    const ip = request.headers.get('x-forwarded-for') || 'anonymous'
-    
-    // Rate limit: 1 increment per 30 minutes (1800000ms) per user/IP per work
-    // We'll use a specific key for this: view_limit_workId_userId/ip
-    const rateLimitKey = `view_limit_${workId}_${userId || ip}`
-    
-    try {
-      checkRateLimit(rateLimitKey, 1, 1800000)
-    } catch (e) {
-      // If rate limited, we just return success without incrementing (silent ignore)
-      return createSuccessResponse({ incremented: false }, 'Rate limited (silent)', requestId)
-    }
+    const userId = session?.user?.id ?? null
 
-    // 2. Parse body for optional sectionId
+    // 1. Parse body for optional sectionId + dwell proof
     let sectionId: string | undefined
+    let readMs: number | null = null
     try {
       const body = await request.json()
-      sectionId = body.sectionId
+      sectionId = typeof body?.sectionId === 'string' ? body.sectionId : undefined
+      readMs = typeof body?.readMs === 'number' ? body.readMs : null
     } catch {
       // Optional body
     }
 
-    // 3. Atomic increments
-    const updates: any[] = [
-      prisma.work.update({
-        where: { id: workId },
-        data: { viewCount: { increment: 1 } }
-      })
-    ]
-
-    if (sectionId) {
-      updates.push(
-        prisma.section.update({
-          where: { id: sectionId },
-          data: { viewCount: { increment: 1 } }
-        })
-      )
+    // 2. Integrity checks (bot UA, dwell, burst, unique window, IP cap)
+    const guard = await evaluateView({ req: request, workId, userId, readMs })
+    if (!guard.counted) {
+      return createSuccessResponse({ incremented: false }, 'View ignored', requestId)
     }
 
-    await Promise.all(updates)
+    // 3. Atomic increments — work first, section only if it belongs to the work
+    await prisma.work.update({
+      where: { id: workId },
+      data: { viewCount: { increment: 1 } },
+    })
+
+    if (sectionId) {
+      await prisma.section.updateMany({
+        where: { id: sectionId, workId },
+        data: { viewCount: { increment: 1 } },
+      })
+    }
 
     if (userId) {
       awardPoints(userId, POINTS_EVENT_TYPE.FIRST_READ, 5, workId).catch(() => {})
@@ -75,7 +69,11 @@ export async function POST(
 
     return createSuccessResponse({ incremented: true }, 'View counted', requestId)
   } catch (error) {
-    console.error('[View Counter Error]:', error)
+    if (error instanceof ApiError) {
+      console.error('[View Counter Error]:', error.message)
+    } else {
+      console.error('[View Counter Error]:', error)
+    }
     return createErrorResponse(error, requestId)
   }
 }

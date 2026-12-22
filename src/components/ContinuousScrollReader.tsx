@@ -221,20 +221,35 @@ export default function ContinuousScrollReader({
     return () => observer.disconnect()
   }, [loadedSections])
 
+  // Count a view for the chapter that stays the visible one for a few seconds
+  // (proof-of-read signal; the server also dedupes/caps per viewer and IP).
+  const viewTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const visibleSectionId = allSections[currentVisibleIndex]?.id
+  useEffect(() => {
+    if (!resumeReady || !visibleSectionId) return
+    if (viewedSectionsRef.current.has(visibleSectionId)) return
+    if (viewTimerRef.current) clearTimeout(viewTimerRef.current)
+    viewTimerRef.current = setTimeout(() => {
+      if (viewedSectionsRef.current.has(visibleSectionId)) return
+      if (document.visibilityState !== 'visible') return
+      viewedSectionsRef.current.add(visibleSectionId)
+      fetch(`/api/works/${storyId}/view`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sectionId: visibleSectionId, readMs: 3000 }),
+      }).catch(() => {})
+    }, 3000)
+    return () => {
+      if (viewTimerRef.current) clearTimeout(viewTimerRef.current)
+    }
+  }, [visibleSectionId, resumeReady, storyId])
+
   // Update URL when visible chapter changes (debounced)
   useEffect(() => {
     if (!resumeReady) return
     const timer = setTimeout(() => {
       const sec = allSections[currentVisibleIndex]
       if (sec) {
-        if (!viewedSectionsRef.current.has(sec.id)) {
-          viewedSectionsRef.current.add(sec.id)
-          fetch(`/api/works/${storyId}/view`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ sectionId: sec.id }),
-          }).catch(() => {})
-        }
         // history.replaceState (not router.replace): keep the shareable URL in
         // sync with the visible chapter WITHOUT triggering a Next navigation —
         // a router replace re-runs loadData on chapterId change, remounts the
