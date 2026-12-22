@@ -316,3 +316,16 @@ Ask: reopening a book (paginated chapter view or continuous "endless" scroll) sh
 **Fix**: `src/lib/workStats.ts` — `workStatistics(rawJson, viewCount, extra)` merges stored JSON + live counts + `viewCount` (live counter wins; relation counts win over stale JSON). Applied to getWork, feed x2, search, works list, works/user, profile, subscriptions, creator works, recommendation engine; `getWork` also returns `viewCount`. Creator dashboard/analytics resolve Author.id properly.
 
 **Verified**: story page "30 Views" (was 0); feed API shows real views (Pride 30, QA bench 9, Jane Eyre 13); guest read incremented work 29→30 + chapter 29→30; creator dashboard-stats totalReads 9; creator analytics overview totalViews 9; default-ads config and ads/placements endpoints return 200 for the owner of the work.
+
+
+## QA loop pass 18 — anti view-botting guard + origin lockdown (2026-12-22)
+
+**Before**: the only protection on `POST /api/works/[id]/view` was the in-memory `checkRateLimit` (1 per 30 min per work per user/raw `x-forwarded-for`) — per-process memory, wiped on every deploy, and keyed on a client-spoofable header. Worse: Next listened on `0.0.0.0:3000` with no firewall, so the origin was directly reachable (verified `http://104.168.117.163:3000/api/health` → 200), letting anyone bypass Cloudflare/nginx and forge `X-Forwarded-For` to get unlimited counts. No UA filtering, no proof-of-read, no anomaly visibility.
+
+**Built (`src/lib/analytics/viewGuard.ts`)**: every view POST is evaluated in order — bot/script UA reject (empty UA too), dwell proof (`body.readMs >= 2000`; readers now only fire the view after 3s actually visible, paginated + continuous), per-IP burst (15/min), per-viewer-per-work unique window (30 min, Redis `INCR`+`EXPIRE`, in-memory fallback), per-IP daily cap (300/day across works). IPs stored only as peppered SHA-256 hashes. Rejections return `{incremented:false}` (no oracle), log `[view-guard] blocked <reason>` lines, and bump daily Redis counters (`vg:day:<date>:<outcome>`); `/api/admin/stats` now returns a `viewGuard` block with today's counted/blocked breakdown. Section increments now use `updateMany({ id, workId })` so a view can't bump a section belonging to another work. Removed the dead `checkRateLimit` call.
+
+**Infra**: `ecosystem.config.js` HOSTNAME `0.0.0.0` → `127.0.0.1` (deploy applies it; verified Next now listens on `127.0.0.1:3000`), UFW enabled on the VPS allowing only OpenSSH/80/443. Origin `:3000` no longer reachable; site 200 via Cloudflare.
+
+**Verified on prod**: guest read counted once (30→31) and did not double on reload (dedupe); `curl` bot UA → ignored; browser UA with `readMs:500` → ignored (no-proof); `readMs:3000` → counted (QA bench 9→10); repeat → dedupe; spoofed `X-Forwarded-For`/`X-Real-IP` + fresh UA → ignored (nginx real-IP wins). Redis counters after test: counted 2, bot 1, no-proof 1, dedupe 3. Logs show each blocked reason.
+
+**Known remaining gaps (not done)**: `/api/ads/impression` still uses an in-memory 100/hr limiter with no UA/dwell checks (impressions feed creator revenue — worth the same treatment); Cloudflare Bot Fight Mode / Turnstile on auth + write endpoints would add edge-level bot filtering; no per-account velocity check for signed-in users mass-viewing many works (daily IP cap covers the IP side).
