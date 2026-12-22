@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'New Story',
+  title: { absolute: 'New Story | Chapturs' },
   description: 'Start a new story on Chapturs.',
   robots: { index: false, follow: false },
 }

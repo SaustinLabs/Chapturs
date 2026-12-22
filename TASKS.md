@@ -25,6 +25,9 @@ Two duplicate IDs were resolved. No tasks were deleted or merged.
 | 2 | Verify `RESEND_API_KEY` + `EMAIL_FROM` are in GitHub Secrets | ✅ | Confirmed set by user |
 | 3 | Run `npx prisma db push` on the production DB | ✅ | Verified July 5 — DB already synced. `CommunityLink.signupCount`, `User.communityRef`, and all achievement tables are live. |
 | 4 | Set up Admin → Settings → Email Addresses in the admin panel | ✅ | Defaults to `@chapturs.com` values which are functional; no blocking issue confirmed |
+| 113 | Admin panel security — whitelist + emailed-code 2FA, DB gate on every admin page/API, bootstrap PIN off | ✅ | 2026-12-22: `admin_access`/`admin_otp_codes`/`admin_sessions`, `/admin-verify`, `/admin/access` (owner-only whitelist), `denyUnlessVerifiedAdmin()` on all 16 admin route handlers, `docs/operations/admin-access.md`. Also fixed: `middleware.ts` was never built (root vs src/) — moved to `src/middleware.ts` |
+| 114 | Per-route metadata for client pages + signed-out redirects on account areas | ✅ | 2026-12-22: `layout.tsx` metadata for search/library/subscriptions/notifications/translations/auth/reader/creator/*/contributor; guest `/creator/*`, `/notifications`, `/reader/*`, `/contributor/*` → sign-in with callbackUrl |
+| 115 | Add DMARC TXT record for chapturs.com | ⬜ | Owner action in Cloudflare DNS: `_dmarc.chapturs.com` TXT `v=DMARC1; p=none; rua=mailto:dmarc@chapturs.com` |
 | 108 | Add `GOOGLE_BOOKS_API_KEY`, `GOOGLE_CLOUD_VISION_API_KEY`, `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` to GitHub Secrets + VPS env | ⬜ | Documented in `.env.example`; Vision + reCAPTCHA code is live but keys must be set for them to activate |
 | 112 | Install and configure Squad multi-agent dev team in repo | ✅ | `squad init` run; `.squad/` scaffold created; decisions.md, routing.md, wisdom.md, identity files seeded with Chapturs context; team cast via VS Code Squad agent mode |
 

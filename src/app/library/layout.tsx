@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Your Library',
+  title: { absolute: 'Your Library | Chapturs' },
   description: 'Your bookmarked stories, subscriptions and reading list on Chapturs.',
   robots: { index: false, follow: false },
 }

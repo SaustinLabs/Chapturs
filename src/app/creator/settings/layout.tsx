@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Creator Settings',
+  title: { absolute: 'Creator Settings | Chapturs' },
   description: 'Creator settings on Chapturs.',
   robots: { index: false, follow: false },
 }
