@@ -331,7 +331,6 @@ export default function ContinuousScrollReader({
     if (resumeAttemptedRef.current) return
     if (!session?.user?.id || !storyId || !initialChapterId || initialIndex < 0) return
     resumeAttemptedRef.current = true
-    console.log('[crem] start initialChapterId=', initialChapterId, 'initialIndex=', initialIndex, 'resumeReady=', resumeReady)
     let cancelled = false
     let frames = 0
     let target: { frac: number } | null = null
@@ -350,7 +349,6 @@ export default function ContinuousScrollReader({
       if (h < 200) return false
       const vh = window.innerHeight
       const docTop = el.getBoundingClientRect().top + window.scrollY
-      console.log('[crem] applying', { h, vh, docTop, frac: target.frac })
       window.scrollTo({ top: Math.max(0, Math.round(docTop + target.frac * Math.max(1, h - vh))), behavior: 'auto' })
       return true
     }
@@ -363,7 +361,6 @@ export default function ContinuousScrollReader({
     fetch(`/api/reading-progress?workId=${storyId}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        console.log('[crem] fetched', JSON.stringify(data), 'cancelled=', cancelled)
         if (cancelled || !data || data.sectionId !== initialChapterId) return
         const frac = typeof data.scrollFraction === 'number' ? data.scrollFraction : null
         if (frac === null || frac < 0.02) return
