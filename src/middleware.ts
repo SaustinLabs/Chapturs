@@ -1,4 +1,4 @@
-import { auth } from './src/auth-edge'
+import { auth } from './auth-edge'
 import { NextResponse } from 'next/server'
 
 export default auth(function middleware(req) {
