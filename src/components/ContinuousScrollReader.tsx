@@ -221,6 +221,107 @@ export default function ContinuousScrollReader({
     return () => clearTimeout(timer)
   }, [currentVisibleIndex, allSections, storyId, router])
 
+  // ── Reading-progress bookmark (continuous mode) ───────────────────────────
+  // Stores the visible chapter + the fraction of the viewport within that
+  // chapter's body, and (on load) scrolls back to that exact spot.
+  const currentVisibleIndexRef = useRef(currentVisibleIndex)
+  useEffect(() => { currentVisibleIndexRef.current = currentVisibleIndex }, [currentVisibleIndex])
+  const loadedSectionsRef = useRef(loadedSections)
+  useEffect(() => { loadedSectionsRef.current = loadedSections }, [loadedSections])
+  const scrollSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const computeBookmark = useCallback(() => {
+    const idx = currentVisibleIndexRef.current
+    const sec = allSections[idx]
+    if (!sec || idx < 0) return null
+    const el = document.querySelector(`[data-chapter-index="${idx}"]`) as HTMLElement | null
+    if (!el) return null
+    const h = el.offsetHeight
+    const vh = window.innerHeight
+    const docTop = el.getBoundingClientRect().top + window.scrollY
+    const span = Math.max(1, h - vh)
+    const frac = Math.min(1, Math.max(0, (window.scrollY - docTop) / span))
+    const progress = Math.min(100, Math.max(0, Math.round(((window.scrollY + vh - docTop) / (h + vh)) * 100)))
+    return { sectionId: sec.id, progress, scrollFraction: Math.round(frac * 1000) / 1000 }
+  }, [allSections])
+
+  useEffect(() => {
+    if (!session?.user?.id) return
+    const save = () => {
+      const b = computeBookmark()
+      if (!b) return
+      fetch('/api/reading-progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ workId: storyId, ...b }),
+      }).catch(() => {})
+    }
+    const flush = () => {
+      const b = computeBookmark()
+      if (!b) return
+      try {
+        navigator.sendBeacon?.('/api/reading-progress', new Blob([JSON.stringify({ workId: storyId, ...b })], { type: 'application/json' }))
+      } catch { /* ignore */ }
+    }
+    const onScroll = () => {
+      if (scrollSaveTimerRef.current) clearTimeout(scrollSaveTimerRef.current)
+      scrollSaveTimerRef.current = setTimeout(save, 1200)
+    }
+    const onVisibility = () => { if (document.visibilityState === 'hidden') flush() }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('pagehide', flush)
+      document.removeEventListener('visibilitychange', onVisibility)
+      if (scrollSaveTimerRef.current) clearTimeout(scrollSaveTimerRef.current)
+    }
+  }, [session?.user?.id, storyId, computeBookmark])
+
+  const resumeAttemptedRef = useRef(false)
+  useEffect(() => {
+    if (resumeAttemptedRef.current) return
+    if (!session?.user?.id || !storyId || !initialChapterId || initialIndex < 0) return
+    resumeAttemptedRef.current = true
+    let cancelled = false
+    let frames = 0
+    let target: { frac: number } | null = null
+
+    const apply = () => {
+      if (!target) return false
+      if (loadedSectionsRef.current[initialIndex] === null) return false
+      const el = document.querySelector(`[data-chapter-index="${initialIndex}"]`) as HTMLElement | null
+      if (!el) return false
+      const h = el.offsetHeight
+      if (h < 200) return false
+      const vh = window.innerHeight
+      const docTop = el.getBoundingClientRect().top + window.scrollY
+      window.scrollTo({ top: Math.max(0, Math.round(docTop + target.frac * Math.max(1, h - vh))), behavior: 'auto' })
+      return true
+    }
+    const tick = () => {
+      if (cancelled || !target) return
+      if (apply()) return
+      if (++frames < 360) requestAnimationFrame(tick)
+    }
+
+    fetch(`/api/reading-progress?workId=${storyId}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelled || !data || data.sectionId !== initialChapterId) return
+        const frac = typeof data.scrollFraction === 'number' ? data.scrollFraction : null
+        if (frac === null || frac < 0.02) return
+        if (typeof data.progress === 'number' && data.progress >= 96) return
+        target = { frac }
+        requestAnimationFrame(tick)
+        toast.info('Resumed where you left off')
+      })
+      .catch(() => {})
+
+    return () => { cancelled = true }
+  }, [session?.user?.id, storyId, initialChapterId, initialIndex, toast])
+
   // ── Font size helpers ────────────────────────────────────────────────────
   const getFontSizeClass = () => {
     switch (settings.fontSize) {

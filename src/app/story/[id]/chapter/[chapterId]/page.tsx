@@ -174,6 +174,11 @@ export default function ChapterPage() {
   const chapterOpenStartRef = useRef<number | null>(null)
   const progressSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const firstReaderClaimedRef = useRef(false)
+  // Resume bookmark: viewport position within the chapter body (0..1)
+  const scrollFractionRef = useRef(0)
+  const readingProgressRef = useRef(0)
+  const resumeAttemptedRef = useRef(false)
+  const resumeSectionIdRef = useRef<string | null>(null)
 
   // The action toolbar / quick-comment popover are `position: fixed`, so their coordinates
   // must be viewport-relative. (They used to get document coords = rect + scrollY, which put
@@ -304,11 +309,13 @@ export default function ChapterPage() {
                 window.localStorage.setItem(`reader-last-chapter-${storyId}`, fullSection.id)
               } catch { /* ignore */ }
 
-              // Persist reading position to DB (cross-device resume) — fire and forget
+              // Persist last-read section (cross-device resume) — omit progress/scroll so
+              // the API keeps the saved bookmark when this is the same section instead of
+              // wiping it to 0 on every chapter open.
               fetch('/api/reading-progress', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ workId: storyId, sectionId: fullSection.id, progress: 0 }),
+                body: JSON.stringify({ workId: storyId, sectionId: fullSection.id }),
               }).catch(() => {})
 
               // Track view — fire and forget
@@ -565,7 +572,14 @@ export default function ChapterPage() {
 
       const travelled = viewportHeight - rect.top
       const nextProgress = Math.min(100, Math.max(0, (travelled / totalScrollable) * 100))
+      readingProgressRef.current = nextProgress
       setReadingProgress(nextProgress)
+
+      // Bookmark fraction: where the top of the viewport sits within the
+      // scrollable span of the chapter body (0 = start, 1 = end of chapter).
+      const docTop = rect.top + window.scrollY
+      const scrollSpan = Math.max(1, rect.height - viewportHeight)
+      scrollFractionRef.current = Math.min(1, Math.max(0, (window.scrollY - docTop) / scrollSpan))
     }
 
     calculateProgress()
@@ -591,6 +605,7 @@ export default function ChapterPage() {
           workId: storyId,
           sectionId: chapterId,
           progress: Math.round(readingProgress),
+          scrollFraction: Math.round(scrollFractionRef.current * 1000) / 1000,
         }),
       }).catch(() => {})
     }, 1000)
@@ -599,6 +614,79 @@ export default function ChapterPage() {
       if (progressSaveTimerRef.current) clearTimeout(progressSaveTimerRef.current)
     }
   }, [readingProgress, session?.user?.id, storyId, chapterId, loading])
+
+  // Flush the bookmark the moment the tab is hidden/closed, so an interruption
+  // mid-chapter still resumes at the right line.
+  useEffect(() => {
+    if (!session?.user?.id || !storyId || !chapterId) return
+    const flush = () => {
+      try {
+        const payload = JSON.stringify({
+          workId: storyId,
+          sectionId: chapterId,
+          progress: Math.round(readingProgressRef.current),
+          scrollFraction: Math.round(scrollFractionRef.current * 1000) / 1000,
+        })
+        navigator.sendBeacon?.('/api/reading-progress', new Blob([payload], { type: 'application/json' }))
+      } catch { /* ignore */ }
+    }
+    const onVisibility = () => { if (document.visibilityState === 'hidden') flush() }
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('pagehide', flush)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [session?.user?.id, storyId, chapterId])
+
+  // Resume bookmark: on opening a chapter with saved progress, jump back to the
+  // exact spot (same fraction of the chapter body). Only for the chapter opened
+  // on mount — navigating to the next chapter starts at the top.
+  useEffect(() => {
+    if (loading || !section || scrollMode) return
+    if (!session?.user?.id || !storyId || !chapterId) return
+    if (resumeSectionIdRef.current === null) resumeSectionIdRef.current = chapterId
+    if (resumeAttemptedRef.current || resumeSectionIdRef.current !== chapterId) return
+    resumeAttemptedRef.current = true
+
+    let cancelled = false
+    let frames = 0
+    let target: { frac: number } | null = null
+
+    const apply = () => {
+      const el = chapterContentRef.current
+      if (!el || !target) return false
+      const h = el.offsetHeight
+      if (h < 200) return false
+      const vh = window.innerHeight
+      const docTop = el.getBoundingClientRect().top + window.scrollY
+      const y = docTop + target.frac * Math.max(1, h - vh)
+      window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'auto' })
+      window.dispatchEvent(new Event('scroll'))
+      return true
+    }
+
+    const tick = () => {
+      if (cancelled || !target) return
+      if (apply()) return
+      if (++frames < 240) requestAnimationFrame(tick)
+    }
+
+    fetch(`/api/reading-progress?workId=${storyId}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelled || !data || data.sectionId !== chapterId) return
+        const frac = typeof data.scrollFraction === 'number' ? data.scrollFraction : null
+        if (frac === null || frac < 0.02) return
+        if (typeof data.progress === 'number' && data.progress >= 96) return
+        target = { frac }
+        requestAnimationFrame(tick)
+        toast.info('Resumed where you left off')
+      })
+      .catch(() => {})
+
+    return () => { cancelled = true }
+  }, [loading, section, scrollMode, session?.user?.id, storyId, chapterId])
 
   useEffect(() => {
     if (loading || !section) return
