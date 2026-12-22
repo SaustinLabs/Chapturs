@@ -293,6 +293,8 @@ export default function ContinuousScrollReader({
   }, [session?.user?.id, storyId, computeBookmark, resumeReady])
 
   const resumeAttemptedRef = useRef(false)
+  const resumeCancelRef = useRef<(() => void) | null>(null)
+  useEffect(() => () => { (resumeCancelRef.current)?.() }, [])
   useEffect(() => {
     if (resumeAttemptedRef.current) return
     if (!session?.user?.id || !storyId || !initialChapterId || initialIndex < 0) return
@@ -301,6 +303,10 @@ export default function ContinuousScrollReader({
     let frames = 0
     let target: { frac: number } | null = null
     let readyTimer: ReturnType<typeof setTimeout> | null = null
+    resumeCancelRef.current = () => {
+      cancelled = true
+      if (readyTimer) clearTimeout(readyTimer)
+    }
 
     const apply = () => {
       if (!target) return false
@@ -336,10 +342,7 @@ export default function ContinuousScrollReader({
         if (!cancelled) readyTimer = setTimeout(() => setResumeReady(true), target ? 900 : 0)
       })
 
-    return () => {
-      cancelled = true
-      if (readyTimer) clearTimeout(readyTimer)
-    }
+    return () => { /* cleanup happens on unmount via resumeCancelRef */ }
   }, [session?.user?.id, storyId, initialChapterId, initialIndex, toast])
 
   // ── Font size helpers ────────────────────────────────────────────────────

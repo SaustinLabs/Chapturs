@@ -180,6 +180,7 @@ export default function ChapterPage() {
   const readingProgressRef = useRef(0)
   const resumeAttemptedRef = useRef(false)
   const resumeSectionIdRef = useRef<string | null>(null)
+  const resumeCancelRef = useRef<(() => void) | null>(null)
 
   // The action toolbar / quick-comment popover are `position: fixed`, so their coordinates
   // must be viewport-relative. (They used to get document coords = rect + scrollY, which put
@@ -646,14 +647,18 @@ export default function ChapterPage() {
   // Resume bookmark: on opening a chapter with saved progress, jump back to the
   // exact spot (same fraction of the chapter body). Only for the chapter opened
   // on mount — navigating to the next chapter starts at the top.
+  // Cancel the in-flight resume job only when the component unmounts — NOT
+  // when a dependency changes (section/session identity changes re-run this
+  // effect after the job has started).
+  useEffect(() => () => {
+    (resumeCancelRef.current)?.()
+  }, [])
+
   useEffect(() => {
     if (loading || !section || scrollMode) return
     if (!session?.user?.id || !storyId || !chapterId) return
     if (resumeSectionIdRef.current === null) resumeSectionIdRef.current = chapterId
-    if (resumeAttemptedRef.current || resumeSectionIdRef.current !== chapterId) {
-      setResumeReady(true)
-      return
-    }
+    if (resumeAttemptedRef.current || resumeSectionIdRef.current !== chapterId) return
     resumeAttemptedRef.current = true
     console.log('[resume] effect start chapterId=', chapterId)
 
@@ -661,6 +666,10 @@ export default function ChapterPage() {
     let frames = 0
     let target: { frac: number } | null = null
     let readyTimer: ReturnType<typeof setTimeout> | null = null
+    resumeCancelRef.current = () => {
+      cancelled = true
+      if (readyTimer) clearTimeout(readyTimer)
+    }
 
     const apply = () => {
       const el = chapterContentRef.current
@@ -703,10 +712,7 @@ export default function ChapterPage() {
         if (!cancelled) readyTimer = setTimeout(() => setResumeReady(true), target ? 900 : 0)
       })
 
-    return () => {
-      cancelled = true
-      if (readyTimer) clearTimeout(readyTimer)
-    }
+    return () => { /* cleanup happens on unmount via resumeCancelRef */ }
   }, [loading, section, scrollMode, session?.user?.id, storyId, chapterId])
 
   useEffect(() => {
