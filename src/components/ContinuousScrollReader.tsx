@@ -248,19 +248,32 @@ export default function ContinuousScrollReader({
   const scrollSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const computeBookmark = useCallback(() => {
-    // Pick the loaded chapter block that currently occupies most of the viewport
-    // (unloaded placeholders above the start chapter must not count).
+    // Bookmark the same chapter the URL points at (currentVisibleIndex) when its
+    // block is loaded and on screen; otherwise whichever loaded block fills most
+    // of the viewport (unloaded placeholders never count).
     const vh = window.innerHeight
-    const blocks = Array.from(document.querySelectorAll('[data-chapter-index]')) as HTMLElement[]
-    let best: { idx: number; el: HTMLElement } | null = null
-    for (const el of blocks) {
-      const idx = parseInt(el.dataset.chapterIndex || '-1', 10)
-      if (idx < 0 || !allSections[idx] || !loadedSectionsRef.current[idx]) continue
+    const elFor = (idx: number) => document.querySelector(`[data-chapter-index="${idx}"]`) as HTMLElement | null
+    const intersects = (el: HTMLElement) => {
       const r = el.getBoundingClientRect()
-      if (r.bottom <= 0 || r.top >= vh) continue
-      const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0)
-      if (!best || visible > (() => { const br = best!.el.getBoundingClientRect(); return Math.min(br.bottom, vh) - Math.max(br.top, 0) })()) {
-        best = { idx, el }
+      return r.bottom > 0 && r.top < vh
+    }
+    let best: { idx: number; el: HTMLElement } | null = null
+    const preferredIdx = currentVisibleIndexRef.current
+    if (preferredIdx >= 0 && allSections[preferredIdx] && loadedSectionsRef.current[preferredIdx]) {
+      const el = elFor(preferredIdx)
+      if (el && intersects(el)) best = { idx: preferredIdx, el }
+    }
+    if (!best) {
+      const blocks = Array.from(document.querySelectorAll('[data-chapter-index]')) as HTMLElement[]
+      for (const el of blocks) {
+        const idx = parseInt(el.dataset.chapterIndex || '-1', 10)
+        if (idx < 0 || !allSections[idx] || !loadedSectionsRef.current[idx]) continue
+        if (!intersects(el)) continue
+        const r = el.getBoundingClientRect()
+        const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0)
+        if (!best || visible > (() => { const br = best!.el.getBoundingClientRect(); return Math.min(br.bottom, vh) - Math.max(br.top, 0) })()) {
+          best = { idx, el }
+        }
       }
     }
     if (!best) return null
