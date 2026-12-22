@@ -1,3 +1,4 @@
+import { workStatistics } from '@/lib/workStats'
 export const runtime = 'nodejs'
 
 import { NextResponse } from 'next/server'
@@ -29,6 +30,7 @@ export async function GET() {
             genres: true,
             tags: true,
             statistics: true,
+            viewCount: true,
             createdAt: true,
             updatedAt: true,
             _count: {
@@ -52,6 +54,11 @@ export async function GET() {
       ...w,
       genres: JSON.parse(w.genres || '[]'),
       tags: JSON.parse(w.tags || '[]'),
+      statistics: workStatistics(w.statistics, w.viewCount, {
+        likes: w._count.likes,
+        bookmarks: w._count.bookmarks,
+        sections: w._count.sections,
+      }),
       chapters: w._count.sections,
       likes: w._count.likes,
       bookmarks: w._count.bookmarks,

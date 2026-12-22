@@ -298,3 +298,21 @@ Ask: reopening a book (paginated chapter view or continuous "endless" scroll) sh
 - **Mobile**: `/library` signed-in card overflowed 390px viewport by 5px (grid item min-content from shelf `<select>`). Added `min-w-0` on card/flex columns and capped select width; overflow now -15 (no overflow).
 - **Health monitor**: cron `health` check now retries after 20s before emailing "Chapturs down" (a pm2 reload during deploy could emit a single false 502 alert; seen once in Resend log). Script on VPS patched at `/usr/local/bin/chapturs-cron.sh`.
 - **Admin pages under the new 2FA gate**: verified-code session crawled `/admin` + users, reports, payouts, contests, validation-rules, community-links, settings, access, living-world, bootstrap — all render with no errors; `/api/admin/auth/verify` accepts a valid code (DB-injected OTP used for the test), session revoked afterwards.
+
+
+## QA loop pass 17 — views / reads instrumentation audit (2026-12-22)
+
+**Symptom**: content read repeatedly, but views/reads showed 0 everywhere.
+
+**Findings**
+- The counter itself worked: `POST /api/works/[id]/view` increments `Work.viewCount` and `Section.viewCount` (verified via DB: 29 → 30 on a guest chapter read). But **every display surface read the stale `statistics` JSON** (`{"views":0,...}` on real works) instead of `viewCount`:
+  - `PrismaService.getWork()` returned `JSON.parse(statistics)` only (story page Views = 0).
+  - `/api/feed` (both transforms) built `{ ..., views: 0, ...storedJson }` — the spread even overwrote live `likes`/`bookmarks` counts.
+  - `/api/search`, `/api/works` list, `/api/works/user/[userId]`, `/api/subscriptions`, creator dashboard + `/api/creator/dashboard-stats`, recommendation engine `transformWorkForFeed` (views: 0), story page fallback.
+- **Author.id vs User.id bug** (same class as the analytics bug fixed): `creator analytics` queried `work.findMany({ where: { authorId: session.user.id } })` but `Work.authorId` references `Author.id` — every creator's analytics was empty (totalWorks 0, totalViews 0). Same in `default-ads/config` and `ads/placements` ownership checks (always 404 "Work not found or unauthorized"). Resolved the `Author` row via `userId` in all three.
+- Continuous-scroll reader never reported views at all (only the paginated reader did) — now posts a view when a chapter block becomes the current chapter (server de-dupes one view per user/IP per work per 30 min).
+- Dashboard stats selects didn't include `viewCount` → totalReads stayed 0 even after the arithmetic fix.
+
+**Fix**: `src/lib/workStats.ts` — `workStatistics(rawJson, viewCount, extra)` merges stored JSON + live counts + `viewCount` (live counter wins; relation counts win over stale JSON). Applied to getWork, feed x2, search, works list, works/user, profile, subscriptions, creator works, recommendation engine; `getWork` also returns `viewCount`. Creator dashboard/analytics resolve Author.id properly.
+
+**Verified**: story page "30 Views" (was 0); feed API shows real views (Pride 30, QA bench 9, Jane Eyre 13); guest read incremented work 29→30 + chapter 29→30; creator dashboard-stats totalReads 9; creator analytics overview totalViews 9; default-ads config and ads/placements endpoints return 200 for the owner of the work.
