@@ -53,6 +53,13 @@ function clearAttempts(ip: string): void {
 // On success the user's DB role is elevated to 'admin'.
 // ---------------------------------------------------------------------------
 export async function POST(req: NextRequest) {
+  // Disabled by default: admin access is now whitelist-only + emailed-code 2FA
+  // (/admin/verify). The PIN bootstrap is kept behind an explicit env opt-in for
+  // emergency lock-out recovery only.
+  if (process.env.ALLOW_ADMIN_BOOTSTRAP !== 'true') {
+    return NextResponse.json({ error: 'Admin bootstrap is disabled.' }, { status: 403 })
+  }
+
   const ip = getClientIp(req)
 
   if (isRateLimited(ip)) {

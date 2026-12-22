@@ -3,6 +3,7 @@ export const runtime = 'nodejs'
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/database/PrismaService'
 import { auth } from '@/auth'
+import { denyUnlessVerifiedAdmin } from '@/lib/admin/guard'
 import {
   createErrorResponse,
   createSuccessResponse,
@@ -20,6 +21,8 @@ export async function GET(req: NextRequest) {
   const requestId = generateRequestId()
   try {
     const session = await auth()
+    const __adminDenied = await denyUnlessVerifiedAdmin()
+    if (__adminDenied) return __adminDenied
     if (!session?.user || !isAdmin(session)) {
       throw new ApiError('Unauthorized', 401, ApiErrorType.AUTHORIZATION_ERROR)
     }
@@ -39,6 +42,8 @@ export async function POST(req: NextRequest) {
   const requestId = generateRequestId()
   try {
     const session = await auth()
+    const __adminDenied = await denyUnlessVerifiedAdmin()
+    if (__adminDenied) return __adminDenied
     if (!session?.user || !isAdmin(session)) {
       throw new ApiError('Unauthorized', 401, ApiErrorType.AUTHORIZATION_ERROR)
     }
@@ -82,6 +87,8 @@ export async function DELETE(req: NextRequest) {
   const requestId = generateRequestId()
   try {
     const session = await auth()
+    const __adminDenied = await denyUnlessVerifiedAdmin()
+    if (__adminDenied) return __adminDenied
     if (!session?.user || !isAdmin(session)) {
       throw new ApiError('Unauthorized', 401, ApiErrorType.AUTHORIZATION_ERROR)
     }

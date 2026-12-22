@@ -2,11 +2,14 @@ export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
+import { denyUnlessVerifiedAdmin } from '@/lib/admin/guard'
 import { parseGutenbergId } from '@/lib/gutenberg-import/parse-url'
 import { runGutenbergImport } from '@/lib/gutenberg-import/importer'
 
 export async function POST(request: NextRequest) {
   const session = await auth()
+  const __adminDenied = await denyUnlessVerifiedAdmin()
+  if (__adminDenied) return __adminDenied
   const role = (session?.user as any)?.role
   if (!session?.user || (role !== 'admin' && role !== 'superadmin')) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

@@ -10,7 +10,8 @@ import {
   ExclamationTriangleIcon,
   ShieldCheckIcon,
   Cog6ToothIcon,
-  LinkIcon
+  LinkIcon,
+  KeyIcon
 } from '@heroicons/react/24/outline'
 
 interface Stats {
@@ -60,6 +61,7 @@ export default function AdminHubPage() {
     { title: 'Validation Rules', desc: 'AI safety & quality rules.', link: '/admin/validation-rules', icon: Cog6ToothIcon },
     { title: 'Community Links', desc: 'Generate named invite links for Discord, Reddit & more.', link: '/admin/community-links', icon: LinkIcon },
     { title: 'Site Settings', desc: 'Feature flags, announcements, content limits.', link: '/admin/settings', icon: Cog6ToothIcon },
+    { title: 'Admin Access', desc: 'Who can open the admin panel. Whitelist + emailed-code 2FA.', link: '/admin/access', icon: KeyIcon },
   ]
 
   return (

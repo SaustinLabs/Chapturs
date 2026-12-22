@@ -2,6 +2,7 @@ export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
+import { denyUnlessVerifiedAdmin } from '@/lib/admin/guard'
 import { prisma } from '@/lib/database/PrismaService'
 
 function buildMonthKeys(count: number) {
@@ -22,6 +23,8 @@ function buildMonthKeys(count: number) {
 export async function GET(request: NextRequest) {
   try {
     const session = await auth()
+    const __adminDenied = await denyUnlessVerifiedAdmin()
+    if (__adminDenied) return __adminDenied
     if (!session?.user || (session.user as any).role !== 'admin') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }

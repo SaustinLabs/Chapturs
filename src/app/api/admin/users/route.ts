@@ -3,6 +3,7 @@ export const runtime = 'nodejs'
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/database/PrismaService'
 import { auth } from '@/auth'
+import { denyUnlessVerifiedAdmin } from '@/lib/admin/guard'
 import { 
   createErrorResponse, 
   createSuccessResponse, 
@@ -20,6 +21,8 @@ export async function GET(request: NextRequest) {
   
   try {
     const session = await auth()
+    const __adminDenied = await denyUnlessVerifiedAdmin()
+    if (__adminDenied) return __adminDenied
     if (!session?.user || (session.user as any).role !== 'admin') {
       throw new ApiError('Unauthorized: Admin access required', 401, ApiErrorType.AUTHORIZATION_ERROR)
     }
@@ -65,6 +68,8 @@ export async function PATCH(request: NextRequest) {
 
   try {
     const session = await auth()
+    const __adminDenied = await denyUnlessVerifiedAdmin()
+    if (__adminDenied) return __adminDenied
     if (!session?.user || (session.user as any).role !== 'admin') {
       throw new ApiError('Unauthorized: Admin access required', 401, ApiErrorType.AUTHORIZATION_ERROR)
     }

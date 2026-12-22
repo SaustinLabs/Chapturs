@@ -3,6 +3,7 @@ export const runtime = 'nodejs'
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/database/PrismaService'
 import { auth } from '@/auth'
+import { denyUnlessVerifiedAdmin } from '@/lib/admin/guard'
 import { 
   createErrorResponse, 
   createSuccessResponse, 
@@ -20,6 +21,8 @@ export async function GET(request: NextRequest) {
   
   try {
     const session = await auth()
+    const __adminDenied = await denyUnlessVerifiedAdmin()
+    if (__adminDenied) return __adminDenied
     if (!session?.user || !['admin', 'moderator'].includes((session.user as any).role)) {
       throw new ApiError('Unauthorized', 401, ApiErrorType.AUTHORIZATION_ERROR)
     }

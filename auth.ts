@@ -156,7 +156,21 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             if (dbUser) {
               token.sub = dbUser.id          // pin JWT sub to actual DB ID
               ;(token as any).username = dbUser.username
-              ;(token as any).role = dbUser.role ?? 'user'
+              let role = dbUser.role ?? 'user'
+              // Whitelisted admins (ADMIN_EMAIL owner or admin_access row) get the
+              // admin role on sign-in even if it was granted while they were away.
+              if (role !== 'admin' && role !== 'superadmin') {
+                const normalizedEmail = email.toLowerCase()
+                const ownerEmail = (process.env.ADMIN_EMAIL ?? '').trim().toLowerCase()
+                const allowed =
+                  (!!ownerEmail && normalizedEmail === ownerEmail) ||
+                  !!(await prisma.adminAccess.findUnique({ where: { email: normalizedEmail }, select: { id: true } }).catch(() => null))
+                if (allowed) {
+                  role = 'admin'
+                  await prisma.user.update({ where: { id: dbUser.id }, data: { role: 'admin' } }).catch(() => {})
+                }
+              }
+              ;(token as any).role = role
               // Track whether user has set a real username (not auto-generated)
               ;(token as any).hasSetUsername = !/_\d+$/.test(dbUser.username ?? '')
               return token

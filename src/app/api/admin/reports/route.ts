@@ -2,12 +2,15 @@ export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
+import { denyUnlessVerifiedAdmin } from '@/lib/admin/guard'
 import { prisma } from '@/lib/database/PrismaService'
 import { createErrorResponse } from '@/lib/api/errorHandling'
 
 export async function GET(req: NextRequest) {
   try {
     const session = await auth()
+    const __adminDenied = await denyUnlessVerifiedAdmin()
+    if (__adminDenied) return __adminDenied
     
     // Determine admin/moderator role
     // For now we'll check if user exists and has a role 'admin' or 'moderator'

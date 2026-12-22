@@ -2,6 +2,7 @@ export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
+import { denyUnlessVerifiedAdmin } from '@/lib/admin/guard'
 import { prisma } from '@/lib/database/PrismaService'
 import { computeCollaborativeSignals } from '@/lib/recommendations/similarity'
 import { computeReaderToReaderRecommendations } from '@/lib/recommendations/reader-signals'
@@ -27,6 +28,8 @@ export async function POST(req: NextRequest) {
 
   if (!isScheduler) {
     const session = await auth()
+    const __adminDenied = await denyUnlessVerifiedAdmin()
+    if (__adminDenied) return __adminDenied
     if (!session?.user || (session.user as any).role !== 'admin') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }

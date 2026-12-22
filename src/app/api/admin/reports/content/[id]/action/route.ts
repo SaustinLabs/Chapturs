@@ -2,6 +2,7 @@ export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
+import { denyUnlessVerifiedAdmin } from '@/lib/admin/guard'
 import { prisma } from '@/lib/database/PrismaService'
 import { createErrorResponse, createSuccessResponse } from '@/lib/api/errorHandling'
 
@@ -11,6 +12,8 @@ export async function POST(
 ) {
   try {
     const session = await auth()
+    const __adminDenied = await denyUnlessVerifiedAdmin()
+    if (__adminDenied) return __adminDenied
     
     if (!session?.user || (session.user as any).role === 'user') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

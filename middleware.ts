@@ -3,7 +3,6 @@ import { NextResponse } from 'next/server'
 
 export default auth(function middleware(req) {
   const { pathname } = req.nextUrl
-  const role = (req.auth?.user as any)?.role as string | undefined
   const username = (req.auth?.user as any)?.username as string | undefined
   const hasSetUsername = (req.auth?.user as any)?.hasSetUsername as boolean | undefined
   const inferredHasSetUsername =
@@ -13,28 +12,23 @@ export default auth(function middleware(req) {
         ? !/_\d+$/.test(username)
         : undefined
 
-  // /admin/bootstrap is the escape hatch — any authenticated user may reach it
-  // so they can elevate themselves if they know the PIN.
-  if (pathname.startsWith('/admin/bootstrap')) {
+  // /api/admin/* — must be signed in; the route handlers run the full
+  // whitelist + emailed-code 2FA gate (DB-backed, see lib/admin/guard.ts).
+  if (pathname.startsWith('/api/admin')) {
     if (!req.auth) {
-      return NextResponse.redirect(new URL('/auth/signin', req.url))
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
-    // Forward pathname so the admin layout can exempt this route
-    const res = NextResponse.next({
-      request: { headers: new Headers({ ...Object.fromEntries(req.headers), 'x-pathname': pathname }) },
-    })
-    return res
+    return NextResponse.next()
   }
 
-  // All other /admin/* routes are strictly admin-only.
+  // /admin/* — must be signed in; the admin layout then enforces the DB
+  // whitelist (owner ADMIN_EMAIL + admin_access table) and the emailed-code
+  // 2FA session before any admin page renders.
   if (pathname.startsWith('/admin')) {
     if (!req.auth) {
       const url = new URL('/auth/signin', req.url)
       url.searchParams.set('callbackUrl', pathname)
       return NextResponse.redirect(url)
-    }
-    if (role !== 'admin' && role !== 'superadmin') {
-      return NextResponse.redirect(new URL('/admin/bootstrap', req.url))
     }
   }
 
@@ -56,6 +50,8 @@ export default auth(function middleware(req) {
 export const config = {
   // https://nextjs.org/docs/app/building-your-application/routing/middleware#matcher
   matcher: [
+    '/admin/:path*',
+    '/api/admin/:path*',
     '/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|.*\\.[^/]+$).*)',
   ],
 }

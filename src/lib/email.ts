@@ -311,3 +311,54 @@ export async function notifyPayoutStatus({
     `,
   })
 }
+
+
+// ─── Admin 2FA ──────────────────────────────────────────────────────────────
+
+/**
+ * Sends the admin panel verification code. Unlike the notification templates
+ * this reports whether Resend accepted the message so the caller can tell the
+ * admin a code was actually delivered.
+ */
+export async function sendAdminVerificationCode({
+  to,
+  code,
+  ttlMinutes = 10,
+}: {
+  to: string
+  code: string
+  ttlMinutes?: number
+}): Promise<boolean> {
+  if (!RESEND_API_KEY) return false
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: `Chapturs Security <${(process.env.EMAIL_FROM ?? 'notifications@chapturs.com').replace(/^.*<|>$/g, '')}>`,
+        to,
+        subject: `${code} is your Chapturs admin code`,
+        html: `
+          <div style="font-family:sans-serif;max-width:480px;margin:auto;padding:24px;color:#111">
+            <h2 style="margin:0 0 8px">Admin verification code</h2>
+            <p style="color:#555;margin:0 0 16px">Use this code to open the Chapturs admin panel. It expires in ${ttlMinutes} minutes.</p>
+            <div style="font-size:34px;font-weight:700;letter-spacing:10px;background:#111;color:#fff;border-radius:10px;padding:18px 20px;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace">${code}</div>
+            <p style="color:#888;font-size:13px;margin:18px 0 0">If you didn't request this, someone has your sign-in session — change your Google password and ignore this email.</p>
+          </div>
+        `,
+      }),
+    })
+    if (!res.ok) {
+      const body = await res.text()
+      console.error('[email] Resend admin-code error', res.status, body)
+      return false
+    }
+    return true
+  } catch (err) {
+    console.error('[email] Failed to send admin code:', err)
+    return false
+  }
+}

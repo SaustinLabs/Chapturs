@@ -530,6 +530,49 @@ model Bookmark {
 }
 
 // Reading History model
+// ── Admin access control ─────────────────────────────────────────────────────
+// Emails allowed into the admin panel (in addition to ADMIN_EMAIL, the owner).
+model AdminAccess {
+  id          String    @id @default(cuid())
+  email       String    @unique
+  note        String?
+  addedBy     String?
+  createdAt   DateTime  @default(now())
+  lastLoginAt DateTime?
+
+  @@map("admin_access")
+}
+
+// One-time email codes for admin 2FA (only the hash of the code is stored).
+model AdminOtpCode {
+  id         String    @id @default(cuid())
+  email      String
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  ip         String?
+  createdAt  DateTime  @default(now())
+
+  @@index([email, createdAt])
+  @@map("admin_otp_codes")
+}
+
+// Verified admin sessions ("remember this device" after the emailed code).
+model AdminSession {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  email     String
+  ip        String?
+  userAgent String?
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  @@index([email])
+  @@map("admin_sessions")
+}
+
 model ReadingHistory {
   id         String   @id @default(cuid())
   userId     String
