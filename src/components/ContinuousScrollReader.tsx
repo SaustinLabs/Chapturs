@@ -257,34 +257,30 @@ export default function ContinuousScrollReader({
       const r = el.getBoundingClientRect()
       return r.bottom > 0 && r.top < vh
     }
+    // Prefer the loaded chapter block that fills most of the viewport — that's the
+    // text actually being read. Unloaded placeholder blocks never win over it.
     let best: { idx: number; el: HTMLElement } | null = null
-    const preferredIdx = currentVisibleIndexRef.current
-    if (preferredIdx >= 0 && allSections[preferredIdx]) {
-      const el = elFor(preferredIdx)
-      if (el && intersects(el)) {
-        if (!loadedSectionsRef.current[preferredIdx]) {
-          // The chapter the URL points at is still a spinner placeholder: bookmark
-          // the start of that chapter so reopening lands on it (not the previous
-          // chapter's tail).
-          return { sectionId: allSections[preferredIdx].id, progress: 0, scrollFraction: 0 }
-        }
-        best = { idx: preferredIdx, el }
+    const blocks = Array.from(document.querySelectorAll('[data-chapter-index]')) as HTMLElement[]
+    for (const el of blocks) {
+      const idx = parseInt(el.dataset.chapterIndex || '-1', 10)
+      if (idx < 0 || !allSections[idx] || !loadedSectionsRef.current[idx]) continue
+      if (!intersects(el)) continue
+      const r = el.getBoundingClientRect()
+      const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0)
+      if (!best || visible > (() => { const br = best!.el.getBoundingClientRect(); return Math.min(br.bottom, vh) - Math.max(br.top, 0) })()) {
+        best = { idx, el }
       }
     }
     if (!best) {
-      const blocks = Array.from(document.querySelectorAll('[data-chapter-index]')) as HTMLElement[]
-      for (const el of blocks) {
-        const idx = parseInt(el.dataset.chapterIndex || '-1', 10)
-        if (idx < 0 || !allSections[idx] || !loadedSectionsRef.current[idx]) continue
-        if (!intersects(el)) continue
-        const r = el.getBoundingClientRect()
-        const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0)
-        if (!best || visible > (() => { const br = best!.el.getBoundingClientRect(); return Math.min(br.bottom, vh) - Math.max(br.top, 0) })()) {
-          best = { idx, el }
-        }
+      // Nothing loaded on screen (fast scroll through placeholders): bookmark the
+      // start of the chapter the URL points at.
+      const pref = currentVisibleIndexRef.current
+      const el = pref >= 0 && allSections[pref] ? elFor(pref) : null
+      if (el && intersects(el) && allSections[pref]) {
+        return { sectionId: allSections[pref].id, progress: 0, scrollFraction: 0 }
       }
+      return null
     }
-    if (!best) return null
     const sec = allSections[best.idx]
     const h = best.el.offsetHeight
     const docTop = best.el.getBoundingClientRect().top + window.scrollY
