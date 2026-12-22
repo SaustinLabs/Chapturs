@@ -42,6 +42,14 @@ interface ContinuousScrollReaderProps {
   onTogglePaginated: () => void
 }
 
+// Section content is stored as either a blocks array or a { blocks: [...] } doc.
+function normalizeBlocks(content: any): any[] {
+  if (Array.isArray(content)) return content
+  if (content && Array.isArray(content.blocks)) return content.blocks
+  if (content && Array.isArray(content.content)) return content.content
+  return []
+}
+
 // ── Component ────────────────────────────────────────────────────────────────
 
 export default function ContinuousScrollReader({
@@ -78,7 +86,7 @@ export default function ContinuousScrollReader({
   const [loadedSections, setLoadedSections] = useState<(Section | null)[]>(() => {
     // Pre-fill with nulls, set initial section
     const arr = allSections.map(() => null as Section | null)
-    if (initialIndex >= 0) arr[initialIndex] = initialSection
+    if (initialIndex >= 0) arr[initialIndex] = { ...initialSection, content: normalizeBlocks(initialSection.content) as any }
     return arr
   })
 
@@ -151,7 +159,8 @@ export default function ContinuousScrollReader({
       const res = await fetch(`/api/works/${storyId}/sections/${sec.id}`)
       if (res.ok) {
         const data = await res.json()
-        const full = data.section || data
+        const raw = data.section || data
+        const full = { ...raw, content: normalizeBlocks(raw.content) }
         setLoadedSections((prev) => {
           const next = [...prev]
           next[index] = full
@@ -459,10 +468,8 @@ export default function ContinuousScrollReader({
               <div className={`${getThemeColors()} rounded-lg border border-gray-200 dark:border-gray-700 p-6 mb-6`}>
                 {section ? (
                   <div style={getLineHeightStyle()} className={`${getFontSizeClass()} reader-content prose dark:prose-invert max-w-none`}>
-                    {section.content && Array.isArray(section.content) ? (
-                      section.content.map((block: any, bi: number) => (
-                        <ChapterBlockRenderer {...({key: bi, block, glossaryTerms: initialGlossary, characters: initialCharacters} as any)} />
-                      ))
+                    {Array.isArray(section.content) && section.content.length > 0 ? (
+                      <ChapterBlockRenderer content={section.content as any} />
                     ) : (
                       <p className="text-gray-500 italic dark:text-gray-400">This chapter has no content yet.</p>
                     )}
