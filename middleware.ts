@@ -32,6 +32,24 @@ export default auth(function middleware(req) {
     }
   }
 
+  // Signed-out visitors hitting account-only areas go to sign-in with a
+  // callbackUrl instead of seeing an empty shell.
+  const needsAuth =
+    pathname === '/admin-verify' ||
+    pathname.startsWith('/admin-verify/') ||
+    pathname === '/creator' ||
+    pathname.startsWith('/creator/') ||
+    pathname === '/notifications' ||
+    pathname === '/reader' ||
+    pathname.startsWith('/reader/') ||
+    pathname === '/contributor' ||
+    pathname.startsWith('/contributor/')
+  if (!req.auth && needsAuth) {
+    const url = new URL('/auth/signin', req.url)
+    url.searchParams.set('callbackUrl', pathname + (req.nextUrl.search || ''))
+    return NextResponse.redirect(url)
+  }
+
   // New user onboarding: redirect to /onboarding if username is still auto-generated.
   // hasSetUsername defaults to true for existing JWTs without the claim, so this only
   // triggers for users who signed in after this feature was deployed.
