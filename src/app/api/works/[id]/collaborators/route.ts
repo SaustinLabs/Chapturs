@@ -128,11 +128,36 @@ export async function POST(
       },
     })
 
+    const defaultPermissions = JSON.stringify(getDefaultPermissions(role))
+
+    // A previously removed collaborator can be re-invited (reset the row).
+    if (existing && existing.status === 'removed') {
+      const restored = await prisma.workCollaborator.update({
+        where: { workId_userId: { workId, userId: targetUser.id } },
+        data: {
+          role,
+          permissions: defaultPermissions,
+          revenueShare: Number.isFinite(Number(revenueShare)) ? Math.max(0, Math.min(100, Number(revenueShare))) : 0,
+          invitedBy: dbUserId,
+          status: 'active',
+          acceptedAt: new Date(),
+        },
+        include: { user: { select: { id: true, username: true, displayName: true } } },
+      })
+      await prisma.collaborationActivity.create({
+        data: {
+          workId,
+          userId: dbUserId,
+          action: 'invited_collaborator',
+          details: JSON.stringify({ invitedUserId: targetUser.id, role, reinvited: true }),
+        },
+      })
+      return createSuccessResponse({ collaborator: restored }, 'Collaborator added successfully')
+    }
+
     if (existing) {
       return NextResponse.json({ error: 'User is already a collaborator or invited' }, { status: 400 })
     }
-
-    const defaultPermissions = JSON.stringify(getDefaultPermissions(role))
 
     const collaborator = await prisma.workCollaborator.create({
       data: {
@@ -182,7 +207,9 @@ export async function PATCH(
     const { userId, role, revenueShare } = body
 
     const work = await prisma.work.findUnique({ where: { id: workId } })
-    const validation = validatePatchCollaborator({ dbUserId, work, body })
+    // Work.authorId is an Author.id — resolve it before the ownership comparison.
+    const authorRow = await prisma.author.findUnique({ where: { userId: dbUserId }, select: { id: true } })
+    const validation = validatePatchCollaborator({ dbUserId: authorRow?.id ?? '', work, body })
     if (!validation.ok) {
       return NextResponse.json({ error: validation.error }, { status: validation.status })
     }
