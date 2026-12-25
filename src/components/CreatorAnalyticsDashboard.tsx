@@ -43,6 +43,20 @@ interface AnalyticsResponse {
     avgReadTime: number;
     completionRate: number;
   };
+  chapterCompletions?: Array<{
+    workId: string;
+    work: string;
+    chapters: Array<{
+      chapterNumber: number;
+      chapterId: string;
+      title: string;
+      views: number;
+      sessions: number;
+      avgScrollDepth: number;
+      avgDurationSeconds: number;
+      completionRate: number;
+    }>;
+  }>;
 }
 
 const CreatorAnalyticsDashboard: React.FC = () => {
@@ -173,6 +187,53 @@ const CreatorAnalyticsDashboard: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Chapter completion funnel */}
+      {data.chapterCompletions && data.chapterCompletions.some((w) => w.chapters.length > 0) && (
+        <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700 space-y-6">
+          <div>
+            <h3 className="font-semibold text-gray-900 dark:text-white">Chapter completion</h3>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+              From recorded reading sessions: how far readers get and how many finish each chapter.
+            </p>
+          </div>
+          {data.chapterCompletions.map((work) => (
+            <div key={work.workId}>
+              <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">{work.work}</h4>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm text-left">
+                  <thead className="text-xs uppercase text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
+                    <tr>
+                      <th className="py-2 pr-3">Ch.</th>
+                      <th className="py-2 pr-3">Title</th>
+                      <th className="py-2 pr-3 text-right">Views</th>
+                      <th className="py-2 pr-3 text-right">Sessions</th>
+                      <th className="py-2 pr-3 text-right">Avg depth</th>
+                      <th className="py-2 pr-3 text-right">Avg time</th>
+                      <th className="py-2 text-right">Finished</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {work.chapters.map((ch) => (
+                      <tr key={ch.chapterId} className="border-b border-gray-100 dark:border-gray-800 last:border-0">
+                        <td className="py-2 pr-3 text-gray-500 dark:text-gray-400">{ch.chapterNumber}</td>
+                        <td className="py-2 pr-3 text-gray-900 dark:text-white truncate max-w-[16rem]">{ch.title}</td>
+                        <td className="py-2 pr-3 text-right">{ch.views.toLocaleString()}</td>
+                        <td className="py-2 pr-3 text-right">{ch.sessions.toLocaleString()}</td>
+                        <td className="py-2 pr-3 text-right">{ch.sessions > 0 ? `${Math.round(ch.avgScrollDepth * 100)}%` : '—'}</td>
+                        <td className="py-2 pr-3 text-right">
+                          {ch.sessions > 0 ? `${Math.floor(ch.avgDurationSeconds / 60)}m ${ch.avgDurationSeconds % 60}s` : '—'}
+                        </td>
+                        <td className="py-2 text-right">{ch.sessions > 0 ? `${Math.round(ch.completionRate * 100)}%` : '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

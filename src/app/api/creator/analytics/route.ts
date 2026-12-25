@@ -30,9 +30,13 @@ export async function GET(req: NextRequest) {
         id: true,
         title: true,
         sections: {
+          orderBy: { chapterNumber: 'asc' },
           select: {
             id: true,
             title: true,
+            viewCount: true,
+            wordCount: true,
+            chapterNumber: true,
             readingHistory: {
               select: {
                 progress: true,
@@ -91,13 +95,45 @@ export async function GET(req: NextRequest) {
     const totalSubscriptions = subscriptionStats;
     const totalViews = workStats.reduce((sum: number, w: any) => sum + (w.viewCount || 0), 0);
 
-    // Calculate reading statistics
+    // Calculate reading statistics (ReadingSession.durationSeconds — the old
+    // code read a non-existent `s.duration` so avg read time was always 0).
     const totalReads = readingStats.length;
-    const avgReadTime = readingStats.length > 0 ? 
-      readingStats.reduce((sum: number, s: any) => sum + (s.duration || 0), 0) / totalReads : 0;
+    const totalReadSeconds = readingStats.reduce((sum: number, s: any) => sum + (Number(s.durationSeconds) || 0), 0);
+    const avgReadTime = totalReads > 0 ? Math.round((totalReadSeconds / totalReads / 60) * 10) / 10 : 0;
 
-    const completionRate = readingStats.length > 0 ? 
-      readingStats.filter((s: any) => s.scrollDepth >= 0.9).length / totalReads : 0;
+    const completionRate = totalReads > 0
+      ? readingStats.filter((s: any) => Number(s.scrollDepth) >= 0.9).length / totalReads
+      : 0;
+
+    // Per-section completion: sessions, average scroll depth, average time, and
+    // the share of sessions that finished the chapter (scrollDepth >= 0.9).
+    const sessionsBySection = new Map<string, { count: number; depthSum: number; secondsSum: number; completed: number }>()
+    for (const s of readingStats as any[]) {
+      if (!s.sectionId) continue
+      const cur = sessionsBySection.get(s.sectionId) || { count: 0, depthSum: 0, secondsSum: 0, completed: 0 }
+      cur.count += 1
+      cur.depthSum += Number(s.scrollDepth) || 0
+      cur.secondsSum += Number(s.durationSeconds) || 0
+      if (Number(s.scrollDepth) >= 0.9) cur.completed += 1
+      sessionsBySection.set(s.sectionId, cur)
+    }
+    const chapterCompletions = works.map((work: any) => ({
+      workId: work.id,
+      work: work.title,
+      chapters: (work.sections || []).map((section: any, idx: number) => {
+        const agg = sessionsBySection.get(section.id)
+        return {
+          chapterNumber: section.chapterNumber ?? idx + 1,
+          chapterId: section.id,
+          title: section.title,
+          views: section.viewCount || 0,
+          sessions: agg?.count || 0,
+          avgScrollDepth: agg ? Math.round((agg.depthSum / agg.count) * 100) / 100 : 0,
+          avgDurationSeconds: agg ? Math.round(agg.secondsSum / agg.count) : 0,
+          completionRate: agg ? Math.round((agg.completed / agg.count) * 100) / 100 : 0,
+        }
+      }),
+    }))
 
     // Calculate real chapter drop-off data
     const chapterDropoff = works.map((work: any) => {
@@ -106,13 +142,13 @@ export async function GET(req: NextRequest) {
 
       for (let i = 0; i < sections.length; i++) {
         const section = sections[i];
-        const views = section.viewCount || 0;
-        
+        const views = Number(section.viewCount) || 0;
+
         if (i === 0) {
           dropoffData.push(views);
         } else {
-          const prevSectionViews = sections[i-1].viewCount || 1;
-          const retention = (views / prevSectionViews) * 100;
+          const prevSectionViews = Number(sections[i-1].viewCount) || 0;
+          const retention = prevSectionViews > 0 ? (views / prevSectionViews) * 100 : 0;
           dropoffData.push(Math.round(retention));
         }
       }
@@ -180,6 +216,7 @@ export async function GET(req: NextRequest) {
       engagementHotspots,
       adRevenue,
       consumptionStats,
+      chapterCompletions,
     });
 
   } catch (error) {

@@ -54,6 +54,7 @@ interface EarningsData {
   }>
   revenueShare: number
   minimumPayout: number
+  statement?: Array<{ month: string; ads: number; tips: number; premium: number; contests: number; total: number }>
 }
 
 const defaultSettings: AdSettings = {
@@ -259,6 +260,47 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
               </div>
             ))}
           </div>
+
+          {/* Earnings statement (source breakdown by month) */}
+          {earningsData?.statement && earningsData.statement.length > 0 && (
+            <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Earnings statement</h3>
+                <a
+                  href="/api/creator/earnings?format=csv"
+                  className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  Export CSV
+                </a>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm text-left">
+                  <thead className="text-xs uppercase text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
+                    <tr>
+                      <th className="py-2 pr-3">Month</th>
+                      <th className="py-2 pr-3 text-right">Ads</th>
+                      <th className="py-2 pr-3 text-right">Tips</th>
+                      <th className="py-2 pr-3 text-right">Premium</th>
+                      <th className="py-2 pr-3 text-right">Contests</th>
+                      <th className="py-2 text-right">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {earningsData.statement.slice(0, 12).map((row) => (
+                      <tr key={row.month} className="border-b border-gray-100 dark:border-gray-800 last:border-0">
+                        <td className="py-2 pr-3 text-gray-900 dark:text-white">{row.month}</td>
+                        <td className="py-2 pr-3 text-right">${row.ads.toFixed(2)}</td>
+                        <td className="py-2 pr-3 text-right">${row.tips.toFixed(2)}</td>
+                        <td className="py-2 pr-3 text-right">${row.premium.toFixed(2)}</td>
+                        <td className="py-2 pr-3 text-right">${row.contests.toFixed(2)}</td>
+                        <td className="py-2 text-right font-semibold text-gray-900 dark:text-white">${row.total.toFixed(2)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
 
           {/* Recent tips */}
           {earningsData?.tips && earningsData.tips.length > 0 && (
