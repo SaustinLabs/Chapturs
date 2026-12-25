@@ -25,6 +25,8 @@ interface EarningsData {
   earnings: {
     totalRevenue: number
     premiumRevenue: number
+    tipRevenue: number
+    contestRevenue: number
     pendingPayout: number
     lifetimePayout: number
     totalImpressions: number
@@ -41,6 +43,15 @@ interface EarningsData {
     createdAt: string
   }>
   monthlyEarnings: Array<{ month: string; revenue: number }>
+  tips?: Array<{
+    id: string
+    amount: number
+    creatorAmount: number
+    message: string | null
+    createdAt: string
+    work: { id: string; title: string } | null
+    from: string
+  }>
   revenueShare: number
   minimumPayout: number
 }
@@ -216,10 +227,12 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
                 sub: 'lifetime',
               },
               {
-                label: 'Premium Revenue',
-                value: `$${(earningsData?.earnings.premiumRevenue ?? 0).toFixed(2)}`,
-                icon: <Sparkles className="w-5 h-5 text-purple-500" />,
-                sub: 'from premium pool',
+                label: 'Tips Received',
+                value: `$${(earningsData?.earnings.tipRevenue ?? 0).toFixed(2)}`,
+                icon: <Sparkles className="w-5 h-5 text-pink-500" />,
+                sub: (earningsData?.earnings.contestRevenue ?? 0) > 0
+                  ? `+ $${(earningsData?.earnings.contestRevenue ?? 0).toFixed(2)} contest prizes`
+                  : 'from readers (95% to you)',
               },
               {
                 label: 'Pending Payout',
@@ -246,6 +259,34 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
               </div>
             ))}
           </div>
+
+          {/* Recent tips */}
+          {earningsData?.tips && earningsData.tips.length > 0 && (
+            <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Recent tips</h3>
+              <div className="divide-y divide-gray-100 dark:divide-gray-800">
+                {earningsData.tips.map((tip) => (
+                  <div key={tip.id} className="py-2 flex items-start gap-3 text-sm">
+                    <span className="font-semibold text-pink-600 dark:text-pink-400 whitespace-nowrap">
+                      +${Number(tip.creatorAmount ?? tip.amount).toFixed(2)}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <span className="text-gray-700 dark:text-gray-300">{tip.from}</span>
+                      {tip.work?.title ? (
+                        <span className="text-gray-400"> on {tip.work.title}</span>
+                      ) : null}
+                      {tip.message ? (
+                        <p className="text-gray-500 dark:text-gray-400 text-xs mt-0.5 break-words">“{tip.message}”</p>
+                      ) : null}
+                    </div>
+                    <span className="text-xs text-gray-400 whitespace-nowrap">
+                      {new Date(tip.createdAt).toLocaleDateString()}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Monthly Earnings */}
           {earningsData && earningsData.monthlyEarnings.length > 0 && (

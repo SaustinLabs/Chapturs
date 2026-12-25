@@ -1,5 +1,6 @@
 'use client'
 
+import TipButton from '@/components/TipButton'
 import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { useSession } from 'next-auth/react'
@@ -168,6 +169,17 @@ export default function ProfilePage() {
           />
         }
       />
+
+      {!isOwner && (
+        <div className="max-w-7xl mx-auto px-6 flex justify-end">
+          <TipButton
+            authorId={user.id}
+            authorName={user.displayName || user.username}
+            label={`Support ${user.displayName || user.username}`}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-pink-500 text-pink-500 text-sm hover:bg-pink-50 dark:hover:bg-pink-900/20 transition-colors"
+          />
+        </div>
+      )}
 
       <AchievementsBlock userId={user.id} isOwnProfile={isOwner} />
 

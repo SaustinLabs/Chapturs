@@ -15,6 +15,19 @@ interface Contest {
   _count: { entries: number }
 }
 
+interface EntryRow {
+  id: string
+  workId: string
+  userId: string
+  submittedAt: string
+  score: number | null
+  placement: number | null
+  prizeAmount: number | null
+  paidOut: boolean
+  work: { id: string; title: string; status: string }
+  user: { id: string; username: string; displayName: string | null; email: string }
+}
+
 export default function AdminContestsPage() {
   const { toast } = useToast()
   const [contests, setContests] = useState<Contest[]>([])
@@ -31,6 +44,11 @@ export default function AdminContestsPage() {
     prizeSplit: '[{"place": 1, "percent": 100}]',
     adRevenueShare: 10
   })
+  const [judgingId, setJudgingId] = useState<string | null>(null)
+  const [entries, setEntries] = useState<EntryRow[]>([])
+  const [entriesLoading, setEntriesLoading] = useState(false)
+  const [entryDraft, setEntryDraft] = useState<Record<string, { placement: string; score: string }>>({})
+  const [awarding, setAwarding] = useState(false)
 
   const fetchContests = async () => {
     try {
@@ -90,6 +108,70 @@ export default function AdminContestsPage() {
     } catch (e) {
       console.error('Update failed')
       toast.error('Failed to update contest status.')
+    }
+  }
+
+  const openJudging = async (contestId: string) => {
+    if (judgingId === contestId) {
+      setJudgingId(null)
+      return
+    }
+    setJudgingId(contestId)
+    setEntries([])
+    setEntryDraft({})
+    setEntriesLoading(true)
+    try {
+      const res = await fetch(`/api/admin/contests/${contestId}/entries`)
+      const data = await res.json()
+      if (!res.ok) throw new Error(data?.error || 'Failed to load entries')
+      const list: EntryRow[] = data.contest?.entries || []
+      setEntries(list)
+      const draft: Record<string, { placement: string; score: string }> = {}
+      for (const e of list) {
+        draft[e.id] = {
+          placement: e.placement != null ? String(e.placement) : '',
+          score: e.score != null ? String(e.score) : '',
+        }
+      }
+      setEntryDraft(draft)
+    } catch (e) {
+      console.error(e)
+      toast.error('Failed to load contest entries.')
+      setJudgingId(null)
+    } finally {
+      setEntriesLoading(false)
+    }
+  }
+
+  const awardPrizes = async (contestId: string) => {
+    const placements = Object.entries(entryDraft)
+      .map(([entryId, v]) => ({
+        entryId,
+        placement: v.placement.trim() ? Number(v.placement) : 0,
+        score: v.score.trim() ? Number(v.score) : undefined,
+      }))
+      .filter((p) => Number.isInteger(p.placement) && p.placement > 0)
+    if (placements.length === 0) {
+      toast.error('Set a placement (1, 2, 3…) for at least one entry first.')
+      return
+    }
+    setAwarding(true)
+    try {
+      const res = await fetch(`/api/admin/contests/${contestId}/award`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ placements }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data?.error || 'Award failed')
+      toast.success(`Awarded $${Number(data.totalAwarded || 0).toFixed(2)} across ${data.awarded?.length || 0} entries.`)
+      setJudgingId(null)
+      fetchContests()
+    } catch (e) {
+      console.error(e)
+      toast.error(e instanceof Error ? e.message : 'Award failed')
+    } finally {
+      setAwarding(false)
     }
   }
 
@@ -175,6 +257,74 @@ export default function AdminContestsPage() {
                     </button>
                   </div>
                 </div>
+
+                {/* Entries & judging */}
+                <div className="mt-3">
+                  <button
+                    onClick={() => openJudging(contest.id)}
+                    className="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                  >
+                    {judgingId === contest.id ? 'Hide entries' : 'Entries & judging'}
+                  </button>
+                </div>
+
+                {judgingId === contest.id && (
+                  <div className="mt-4 border-t border-gray-200 dark:border-gray-700 pt-4">
+                    {entriesLoading ? (
+                      <div className="text-sm text-gray-500 dark:text-gray-400">Loading entries…</div>
+                    ) : entries.length === 0 ? (
+                      <div className="text-sm text-gray-500 dark:text-gray-400">No entries yet.</div>
+                    ) : (
+                      <div className="space-y-3">
+                        {entries.map((entry) => (
+                          <div key={entry.id} className="flex flex-wrap items-center gap-3 text-sm">
+                            <div className="min-w-0 flex-1">
+                              <div className="font-medium text-gray-900 dark:text-white truncate">{entry.work?.title}</div>
+                              <div className="text-xs text-gray-500 dark:text-gray-400">
+                                @{entry.user?.username} · submitted {new Date(entry.submittedAt).toLocaleDateString()}
+                                {entry.paidOut ? ` · awarded $${Number(entry.prizeAmount || 0).toFixed(2)}` : ''}
+                              </div>
+                            </div>
+                            <label className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+                              Place
+                              <input
+                                type="number"
+                                min={1}
+                                value={entryDraft[entry.id]?.placement || ''}
+                                onChange={(e) => setEntryDraft((d) => ({ ...d, [entry.id]: { ...(d[entry.id] || { placement: '', score: '' }), placement: e.target.value } }))}
+                                disabled={entry.paidOut}
+                                className="w-16 p-1.5 border rounded bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700 dark:text-white"
+                              />
+                            </label>
+                            <label className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+                              Score
+                              <input
+                                type="number"
+                                step="0.1"
+                                value={entryDraft[entry.id]?.score || ''}
+                                onChange={(e) => setEntryDraft((d) => ({ ...d, [entry.id]: { ...(d[entry.id] || { placement: '', score: '' }), score: e.target.value } }))}
+                                disabled={entry.paidOut}
+                                className="w-20 p-1.5 border rounded bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700 dark:text-white"
+                              />
+                            </label>
+                          </div>
+                        ))}
+                        <div className="flex justify-end pt-1">
+                          <button
+                            onClick={() => awardPrizes(contest.id)}
+                            disabled={awarding}
+                            className="px-4 py-2 text-sm font-semibold bg-amber-600 text-white rounded-lg hover:bg-amber-700 disabled:opacity-60"
+                          >
+                            {awarding ? 'Awarding…' : 'Save placements & award prizes'}
+                          </button>
+                        </div>
+                        <p className="text-xs text-gray-400">
+                          Prizes are paid from the ${contest.prizePool} pool using the contest&apos;s prizeSplit and credited to each winner&apos;s creator balance.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             ))}
           </div>

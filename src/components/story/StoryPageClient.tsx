@@ -1,5 +1,6 @@
 'use client'
 
+import TipButton from '@/components/TipButton'
 import { useState, useEffect, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
@@ -571,6 +572,13 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                     >
                       <span>{isSubscribed ? 'Subscribed' : 'Subscribe'}</span>
                     </button>
+                  )}
+                  {(story.author as any)?.id && (
+                    <TipButton
+                      authorId={(story.author as any).id}
+                      workId={story.id}
+                      authorName={story.author.displayName || story.author.username}
+                    />
                   )}
                 </div>
               </div>

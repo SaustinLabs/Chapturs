@@ -23,6 +23,8 @@ export async function GET() {
         select: {
           totalRevenue: true,
           premiumRevenue: true,
+          tipRevenue: true,
+          contestRevenue: true,
           pendingPayout: true,
           lifetimePayout: true,
           totalImpressions: true,
@@ -79,10 +81,28 @@ export async function GET() {
 
   const creatorSharePct = await getAdCreatorSharePct().catch(() => 70)
 
+  // Recent tips received (latest 20) for the creator's earnings view
+  const tips = await prisma.tip.findMany({
+    where: { toAuthorId: author.id, status: 'completed' },
+    orderBy: { createdAt: 'desc' },
+    take: 20,
+    select: {
+      id: true,
+      amount: true,
+      creatorAmount: true,
+      message: true,
+      createdAt: true,
+      work: { select: { id: true, title: true } },
+      fromUser: { select: { username: true, displayName: true } },
+    },
+  })
+
   return NextResponse.json({
     earnings: author.earnings ?? {
       totalRevenue: 0,
       premiumRevenue: 0,
+      tipRevenue: 0,
+      contestRevenue: 0,
       pendingPayout: 0,
       lifetimePayout: 0,
       totalImpressions: 0,
@@ -90,6 +110,15 @@ export async function GET() {
       lastCalculatedAt: null,
     },
     payouts: author.payouts,
+    tips: tips.map((t) => ({
+      id: t.id,
+      amount: t.amount,
+      creatorAmount: t.creatorAmount,
+      message: t.message,
+      createdAt: t.createdAt,
+      work: t.work,
+      from: t.fromUser?.displayName || t.fromUser?.username || 'Anonymous',
+    })),
     monthlyEarnings,
     revenueShare: creatorSharePct / 100,
     minimumPayout: 10,

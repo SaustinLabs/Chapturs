@@ -49,3 +49,30 @@ export async function getTranslatorSharePct(): Promise<number> {
   if (!Number.isFinite(n)) return 20
   return Math.max(0, Math.min(100, n))
 }
+
+
+/** Reader tips/donations master switch. Defaults to enabled; Stripe keys still gate checkout. */
+export async function getTipsEnabled(): Promise<boolean> {
+  const value = await getSetting('tips_enabled')
+  return value === null ? true : value === 'true'
+}
+
+/** Platform fee kept from each tip, percent (0-100). Default 5 → 95/5 creator/platform split. */
+export async function getTipPlatformFeePct(): Promise<number> {
+  const raw = await getSetting('tip_platform_fee_pct')
+  const n = raw ? parseFloat(raw) : NaN
+  if (!Number.isFinite(n)) return 5
+  return Math.max(0, Math.min(100, n))
+}
+
+export async function getTipMinUsd(): Promise<number> {
+  const raw = await getSetting('tip_min_usd')
+  const n = raw ? parseFloat(raw) : NaN
+  return Number.isFinite(n) && n > 0 ? n : 1
+}
+
+export async function getTipMaxUsd(): Promise<number> {
+  const raw = await getSetting('tip_max_usd')
+  const n = raw ? parseFloat(raw) : NaN
+  return Number.isFinite(n) && n > 0 ? n : 500
+}

@@ -28,6 +28,10 @@ const DEFAULT_SETTINGS = [
   { key: 'ads_ecpm_usd',          value: '2.00',   type: 'number',  label: 'Ad eCPM (USD)',              description: 'Modeled ad revenue per 1,000 impressions. Each settled impression is valued at eCPM/1000 (USD).', group: 'monetization' },
   { key: 'ad_creator_share_pct',  value: '70',     type: 'number',  label: 'Creator Ad Share (%)',       description: 'Share of platform ad revenue paid to the creator pool (default 70%). The rest is kept by Chapturs. Per-work ad configs can override this.', group: 'monetization' },
   { key: 'translator_revenue_share_pct', value: '20', type: 'number', label: 'Translator Share (%)',    description: 'Share of the creator pool granted to the credited fan-translator when a chapter is read in a translated language (default 20%).', group: 'monetization' },
+  { key: 'tips_enabled',          value: 'true',   type: 'boolean', label: 'Reader Tips / Donations',    description: 'Show the Support/Tip button on story pages and profiles. Checkout requires Stripe keys to be configured.', group: 'monetization' },
+  { key: 'tip_platform_fee_pct',  value: '5',      type: 'number',  label: 'Tip Platform Fee (%)',       description: 'Percent of each tip kept by Chapturs (default 5% — creators keep 95%).', group: 'monetization' },
+  { key: 'tip_min_usd',           value: '1',      type: 'number',  label: 'Minimum Tip (USD)',          description: 'Smallest tip amount accepted at checkout.', group: 'monetization' },
+  { key: 'tip_max_usd',           value: '500',    type: 'number',  label: 'Maximum Tip (USD)',          description: 'Largest single tip accepted at checkout.', group: 'monetization' },
   // Email Addresses
   { key: 'email_hello',    value: 'hello@chapturs.com',    type: 'string', label: 'General Inquiries',    description: 'Main contact address shown on the contact page.',                        group: 'email' },
   { key: 'email_support',  value: 'support@chapturs.com',  type: 'string', label: 'Support',              description: 'Reader and creator support requests.',                                 group: 'email' },

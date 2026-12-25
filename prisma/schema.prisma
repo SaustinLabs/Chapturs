@@ -41,6 +41,7 @@ model User {
   recommendedBy          CreatorRecommendation[] @relation("RecommendedAuthor")
   adImpressions          AdImpression[]
   revenueSplits          RevenueSplit[] @relation("RevenueSplitPayeeUser")
+  tipsSent               Tip[] @relation("TipSender")
   payoutRequests         Payout[]                @relation("PayoutRequestedBy")
   payoutProcessActions   Payout[]                @relation("PayoutProcessedBy")
 
@@ -184,6 +185,7 @@ model Author {
   subscriptions Subscription[]
   adImpressions AdImpression[]
   revenueSplits RevenueSplit[] @relation("RevenueSplitPayeeAuthor")
+  tipsReceived  Tip[] @relation("TipPayee")
   earnings      AuthorEarnings?
   payouts       Payout[]
 
@@ -291,6 +293,7 @@ model Work {
   authorRecommendedBy    AuthorRecommendation[]   @relation("WorkAuthorRecsTarget")
 
   // Monetization relations
+  tips                  Tip[]
   adPlacements          AdPlacement[]
   recommendedByCreators CreatorRecommendation[] @relation("RecommendedWork")
   defaultAdConfig       DefaultAdConfig?
@@ -1979,14 +1982,43 @@ model RevenueSplit {
   @@map("revenue_splits")
 }
 
+// Reader tips / donations to a creator (or a specific work). Created 'pending'
+// at Stripe Checkout, flipped to 'completed' by the webhook which credits the
+// creator's AuthorEarnings (creatorAmount = amount - platformFee).
+model Tip {
+  id              String    @id @default(cuid())
+  fromUserId      String?
+  toAuthorId      String
+  workId          String?
+  amount          Float // gross USD charged to the reader
+  platformFee     Float     @default(0) // USD kept by the platform
+  creatorAmount   Float     @default(0) // USD credited to the creator
+  message         String?
+  status          String    @default("pending") // 'pending' | 'completed' | 'failed'
+  stripeSessionId String    @unique
+  createdAt       DateTime  @default(now())
+  completedAt     DateTime?
+
+  fromUser User?  @relation("TipSender", fields: [fromUserId], references: [id], onDelete: SetNull)
+  author   Author @relation("TipPayee", fields: [toAuthorId], references: [id], onDelete: Cascade)
+  work     Work?  @relation(fields: [workId], references: [id], onDelete: SetNull)
+
+  @@index([toAuthorId, createdAt])
+  @@index([fromUserId])
+  @@index([status])
+  @@map("tips")
+}
+
 // Author earnings summary
 model AuthorEarnings {
   id               String   @id @default(cuid())
   authorId         String   @unique
   totalImpressions Int      @default(0)
   totalClicks      Int      @default(0)
-  totalRevenue     Float    @default(0) // Total earned (platform ads)
+  totalRevenue     Float    @default(0) // Total earned (ads + tips + contest prizes)
   premiumRevenue   Float    @default(0) // From premium pool
+  tipRevenue       Float    @default(0) // From reader tips/donations
+  contestRevenue   Float    @default(0) // From contest prize awards
   pendingPayout    Float    @default(0) // Not yet paid out
   lifetimePayout   Float    @default(0) // Total ever paid
   lastCalculatedAt DateTime @default(now())

@@ -48,9 +48,18 @@ export async function POST(
     if (!work) throw new ApiError('Work not found', 404, ApiErrorType.NOT_FOUND_ERROR)
 
     // 2. Verifications
-    // Check ownership
-    if (work.authorId !== session.user.id) {
+    // Check ownership — Work.authorId references Author.id, not the session User id.
+    const author = await prisma.author.findUnique({
+      where: { userId: session.user.id },
+      select: { id: true },
+    })
+    if (!author || work.authorId !== author.id) {
       throw new ApiError('You can only submit your own work', 403, ApiErrorType.AUTHORIZATION_ERROR)
+    }
+
+    // Only published works are eligible — drafts can't be contest entries.
+    if (!['published', 'ongoing', 'completed'].includes(work.status)) {
+      throw new ApiError('Only published works can be entered into a contest', 400, ApiErrorType.VALIDATION_ERROR)
     }
 
     // Check contest status

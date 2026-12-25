@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { prisma } from '@/lib/database/PrismaService'
 import { logMonetizationError, logMonetizationInfo, logMonetizationWarn } from '@/lib/observability/monetization-logger'
+import { completeTip } from '@/lib/tips'
 
 export async function POST(req: NextRequest) {
   const sig = req.headers.get('stripe-signature')
@@ -73,6 +74,28 @@ export async function POST(req: NextRequest) {
     switch (event.type) {
       case 'checkout.session.completed': {
         const session = event.data.object as Stripe.Checkout.Session
+        // Reader tip / donation checkout — credit the creator (95/5 by default).
+        if (session.metadata?.type === 'tip' && session.metadata?.tipId) {
+          const result = await completeTip({
+            tipId: session.metadata.tipId,
+            stripeSessionId: session.id,
+            amountTotalCents: typeof session.amount_total === 'number' ? session.amount_total : null,
+          })
+          if (!result.ok) {
+            logMonetizationWarn('stripe_tip_completion_failed', {
+              eventId: event.id,
+              tipId: session.metadata.tipId,
+              reason: result.reason,
+            })
+          } else {
+            logMonetizationInfo('stripe_tip_completed', {
+              eventId: event.id,
+              tipId: session.metadata.tipId,
+              credited: result.credited,
+            })
+          }
+          break
+        }
         const userId = session.metadata?.userId
         if (userId && session.subscription) {
           await prisma.user.update({

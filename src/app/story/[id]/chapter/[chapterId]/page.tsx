@@ -652,6 +652,67 @@ export default function ChapterPage() {
     }
   }, [loading, section?.id, storyId, work?.authorId, targetLanguage])
 
+  // Record reading sessions for signed-in readers (feeds reader stats, the
+  // recommendation signals, and future reading-time revenue pools). Sent via
+  // sendBeacon on hide/close/unmount when the reader actually engaged.
+  const sessionStartRef = useRef<number | null>(null)
+  const maxScrollRef = useRef(0)
+  const sessionSentRef = useRef(false)
+  useEffect(() => {
+    if (!session?.user?.id || !section?.id || !storyId || loading) return
+    const sectionId = section.id
+    const userId = session.user.id
+    sessionStartRef.current = Date.now()
+    maxScrollRef.current = 0
+    sessionSentRef.current = false
+    const totalWords = Math.max(1, Number((section as any).wordCount) || 1000)
+
+    const onScrollTrack = () => {
+      const doc = document.documentElement
+      const denom = Math.max(1, doc.scrollHeight - window.innerHeight)
+      const depth = Math.min(1, Math.max(0, window.scrollY / denom))
+      if (depth > maxScrollRef.current) maxScrollRef.current = depth
+    }
+    window.addEventListener('scroll', onScrollTrack, { passive: true })
+
+    const flush = () => {
+      if (sessionSentRef.current || !sessionStartRef.current) return
+      sessionSentRef.current = true
+      const dur = Math.round((Date.now() - sessionStartRef.current) / 1000)
+      const depth = Math.min(1, Math.max(0, maxScrollRef.current))
+      // Ignore drive-by opens: need ≥5s on the chapter and some scroll movement.
+      if (dur < 5 || depth < 0.02) return
+      const vw = window.innerWidth
+      const deviceType = vw < 640 ? 'mobile' : vw < 1024 ? 'tablet' : 'desktop'
+      const payload = JSON.stringify({
+        userId,
+        workId: storyId,
+        sectionId,
+        startTime: new Date(sessionStartRef.current).toISOString(),
+        endTime: new Date().toISOString(),
+        scrollDepth: Math.round(depth * 100) / 100,
+        wordsRead: Math.round(totalWords * depth),
+        totalWords,
+        interactions: [],
+        deviceType,
+        duration: dur,
+        ...(document.referrer ? { referrer: document.referrer.slice(0, 200) } : {}),
+      })
+      try {
+        navigator.sendBeacon?.('/api/reading-sessions', new Blob([payload], { type: 'application/json' }))
+      } catch { /* ignore */ }
+    }
+    const onVisibility = () => { if (document.visibilityState === 'hidden') flush() }
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('scroll', onScrollTrack)
+      window.removeEventListener('pagehide', flush)
+      document.removeEventListener('visibilitychange', onVisibility)
+      flush()
+    }
+  }, [session?.user?.id, section?.id, storyId, loading])
+
   // Flush the bookmark the moment the tab is hidden/closed, so an interruption
   // mid-chapter still resumes at the right line.
   useEffect(() => {

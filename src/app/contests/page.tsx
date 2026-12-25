@@ -92,17 +92,16 @@ export default function ContestsPage() {
 
     const loadWorks = async () => {
       try {
-        const response = await fetch('/api/works')
+        // /api/works is a public listing; the creator's own works live here.
+        const response = await fetch('/api/creator/works')
         if (!response.ok) {
           return
         }
 
         const data = await response.json()
-        const nextWorks = data?.data?.works
-
-        if (!Array.isArray(nextWorks)) {
-          return
-        }
+        const nextWorks = (Array.isArray(data?.works) ? data.works : []).filter((w: any) =>
+          ['published', 'ongoing', 'completed'].includes(w.status)
+        )
 
         setWorks(nextWorks)
       } catch (loadError) {
