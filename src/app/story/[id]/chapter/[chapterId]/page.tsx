@@ -116,6 +116,10 @@ export default function ChapterPage() {
   const [readingSettings, setReadingSettings] = useState<ReaderSettings>(DEFAULT_READER_SETTINGS)
   const [targetLanguage, setTargetLanguage] = useState('en')
   const [detectedLanguage, setDetectedLanguage] = useState('en') // what we detected on load
+  // Click-to-translate: never spend an AI translation request until the reader
+  // agrees (or they picked the language explicitly / opened a ?lang= link).
+  const [translationPrompt, setTranslationPrompt] = useState<{ lang: string } | null>(null)
+  const [translateConsent, setTranslateConsent] = useState<string | null>(null)
   const [translationId, setTranslationId] = useState<string | null>(null)
   const [translationRating, setTranslationRating] = useState<number | null>(null)
   const [showSuggestForm, setShowSuggestForm] = useState(false)
@@ -404,7 +408,11 @@ export default function ChapterPage() {
 
     // Explicit ?lang= link (e.g. from translator profiles / shared links) wins
     const urlLang = new URLSearchParams(window.location.search).get('lang')
-    if (urlLang && applyLang(urlLang)) return
+    if (urlLang && applyLang(urlLang)) {
+      // Explicit ?lang= link is consent to translate.
+      setTranslateConsent(urlLang.split('-')[0].toLowerCase())
+      return
+    }
 
     // Try to read user profile preference first (fire-and-forget)
     fetch('/api/user/profile')
@@ -442,6 +450,23 @@ export default function ChapterPage() {
 
     const fetchTranslation = async () => {
       try {
+        // Gate: only call the AI-translating endpoint with consent. First look
+        // for an existing (human/AI) translation; if none exists, ask the reader.
+        if (targetLanguage !== 'en' && translateConsent !== targetLanguage) {
+          let choice: string | null = null
+          try { choice = localStorage.getItem(`chapturs.translateChoice.${storyId}`) } catch {}
+          if (choice === 'no') return
+          if (choice !== 'yes') {
+            const chk = await fetch(`/api/chapter/${storyId}/${chapterId}/content?lang=${targetLanguage}&check=1`, { signal: controller.signal })
+            const cd = chk.ok ? await chk.json().catch(() => null) : null
+            if (!cd?.available) {
+              setTranslationPrompt({ lang: targetLanguage })
+              clearTimeout(timeoutId)
+              return
+            }
+          }
+        }
+        setTranslationPrompt(null)
         const res = await fetch(`/api/chapter/${storyId}/${chapterId}/content?lang=${targetLanguage}`, {
           signal: controller.signal,
         })
@@ -476,7 +501,19 @@ export default function ChapterPage() {
       clearTimeout(timeoutId)
       controller.abort()
     }
-  }, [targetLanguage, baseSection, storyId, chapterId])
+  }, [targetLanguage, baseSection, storyId, chapterId, translateConsent])
+
+  // Explicit language pick from the reader's language menu = consent to translate
+  const handleExplicitLanguageChange = (lang: string) => {
+    setTranslationPrompt(null)
+    setTargetLanguage(lang)
+    if (lang !== 'en') {
+      setTranslateConsent(lang)
+      try { localStorage.setItem(`chapturs.translateChoice.${storyId}`, 'yes') } catch {}
+    } else {
+      try { localStorage.setItem(`chapturs.translateChoice.${storyId}`, 'no') } catch {}
+    }
+  }
 
   useEffect(() => {
     const handleTextSelection = () => {
@@ -1496,7 +1533,7 @@ export default function ChapterPage() {
         audioEnabled={audioEnabled}
         onAudioToggle={() => setAudioEnabled(!audioEnabled)}
         targetLanguage={targetLanguage}
-        onTargetLanguageChange={setTargetLanguage}
+        onTargetLanguageChange={handleExplicitLanguageChange}
         onOpenSettings={() => setShowReaderSettingsDrawer(true)}
         onOpenGlossary={() => {
           setMobileGlossaryTab('characters')
@@ -1590,6 +1627,42 @@ export default function ChapterPage() {
             }
           }}
         />
+
+        {/* Click-to-translate prompt — shown when the reader's language differs
+            from the chapter language and no translation exists yet. */}
+        {translationPrompt && (
+          <div className="mb-4 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/30 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+            <p className="flex-1 text-sm text-blue-900 dark:text-blue-100">
+              This chapter is in English. Translate it to{' '}
+              {({ es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語', zh: '中文', pt: 'Português', ko: '한국어', it: 'Italiano', ru: 'Русский', ar: 'العربية' } as Record<string, string>)[translationPrompt.lang] || translationPrompt.lang}?
+              <span className="block text-xs opacity-70 mt-0.5">Machine translation uses one AI request for this chapter.</span>
+            </p>
+            <div className="flex gap-2 shrink-0">
+              <button
+                onClick={() => {
+                  try { localStorage.setItem(`chapturs.translateChoice.${storyId}`, 'yes') } catch {}
+                  setTranslateConsent(translationPrompt.lang)
+                  setTranslationPrompt(null)
+                }}
+                className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
+              >
+                Translate
+              </button>
+              <button
+                onClick={() => {
+                  try { localStorage.setItem(`chapturs.translateChoice.${storyId}`, 'no') } catch {}
+                  setTranslationPrompt(null)
+                  setTargetLanguage('en')
+                  setDetectedLanguage('en')
+                  setTranslationId(null)
+                }}
+                className="px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+              >
+                Read in English
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Chapter List Dropdown */}
         {showChapterList && (
@@ -1846,7 +1919,7 @@ export default function ChapterPage() {
                   userId={session?.user?.id}
                   initialHighlightedText={translationPanelAnchorText}
                   translationId={translationId}
-                  onLanguageChange={setTargetLanguage}
+                  onLanguageChange={handleExplicitLanguageChange}
                 />
               </div>
             </div>

@@ -133,6 +133,31 @@ export async function GET(
       return NextResponse.json({ language: 'en', title: section.title, content: blocks, source: 'original' })
     }
 
+    // --- Existence check (?check=1): never triggers an LLM call. ---
+    // The reader calls this first to decide between using a stored translation
+    // and asking the user before spending an AI translation request.
+    if (searchParams.get('check') === '1') {
+      let defaults: Record<string, string> = {}
+      try {
+        defaults = section.defaultTranslationIdByLanguage ? JSON.parse(section.defaultTranslationIdByLanguage) : {}
+      } catch { defaults = {} }
+      if (defaults[lang]) {
+        const tr = await prisma.fanTranslation.findUnique({
+          where: { id: defaults[lang] },
+          select: { id: true, translatedTitle: true, tier: true },
+        })
+        if (tr) return NextResponse.json({ available: true, title: tr.translatedTitle, translationId: tr.id, source: tr.tier })
+      }
+      const existing = await prisma.fanTranslation.findFirst({
+        where: { chapterId, languageCode: lang, status: 'active' },
+        orderBy: { updatedAt: 'desc' },
+        select: { id: true, translatedTitle: true, tier: true },
+      })
+      if (existing) return NextResponse.json({ available: true, title: existing.translatedTitle, translationId: existing.id, source: existing.tier })
+      if (aiCache.has(`${workId}:${chapterId}:${lang}`)) return NextResponse.json({ available: true, source: 'TIER_1_OFFICIAL' })
+      return NextResponse.json({ available: false })
+    }
+
     // --- Rate limit check (applied before any LLM work) ---
     const ip =
       request.headers.get('x-forwarded-for')?.split(',')[0].trim() ??
