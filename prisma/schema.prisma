@@ -186,6 +186,7 @@ model Author {
   adImpressions AdImpression[]
   revenueSplits RevenueSplit[] @relation("RevenueSplitPayeeAuthor")
   tipsReceived  Tip[] @relation("TipPayee")
+  premiumDistributions PremiumPoolDistribution[] @relation("PremiumPoolDistributions")
   earnings      AuthorEarnings?
   payouts       Payout[]
 
@@ -1839,7 +1840,8 @@ model Contest {
   maxWordCount       Int?
   judges             String // JSON: userId[]
   createdBy          String // Admin userId
-  adRevenueShare     Float    @default(0) // % of contest page ad revenue going to prize pool
+  adRevenueShare     Float    @default(0) // % of contest-entry ad revenue pooled into the prize pool at award time
+  adRevenueFunded    Float    @default(0) // USD actually added to prizePool from pooled ad revenue
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 
@@ -2084,6 +2086,55 @@ model StripeEventLog {
 }
 
 // Premium subscription pool (tracks revenue to distribute to authors)
+model PremiumRevenue {
+  id              String   @id @default(cuid())
+  stripeInvoiceId String   @unique
+  amount          Float // gross USD paid on the invoice
+  currency        String   @default("usd")
+  status          String   @default("paid") // 'paid' | 'refunded'
+  periodMonth     String // 'YYYY-MM' (UTC month the invoice was paid)
+  userId          String? // subscriber (resolved from the subscription when known)
+  createdAt       DateTime @default(now())
+
+  @@index([periodMonth])
+  @@map("premium_revenue")
+}
+
+// One distribution run per month: pool = gross premium revenue × creator share %,
+// allocated pro-rata to authors by the reading time premium subscribers spent on
+// their works that month. Unique on month → idempotent.
+model PremiumPoolRun {
+  id                  String   @id @default(cuid())
+  month               String   @unique // 'YYYY-MM'
+  grossRevenue        Float
+  creatorSharePct     Float
+  creatorPool         Float
+  platformShare       Float
+  totalReadingSeconds Float    @default(0)
+  distributedAt       DateTime @default(now())
+
+  distributions PremiumPoolDistribution[]
+
+  @@map("premium_pool_runs")
+}
+
+model PremiumPoolDistribution {
+  id             String   @id @default(cuid())
+  runId          String
+  month          String
+  authorId       String
+  readingSeconds Float
+  sharePct       Float // percent of the creator pool
+  amount         Float // USD credited to the author's wallet
+  createdAt      DateTime @default(now())
+
+  run    PremiumPoolRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  author Author         @relation("PremiumPoolDistributions", fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@unique([month, authorId])
+  @@index([authorId, createdAt])
+  @@map("premium_pool_distributions")
+}
 
 // ============================================================================
 // CONTENT REPORTING

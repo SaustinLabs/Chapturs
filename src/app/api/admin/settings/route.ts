@@ -32,6 +32,7 @@ const DEFAULT_SETTINGS = [
   { key: 'tip_platform_fee_pct',  value: '5',      type: 'number',  label: 'Tip Platform Fee (%)',       description: 'Percent of each tip kept by Chapturs (default 5% — creators keep 95%).', group: 'monetization' },
   { key: 'tip_min_usd',           value: '1',      type: 'number',  label: 'Minimum Tip (USD)',          description: 'Smallest tip amount accepted at checkout.', group: 'monetization' },
   { key: 'tip_max_usd',           value: '500',    type: 'number',  label: 'Maximum Tip (USD)',          description: 'Largest single tip accepted at checkout.', group: 'monetization' },
+  { key: 'premium_creator_share_pct', value: '70', type: 'number',  label: 'Premium Pool Creator Share (%)', description: 'Percent of Chapturs Premium revenue distributed to creators monthly by reading time (rest = platform). Default 70/30.', group: 'monetization' },
   // Email Addresses
   { key: 'email_hello',    value: 'hello@chapturs.com',    type: 'string', label: 'General Inquiries',    description: 'Main contact address shown on the contact page.',                        group: 'email' },
   { key: 'email_support',  value: 'support@chapturs.com',  type: 'string', label: 'Support',              description: 'Reader and creator support requests.',                                 group: 'email' },

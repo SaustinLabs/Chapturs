@@ -110,6 +110,51 @@ export async function POST(req: NextRequest) {
         break
       }
 
+      case 'invoice.payment_succeeded':
+      case 'invoice.paid': {
+        // Record Premium subscription revenue so the monthly creator pool can be
+        // distributed by reading time (src/lib/revenue/premiumPool.ts).
+        const invoice = event.data.object as Stripe.Invoice & {
+          subscription?: string
+          parent?: { subscription_details?: { subscription?: string } }
+        }
+        const subId = invoice.subscription || invoice.parent?.subscription_details?.subscription || null
+        const amountPaid = typeof invoice.amount_paid === 'number' ? invoice.amount_paid : 0
+        if (invoice.id && amountPaid > 0) {
+          let userId: string | null = null
+          if (subId) {
+            const subUser = await prisma.user.findFirst({
+              where: { stripeSubscriptionId: subId as string },
+              select: { id: true },
+            })
+            userId = subUser?.id ?? null
+          }
+          const paidAtRaw = (invoice as any).status_transitions?.paid_at
+          const paidAt = paidAtRaw
+            ? new Date(paidAtRaw * 1000)
+            : new Date(((event as any).created || Math.floor(Date.now() / 1000)) * 1000)
+          const periodMonth = paidAt.toISOString().slice(0, 7)
+          await prisma.premiumRevenue.upsert({
+            where: { stripeInvoiceId: invoice.id },
+            update: {},
+            create: {
+              stripeInvoiceId: invoice.id,
+              amount: Math.round(amountPaid) / 100,
+              currency: invoice.currency || 'usd',
+              periodMonth,
+              userId,
+            },
+          })
+          logMonetizationInfo('premium_revenue_recorded', {
+            eventId: event.id,
+            invoiceId: invoice.id,
+            amount: amountPaid / 100,
+            month: periodMonth,
+          })
+        }
+        break
+      }
+
       case 'customer.subscription.deleted': {
         const sub = event.data.object as Stripe.Subscription
         await prisma.user.updateMany({

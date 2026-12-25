@@ -370,6 +370,71 @@ export default function ContinuousScrollReader({
     }
   }, [session?.user?.id, storyId, computeBookmark, resumeReady])
 
+  // Reading sessions (signed-in readers): one per chapter block as it becomes the
+  // main visible block; flushed on chapter change / hide / unmount via sendBeacon.
+  const sessRef = useRef<{ sectionId: string; startMs: number; maxFrac: number; words: number } | null>(null)
+  const flushSession = useCallback(() => {
+    const cur = sessRef.current
+    if (!cur) return
+    sessRef.current = null
+    const userId = session?.user?.id
+    if (!userId) return
+    const dur = Math.round((Date.now() - cur.startMs) / 1000)
+    const depth = Math.min(1, Math.max(0, cur.maxFrac))
+    // Ignore drive-by opens: need ≥5s on the chapter and some scroll movement.
+    if (dur < 5 || depth < 0.02) return
+    const vw = window.innerWidth
+    const deviceType = vw < 640 ? 'mobile' : vw < 1024 ? 'tablet' : 'desktop'
+    const totalWords = Math.max(1, cur.words)
+    const payload = JSON.stringify({
+      userId,
+      workId: storyId,
+      sectionId: cur.sectionId,
+      startTime: new Date(cur.startMs).toISOString(),
+      endTime: new Date().toISOString(),
+      scrollDepth: Math.round(depth * 100) / 100,
+      wordsRead: Math.round(totalWords * depth),
+      totalWords,
+      interactions: [],
+      deviceType,
+      duration: dur,
+      ...(document.referrer ? { referrer: document.referrer.slice(0, 200) } : {}),
+    })
+    try {
+      navigator.sendBeacon?.('/api/reading-sessions', new Blob([payload], { type: 'application/json' }))
+    } catch { /* ignore */ }
+  }, [session?.user?.id, storyId])
+
+  useEffect(() => {
+    if (!session?.user?.id || !resumeReady || !visibleSectionId) return
+    const idx = allSections.findIndex((sec) => sec.id === visibleSectionId)
+    const sec = idx >= 0 ? allSections[idx] : null
+    if (!sec?.id) return
+    if (sessRef.current && sessRef.current.sectionId !== sec.id) flushSession()
+    sessRef.current = {
+      sectionId: sec.id,
+      startMs: Date.now(),
+      maxFrac: 0,
+      words: Number((sec as any).wordCount) || 1000,
+    }
+    const onScroll = () => {
+      const b = computeBookmark()
+      if (b && sessRef.current && b.sectionId === sessRef.current.sectionId) {
+        if (b.scrollFraction > sessRef.current.maxFrac) sessRef.current.maxFrac = b.scrollFraction
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    const onVis = () => { if (document.visibilityState === 'hidden') flushSession() }
+    window.addEventListener('pagehide', flushSession)
+    document.addEventListener('visibilitychange', onVis)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('pagehide', flushSession)
+      document.removeEventListener('visibilitychange', onVis)
+      flushSession()
+    }
+  }, [session?.user?.id, resumeReady, visibleSectionId, storyId, allSections, computeBookmark, flushSession])
+
   const resumeAttemptedRef = useRef(false)
   const resumeCancelRef = useRef<(() => void) | null>(null)
   useEffect(() => () => { (resumeCancelRef.current)?.() }, [])

@@ -78,6 +78,7 @@ export default function CreatorCollaboratorsHub() {
   const [rowLoading, setRowLoading] = useState<{ [userId: string]: boolean }>({})
   const [username, setUsername] = useState('')
   const [role, setRole] = useState<(typeof roles)[number]>('editor')
+  const [revenueShare, setRevenueShare] = useState('')
   const [sections, setSections] = useState<SectionSummary[]>([])
   const [sectionsLoading, setSectionsLoading] = useState(true)
   const [sectionsError, setSectionsError] = useState<string | null>(null)
@@ -260,6 +261,7 @@ export default function CreatorCollaboratorsHub() {
         body: JSON.stringify({
           identity: username,
           role,
+          revenueShare: revenueShare.trim() === '' ? 0 : Math.max(0, Math.min(100, Number(revenueShare) || 0)),
         }),
       })
 
@@ -277,6 +279,7 @@ export default function CreatorCollaboratorsHub() {
       setCollaborators((current) => [createdCollaborator, ...current])
       setUsername('')
       setRole('editor')
+      setRevenueShare('')
       toast.success('Collaborator added successfully.')
     } catch (err) {
       console.error(err)
@@ -360,7 +363,7 @@ export default function CreatorCollaboratorsHub() {
 
           <div className="rounded-2xl border border-gray-700 bg-gray-800 p-6">
             <h2 className="text-lg font-semibold text-white">Add Collaborator</h2>
-            <form className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-[1fr,200px,auto]" onSubmit={handleAddCollaborator}>
+            <form className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-[1fr,200px,140px,auto]" onSubmit={handleAddCollaborator}>
               <input
                 type="text"
                 value={username}
@@ -380,6 +383,17 @@ export default function CreatorCollaboratorsHub() {
                   </option>
                 ))}
               </select>
+              <input
+                type="number"
+                min={0}
+                max={100}
+                step="0.1"
+                value={revenueShare}
+                onChange={(event) => setRevenueShare(event.target.value)}
+                placeholder="Rev % (opt)"
+                title="Percent of this work's ad revenue share paid to this collaborator"
+                className="rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none"
+              />
               <button
                 type="submit"
                 disabled={submitting}
@@ -389,6 +403,9 @@ export default function CreatorCollaboratorsHub() {
                 Add
               </button>
             </form>
+            <p className="mt-2 text-xs text-gray-400">
+              Rev % is the collaborator&apos;s cut of this work&apos;s creator ad-revenue pool (0–100). You can change it anytime after inviting.
+            </p>
           </div>
 
           <div className="rounded-2xl border border-gray-700 bg-gray-800">

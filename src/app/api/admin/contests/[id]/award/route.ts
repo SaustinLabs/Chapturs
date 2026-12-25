@@ -47,10 +47,15 @@ export async function POST(
         status: true,
         prizePool: true,
         prizeSplit: true,
+        startDate: true,
+        endDate: true,
+        adRevenueShare: true,
+        adRevenueFunded: true,
         entries: {
           select: {
             id: true,
             userId: true,
+            workId: true,
             placement: true,
             prizeAmount: true,
             paidOut: true,
@@ -77,11 +82,43 @@ export async function POST(
     const percentByPlace = new Map<number, number>()
     for (const s of split) percentByPlace.set(s.place, s.percent)
 
+    // Contest ad-revenue pooling (creator agreement §5.6): adRevenueShare% of the
+    // settled ad revenue earned by the entered works during the contest window is
+    // added to the prize pool once, right before prizes are computed.
+    let poolTotal = Number(contest.prizePool || 0)
+    if (
+      Number(contest.adRevenueShare || 0) > 0 &&
+      Number(contest.adRevenueFunded || 0) === 0 &&
+      contest.entries.length > 0
+    ) {
+      const workIds = Array.from(new Set(contest.entries.map((e) => e.workId).filter(Boolean)))
+      const windowEnd = new Date(Math.min(Date.now(), new Date(contest.endDate).getTime()))
+      if (workIds.length > 0 && windowEnd > new Date(contest.startDate)) {
+        const adAgg = await prisma.adImpression.aggregate({
+          where: {
+            workId: { in: workIds },
+            settledAt: { not: null },
+            createdAt: { gte: new Date(contest.startDate), lte: windowEnd },
+          },
+          _sum: { revenue: true },
+        })
+        const adBase = round2(Number(adAgg._sum.revenue || 0))
+        const funded = round2(adBase * (Number(contest.adRevenueShare) / 100))
+        if (funded > 0) {
+          const claimedPool = await prisma.contest.updateMany({
+            where: { id: contestId, adRevenueFunded: 0 },
+            data: { adRevenueFunded: funded, prizePool: { increment: funded } },
+          })
+          if (claimedPool.count > 0) poolTotal = round2(poolTotal + funded)
+        }
+      }
+    }
+
     const entryById = new Map(contest.entries.map((e) => [e.id, e]))
     const alreadyAwarded = contest.entries
       .filter((e) => e.paidOut)
       .reduce((sum, e) => sum + Number(e.prizeAmount || 0), 0)
-    let remainingPool = Math.max(0, round2(Number(contest.prizePool || 0) - alreadyAwarded))
+    let remainingPool = Math.max(0, round2(poolTotal - alreadyAwarded))
 
     const awarded: Array<{ entryId: string; placement: number; prize: number; userId: string }> = []
     let firstPlaceAwarded = false
@@ -106,7 +143,7 @@ export async function POST(
       }
 
       const pct = percentByPlace.get(placement) ?? 0
-      const rawPrize = round2(Number(contest.prizePool || 0) * (pct / 100))
+      const rawPrize = round2(poolTotal * (pct / 100))
       const prize = Math.min(rawPrize, remainingPool)
       remainingPool = round2(remainingPool - prize)
 
@@ -168,6 +205,7 @@ export async function POST(
       success: true,
       awarded,
       totalAwarded: round2(awarded.reduce((sum, a) => sum + a.prize, 0)),
+      poolTotal: round2(poolTotal),
       contestStatus: firstPlaceAwarded ? 'completed' : contest.status,
     })
   } catch (error: any) {

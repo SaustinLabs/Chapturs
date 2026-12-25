@@ -76,3 +76,12 @@ export async function getTipMaxUsd(): Promise<number> {
   const n = raw ? parseFloat(raw) : NaN
   return Number.isFinite(n) && n > 0 ? n : 500
 }
+
+
+/** Share of Premium subscription revenue distributed to creators, percent (0-100). Default 70 (docs: 70/30). */
+export async function getPremiumCreatorSharePct(): Promise<number> {
+  const raw = await getSetting('premium_creator_share_pct')
+  const n = raw ? parseFloat(raw) : NaN
+  if (!Number.isFinite(n)) return 70
+  return Math.max(0, Math.min(100, n))
+}
