@@ -98,7 +98,8 @@ export async function POST(
     }
 
     const work = await prisma.work.findUnique({ where: { id: workId } })
-    if (!work || work.authorId !== dbUserId) {
+    const authorRow = await prisma.author.findUnique({ where: { userId: dbUserId }, select: { id: true } })
+    if (!work || !authorRow || work.authorId !== authorRow.id) {
       return NextResponse.json({ error: 'Only the author can invite collaborators' }, { status: 403 })
     }
 
@@ -240,7 +241,8 @@ export async function DELETE(
     }
 
     const work = await prisma.work.findUnique({ where: { id: workId } })
-    if (!work || work.authorId !== dbUserId) {
+    const authorRow = await prisma.author.findUnique({ where: { userId: dbUserId }, select: { id: true } })
+    if (!work || !authorRow || work.authorId !== authorRow.id) {
       return NextResponse.json({ error: 'Only the author can remove collaborators' }, { status: 403 })
     }
 

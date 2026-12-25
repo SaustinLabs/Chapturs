@@ -373,6 +373,10 @@ export default function ContinuousScrollReader({
   // Reading sessions (signed-in readers): one per chapter block as it becomes the
   // main visible block; flushed on chapter change / hide / unmount via sendBeacon.
   const sessRef = useRef<{ sectionId: string; startMs: number; maxFrac: number; words: number } | null>(null)
+  const sectionsRef = useRef(allSections)
+  useEffect(() => { sectionsRef.current = allSections }, [allSections])
+  const computeBookmarkRef = useRef(computeBookmark)
+  useEffect(() => { computeBookmarkRef.current = computeBookmark }, [computeBookmark])
   const flushSession = useCallback(() => {
     const cur = sessRef.current
     if (!cur) return
@@ -407,8 +411,8 @@ export default function ContinuousScrollReader({
 
   useEffect(() => {
     if (!session?.user?.id || !resumeReady || !visibleSectionId) return
-    const idx = allSections.findIndex((sec) => sec.id === visibleSectionId)
-    const sec = idx >= 0 ? allSections[idx] : null
+    const idx = sectionsRef.current.findIndex((sec) => sec.id === visibleSectionId)
+    const sec = idx >= 0 ? sectionsRef.current[idx] : null
     if (!sec?.id) return
     if (sessRef.current && sessRef.current.sectionId !== sec.id) flushSession()
     sessRef.current = {
@@ -418,7 +422,7 @@ export default function ContinuousScrollReader({
       words: Number((sec as any).wordCount) || 1000,
     }
     const onScroll = () => {
-      const b = computeBookmark()
+      const b = computeBookmarkRef.current()
       if (b && sessRef.current && b.sectionId === sessRef.current.sectionId) {
         if (b.scrollFraction > sessRef.current.maxFrac) sessRef.current.maxFrac = b.scrollFraction
       }
@@ -433,7 +437,7 @@ export default function ContinuousScrollReader({
       document.removeEventListener('visibilitychange', onVis)
       flushSession()
     }
-  }, [session?.user?.id, resumeReady, visibleSectionId, storyId, allSections, computeBookmark, flushSession])
+  }, [session?.user?.id, resumeReady, visibleSectionId, storyId, flushSession])
 
   const resumeAttemptedRef = useRef(false)
   const resumeCancelRef = useRef<(() => void) | null>(null)
