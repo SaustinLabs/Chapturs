@@ -46,7 +46,9 @@ export async function GET(
       return NextResponse.json({ error: 'Work not found' }, { status: 404 })
     }
 
-    const isAuthor = work.authorId === dbUserId
+    // Work.authorId references Author.id, not the User id from the session.
+    const authorRow = await prisma.author.findUnique({ where: { userId: dbUserId }, select: { id: true } })
+    const isAuthor = !!authorRow && work.authorId === authorRow.id
 
     if (!isAuthor) {
       const isCollaborator = await prisma.workCollaborator.findUnique({

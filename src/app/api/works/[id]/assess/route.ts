@@ -33,9 +33,12 @@ export async function POST(
       return NextResponse.json({ error: 'Missing sectionId' }, { status: 400 })
     }
 
-    // Verify ownership
-    const work = await prisma.work.findUnique({ where: { id: workId } })
-    if (!work || work.authorId !== session.user.id) {
+    // Verify ownership — Work.authorId is an Author.id, not the session User id.
+    const [work, authorRow] = await Promise.all([
+      prisma.work.findUnique({ where: { id: workId } }),
+      prisma.author.findUnique({ where: { userId: session.user.id }, select: { id: true } }),
+    ])
+    if (!work || !authorRow || work.authorId !== authorRow.id) {
       return NextResponse.json({ error: 'Unauthorized to assess this work' }, { status: 403 })
     }
 

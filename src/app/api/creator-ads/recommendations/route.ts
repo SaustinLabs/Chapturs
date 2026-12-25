@@ -137,7 +137,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Recommended work not found' }, { status: 404 })
     }
 
-    if (recommendedWork.authorId === session.user.id) {
+    const myAuthor = await prisma.author.findUnique({
+      where: { userId: session.user.id },
+      select: { id: true },
+    })
+    if (myAuthor && recommendedWork.authorId === myAuthor.id) {
       return NextResponse.json({ 
         error: 'Cannot recommend your own work' 
       }, { status: 400 })
