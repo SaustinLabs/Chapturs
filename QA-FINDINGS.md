@@ -357,3 +357,32 @@ Ask: reopening a book (paginated chapter view or continuous "endless" scroll) sh
 - Payouts: admin manual `approve → complete`; no Stripe Connect / automated transfer. `creator_payouts` flag still off.
 - Revenue split for tips/donations doesn't exist (no tip model).
 - Collaborator revenue shares are editable only after invite in the collaborators UI — add a share field to the invite form eventually.
+
+
+## QA loop pass 20 — tips/donations, contest judging + prizes, reading-session tracking (2026-12-25)
+
+**Tips / donations (new)**
+- Schema: `Tip` model (fromUserId?, toAuthorId, workId?, amount, platformFee, creatorAmount, message, status pending|completed|failed, stripeSessionId unique, completedAt) + `AuthorEarnings.tipRevenue` / `contestRevenue`.
+- `POST /api/tips/checkout` — validates amount (admin settings `tip_min_usd` 1 / `tip_max_usd` 500), resolves payee from work/author (accepts Author.id or User.id), blocks self-tips, IP burst guard (10/min), creates pending Tip + Stripe Checkout (`mode=payment`, metadata.type='tip', tipId) and returns the URL. Guests can tip. Gated by `tips_enabled` (default on) and STRIPE_SECRET_KEY.
+- `src/lib/tips.ts completeTip()` — called from the Stripe webhook `checkout.session.completed`; claims the tip atomically (no double-credit on Stripe retries), uses Stripe's `amount_total`, splits 95/5 (`tip_platform_fee_pct` default 5), credits `AuthorEarnings` (tipRevenue/totalRevenue/pendingPayout), creates an in-app "New tip received" notification.
+- UI: `TipButton` modal (presets $3/5/10/25 + custom + note) on story pages (next to Subscribe) and on other creators' profile pages; `?tip=success` thanks toast. Creator monetization page shows "Tips Received" card, contest prizes in the sub-label, and a Recent tips list; `/api/creator/earnings` returns `tips[]`.
+- Admin Settings → Monetization: tips_enabled, tip_platform_fee_pct, tip_min_usd, tip_max_usd.
+- **Verified live (Stripe is in TEST mode on the VPS — cs_test session URL)**: checkout returned a valid Stripe URL; signed synthetic webhook event → Tip completed (amount 5, fee 0.25, creator 4.75), wallet +4.75, notification created, duplicate delivery returned `duplicate:true` with no double credit. Test fixtures reverted.
+
+**Contests (fixed + finished)**
+- `/api/contests/[id]/enter` compared `Work.authorId` (Author.id) to `session.user.id` → **every entry was rejected 403 "You can only submit your own work"**. Now resolves the Author row; also rejects unpublished works. `ContestEntry.userId` stays the User id (correct relation).
+- `/contests` page fetched `/api/works` (public listing, not the creator's own works) → work picker was empty. Now uses `/api/creator/works` filtered to published/ongoing/completed.
+- New admin APIs: `GET /api/admin/contests/[id]/entries` (contest + entries/work/submitter), `POST /api/admin/contests/[id]/award` — takes `placements:[{entryId, placement, score?}]`, computes each prize from `prizeSplit × prizePool` (pool remaining capped), credits winners' AuthorEarnings (`contestRevenue`/`totalRevenue`/`pendingPayout`, lazily creating Author rows), sends "Contest prize awarded" notification, marks entry `paidOut` with `prizeAmount`/`score`, and flips the contest to `completed` once 1st place is awarded. Idempotent: re-award skips paid entries.
+- Admin → Contests UI: "Entries & judging" panel per contest — lists entries with work + submitter, place/score inputs, "Save placements & award prizes".
+- **Verified live** (admin OTP injected for the test, session revoked after): create contest $100 / 60-40 split → active → enter QA work as owner → award 1st place → prize $60, `paidOut:true`, contest completed, wallet contestRevenue +60, notification text correct; second award call → `awarded:[]`. Fixtures cleaned up.
+
+**Reading sessions (new)**
+- Reader never posted sessions (0 rows in prod). Paginated chapter reader now records a session for signed-in readers: tracks time on page + max scroll depth, flushes via `sendBeacon` to `/api/reading-sessions` on hide/pagehide/unmount when ≥5s dwell and ≥2% scroll (feeds `ReadingSession`, `UserSignal`, reader stats, and the future reading-time premium pool). **Verified live**: 8s session, 0.55 scroll depth, 489 words, desktop — row created (test row removed after).
+
+**Still unbuilt / planned (from TASKS.md + roadmap audit)**
+- **Premium pool distribution by reading time** — now only missing Stripe invoice revenue capture + monthly pool allocator (sessions exist now).
+- Stripe go-live: VPS has TEST keys; `premium_enabled` + `creator_payouts` flags still off; no Stripe Connect automated payouts.
+- Contest `adRevenueShare` (% of contest-page ad revenue to prize pool) is stored but never funded — prizePool is whatever admin enters.
+- Collaborator invite form doesn't include the revenue-share field (only editable after invite in the edit row).
+- Continuous-scroll reader doesn't record reading sessions (views + ad impressions are recorded).
+- Web push notifications, real-time co-editing/presence, change-suggestion mode, version history, AI-author pipeline, pgvector lore search (all in TASKS.md backlog).
