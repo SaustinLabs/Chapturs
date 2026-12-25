@@ -5,6 +5,7 @@ import {
   PlusIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline'
+import { useT } from '@/components/I18nProvider'
 
 type ReaderTheme = 'auto' | 'paper' | 'night'
 
@@ -37,6 +38,7 @@ export default function ChapterReaderSettings({
   onChange,
   onClose,
 }: ChapterReaderSettingsProps) {
+  const { t } = useT()
   const update = (patch: Partial<ReaderSettings>) => {
     onChange({ ...settings, ...patch })
   }
@@ -46,7 +48,7 @@ export default function ChapterReaderSettings({
       <div className="absolute inset-0 bg-black/30" onClick={onClose} />
       <div className="relative w-full max-w-sm bg-white dark:bg-gray-800 h-full overflow-y-auto shadow-xl border-l border-gray-200 dark:border-gray-700">
         <div className="sticky top-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Display Settings</h2>
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{t('settings.title')}</h2>
           <button onClick={onClose} className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
             <XMarkIcon className="w-5 h-5 text-gray-500 dark:text-gray-400" />
           </button>
@@ -55,7 +57,7 @@ export default function ChapterReaderSettings({
         <div className="p-4 space-y-6">
           {/* Font Size */}
           <section>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Font Size</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t('settings.fontSize')}</label>
             <div className="flex items-center gap-3">
               <button
                 onClick={() => {
@@ -85,7 +87,7 @@ export default function ChapterReaderSettings({
 
           {/* Font Family */}
           <section>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Font</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t('settings.font')}</label>
             <div className="grid grid-cols-2 gap-2">
               {FONT_FAMILY_OPTIONS.map((font) => (
                 <button
@@ -107,7 +109,7 @@ export default function ChapterReaderSettings({
           {/* Line Height */}
           <section>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Line Height: {settings.lineHeight.toFixed(1)}
+              {t('settings.lineHeight')}: {settings.lineHeight.toFixed(1)}
             </label>
             <input
               type="range"
@@ -122,12 +124,12 @@ export default function ChapterReaderSettings({
 
           {/* Theme */}
           <section>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Theme</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t('settings.theme')}</label>
             <div className="grid grid-cols-3 gap-2">
               {([
-                { value: 'auto', label: 'Auto', desc: 'System' },
-                { value: 'paper', label: 'Paper', desc: 'Warm' },
-                { value: 'night', label: 'Night', desc: 'Dark' },
+                { value: 'auto', label: t('settings.auto'), desc: t('settings.system') },
+                { value: 'paper', label: t('settings.paper'), desc: t('settings.warm') },
+                { value: 'night', label: t('settings.night'), desc: t('settings.dark') },
               ] as const).map(({ value, label, desc }) => (
                 <button
                   key={value}
@@ -148,7 +150,7 @@ export default function ChapterReaderSettings({
           {/* Brightness */}
           <section>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Brightness
+              {t('settings.brightness')}
             </label>
             <input
               type="range"
@@ -165,7 +167,7 @@ export default function ChapterReaderSettings({
             onClick={() => onChange(DEFAULT_READER_SETTINGS)}
             className="w-full py-2 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 border border-gray-200 dark:border-gray-600 rounded"
           >
-            Reset to Defaults
+            {t('settings.reset')}
           </button>
         </div>
       </div>

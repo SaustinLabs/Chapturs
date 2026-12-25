@@ -5,7 +5,7 @@ import { DEFAULT_LOCALE, isLocale, translate, type Locale, type TranslationKey }
 
 type I18nContextValue = {
   locale: Locale
-  t: (key: TranslationKey) => string
+  t: (key: TranslationKey, vars?: Record<string, string | number>) => string
 }
 
 const I18nContext = createContext<I18nContextValue>({
@@ -16,7 +16,7 @@ const I18nContext = createContext<I18nContextValue>({
 export function I18nProvider({ locale, children }: { locale?: string | null; children: React.ReactNode }) {
   const value = useMemo<I18nContextValue>(() => {
     const loc: Locale = isLocale(locale) ? locale : DEFAULT_LOCALE
-    return { locale: loc, t: (key) => translate(loc, key) }
+    return { locale: loc, t: (key, vars) => translate(loc, key, vars) }
   }, [locale])
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }

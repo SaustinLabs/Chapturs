@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import AppLayout from '@/components/AppLayout'
+import { useT } from '@/components/I18nProvider'
 import ChapterBlockRenderer from '@/components/ChapterBlockRenderer'
 import ChapterTopBar from '@/components/ChapterTopBar'
 import StickyAudioScrubber from '@/components/StickyAudioScrubber'
@@ -89,6 +90,7 @@ const FONT_FAMILY_OPTIONS = [
 ]
 
 export default function ChapterPage() {
+  const { t, locale } = useT()
   const params = useParams()
   const router = useRouter()
   const { data: session, status: sessionStatus } = useSession()
@@ -1451,9 +1453,9 @@ export default function ChapterPage() {
       <AppLayout>
         <div className="flex flex-col items-center justify-center h-64 text-center px-4">
           <BookOpen className="w-12 h-12 text-gray-600 mb-3 dark:text-gray-400" />
-          <h2 className="text-lg font-semibold text-white mb-1">Chapter not found</h2>
+          <h2 className="text-lg font-semibold text-white mb-1">{t('reader.chapterNotFound')}</h2>
           <p className="text-sm text-gray-500 mb-4 dark:text-gray-400">
-            This chapter may have been removed or the link is incorrect.
+            {t('reader.chapterRemoved')}
           </p>
           <Link
             href={`/story/${storyId}`}
@@ -1643,9 +1645,13 @@ export default function ChapterPage() {
         {translationPrompt && (
           <div className="mb-4 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/30 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
             <p className="flex-1 text-sm text-blue-900 dark:text-blue-100">
-              This chapter is in English. Translate it to{' '}
-              {({ es: 'Español', fr: 'Français', de: 'Deutsch', ja: '日本語', zh: '中文', pt: 'Português', ko: '한국어', it: 'Italiano', ru: 'Русский', ar: 'العربية' } as Record<string, string>)[translationPrompt.lang] || translationPrompt.lang}?
-              <span className="block text-xs opacity-70 mt-0.5">Machine translation uses one AI request for this chapter.</span>
+              {t('translation.promptTitle', {
+                lang: (() => {
+                  try { return new Intl.DisplayNames([locale], { type: 'language' }).of(translationPrompt.lang) || translationPrompt.lang }
+                  catch { return translationPrompt.lang }
+                })(),
+              })}
+              <span className="block text-xs opacity-70 mt-0.5">{t('translation.promptNote')}</span>
             </p>
             <div className="flex gap-2 shrink-0">
               <button
@@ -1656,7 +1662,7 @@ export default function ChapterPage() {
                 }}
                 className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors"
               >
-                Translate
+                {t('translation.promptTranslate')}
               </button>
               <button
                 onClick={() => {
@@ -1668,7 +1674,7 @@ export default function ChapterPage() {
                 }}
                 className="px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
               >
-                Read in English
+                {t('translation.promptReadOriginal')}
               </button>
             </div>
           </div>
@@ -1678,7 +1684,7 @@ export default function ChapterPage() {
         {showChapterList && (
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 mb-6 max-h-96 overflow-y-auto">
             <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-              <h3 className="font-semibold text-gray-900 dark:text-white">All Chapters</h3>
+              <h3 className="font-semibold text-gray-900 dark:text-white">{t('reader.allChapters')}</h3>
             </div>
             <div className="divide-y divide-gray-200 dark:divide-gray-700">
               {allSections.map((sec, index) => (
@@ -1693,10 +1699,10 @@ export default function ChapterPage() {
                   }`}
                 >
                   <div className="font-medium text-gray-900 dark:text-white">
-                    Chapter {sec.chapterNumber}: {sec.title}
+                    {t('reader.chapter', { n: sec.chapterNumber ?? '', title: sec.title })}
                   </div>
                   <div className="text-sm text-gray-500 dark:text-gray-400">
-                    {sec.wordCount} words • {sec.publishedAt ? new Date(sec.publishedAt).toLocaleDateString() : 'Draft'}
+                    {t('reader.words', { count: sec.wordCount })} • {sec.publishedAt ? new Date(sec.publishedAt).toLocaleDateString() : t('reader.draft')}
                   </div>
                 </button>
               ))}
@@ -1743,15 +1749,15 @@ export default function ChapterPage() {
               className="flex items-center space-x-2 px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronLeftIcon className="w-5 h-5" />
-              <span>Previous</span>
+              <span>{t('reader.prev')}</span>
             </button>
 
             <div className="text-center">
               <div className="text-sm text-gray-500 dark:text-gray-400">
-                Chapter {currentSectionIndex + 1} of {allSections.length}
+                {t('reader.chapterOf', { n: currentSectionIndex + 1, total: allSections.length })}
               </div>
               <div className="text-xs text-gray-400 dark:text-gray-400 mt-1">
-                {section.wordCount} words
+                {t('reader.words', { count: section.wordCount })}
               </div>
             </div>
 
@@ -1760,7 +1766,7 @@ export default function ChapterPage() {
               disabled={currentSectionIndex === allSections.length - 1}
               className="flex items-center space-x-2 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
             >
-              <span>Next</span>
+              <span>{t('reader.next')}</span>
               <ChevronRightIcon className="w-5 h-5" />
             </button>
           </div>
@@ -2038,7 +2044,7 @@ export default function ChapterPage() {
 
         {showMiniMap && (
           <div className="reader-sheet-rise md:hidden fixed bottom-20 right-3 z-[60] bg-white/95 dark:bg-gray-900/95 backdrop-blur border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg p-2">
-            <div className="text-[10px] text-gray-500 dark:text-gray-400 px-1 pb-1">Chapter Jump</div>
+            <div className="text-[10px] text-gray-500 dark:text-gray-400 px-1 pb-1">{t('reader.chapterJump')}</div>
             <div className="flex items-center gap-1">
               {[0.25, 0.5, 0.75, 1].map((percent) => (
                 <button
@@ -2094,7 +2100,7 @@ export default function ChapterPage() {
                 <div className="w-10 h-1.5 rounded-full bg-gray-300 dark:bg-gray-600" />
               </div>
               <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Story Glossary</h3>
+                <h3 className="text-sm font-semibold text-gray-900 dark:text-white">{t('reader.storyGlossary')}</h3>
                 <button
                   type="button"
                   onClick={() => {
@@ -2213,7 +2219,7 @@ export default function ChapterPage() {
             onClick={dismissOnboarding}
           >
             <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-4">
-              <h3 className="text-base font-bold text-gray-900 dark:text-white">Reader Controls</h3>
+              <h3 className="text-base font-bold text-gray-900 dark:text-white">{t('reader.readerControls')}</h3>
               <div className="space-y-3 text-left">
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">👈👉</span>
@@ -2256,7 +2262,7 @@ export default function ChapterPage() {
             <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-300 dark:border-gray-600 p-4 text-gray-900 dark:text-gray-100">
               <div className="flex items-start justify-between mb-3">
                 <div>
-                  <h3 className="text-base font-semibold text-gray-900 dark:text-white">Choose Character</h3>
+                  <h3 className="text-base font-semibold text-gray-900 dark:text-white">{t('reader.chooseCharacter')}</h3>
                   <p className="text-sm text-gray-700 dark:text-gray-300">Select who this fan art is for.</p>
                 </div>
                 <button
@@ -2293,8 +2299,8 @@ export default function ChapterPage() {
             <div className="w-full max-w-lg bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-300 dark:border-gray-600 p-4 text-gray-900 dark:text-gray-100 max-h-[90vh] overflow-y-auto">
               <div className="flex items-start justify-between mb-3">
                 <div>
-                  <h3 className="text-base font-semibold text-gray-900 dark:text-white">Submit Fan Art</h3>
-                  <p className="text-sm text-gray-700 dark:text-gray-300">Submit now. The author can review and confirm character details later.</p>
+                  <h3 className="text-base font-semibold text-gray-900 dark:text-white">{t('reader.submitFanArt')}</h3>
+                  <p className="text-sm text-gray-700 dark:text-gray-300">{t('reader.submitNow')}</p>
                 </div>
                 <button
                   onClick={() => setShowFanArtUploadModal(false)}
@@ -2306,7 +2312,7 @@ export default function ChapterPage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-sm font-medium text-gray-800 dark:text-gray-200 mb-1">Character Name</label>
+                  <label className="block text-sm font-medium text-gray-800 dark:text-gray-200 mb-1">{t('reader.characterName')}</label>
                   <input
                     type="text"
                     value={fanArtTargetCharacterName}

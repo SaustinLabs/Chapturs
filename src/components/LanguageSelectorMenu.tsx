@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useT } from '@/components/I18nProvider'
 
 interface LanguageSelectorMenuProps {
   workId: string
@@ -17,6 +18,7 @@ export default function LanguageSelectorMenu({
   onLanguageSelect,
   currentLanguage,
 }: LanguageSelectorMenuProps) {
+  const { t } = useT()
   const [loading, setLoading] = useState(false)
 
   // Hardcoded list of supported languages
@@ -35,7 +37,7 @@ export default function LanguageSelectorMenu({
       <div className="sticky top-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-            Select Language
+            {t('lang.select')}
           </h3>
           <button
             onClick={onClose}
@@ -82,7 +84,7 @@ export default function LanguageSelectorMenu({
           }}
           className="w-full text-sm text-blue-500 hover:text-blue-600 font-medium text-center dark:text-blue-400"
         >
-          + Suggest a Language
+          {t('lang.suggest')}
         </button>
       </div>
     </div>

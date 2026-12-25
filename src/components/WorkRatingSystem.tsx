@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useT } from '@/components/I18nProvider'
 import { StarIcon } from '@heroicons/react/24/outline'
 import { StarIcon as StarIconSolid } from '@heroicons/react/24/solid'
 
@@ -11,6 +12,7 @@ interface WorkRatingSystemProps {
 }
 
 export default function WorkRatingSystem({ workId, initialRating = 0, onRatingSubmitted }: WorkRatingSystemProps) {
+  const { t } = useT()
   const [rating, setRating] = useState(initialRating)
   const [hover, setHover] = useState(0)
   const [submitting, setSubmitting] = useState(false)
@@ -41,8 +43,8 @@ export default function WorkRatingSystem({ workId, initialRating = 0, onRatingSu
   return (
     <div className="bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700 p-8 shadow-xl">
       <div className="text-center mb-6">
-        <h3 className="text-xl font-black text-gray-900 dark:text-white mb-1">Enjoying this story?</h3>
-        <p className="text-sm text-gray-500 underline decoration-blue-500/30 dark:text-gray-400">Leave a rating to support the author</p>
+        <h3 className="text-xl font-black text-gray-900 dark:text-white mb-1">{t('rating.enjoying')}</h3>
+        <p className="text-sm text-gray-500 underline decoration-blue-500/30 dark:text-gray-400">{t('rating.leaveRating')}</p>
       </div>
 
       <div className="flex justify-center items-center space-x-2 mb-4">
@@ -71,7 +73,7 @@ export default function WorkRatingSystem({ workId, initialRating = 0, onRatingSu
       {showForm && (
         <div className="animate-in fade-in slide-in-from-top-4 duration-300">
           <textarea
-            placeholder="Add a review (optional)..."
+            placeholder={t('rating.reviewPlaceholder')}
             className="w-full p-4 bg-gray-50 dark:bg-gray-900 border-none rounded-2xl text-sm focus:ring-2 focus:ring-blue-500 mb-4 dark:text-white"
             value={comment}
             onChange={e => setComment(e.target.value)}
@@ -82,7 +84,7 @@ export default function WorkRatingSystem({ workId, initialRating = 0, onRatingSu
               disabled={submitting}
               className="bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-8 py-2 rounded-xl font-bold text-sm hover:scale-105 transition"
             >
-              Post Review
+              {t('rating.postReview')}
             </button>
           </div>
         </div>

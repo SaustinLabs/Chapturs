@@ -19,6 +19,7 @@ import TranslationSubmissionForm from './TranslationSubmissionForm'
 import AudiobookSubmissionForm from './AudiobookSubmissionForm'
 import ReportModal from './ReportModal'
 import { Tooltip } from '@/components/ui/Tooltip'
+import { useT } from '@/components/I18nProvider'
 
 interface ChapterTopBarProps {
   workId: string
@@ -53,6 +54,7 @@ export default function ChapterTopBar({
   onOpenSettings,
   onOpenGlossary,
 }: ChapterTopBarProps) {
+  const { t } = useT()
   const [showLanguageMenu, setShowLanguageMenu] = useState(false)
   const [showAudiobookMenu, setShowAudiobookMenu] = useState(false)
   const [showMoreMenu, setShowMoreMenu] = useState(false)
@@ -68,7 +70,7 @@ export default function ChapterTopBar({
           <div className="flex items-center space-x-2">
             {/* Language Selector */}
             <div className="relative">
-              <Tooltip content="Read this chapter in another language. Community translators submit translations with the author's approval." side="bottom">
+              <Tooltip content={t('topbar.langTooltip')} side="bottom">
               <button
                 onClick={() => {
                   setShowLanguageMenu(!showLanguageMenu)
@@ -80,7 +82,7 @@ export default function ChapterTopBar({
                     ? 'text-blue-600 dark:text-blue-400'
                     : 'text-gray-500 dark:text-gray-400'
                 }`}
-                title={`Language: ${targetLanguage?.toUpperCase() || 'EN'}`}
+                title={t('topbar.langTitle', { lang: targetLanguage?.toUpperCase() || 'EN' })}
               >
                 <GlobeAltIcon className="w-5 h-5" />
                 <span className="text-[11px] font-semibold uppercase tracking-wide">
@@ -105,7 +107,7 @@ export default function ChapterTopBar({
 
             {/* Audio Toggle */}
             <div className="relative">
-              <Tooltip content="Listen to a fan-narrated audiobook of this chapter. Authors can approve reader-submitted recordings." side="bottom">
+              <Tooltip content={t('topbar.audioTooltip')} side="bottom">
               <button
                 onClick={() => {
                   setShowAudiobookMenu(!showAudiobookMenu)
@@ -117,7 +119,7 @@ export default function ChapterTopBar({
                     ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20'
                     : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
-                title={`Audio: ${audioEnabled ? 'On' : 'Off'}`}
+                title={t('topbar.audioTitle', { state: audioEnabled ? t('topbar.on') : t('topbar.off') })}
               >
                 <SpeakerWaveIcon className="w-5 h-5" />
                 {audioEnabled && (
@@ -144,7 +146,7 @@ export default function ChapterTopBar({
 
           {/* Glossary / Characters index — desktop only (mobile uses bottom bar) */}
           {onOpenGlossary && (
-            <Tooltip content="Browse the story glossary and character index" side="bottom">
+            <Tooltip content={t('topbar.glossaryTooltip')} side="bottom">
               <button
                 onClick={() => {
                   setShowLanguageMenu(false)
@@ -153,10 +155,10 @@ export default function ChapterTopBar({
                   onOpenGlossary()
                 }}
                 className="hidden md:flex items-center gap-1.5 px-2 py-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-                title="Glossary & Characters"
+                title={t('topbar.glossaryTitle')}
               >
                 <BookOpenIcon className="w-5 h-5" />
-                <span className="text-[11px] font-semibold tracking-wide">Index</span>
+                <span className="text-[11px] font-semibold tracking-wide">{t('topbar.index')}</span>
               </button>
             </Tooltip>
           )}
@@ -164,7 +166,7 @@ export default function ChapterTopBar({
           {/* Right section: Subscribe, Bookmark, Like, More */}
           <div className="flex items-center space-x-2">
             {/* Subscribe */}
-            <Tooltip content="Get notified when new chapters drop. Subscriptions also help the author understand their readership." side="bottom">
+            <Tooltip content={t('topbar.subscribeTooltip')} side="bottom">
             <button
               onClick={onSubscribe}
               className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
@@ -173,16 +175,16 @@ export default function ChapterTopBar({
                   : 'bg-blue-500 hover:bg-blue-600 text-white'
               }`}
             >
-              {isSubscribed ? 'Subscribed' : 'Subscribe'}
+              {isSubscribed ? t('topbar.subscribed') : t('topbar.subscribe')}
             </button>
             </Tooltip>
 
             {/* Bookmark */}
-            <Tooltip content="Save to your private reading list. Bookmarks are never visible to the author." side="bottom">
+            <Tooltip content={t('topbar.bookmarkTooltip')} side="bottom">
             <button
               onClick={onBookmark}
               className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-              title="Bookmark"
+              title={t('topbar.bookmark')}
             >
               {isBookmarked ? (
                 <BookmarkSolid className="w-5 h-5 text-blue-500" />
@@ -193,11 +195,11 @@ export default function ChapterTopBar({
             </Tooltip>
 
             {/* Like */}
-            <Tooltip content="Show the author you love their work. Likes also help surface this story to new readers." side="bottom">
+            <Tooltip content={t('topbar.likeTooltip')} side="bottom">
             <button
               onClick={onLike}
               className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-              title="Like"
+              title={t('topbar.like')}
             >
               {isLiked ? (
                 <HeartSolid className="w-5 h-5 text-red-500" />
@@ -216,7 +218,7 @@ export default function ChapterTopBar({
                   setShowAudiobookMenu(false)
                 }}
                 className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-                title="More options"
+                title={t('topbar.more')}
               >
                 <EllipsisHorizontalIcon className="w-5 h-5 text-gray-500 dark:text-gray-400" />
               </button>
@@ -229,9 +231,9 @@ export default function ChapterTopBar({
                       setShowMoreMenu(false)
                     }}
                     className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-                    title="Translate a chapter and earn a share of its ad revenue once the author approves your submission."
+                    title={t('topbar.submitTranslationTitle')}
                   >
-                    📝 Submit Translation
+                    {t('topbar.submitTranslation')}
                   </button>
                   <button
                     onClick={() => {
@@ -239,9 +241,9 @@ export default function ChapterTopBar({
                       setShowMoreMenu(false)
                     }}
                     className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
-                    title="Record a narration and submit it for the author's approval. Earn a share of ad revenue from your approved recording."
+                    title={t('topbar.submitAudiobookTitle')}
                   >
-                    🎙️ Submit Audiobook
+                    {t('topbar.submitAudiobook')}
                   </button>
                   <div className="border-t border-gray-200 dark:border-gray-700 my-2"></div>
                   <button
@@ -251,7 +253,7 @@ export default function ChapterTopBar({
                     }}
                     className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
                   >
-                    ⚙️ Reading Settings
+                    {t('topbar.readingSettings')}
                   </button>
                   <button
                     onClick={() => {
@@ -260,7 +262,7 @@ export default function ChapterTopBar({
                     }}
                     className="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-gray-100 dark:hover:bg-gray-700"
                   >
-                    🚩 Report Issue
+                    {t('topbar.reportIssue')}
                   </button>
                 </div>
               )}

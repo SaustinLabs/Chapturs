@@ -6,6 +6,8 @@ import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import FeedCard from '@/components/FeedCard'
 import FeedCardSkeleton from '@/components/ui/FeedCardSkeleton'
 import { FeedItem } from '@/types'
+import { useT } from '@/components/I18nProvider'
+import { GENRE_KEYS, type TranslationKey } from '@/lib/i18n'
 
 const GENRES = [
   'Fantasy', 'Romance', 'Action', 'Horror', 'Mystery', 'Sci-Fi',
@@ -14,9 +16,9 @@ const GENRES = [
 ]
 
 const STATUS_OPTIONS = [
-  { label: 'Ongoing', value: 'ongoing' },
-  { label: 'Completed', value: 'completed' },
-  { label: 'Hiatus', value: 'hiatus' },
+  { labelKey: 'browse.ongoing' as const, value: 'ongoing' },
+  { labelKey: 'browse.completed' as const, value: 'completed' },
+  { labelKey: 'browse.hiatus' as const, value: 'hiatus' },
 ]
 
 const MATURITY_OPTIONS = [
@@ -27,16 +29,16 @@ const MATURITY_OPTIONS = [
 ]
 
 const FORMAT_OPTIONS = [
-  { label: 'Novel', value: 'novel' },
-  { label: 'Comic', value: 'comic' },
-  { label: 'Article', value: 'article' },
-  { label: 'Hybrid', value: 'hybrid' },
+  { labelKey: 'search.novel' as const, value: 'novel' },
+  { labelKey: 'search.comic' as const, value: 'comic' },
+  { labelKey: 'search.article' as const, value: 'article' },
+  { labelKey: 'search.hybrid' as const, value: 'hybrid' },
 ]
 
 const SORT_OPTIONS = [
-  { label: 'Popular', value: 'popular' },
-  { label: 'Recent', value: 'recent' },
-  { label: 'A–Z', value: 'alpha' },
+  { labelKey: 'browse.popular' as const, value: 'popular' },
+  { labelKey: 'browse.recent' as const, value: 'recent' },
+  { labelKey: 'browse.alpha' as const, value: 'alpha' },
 ]
 
 function Pill({
@@ -63,6 +65,7 @@ function Pill({
 }
 
 function SearchPageInner() {
+  const { t } = useT()
   const router = useRouter()
   const params = useSearchParams()
 
@@ -94,7 +97,7 @@ function SearchPageInner() {
       p.set('offset', String(newOffset))
 
       const res = await fetch(`/api/search?${p}`)
-      if (!res.ok) throw new Error('Search failed')
+      if (!res.ok) throw new Error(t('search.failed'))
       const data = await res.json()
       const newItems: FeedItem[] = data.data?.items || data.items || []
 
@@ -135,8 +138,8 @@ function SearchPageInner() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Search</h1>
-          <p className="text-gray-600 dark:text-gray-400">Find your next favourite story</p>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">{t('search.header')}</h1>
+          <p className="text-gray-600 dark:text-gray-400">{t('search.subtitle')}</p>
         </div>
 
         {/* Search input */}
@@ -146,7 +149,7 @@ function SearchPageInner() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by title, author, or description…"
+            placeholder={t('search.placeholder')}
             className="w-full pl-12 pr-10 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-violet-500 text-base"
           />
           {query && (
@@ -163,27 +166,28 @@ function SearchPageInner() {
         <div className="space-y-3 mb-8">
           {/* Genre */}
           <div>
-            <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Genre</p>
+            <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('search.genre')}</p>
             <div className="flex flex-wrap gap-2">
-              {GENRES.map((g) => (
-                <Pill key={g} label={g} active={genre === g} onClick={() => toggle(genre, g, setGenre)} />
-              ))}
+              {GENRES.map((g) => {
+                const gk = GENRE_KEYS[g] as TranslationKey | undefined
+                return <Pill key={g} label={gk ? t(gk) : g} active={genre === g} onClick={() => toggle(genre, g, setGenre)} />
+              })}
             </div>
           </div>
 
           {/* Row of small filter groups */}
           <div className="flex flex-wrap gap-6">
             <div>
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Status</p>
+              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('search.status')}</p>
               <div className="flex flex-wrap gap-2">
                 {STATUS_OPTIONS.map((o) => (
-                  <Pill key={o.value} label={o.label} active={status === o.value} onClick={() => toggle(status, o.value, setStatus)} />
+                  <Pill key={o.value} label={t(o.labelKey)} active={status === o.value} onClick={() => toggle(status, o.value, setStatus)} />
                 ))}
               </div>
             </div>
 
             <div>
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Rating</p>
+              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('search.rating')}</p>
               <div className="flex flex-wrap gap-2">
                 {MATURITY_OPTIONS.map((o) => (
                   <Pill key={o.value} label={o.label} active={maturityRating === o.value} onClick={() => toggle(maturityRating, o.value, setMaturityRating)} />
@@ -192,19 +196,19 @@ function SearchPageInner() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Format</p>
+              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('search.format')}</p>
               <div className="flex flex-wrap gap-2">
                 {FORMAT_OPTIONS.map((o) => (
-                  <Pill key={o.value} label={o.label} active={formatType === o.value} onClick={() => toggle(formatType, o.value, setFormatType)} />
+                  <Pill key={o.value} label={t(o.labelKey)} active={formatType === o.value} onClick={() => toggle(formatType, o.value, setFormatType)} />
                 ))}
               </div>
             </div>
 
             <div>
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Sort by</p>
+              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">{t('search.sortBy')}</p>
               <div className="flex flex-wrap gap-2">
                 {SORT_OPTIONS.map((o) => (
-                  <Pill key={o.value} label={o.label} active={sortBy === o.value} onClick={() => setSortBy(o.value)} />
+                  <Pill key={o.value} label={t(o.labelKey)} active={sortBy === o.value} onClick={() => setSortBy(o.value)} />
                 ))}
               </div>
             </div>
@@ -214,12 +218,12 @@ function SearchPageInner() {
         {/* Active filters summary */}
         {(genre || status || maturityRating || formatType) && (
           <div className="flex flex-wrap items-center gap-2 mb-6">
-            <span className="text-sm text-gray-500 dark:text-gray-400">Active filters:</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">{t('search.activeFilters')}</span>
             {[
               genre && { label: genre, clear: () => setGenre('') },
-              status && { label: STATUS_OPTIONS.find(o => o.value === status)?.label || status, clear: () => setStatus('') },
+              status && { label: (() => { const o = STATUS_OPTIONS.find(o => o.value === status); return o ? t(o.labelKey) : status })(), clear: () => setStatus('') },
               maturityRating && { label: maturityRating, clear: () => setMaturityRating('') },
-              formatType && { label: FORMAT_OPTIONS.find(o => o.value === formatType)?.label || formatType, clear: () => setFormatType('') },
+              formatType && { label: (() => { const o = FORMAT_OPTIONS.find(o => o.value === formatType); return o ? t(o.labelKey) : formatType })(), clear: () => setFormatType('') },
             ].filter(Boolean).map((f: any) => (
               <button
                 key={f.label}
@@ -234,7 +238,7 @@ function SearchPageInner() {
               onClick={() => { setGenre(''); setStatus(''); setMaturityRating(''); setFormatType('') }}
               className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 underline"
             >
-              Clear all
+              {t('search.clearAll')}
             </button>
           </div>
         )}
@@ -248,12 +252,12 @@ function SearchPageInner() {
           <div className="flex flex-col items-center justify-center min-h-64 text-center">
             <MagnifyingGlassIcon className="w-14 h-14 text-gray-300 dark:text-gray-600 mb-4" />
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-              {query || genre || status || maturityRating || formatType ? 'No results found' : 'Start searching'}
+              {query || genre || status || maturityRating || formatType ? t('search.noResults') : t('search.startSearching')}
             </h3>
             <p className="text-gray-500 dark:text-gray-400 max-w-sm">
               {query || genre || status || maturityRating || formatType
-                ? 'Try adjusting your filters or search terms.'
-                : 'Type a title, author name, or use the filters above to discover stories.'}
+                ? t('search.tryAdjusting')
+                : t('search.startHint')}
             </p>
           </div>
         ) : (
@@ -276,7 +280,7 @@ function SearchPageInner() {
                   onClick={() => fetchResults(offset, true)}
                   className="px-6 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-lg transition-colors"
                 >
-                  Load more
+                  {t('search.loadMore')}
                 </button>
               </div>
             )}

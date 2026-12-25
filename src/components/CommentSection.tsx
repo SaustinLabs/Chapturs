@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useMemo } from 'react'
+import { useT } from '@/components/I18nProvider'
 import { MessageSquare } from 'lucide-react'
 import { signIn } from 'next-auth/react'
 import CommentForm from './CommentForm'
@@ -25,6 +26,7 @@ export default function CommentSection({
   currentUserId,
   isCreator = false,
 }: CommentSectionProps) {
+  const { t } = useT()
   const [comments, setComments] = useState<Comment[]>([])
   const [loading, setLoading] = useState(true)
   const [sort, setSort] = useState<'newest' | 'oldest' | 'most-liked'>('newest')
@@ -159,7 +161,7 @@ export default function CommentSection({
         <div className="flex items-center gap-2">
           <MessageSquare className="w-5 h-5 text-gray-500 dark:text-gray-400" />
           <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-            Comments ({totalComments})
+            {t('comments.header', { count: totalComments })}
           </h2>
         </div>
 
@@ -169,9 +171,9 @@ export default function CommentSection({
           onChange={(e) => setSort(e.target.value as any)}
           className="px-3 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
-          <option value="newest">Newest First</option>
-          <option value="oldest">Oldest First</option>
-          <option value="most-liked">Most Liked</option>
+          <option value="newest">{t('comments.newest')}</option>
+          <option value="oldest">{t('comments.oldest')}</option>
+          <option value="most-liked">{t('comments.mostLiked')}</option>
         </select>
       </div>
 
@@ -186,13 +188,13 @@ export default function CommentSection({
       ) : (
         <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            Sign in to join the conversation
+            {t('comments.signInJoin')}
           </p>
           <button
             onClick={() => signIn('google')}
             className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors"
           >
-            Sign in
+            {t('comments.signIn')}
           </button>
         </div>
       )}
@@ -202,15 +204,15 @@ export default function CommentSection({
         canComment ? (
           <EmptyState
             icon={<MessageSquare className="w-12 h-12" />}
-            title="No comments yet"
-            description="Be the first to share your thoughts!"
+            title={t('comments.noComments')}
+            description={t('comments.beFirst')}
           />
         ) : (
           <EmptyState
             icon={<MessageSquare className="w-12 h-12" />}
-            title="No comments yet"
-            description="Sign in to join the conversation"
-            action={{ label: 'Sign in with Google', onClick: () => signIn('google') }}
+            title={t('comments.noComments')}
+            description={t('comments.signInJoin')}
+            action={{ label: t('comments.signInGoogle'), onClick: () => signIn('google') }}
           />
         )
       ) : (
@@ -238,7 +240,7 @@ export default function CommentSection({
             disabled={loadingMore}
             className="px-6 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50 dark:text-blue-300"
           >
-            {loadingMore ? 'Loading...' : 'Load More Comments'}
+            {loadingMore ? t('comments.loading') : t('comments.loadMore')}
           </button>
         </div>
       )}

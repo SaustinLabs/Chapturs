@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useT } from '@/components/I18nProvider'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 
 interface ReaderCharacter {
@@ -32,6 +33,7 @@ export default function ChapterMobileGlossary({
   glossaryTerms,
   onCharacterSelect,
 }: ChapterMobileGlossaryProps) {
+  const { t } = useT()
   const [tab, setTab] = useState<'characters' | 'terms'>('characters')
   const [query, setQuery] = useState('')
 
@@ -55,7 +57,7 @@ export default function ChapterMobileGlossary({
       <div className="relative bg-white dark:bg-gray-800 rounded-t-2xl max-h-[70vh] flex flex-col shadow-xl">
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Story Glossary</h2>
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{t('reader.storyGlossary')}</h2>
           <button onClick={onClose} className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700">
             <XMarkIcon className="w-5 h-5 text-gray-500 dark:text-gray-400" />
           </button>
@@ -71,7 +73,7 @@ export default function ChapterMobileGlossary({
                 : 'text-gray-500 hover:text-gray-700'
             }`}
           >
-            Characters
+            {t('glossary.characters')}
           </button>
           <button
             onClick={() => setTab('terms')}
@@ -81,7 +83,7 @@ export default function ChapterMobileGlossary({
                 : 'text-gray-500 hover:text-gray-700'
             }`}
           >
-            Glossary
+            {t('reader.glossary')}
           </button>
         </div>
 
@@ -101,7 +103,7 @@ export default function ChapterMobileGlossary({
           {tab === 'characters' && (
             <div className="space-y-2">
               {filteredCharacters.length === 0 && (
-                <p className="text-sm text-gray-500 py-4 text-center dark:text-gray-400">No characters found</p>
+                <p className="text-sm text-gray-500 py-4 text-center dark:text-gray-400">{t('glossary.noCharacters')}</p>
               )}
               {filteredCharacters.map((char) => (
                 <button
@@ -122,7 +124,7 @@ export default function ChapterMobileGlossary({
           {tab === 'terms' && (
             <div className="space-y-3">
               {filteredTerms.length === 0 && (
-                <p className="text-sm text-gray-500 py-4 text-center dark:text-gray-400">No terms found</p>
+                <p className="text-sm text-gray-500 py-4 text-center dark:text-gray-400">{t('glossary.noTerms')}</p>
               )}
               {filteredTerms.map((term) => (
                 <div key={term.id || term.term} className="p-3 rounded border border-gray-200 dark:border-gray-700">

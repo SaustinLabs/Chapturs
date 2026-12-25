@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { Tooltip } from '@/components/ui/Tooltip'
+import { useT } from '@/components/I18nProvider'
 
 const EMOJIS = ['❤️', '🔥', '😂', '😭', '🤯'] as const
 
@@ -12,6 +13,7 @@ interface ChapterReactionBarProps {
 }
 
 export default function ChapterReactionBar({ workId, sectionId }: ChapterReactionBarProps) {
+  const { t } = useT()
   const { data: session } = useSession()
   const [counts, setCounts] = useState<Record<string, number>>({})
   const [userReactions, setUserReactions] = useState<Set<string>>(new Set())
@@ -90,11 +92,11 @@ export default function ChapterReactionBar({ workId, sectionId }: ChapterReactio
     <div className="flex flex-col items-center gap-2 py-4">
       {/* Reaction label */}
       <Tooltip
-        content="Your reactions help us find more stories you'll enjoy — and surface this one to other readers like you."
+        content={t('reactions.tooltip')}
         side="top"
       >
         <p className="text-xs text-gray-400 dark:text-gray-400 tracking-wide uppercase cursor-default">
-          React to this chapter
+          {t('reactions.title')}
         </p>
       </Tooltip>
 
@@ -110,7 +112,7 @@ export default function ChapterReactionBar({ workId, sectionId }: ChapterReactio
               key={emoji}
               onClick={() => toggle(emoji)}
               disabled={!session?.user || isLoading}
-              title={session?.user ? `React with ${emoji}` : 'Sign in to react'}
+              title={session?.user ? t('reactions.reactWith', { emoji }) : t('reactions.signIn')}
               className={[
                 'flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-medium transition-all duration-150',
                 'border',
@@ -135,7 +137,7 @@ export default function ChapterReactionBar({ workId, sectionId }: ChapterReactio
       {/* Total reactions */}
       {total > 0 && (
         <p className="text-xs text-gray-400 dark:text-gray-400">
-          {total.toLocaleString()} reaction{total !== 1 ? 's' : ''}
+          {total === 1 ? t('reactions.countOne') : t('reactions.count', { count: total.toLocaleString() })}
         </p>
       )}
     </div>

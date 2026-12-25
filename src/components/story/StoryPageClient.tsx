@@ -1,6 +1,7 @@
 'use client'
 
 import TipButton from '@/components/TipButton'
+import { useT } from '@/components/I18nProvider'
 import { useState, useEffect, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
@@ -67,6 +68,7 @@ interface SeriesMembership {
 }
 
 export default function StoryPageClient({ initialWork, aiReview, featuredComments: initialFeaturedComments = [], relatedWorks = [], seriesMemberships = [], isFoundingCreator = false }: StoryPageClientProps) {
+  const { t } = useT()
   const params = useParams()
   const router = useRouter()
   const storyId = params?.id as string
@@ -247,14 +249,14 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
       <div className="flex flex-col justify-center items-center h-64 text-center">
         <div className="text-6xl mb-4">😕</div>
         <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-          Something went wrong
+          {t('story.somethingWrong')}
         </h2>
         <p className="text-gray-600 dark:text-gray-400 mb-4">{error}</p>
         <button
           onClick={() => window.location.reload()}
           className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
         >
-          Try Again
+          {t('story.tryAgain')}
         </button>
       </div>
     )
@@ -281,7 +283,7 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
       {openingChapter && (
         <div className="fixed inset-0 z-[90] bg-black/45 backdrop-blur-sm flex items-center justify-center pointer-events-none">
           <div className="reader-zoom-pulse w-28 h-28 rounded-3xl bg-white/20 border border-white/50 shadow-2xl flex items-center justify-center">
-            <span className="text-white text-xs font-semibold tracking-wide">Opening</span>
+            <span className="text-white text-xs font-semibold tracking-wide">{t('story.opening')}</span>
           </div>
         </div>
       )}
@@ -330,7 +332,7 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                         />
                         <span className="font-medium">{story.author.username}</span>
                         {isFoundingCreator && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white text-[10px] font-semibold" title="Founding Creator — one of the first 100 authors on Chapturs">
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white text-[10px] font-semibold" title={t('story.foundingCreator')}>
                             <span>★</span>
                             Founding
                           </span>
@@ -398,7 +400,7 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                       onClick={() => setShowFullDescription(!showFullDescription)}
                       className="text-blue-500 hover:text-blue-600 text-sm mt-2 dark:text-blue-400"
                     >
-                      {showFullDescription ? 'Show less' : 'Show more'}
+                      {showFullDescription ? t('story.showLess') : t('story.showMore')}
                     </button>
                   )}
                 </div>
@@ -409,7 +411,7 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                     <p className="text-sm text-gray-600 dark:text-gray-300 italic leading-relaxed">
                       {aiReview}
                     </p>
-                    <p className="mt-1.5 text-xs text-gray-400 dark:text-gray-400">AI summary</p>
+                    <p className="mt-1.5 text-xs text-gray-400 dark:text-gray-400">{t('story.aiSummary')}</p>
                   </div>
                 )}
 
@@ -418,7 +420,7 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                   <div className="mb-5">
                     <div className="relative overflow-hidden rounded-lg border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/10 px-4 py-3">
                       <div className="flex items-start gap-3">
-                        <span className="text-amber-500 mt-0.5 shrink-0" aria-label="Featured comment">✦</span>
+                        <span className="text-amber-500 mt-0.5 shrink-0" aria-label={t('story.featuredComment')}>✦</span>
                         <div className="min-w-0 flex-1">
                           <p className="text-sm text-gray-800 dark:text-gray-200 leading-relaxed line-clamp-3">
                             &ldquo;{featuredComments[featuredIdx].content}&rdquo;
@@ -511,24 +513,24 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                     <div className="text-2xl font-bold text-gray-900 dark:text-white">
                       {stats.views.toLocaleString()}
                     </div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">Views</div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400">{t('story.views')}</div>
                   </div>
                   <div className="text-center">
                     <div className="text-2xl font-bold text-gray-900 dark:text-white">
                       {stats.subscribers.toLocaleString()}
                     </div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">Subscribers</div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400">{t('story.subscribers')}</div>
                   </div>
                   <div className="text-center">
                     <div className="text-2xl font-bold text-gray-900 dark:text-white">
                       {stats.bookmarks.toLocaleString()}
                     </div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">Bookmarks</div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400">{t('story.bookmarks')}</div>
                   </div>
                   <div className="text-center">
                     <button
                       onClick={() => session?.user?.id && setShowRateModal(true)}
-                      title={session?.user?.id ? 'Rate this work' : 'Sign in to rate'}
+                      title={session?.user?.id ? t('story.rateThisWork') : t('story.signInToRate')}
                       className="group flex flex-col items-center focus:outline-none"
                     >
                       <div className="flex items-center space-x-1">
@@ -538,7 +540,7 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                         </span>
                       </div>
                       <span className="text-sm text-gray-500 dark:text-gray-400 group-hover:text-violet-500 dark:group-hover:text-violet-400 transition-colors">
-                        {stats.ratingCount > 0 ? `${stats.ratingCount} ratings` : 'Rate this'}
+                        {stats.ratingCount > 0 ? t('story.ratings', { count: stats.ratingCount }) : t('story.rateThis')}
                       </span>
                     </button>
                   </div>
@@ -552,14 +554,14 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                     className="flex items-center justify-center space-x-2 px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors flex-1 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <PlayIcon className="w-5 h-5" />
-                    <span>Start Reading</span>
+                    <span>{t('story.startReading')}</span>
                   </button>
                   <button
                     onClick={continueReading}
                     disabled={!story.sections || story.sections.length === 0}
                     className="flex items-center justify-center space-x-2 px-6 py-3 border border-blue-500 text-blue-500 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors flex-1 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    <span>{resumeSectionId ? 'Continue Reading' : 'Quick Start'}</span>
+                    <span>{resumeSectionId ? t('story.continueReading') : t('story.quickStart')}</span>
                   </button>
                   {session?.user?.id && story.author?.id && (
                     <button
@@ -590,7 +592,7 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
           <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-              Chapters ({story.sections?.length || 0})
+              {t('story.chaptersCount', { count: story.sections?.length || 0 })}
             </h2>
           </div>
 
@@ -598,8 +600,8 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
             {!story.sections || story.sections.length === 0 ? (
               <div className="p-8 text-center text-gray-500 dark:text-gray-400">
                 <div className="text-4xl mb-3">📝</div>
-                <h3 className="text-lg font-medium mb-2">No chapters yet</h3>
-                <p className="text-sm">Check back later for new content from this author.</p>
+                <h3 className="text-lg font-medium mb-2">{t('story.noChapters')}</h3>
+                <p className="text-sm">{t('story.checkBack')}</p>
               </div>
             ) : (
               story.sections.map((section, index) => (
@@ -611,27 +613,27 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
                       <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-1">
-                        Chapter {index + 1}: {section.title}
+                        {t('reader.chapter', { n: index + 1, title: section.title })}
                       </h3>
                       <div className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400">
                         <div className="flex items-center space-x-1">
                           <ClockIcon className="w-4 h-4" />
-                          <span>{section.publishedAt ? new Date(section.publishedAt).toLocaleDateString() : 'Draft'}</span>
+                          <span>{section.publishedAt ? new Date(section.publishedAt).toLocaleDateString() : t('story.draft')}</span>
                         </div>
                         <div className="flex items-center space-x-1">
                           <EyeIcon className="w-4 h-4" />
-                          <span>{section.wordCount} words</span>
+                          <span>{t('reader.words', { count: section.wordCount })}</span>
                         </div>
                       </div>
                     </div>
                     <div className="flex items-center space-x-2">
                       {(section as any).status === 'published' ? (
                         <span className="text-xs text-green-600 bg-green-100 dark:bg-green-900 dark:text-green-200 px-2 py-1 rounded">
-                          Published
+                          {t('story.published')}
                         </span>
                       ) : (
                         <span className="text-xs text-yellow-600 bg-yellow-100 dark:bg-yellow-900 dark:text-yellow-200 px-2 py-1 rounded">
-                          Draft
+                          {t('story.draft')}
                         </span>
                       )}
                     </div>
@@ -645,7 +647,7 @@ export default function StoryPageClient({ initialWork, aiReview, featuredComment
         {/* Readers Also Enjoyed */}
         {relatedWorks.length > 0 && (
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Readers Also Enjoyed</h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('story.readersAlsoEnjoyed')}</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {relatedWorks.map((w) => (
                 <Link key={w.id} href={`/story/${w.id}`} className="group">

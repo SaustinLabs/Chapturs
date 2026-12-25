@@ -3,8 +3,10 @@
 import { signIn } from "next-auth/react"
 import { useSearchParams, useRouter } from "next/navigation"
 import { useState, Suspense } from "react"
+import { useT } from '@/components/I18nProvider'
 
 function SignInContent() {
+  const { t } = useT()
   const searchParams = useSearchParams()
   const router = useRouter()
   const callbackUrl = searchParams.get('callbackUrl') || '/'
@@ -17,7 +19,7 @@ function SignInContent() {
     try {
       const res = await signIn('google', { callbackUrl, redirect: false })
       if (res?.error) {
-        setError('Sign in failed. Please try again.')
+        setError(t('auth.failed'))
         setIsLoading(false)
         return
       }
@@ -28,7 +30,7 @@ function SignInContent() {
       }
     } catch (err) {
       console.error('Sign in error:', err)
-      setError('Something went wrong. Please try again.')
+      setError(t('auth.error'))
       setIsLoading(false)
     }
   }
@@ -41,10 +43,10 @@ function SignInContent() {
             <span className="text-2xl">📚</span>
           </div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white">
-            Welcome to Chapturs
+            {t('auth.welcome')}
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
-            Sign in to access your personalized webnovel experience
+            {t('auth.subtitle')}
           </p>
         </div>
         
@@ -85,13 +87,13 @@ function SignInContent() {
                   </svg>
                 )}
               </span>
-              {isLoading ? 'Signing in...' : 'Continue with Google'}
+              {isLoading ? t('auth.signingIn') : t('auth.continueGoogle')}
             </button>
           </div>
           
           <div className="text-center">
             <p className="text-xs text-gray-500 dark:text-gray-400">
-              By signing in, you agree to our terms of service and privacy policy
+              {t('auth.terms')}
             </p>
           </div>
         </div>

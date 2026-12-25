@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { Globe, Send } from 'lucide-react'
+import { useT } from '@/components/I18nProvider'
 
 interface ChapterTranslationBannerProps {
   targetLanguage: string
@@ -21,6 +22,7 @@ export default function ChapterTranslationBanner({
   onRevertToOriginal,
   onSuggestionSubmit,
 }: ChapterTranslationBannerProps) {
+  const { t, locale } = useT()
   const { data: session } = useSession()
   const [showSuggestForm, setShowSuggestForm] = useState(false)
   const [suggestText, setSuggestText] = useState('')
@@ -34,19 +36,27 @@ export default function ChapterTranslationBanner({
 
   const languageName = (() => {
     try {
-      return new Intl.DisplayNames(['en'], { type: 'language' }).of(targetLanguage) ?? targetLanguage.toUpperCase()
+      return new Intl.DisplayNames([locale], { type: 'language' }).of(targetLanguage) ?? targetLanguage.toUpperCase()
     } catch {
       return targetLanguage.toUpperCase()
     }
   })()
 
+  const fromLanguageName = (() => {
+    try {
+      return new Intl.DisplayNames([locale], { type: 'language' }).of(detectedLanguage || 'en') ?? 'English'
+    } catch {
+      return 'English'
+    }
+  })()
+
   const handleSubmit = async () => {
     if (!session?.user?.id) {
-      setSuggestError('Please sign in to suggest translations.')
+      setSuggestError(t('translation.signIn'))
       return
     }
     if (!suggestText.trim()) {
-      setSuggestError('Please enter a suggestion.')
+      setSuggestError(t('translation.enterSuggestion'))
       return
     }
     setSubmitting(true)
@@ -58,7 +68,7 @@ export default function ChapterTranslationBanner({
       setSuggestionThanks(true)
       setTimeout(() => setSuggestionThanks(false), 5000)
     } catch {
-      setSuggestError('Failed to submit suggestion.')
+      setSuggestError(t('translation.failed'))
     } finally {
       setSubmitting(false)
     }
@@ -69,16 +79,13 @@ export default function ChapterTranslationBanner({
       {/* Info + show original */}
       <div className="flex items-center justify-center gap-3 text-xs text-gray-500 dark:text-gray-400">
         <span>
-          🌐 Translated from{' '}
-          <span className="font-medium text-gray-700 dark:text-gray-300">English</span>
-          {' '}to{' '}
-          <span className="font-medium text-gray-700 dark:text-gray-300">{languageName}</span>
+          🌐 {t('translation.translatedFromTo', { from: fromLanguageName, to: languageName })}
         </span>
         <button
           onClick={onRevertToOriginal}
           className="underline underline-offset-2 hover:text-gray-900 dark:hover:text-white transition-colors dark:text-gray-100"
         >
-          Show original
+          {t('translation.showOriginal')}
         </button>
       </div>
 
@@ -123,14 +130,14 @@ export default function ChapterTranslationBanner({
             className="text-xs text-blue-500 hover:text-blue-600 underline underline-offset-2 dark:text-blue-400"
           >
             <Send className="w-3 h-3 inline mr-1" />
-            Suggest improvement
+            {t('translation.suggest')}
           </button>
         </div>
       )}
 
       {suggestionThanks && !showSuggestForm && (
         <p className="text-xs text-green-600 dark:text-green-400 text-center">
-          Thanks — your suggestion was sent for review.
+          {t('translation.thanks')}
         </p>
       )}
 
@@ -140,7 +147,7 @@ export default function ChapterTranslationBanner({
           <textarea
             value={suggestText}
             onChange={(e) => setSuggestText(e.target.value)}
-            placeholder="Suggest a better translation..."
+            placeholder={t('translation.suggestPlaceholder')}
             rows={3}
             className="w-full px-3 py-2 text-sm border border-gray-200 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
           />
@@ -149,7 +156,7 @@ export default function ChapterTranslationBanner({
           )}
           {suggestionThanks && (
             <p className="text-xs text-green-600 dark:text-green-400 mt-1">
-              Thanks — your suggestion was sent for review.
+              {t('translation.thanks')}
             </p>
           )}
           <div className="flex justify-end gap-2 mt-2">
@@ -157,14 +164,14 @@ export default function ChapterTranslationBanner({
               onClick={() => setShowSuggestForm(false)}
               className="px-3 py-1 text-xs text-gray-500 hover:text-gray-700 dark:text-gray-300"
             >
-              Cancel
+              {t('translation.cancel')}
             </button>
             <button
               onClick={handleSubmit}
               disabled={submitting}
               className="px-3 py-1 text-xs bg-blue-500 text-white rounded hover:bg-blue-600 disabled:opacity-50"
             >
-              {submitting ? 'Sending...' : 'Submit'}
+              {submitting ? t('translation.sending') : t('translation.submit')}
             </button>
           </div>
         </div>

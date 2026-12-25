@@ -10,6 +10,7 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/EmptyState'
 import DataService from '@/lib/api/DataService'
 import { resolveCoverSrc } from '@/lib/images'
+import { useT } from '@/components/I18nProvider'
 
 interface LibraryItem {
   id: string
@@ -26,15 +27,16 @@ interface LibraryItem {
   shelf?: string
 }
 
-const SHELF_LABELS: Record<string, string> = {
-  all: 'All Bookmarks',
-  reading: 'Reading',
-  want_to_read: 'Want to Read',
-  on_hold: 'On Hold',
-  finished: 'Finished',
-}
+const SHELF_KEYS = {
+  all: 'library.allBookmarks',
+  reading: 'library.reading',
+  want_to_read: 'library.wantToRead',
+  on_hold: 'library.onHold',
+  finished: 'library.finished',
+} as const
 
 export default function LibraryPage() {
+  const { t } = useT()
   const { userId, isAuthenticated, isLoading } = useUser()
   const [libraryItems, setLibraryItems] = useState<LibraryItem[]>([])
   const [activeTab, setActiveTab] = useState<'all' | 'subscriptions' | 'bookmarks'>('all')
@@ -118,7 +120,7 @@ export default function LibraryPage() {
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600 dark:text-gray-400">Loading your library...</p>
+          <p className="text-gray-600 dark:text-gray-400">{t('library.loading')}</p>
         </div>
       </div>
     )
@@ -130,16 +132,16 @@ export default function LibraryPage() {
         <div className="text-center max-w-md">
           <BookmarkIcon className="w-16 h-16 text-gray-500 mx-auto mb-4 dark:text-gray-400" />
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-            Your Library
+            {t('library.title')}
           </h1>
           <p className="text-gray-600 dark:text-gray-400 mb-6">
-            Sign in to view your subscriptions and bookmarks, and keep track of your favorite stories.
+            {t('library.signInHint')}
           </p>
           <button
             onClick={() => signIn('google')}
             className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors"
           >
-            Sign In to Access Library
+            {t('library.signInButton')}
           </button>
         </div>
       </div>
@@ -152,10 +154,10 @@ export default function LibraryPage() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-            Your Library
+            {t('library.title')}
           </h1>
           <p className="text-gray-600 dark:text-gray-400">
-            Manage your subscriptions and bookmarks
+            {t('library.subtitle')}
           </p>
         </div>
 
@@ -171,7 +173,7 @@ export default function LibraryPage() {
                     : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
                 }`}
               >
-                All ({libraryItems.length})
+                {t('library.allTab')} ({libraryItems.length})
               </button>
               <button
                 onClick={() => { setActiveTab('subscriptions'); setShelfFilter('all') }}
@@ -182,7 +184,7 @@ export default function LibraryPage() {
                 }`}
               >
                 <UserIcon className="w-4 h-4 mr-1" />
-                Subscriptions ({libraryItems.filter(item => item.type === 'subscription').length})
+                {t('library.subscriptionsTab')} ({libraryItems.filter(item => item.type === 'subscription').length})
               </button>
               <button
                 onClick={() => { setActiveTab('bookmarks'); setShelfFilter('all') }}
@@ -193,7 +195,7 @@ export default function LibraryPage() {
                 }`}
               >
                 <BookmarkSolidIcon className="w-4 h-4 mr-1" />
-                Bookmarks ({libraryItems.filter(item => item.type === 'bookmark').length})
+                {t('library.bookmarksTab')} ({libraryItems.filter(item => item.type === 'bookmark').length})
               </button>
             </nav>
           </div>
@@ -211,7 +213,7 @@ export default function LibraryPage() {
                       : 'border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-violet-400 dark:hover:border-violet-400'
                   }`}
                 >
-                  {SHELF_LABELS[shelf]}
+                  {t(SHELF_KEYS[shelf])}
                 </button>
               ))}
             </div>
@@ -232,13 +234,13 @@ export default function LibraryPage() {
               activeTab === 'bookmarks' ? <BookmarkIcon className="w-12 h-12" /> :
               <HeartIcon className="w-12 h-12" />
             }
-            title={`No ${activeTab === 'all' ? 'library items' : activeTab} yet`}
+            title={t('library.emptyTitle', { what: activeTab === 'all' ? t('library.allTab') : activeTab === 'subscriptions' ? t('library.subscriptionsTab') : t('library.bookmarksTab') })}
             description={
               activeTab === 'subscriptions' 
-                ? 'Subscribe to authors to get notified of new content'
+                ? t('library.subscribeHint')
                 : activeTab === 'bookmarks'
-                ? 'Bookmark stories to save them for later'
-                : 'Start building your library by subscribing to authors and bookmarking stories'
+                ? t('library.bookmarkHint')
+                : t('library.emptyHint')
             }
           />
         ) : (
@@ -330,7 +332,7 @@ export default function LibraryPage() {
                         href={`/story/${item.workId}/chapter/${resumeMap[item.workId]}`}
                         className="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-sm rounded transition-colors"
                       >
-                        Resume
+                        {t('library.resume')}
                       </a>
                     )}
                     {item.type === 'bookmark' && item.workId && (
@@ -353,10 +355,10 @@ export default function LibraryPage() {
                         }}
                         className="px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 cursor-pointer min-w-0 max-w-[150px]"
                       >
-                        <option value="reading">Reading</option>
-                        <option value="want_to_read">Want to Read</option>
-                        <option value="on_hold">On Hold</option>
-                        <option value="finished">Finished</option>
+                        <option value="reading">{t('library.reading')}</option>
+                        <option value="want_to_read">{t('library.wantToRead')}</option>
+                        <option value="on_hold">{t('library.onHold')}</option>
+                        <option value="finished">{t('library.finished')}</option>
                       </select>
                     )}
                     <button
@@ -369,7 +371,7 @@ export default function LibraryPage() {
                       }}
                       className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white text-sm rounded transition-colors"
                     >
-                      Remove
+                      {t('library.remove')}
                     </button>
                   </div>
                 </div>
