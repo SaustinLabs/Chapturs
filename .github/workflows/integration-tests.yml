@@ -7,6 +7,7 @@ on:
       - 'src/lib/revenue/**'
       - 'src/lib/tips.ts'
       - 'src/lib/authz.ts'
+      - 'src/lib/import/**'
       - 'prisma/schema.prisma'
       - 'tests/integration/**'
       - 'package.json'
@@ -16,6 +17,7 @@ on:
       - 'src/lib/revenue/**'
       - 'src/lib/tips.ts'
       - 'src/lib/authz.ts'
+      - 'src/lib/import/**'
       - 'prisma/schema.prisma'
       - 'tests/integration/**'
       - 'package.json'
@@ -65,5 +67,5 @@ jobs:
               sys.exit(1)
           print('ok: no .js/.ts shadowing pairs in src')
           PY
-      - name: Revenue-engine integration tests
-        run: npx tsx --test tests/integration/revenue.test.ts
+      - name: Integration tests (revenue engine + import pipeline)
+        run: npx tsx --test tests/integration/revenue.test.ts tests/integration/import.test.ts
