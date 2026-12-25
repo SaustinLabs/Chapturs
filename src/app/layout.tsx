@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
+import { cookies } from 'next/headers'
 import './globals.css'
 import { AuthProvider } from '@/components/AuthProvider'
 import { ToastProvider } from '@/components/ui/Toast'
+import { I18nProvider } from '@/components/I18nProvider'
+import { LOCALE_COOKIE, isLocale, DEFAULT_LOCALE } from '@/lib/i18n'
 import { validateEnvironment } from '@/lib/config'
 import { auth } from '@/auth-edge'
 import ChunkRecovery from '@/components/ChunkRecovery'
@@ -78,9 +81,13 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   const session = await auth()
-  
+  // Site language: cookie set by <LocaleSwitcher/>; falls back to English.
+  const cookieStore = await cookies()
+  const cookieLocale = cookieStore.get(LOCALE_COOKIE)?.value
+  const locale = isLocale(cookieLocale) ? cookieLocale : DEFAULT_LOCALE
+
   return (
-    <html lang="en" className={`h-full dark ${inter.className}`}>
+    <html lang={locale} className={`h-full dark ${inter.className}`}>
       <head>
         <link
           rel="preconnect"
@@ -100,9 +107,11 @@ export default async function RootLayout({
         <ChunkRecovery />
         <PageViewTracker />
         <AuthProvider session={session}>
-          <ToastProvider>
-            <AppShell>{children}</AppShell>
-          </ToastProvider>
+          <I18nProvider locale={locale}>
+            <ToastProvider>
+              <AppShell>{children}</AppShell>
+            </ToastProvider>
+          </I18nProvider>
         </AuthProvider>
       </body>
     </html>

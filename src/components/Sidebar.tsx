@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useSession, signIn, signOut } from 'next-auth/react'
 import { usePathname, useRouter } from 'next/navigation'
+import { useT } from '@/components/I18nProvider'
 import Link from 'next/link'
 import {
   BookOpenIcon,
@@ -35,6 +36,7 @@ interface SidebarProps {
 }
 
 export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggleCollapsed }: SidebarProps) {
+  const { t } = useT()
   const [username, setUsername] = useState<string | null>(null)
   const [isContributor, setIsContributor] = useState(false)
   const [mobileUnreadCount, setMobileUnreadCount] = useState(0)
@@ -78,29 +80,29 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
   }
 
   const readerItems = [
-    { icon: HomeIcon, label: 'Home', href: '/' },
-    { icon: FireIcon, label: 'Trending', href: '/trending' },
-    { icon: BookmarkIcon, label: 'Library', href: '/library' },
-    { icon: BookOpenIcon, label: 'Subscriptions', href: '/subscriptions' },
-    { icon: ChartBarIcon, label: 'Reading Stats', href: '/reader/stats' },
-    { icon: MagnifyingGlassIcon, label: 'Search', href: '/search' },
-    { icon: CogIcon, label: 'Settings', href: '/reader/settings' },
+    { icon: HomeIcon, label: 'nav.home', href: '/' },
+    { icon: FireIcon, label: 'nav.trending', href: '/trending' },
+    { icon: BookmarkIcon, label: 'nav.library', href: '/library' },
+    { icon: BookOpenIcon, label: 'nav.subscriptions', href: '/subscriptions' },
+    { icon: ChartBarIcon, label: 'nav.readingStats', href: '/reader/stats' },
+    { icon: MagnifyingGlassIcon, label: 'nav.search', href: '/search' },
+    { icon: CogIcon, label: 'nav.settings', href: '/reader/settings' },
   ]
 
   const creatorItems = [
-    { icon: ChartBarIcon, label: 'Dashboard', href: '/creator/dashboard' },
-    { icon: PencilIcon, label: 'Upload', href: '/creator/upload' },
-    { icon: DocumentTextIcon, label: 'Manage Stories', href: '/creator/works' },
-    { icon: PhotoIcon, label: 'Fanart', href: '/creator/fanart' },
-    { icon: ChartBarIcon, label: 'Analytics', href: '/creator/analytics' },
-    { icon: CurrencyDollarIcon, label: 'Monetization', href: '/creator/monetization' },
-    { icon: CogIcon, label: 'Settings', href: '/creator/settings' },
+    { icon: ChartBarIcon, label: 'nav.dashboard', href: '/creator/dashboard' },
+    { icon: PencilIcon, label: 'nav.upload', href: '/creator/upload' },
+    { icon: DocumentTextIcon, label: 'nav.manageStories', href: '/creator/works' },
+    { icon: PhotoIcon, label: 'nav.fanart', href: '/creator/fanart' },
+    { icon: ChartBarIcon, label: 'nav.analytics', href: '/creator/analytics' },
+    { icon: CurrencyDollarIcon, label: 'nav.monetization', href: '/creator/monetization' },
+    { icon: CogIcon, label: 'nav.settings', href: '/creator/settings' },
   ]
 
   const contributorItems = [
-    { icon: ChartBarIcon, label: 'Dashboard', href: '/contributor/dashboard' },
-    { icon: BookOpenIcon, label: 'Translations', href: '/contributor/translations' },
-    { icon: PhotoIcon, label: 'Fanart', href: '/contributor/fanart' },
+    { icon: ChartBarIcon, label: 'nav.dashboard', href: '/contributor/dashboard' },
+    { icon: BookOpenIcon, label: 'nav.translations', href: '/contributor/translations' },
+    { icon: PhotoIcon, label: 'nav.fanart', href: '/contributor/fanart' },
   ]
 
   const currentItems = currentHub === 'reader' ? readerItems : currentHub === 'creator' ? creatorItems : contributorItems
@@ -108,10 +110,10 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
   const isCreatorEditorRoute = pathname.startsWith('/creator/editor')
   const shouldShowMobileNav = !isReaderChapterRoute && !isCreatorEditorRoute
   const hubOptions: { id: 'reader' | 'creator' | 'contributor'; label: string; title: string; locked?: boolean }[] = [
-    { id: 'reader', label: 'Reader', title: 'Reader Hub' },
-    { id: 'creator', label: 'Creator', title: 'Creator Hub', locked: !session },
+    { id: 'reader', label: t('nav.reader'), title: t('nav.readerHub') },
+    { id: 'creator', label: t('nav.creator'), title: t('nav.creatorHub'), locked: !session },
   ]
-  if (isContributor) hubOptions.push({ id: 'contributor', label: 'Contributor', title: 'Contributor Hub' })
+  if (isContributor) hubOptions.push({ id: 'contributor', label: t('nav.contributor'), title: t('nav.contributorHub') })
 
   return (
     <>
@@ -260,14 +262,14 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
                   }
                   transition-colors
                 `}
-                title={requiresAuth ? `${item.label} (Sign in required)` : item.label}
+                title={requiresAuth ? `${t(item.label as any)} (${t('nav.signIn')})` : t(item.label as any)}
                 aria-current={isActive ? 'page' : undefined}
               >
                 <IconComponent className={`w-5 h-5 flex-shrink-0 ${isActive ? 'text-blue-600 dark:text-blue-400' : ''}`} />
                 <span className={`flex-1 overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out ${
                   isCollapsed ? 'max-w-0 opacity-0 ml-0' : 'max-w-[180px] opacity-100 ml-3'
                 }`}>
-                  {item.label}
+                  {t(item.label as any)}
                 </span>
                 {!isCollapsed && requiresAuth && (
                   <span className="text-xs">🔒</span>
@@ -356,7 +358,7 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
               <ArrowLeftOnRectangleIcon className="w-5 h-5 flex-shrink-0" />
               <span className={`overflow-hidden whitespace-nowrap transition-all duration-300 ease-in-out ${
                 isCollapsed ? 'max-w-0 opacity-0 ml-0' : 'max-w-[100px] opacity-100 ml-3'
-              }`}>Sign In</span>
+              }`}>{t('nav.signIn')}</span>
             </button>
           )}
         </div>
@@ -376,7 +378,7 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
             }`}
           >
             <BookmarkIcon className="w-5 h-5" />
-            <span>Library</span>
+            <span>{t('nav.library')}</span>
           </Link>
           <Link
             href="/subscriptions"
@@ -385,7 +387,7 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
             }`}
           >
             <BookOpenIcon className="w-5 h-5" />
-            <span>Following</span>
+            <span>{t('nav.following')}</span>
           </Link>
 
           {/* Centre — logo Home button, lifted above the bar */}
@@ -395,7 +397,7 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
             <span className="bg-white rounded-2xl p-1.5 shadow-lg flex items-center justify-center">
               <img src="/logo-transparent.png" alt="Home" className="w-9 h-9" />
             </span>
-            <span>Home</span>
+            <span>{t('nav.home')}</span>
           </Link>
 
           <Link
@@ -405,7 +407,7 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
             }`}
           >
             <MagnifyingGlassIcon className="w-5 h-5" />
-            <span>Search</span>
+            <span>{t('nav.search')}</span>
           </Link>
           <Link
             href="/notifications"
@@ -452,7 +454,7 @@ export default function Sidebar({ currentHub, onHubChange, isCollapsed, onToggle
                 }`}
               >
                 <IconComponent className="w-6 h-6 mb-1" />
-                <span className="truncate w-14 text-center">{item.label}</span>
+                <span className="truncate w-14 text-center">{t(item.label as any)}</span>
               </Link>
             )
           })}

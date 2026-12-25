@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useCallback, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { useT } from '@/components/I18nProvider'
+import { GENRE_KEYS } from '@/lib/i18n'
 import Link from 'next/link'
 import Image from 'next/image'
 import AppLayout from '@/components/AppLayout'
@@ -14,16 +16,16 @@ const GENRES = [
 ]
 
 const STATUS_OPTIONS = [
-  { value: '', label: 'All' },
-  { value: 'ongoing', label: 'Ongoing' },
-  { value: 'completed', label: 'Completed' },
-  { value: 'hiatus', label: 'Hiatus' },
+  { value: '', label: 'browse.all' },
+  { value: 'ongoing', label: 'browse.ongoing' },
+  { value: 'completed', label: 'browse.completed' },
+  { value: 'hiatus', label: 'browse.hiatus' },
 ]
 
 const SORT_OPTIONS = [
-  { value: 'popular', label: 'Popular' },
-  { value: 'recent', label: 'Recent' },
-  { value: 'alpha', label: 'A–Z' },
+  { value: 'popular', label: 'browse.popular' },
+  { value: 'recent', label: 'browse.recent' },
+  { value: 'alpha', label: 'browse.alpha' },
 ]
 
 const PAGE_SIZE = 24
@@ -31,6 +33,7 @@ const PAGE_SIZE = 24
 function BrowseContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
+  const { t } = useT()
 
   const [query, setQuery] = useState(searchParams.get('q') || '')
   const [genre, setGenre] = useState(searchParams.get('genre') || '')
@@ -130,7 +133,7 @@ function BrowseContent() {
     <div className="max-w-6xl mx-auto space-y-5">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Browse Stories</h1>
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{t('browse.title')}</h1>
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
           {loading && items.length === 0 ? 'Loading…' : totalLabel || 'Discover your next favourite read'}
         </p>
@@ -141,7 +144,7 @@ function BrowseContent() {
         <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 pointer-events-none dark:text-gray-400" />
         <input
           type="text"
-          placeholder="Search titles, authors…"
+          placeholder={t('browse.searchPlaceholder')}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="w-full pl-10 pr-24 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -150,7 +153,7 @@ function BrowseContent() {
           type="submit"
           className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-blue-500 hover:bg-blue-600 text-white text-sm rounded-lg transition-colors"
         >
-          Search
+          {t('nav.search')}
         </button>
       </form>
 
@@ -166,7 +169,7 @@ function BrowseContent() {
                 : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600 dark:hover:text-blue-400'
             }`}
           >
-            {g || 'All'}
+            {g ? t((GENRE_KEYS[g] || 'genre.fantasy') as any) : t('browse.all')}
           </button>
         ))}
       </div>
@@ -184,7 +187,7 @@ function BrowseContent() {
                   : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
               }`}
             >
-              {s.label}
+              {t(s.label as any)}
             </button>
           ))}
         </div>
@@ -199,7 +202,7 @@ function BrowseContent() {
                   : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
               }`}
             >
-              {s.label}
+              {t(s.label as any)}
             </button>
           ))}
         </div>
@@ -272,7 +275,7 @@ function BrowseContent() {
                 onClick={loadMore}
                 className="px-6 py-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl text-sm font-medium transition-colors"
               >
-                Load more
+                {t('browse.loadMore')}
               </button>
             </div>
           )}

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { resolveCoverSrc } from '@/lib/images'
 import { ArrowRightIcon } from '@heroicons/react/24/outline'
+import { useT } from '@/components/I18nProvider'
 
 interface Work {
   id: string
@@ -16,6 +17,7 @@ interface Work {
 }
 
 export default function NewAndPromisingSection() {
+  const { t } = useT()
   const [works, setWorks] = useState<Work[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -47,13 +49,13 @@ export default function NewAndPromisingSection() {
     <section className="mb-8">
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-lg font-bold text-gray-900 dark:text-white">
-          ✨ New &amp; Promising
+          ✨ {t('home.newPromising')}
         </h2>
         <Link
           href="/browse?sort=recent"
           className="flex items-center gap-1 text-sm text-blue-600 dark:text-blue-400 hover:underline"
         >
-          See all <ArrowRightIcon className="w-3.5 h-3.5" />
+          {t('home.seeAll')} <ArrowRightIcon className="w-3.5 h-3.5" />
         </Link>
       </div>
 

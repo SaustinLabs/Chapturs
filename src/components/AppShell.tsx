@@ -3,6 +3,8 @@
 import { useState, createContext, useContext } from 'react'
 import { usePathname } from 'next/navigation'
 import Sidebar from './Sidebar'
+import LocaleSwitcher from './LocaleSwitcher'
+import { useT } from './I18nProvider'
 
 interface HubContextType {
   currentHub: 'reader' | 'creator' | 'contributor'
@@ -47,6 +49,7 @@ interface AppShellProps {
 
 export default function AppShell({ children }: AppShellProps) {
   const pathname = usePathname() || ''
+  const { t } = useT()
   const noShell = isNoShellRoute(pathname)
   // Dark mode is applied globally via className="dark" on <html> in layout.tsx
   const currentHub: 'reader' | 'creator' | 'contributor' = pathname.startsWith('/contributor')
@@ -86,13 +89,14 @@ export default function AppShell({ children }: AppShellProps) {
                 <span className="font-semibold text-gray-200">Chapturs</span>
               </div>
               <div className="flex flex-wrap items-center gap-4">
-                <a href="/features" className="hover:text-blue-400 transition-colors">Features</a>
-                <a href="/about" className="hover:text-blue-400 transition-colors">About</a>
-                <a href="/contests" className="hover:text-blue-400 transition-colors">Contests</a>
-                <a href="/legal/privacy" className="hover:text-blue-400 transition-colors">Privacy</a>
-                <a href="/legal/terms" className="hover:text-blue-400 transition-colors">Terms</a>
-                <a href="/legal/creator-agreement" className="hover:text-blue-400 transition-colors">Creator Agreement</a>
-                <a href="/about/roadmap" className="hover:text-blue-400 transition-colors">Roadmap</a>
+                <a href="/features" className="hover:text-blue-400 transition-colors">{t('footer.features')}</a>
+                <a href="/about" className="hover:text-blue-400 transition-colors">{t('footer.about')}</a>
+                <a href="/contests" className="hover:text-blue-400 transition-colors">{t('footer.contests')}</a>
+                <a href="/legal/privacy" className="hover:text-blue-400 transition-colors">{t('footer.privacy')}</a>
+                <a href="/legal/terms" className="hover:text-blue-400 transition-colors">{t('footer.terms')}</a>
+                <a href="/legal/creator-agreement" className="hover:text-blue-400 transition-colors">{t('footer.creatorAgreement')}</a>
+                <a href="/about/roadmap" className="hover:text-blue-400 transition-colors">{t('footer.roadmap')}</a>
+                <LocaleSwitcher />
                 <a
                   href="https://x.com/chapturs"
                   target="_blank"

@@ -144,7 +144,7 @@ export default function BulkImportPage() {
                     type="url"
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
-                    placeholder="Google Docs link (anyone with the link), or a public .txt / HTML page"
+                    placeholder="Google Docs link, Syosetu link (ncode.syosetu.com/nXXXX/), or a public .txt / HTML page"
                     className="w-full bg-transparent border-none focus:outline-none text-gray-900 dark:text-white text-sm"
                   />
                 </div>
@@ -162,7 +162,7 @@ export default function BulkImportPage() {
                 </button>
               </div>
               <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
-                Google Docs: Share → General access → &ldquo;Anyone with the link&rdquo; (Viewer). RoyalRoad/Wattpad block automated downloads — paste or upload their text instead.
+                Google Docs: Share → General access → &ldquo;Anyone with the link&rdquo; (Viewer). Syosetu: paste the novel index URL (ncode.syosetu.com/nXXXX/) to import up to 60 chapters. RoyalRoad/Wattpad block automated downloads — paste or upload their text instead.
               </p>
             </div>
 

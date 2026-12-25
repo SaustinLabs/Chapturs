@@ -11,7 +11,7 @@ const MAX_TEXT_BYTES = 2_000_000
 const MAX_CHAPTERS = 60
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 
-export type ImportSourceKind = 'gdocs' | 'royalroad' | 'text' | 'html'
+export type ImportSourceKind = 'gdocs' | 'royalroad' | 'text' | 'html' | 'syosetu'
 
 export interface UrlImportResult {
   source: ImportSourceKind
@@ -212,9 +212,96 @@ async function importRoyalRoad(url: URL): Promise<UrlImportResult> {
   return { source: 'royalroad', chapters, note: `Imported ${chapters.length} RoyalRoad chapter(s). Review drafts before publishing.` }
 }
 
+/**
+ * 小説家になろう (Syosetu) import — ncode.syosetu.com works/chapters.
+ * Japanese text, one work per ncode code (e.g. https://ncode.syosetu.com/n9669bk/).
+ * TOC paginates via ?p=N; we walk the pager up to 4 pages / MAX_CHAPTERS.
+ * Used legitimately by authors cross-posting their own Syosetu novels.
+ */
+function syosetuLinesToText(html: string): string {
+  const blocks: string[] = []
+  const pRe = /<p[^>]*>([\s\S]*?)<\/p>/gi
+  let m: RegExpExecArray | null
+  while ((m = pRe.exec(html))) {
+    const inner = m[1].replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '')
+    const line = decodeHtmlEntities(inner).replace(/\u00a0/g, ' ').trimEnd()
+    blocks.push(line === '\u3000' ? '' : line)
+  }
+  let text = blocks.join('\n')
+  if (!text.trim()) text = htmlToPlainText(html)
+  return text.replace(/\n{3,}/g, '\n\n').trim()
+}
+
+async function importSyosetu(url: URL): Promise<UrlImportResult> {
+  const cm = url.pathname.match(/^\/(n[a-z0-9]{4,12})\b/i)
+  if (!cm) throw new ImportSourceError("That doesn't look like a Syosetu novel URL (expected ncode.syosetu.com/nXXXX/).")
+  const code = cm[1].toLowerCase()
+  const origin = `https://${url.hostname}`
+  const indexBase = `${origin}/${code}/`
+
+  // TOC (may be paginated via ?p=N)
+  let tocHtml = ''
+  let nextUrl: string | null = indexBase
+  for (let page = 1; page <= 5 && nextUrl; page++) {
+    const res = await fetchText(nextUrl, 'text/html')
+    tocHtml += '\n' + res.text
+    const nm = res.text.match(/href="([^"]*\/?p=\d+)"[^>]*class="[^"]*c-pager__item--next[^"]*"/i)
+              || res.text.match(/class="[^"]*c-pager__item--next[^"]*"[^>]*href="([^"]*)"/i)
+    nextUrl = nm ? new URL(nm[1], indexBase).toString() : null
+  }
+
+  const title = (tocHtml.match(/<h1[^>]*class="[^"]*p-novel__title[^"]*"[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '')
+    .replace(/<[^>]+>/g, '').trim()
+
+  const links: Array<{ url: string; title: string }> = []
+  const seen = new Set<string>()
+  const hrefRe = /href="([^"]+)"/g
+  let hm: RegExpExecArray | null
+  while ((hm = hrefRe.exec(tocHtml)) && links.length < MAX_CHAPTERS) {
+    const href = hm[1]
+    if (!href.startsWith('/' + code + '/')) continue
+    const num = href.slice(code.length + 2).replace(/\/$/, '')
+    if (!/^\d+$/.test(num) || seen.has(num)) continue
+    seen.add(num)
+    const tail = tocHtml.slice(hm.index, hm.index + 500)
+    const gt = tail.indexOf('>')
+    const closeIdx = gt >= 0 ? tail.indexOf('</a>', gt) : -1
+    const linkTitle = closeIdx > gt ? decodeHtmlEntities(tail.slice(gt + 1, closeIdx).replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim() : ''
+    links.push({ url: origin + href, title: linkTitle || `第${num}話` })
+  }
+  if (links.length === 0) {
+    throw new ImportSourceError('No chapter links could be read from that Syosetu page. Make sure the URL is a novel index (…/nXXXX/).')
+  }
+
+  const chapters: ImportChapter[] = []
+  for (const link of links) {
+    try {
+      const ch = await fetchText(link.url, 'text/html')
+      const chTitle = (ch.text.match(/<h1[^>]*class="[^"]*p-novel__title[^"]*"[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '')
+        .replace(/<[^>]+>/g, '').trim() || link.title
+      const inner = extractContainer(ch.text, 'js-novel-text') || extractContainer(ch.text, 'p-novel__text')
+      const content = inner ? syosetuLinesToText(inner) : ''
+      if (content.length > 5) chapters.push({ title: chTitle, content })
+    } catch {
+      // skip individual chapter failures
+    }
+    await new Promise((r) => setTimeout(r, 250))
+  }
+  if (chapters.length === 0) throw new ImportSourceError('Syosetu returned pages but no chapter text could be extracted.')
+  return {
+    source: 'syosetu',
+    chapters,
+    note: `Imported ${chapters.length} Syosetu chapter(s) from ${title || code} (Japanese text). Review drafts before publishing.`,
+  }
+}
+
 export async function fetchUrlImport(rawUrl: string, opts: { splitPattern?: string } = {}): Promise<UrlImportResult> {
   const url = assertPublicHttpUrl(rawUrl.trim())
   const host = url.hostname.toLowerCase()
+
+  if (/(^|\.)syosetu\.com$/.test(host) && /^\/(n[a-z0-9]{4,12})\b/i.test(url.pathname)) {
+    return importSyosetu(url)
+  }
 
   if ((host === 'docs.google.com' || host === 'docs.googleusercontent.com') && url.pathname.includes('/document/')) {
     return importGoogleDoc(url, opts.splitPattern)
