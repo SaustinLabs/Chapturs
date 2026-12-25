@@ -414,22 +414,32 @@ export default function ChapterPage() {
       return
     }
 
+    // Site language cookie (set by the footer language switcher) beats the
+    // browser locale — a Spanish-site visitor on an English book gets the
+    // translate prompt in Spanish.
+    const readSiteLanguage = () => {
+      const m = document.cookie.match(/(?:^|; )chapturs_locale=([^;]+)/)
+      return m ? decodeURIComponent(m[1]).split('-')[0].toLowerCase() : ''
+    }
+
     // Try to read user profile preference first (fire-and-forget)
     fetch('/api/user/profile')
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data?.preferredLanguage && data.preferredLanguage !== 'en') {
           applyLang(data.preferredLanguage)
-        } else {
+        } else if (!applyLang(readSiteLanguage())) {
           // Fall back to browser locale
           const browserLang = navigator.language || ''
           applyLang(browserLang)
         }
       })
       .catch(() => {
-        // Not signed in or network error — fall back to browser locale
-        const browserLang = navigator.language || ''
-        applyLang(browserLang)
+        // Not signed in or network error — site language cookie, then browser locale
+        if (!applyLang(readSiteLanguage())) {
+          const browserLang = navigator.language || ''
+          applyLang(browserLang)
+        }
       })
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []) // run once on mount
