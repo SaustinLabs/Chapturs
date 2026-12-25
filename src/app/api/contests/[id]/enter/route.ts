@@ -3,6 +3,7 @@ export const runtime = 'nodejs'
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/database/PrismaService'
 import { auth } from '@/auth'
+import { getAuthorId } from '@/lib/authz'
 import { 
   createErrorResponse, 
   createSuccessResponse, 
@@ -49,11 +50,8 @@ export async function POST(
 
     // 2. Verifications
     // Check ownership — Work.authorId references Author.id, not the session User id.
-    const author = await prisma.author.findUnique({
-      where: { userId: session.user.id },
-      select: { id: true },
-    })
-    if (!author || work.authorId !== author.id) {
+    const authorId = await getAuthorId(session.user.id)
+    if (!authorId || work.authorId !== authorId) {
       throw new ApiError('You can only submit your own work', 403, ApiErrorType.AUTHORIZATION_ERROR)
     }
 

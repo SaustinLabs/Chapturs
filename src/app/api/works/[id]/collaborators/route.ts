@@ -6,6 +6,7 @@ import { prisma } from '@/lib/database/PrismaService'
 import { createErrorResponse, createSuccessResponse } from '@/lib/api/errorHandling'
 import { resolveDbUserId } from '@/lib/resolveDbUserId'
 import { validatePatchCollaborator } from '@/lib/collaborationPatchValidation'
+import { getAuthorId } from '@/lib/authz'
 
 const ALLOWED_ROLES = ['editor', 'contributor'] as const
 
@@ -47,8 +48,8 @@ export async function GET(
     }
 
     // Work.authorId references Author.id, not the User id from the session.
-    const authorRow = await prisma.author.findUnique({ where: { userId: dbUserId }, select: { id: true } })
-    const isAuthor = !!authorRow && work.authorId === authorRow.id
+    const authorId = await getAuthorId(dbUserId)
+    const isAuthor = !!authorId && work.authorId === authorId
 
     if (!isAuthor) {
       const isCollaborator = await prisma.workCollaborator.findUnique({
@@ -100,8 +101,8 @@ export async function POST(
     }
 
     const work = await prisma.work.findUnique({ where: { id: workId } })
-    const authorRow = await prisma.author.findUnique({ where: { userId: dbUserId }, select: { id: true } })
-    if (!work || !authorRow || work.authorId !== authorRow.id) {
+    const authorId = await getAuthorId(dbUserId)
+    if (!work || !authorId || work.authorId !== authorId) {
       return NextResponse.json({ error: 'Only the author can invite collaborators' }, { status: 403 })
     }
 
@@ -210,8 +211,8 @@ export async function PATCH(
 
     const work = await prisma.work.findUnique({ where: { id: workId } })
     // Work.authorId is an Author.id — resolve it before the ownership comparison.
-    const authorRow = await prisma.author.findUnique({ where: { userId: dbUserId }, select: { id: true } })
-    const validation = validatePatchCollaborator({ dbUserId: authorRow?.id ?? '', work, body })
+    const authorId = await getAuthorId(dbUserId)
+    const validation = validatePatchCollaborator({ dbUserId: authorId ?? '', work, body })
     if (!validation.ok) {
       return NextResponse.json({ error: validation.error }, { status: validation.status })
     }
@@ -270,8 +271,8 @@ export async function DELETE(
     }
 
     const work = await prisma.work.findUnique({ where: { id: workId } })
-    const authorRow = await prisma.author.findUnique({ where: { userId: dbUserId }, select: { id: true } })
-    if (!work || !authorRow || work.authorId !== authorRow.id) {
+    const authorId = await getAuthorId(dbUserId)
+    if (!work || !authorId || work.authorId !== authorId) {
       return NextResponse.json({ error: 'Only the author can remove collaborators' }, { status: 403 })
     }
 

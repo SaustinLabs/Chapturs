@@ -15,7 +15,9 @@
     "test:e2e:mobile": "playwright test tests/mobile-smoke.spec.ts",
     "db:seed": "tsx prisma/seed.ts",
     "postinstall": "prisma generate",
-    "verify:monetization": "npx jest --testPathPattern='stripe-webhook|stripe-checkout|payouts-flow' --no-coverage"
+    "verify:monetization": "npx jest --testPathPattern='stripe-webhook|stripe-checkout|payouts-flow' --no-coverage",
+    "test:integration": "tsx --test tests/integration/*.test.ts",
+    "test:unit": "jest --no-coverage"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

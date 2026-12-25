@@ -1,0 +1,69 @@
+name: Integration Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/lib/revenue/**'
+      - 'src/lib/tips.ts'
+      - 'src/lib/authz.ts'
+      - 'prisma/schema.prisma'
+      - 'tests/integration/**'
+      - 'package.json'
+      - '.github/workflows/integration-tests.yml'
+  pull_request:
+    paths:
+      - 'src/lib/revenue/**'
+      - 'src/lib/tips.ts'
+      - 'src/lib/authz.ts'
+      - 'prisma/schema.prisma'
+      - 'tests/integration/**'
+      - 'package.json'
+  workflow_dispatch:
+
+jobs:
+  revenue-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: testpass
+          POSTGRES_DB: chapturs_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DATABASE_URL: postgresql://postgres:testpass@localhost:5432/chapturs_test
+      DIRECT_URL: postgresql://postgres:testpass@localhost:5432/chapturs_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - name: Push schema to throwaway Postgres
+        run: npx prisma db push --skip-generate --accept-data-loss
+      - name: Guard — no .js shadowing a sibling .ts in src
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          bad = []
+          for root, _dirs, files in os.walk('src'):
+              s = set(files)
+              for f in files:
+                  if f.endswith('.js') and (f[:-3] + '.ts') in s:
+                      bad.append(os.path.join(root, f))
+          if bad:
+              print('Stale .js files shadow their .ts siblings:', *bad, sep='\n  ')
+              sys.exit(1)
+          print('ok: no .js/.ts shadowing pairs in src')
+          PY
+      - name: Revenue-engine integration tests
+        run: npx tsx --test tests/integration/revenue.test.ts

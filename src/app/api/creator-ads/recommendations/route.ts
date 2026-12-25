@@ -8,6 +8,7 @@ export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
+import { getAuthorId } from '@/lib/authz'
 import { PrismaClient } from '@prisma/client'
 import { 
   CreatorRecommendationAd,
@@ -137,11 +138,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Recommended work not found' }, { status: 404 })
     }
 
-    const myAuthor = await prisma.author.findUnique({
-      where: { userId: session.user.id },
-      select: { id: true },
-    })
-    if (myAuthor && recommendedWork.authorId === myAuthor.id) {
+    const myAuthorId = await getAuthorId(session.user.id)
+    if (myAuthorId && recommendedWork.authorId === myAuthorId) {
       return NextResponse.json({ 
         error: 'Cannot recommend your own work' 
       }, { status: 400 })

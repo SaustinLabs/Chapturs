@@ -2,6 +2,7 @@ export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
+import { getAuthorId } from '@/lib/authz'
 import { prisma } from '@/lib/database/PrismaService'
 import { createErrorResponse, createSuccessResponse } from '@/lib/api/errorHandling'
 import OpenAI from 'openai'
@@ -34,11 +35,11 @@ export async function POST(
     }
 
     // Verify ownership — Work.authorId is an Author.id, not the session User id.
-    const [work, authorRow] = await Promise.all([
+    const [work, authorId] = await Promise.all([
       prisma.work.findUnique({ where: { id: workId } }),
-      prisma.author.findUnique({ where: { userId: session.user.id }, select: { id: true } }),
+      getAuthorId(session.user.id),
     ])
-    if (!work || !authorRow || work.authorId !== authorRow.id) {
+    if (!work || !authorId || work.authorId !== authorId) {
       return NextResponse.json({ error: 'Unauthorized to assess this work' }, { status: 403 })
     }
 
