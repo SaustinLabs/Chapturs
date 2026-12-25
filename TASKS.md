@@ -219,6 +219,11 @@ Schema (`WorkCollaborator`, `CollaborationActivity`) is in the DB. Only the UI a
 | 120 | Contest ad-revenue pooling | ✅ | Award now adds adRevenueShare% of settled ad revenue from entered works in the contest window into prizePool once (`Contest.adRevenueFunded`). Verified: $25 ads × 10% = $2.50 prize. |
 | 121 | Collaborator invite/remove/edit fixes + invite revenue-share field | ✅ | Fixed Author.id-vs-User.id in collab GET/POST/PATCH/DELETE; deleted stale `collaborationPatchValidation.js` that shadowed the .ts (PATCH always 401); re-invite of removed collab restores the row; invite form takes Rev %; revenueShare flow verified live. Also same ownership fix in works/[id]/assess + creator-ads recommendations. |
 | 122 | Continuous-scroll reader ReadingSession tracking | ✅ | Per-chapter session via sendBeacon on chapter change/hide/unmount (≥5s, ≥2% progress). |
+| 123 | Ownership helper + revenue integration tests in CI | ✅ | `src/lib/authz.ts`; `tests/integration/revenue.test.ts` on real Postgres (settlement, tips, premium pool, contest award, authz); `.github/workflows/integration-tests.yml` (postgres:16, .js/.ts shadow guard); jest via next/jest. Contest award logic moved to `src/lib/revenue/contestAward.ts`. |
+| 124 | Prisma migrations + no db push --accept-data-loss + verified backups | ✅ | Legacy migrations archived, baseline `20261225000000_init` marked applied on prod; deploy runs `prisma migrate deploy`; weekly pg_dump 17 backup (Sundays 03:15 UTC, 21-day retention, mode 600) restore-verified; `docs/operations/db-migrations-and-backups.md`. |
+| 125 | Creator analytics fixes + chapter completion funnel | ✅ | avgReadTime from durationSeconds, chapterDropoff uses selected viewCount; new `chapterCompletions` (views/sessions/avg depth/avg duration/finished %) + table on /creator/analytics. |
+| 126 | Earnings statement + CSV export | ✅ | `/api/creator/earnings` statement by month (ads/tips/premium/contests) + `?format=csv`; monetization page table + Export CSV link. |
+| 127 | Daily money-pipeline ops-check | ✅ | `/api/cron/ops-check` emails ADMIN_EMAIL on stalled settlement, zero-split revenue, or missed premium pool; VPS cron 07:00 UTC. |
 
 ---
 

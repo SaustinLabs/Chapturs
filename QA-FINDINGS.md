@@ -413,3 +413,37 @@ Ask: reopening a book (paginated chapter view or continuous "endless" scroll) sh
 - `ContinuousScrollReader` now records a `ReadingSession` per visible chapter (sendBeacon on chapter change / hide / unmount, ≥5s & ≥2% chapter progress), refs for latest sections/bookmark so loading chapters no longer restarts the session.
 
 **Remaining backlog (unchanged, larger features)**: web push notifications (needs VAPID keys + service worker), real-time co-editing/presence, change-suggestion mode, version history, AI-author pipeline, pgvector lore search. Stripe is still in TEST mode on the VPS — live keys + flipping `premium_enabled` / `creator_payouts` are owner actions.
+
+
+## QA loop pass 22 — foundations pass: authz helper + integration tests, migrations/backups, creator analytics & statement, ops-check (2026-12-25)
+
+**Identity/ownership**
+- `src/lib/authz.ts`: `getAuthorId`, `ensureAuthorId`, `isWorkOwner`. Refactored collaborators GET/POST/PATCH/DELETE, contests enter, works/assess, creator-ads recommendations onto it (comment in the file explains the Author.id vs User.id trap).
+- `src/lib/revenue/contestAward.ts`: contest judging/award logic extracted from the route (route = admin gate only) so it's testable.
+
+**Integration tests (real Postgres)**
+- `tests/integration/revenue.test.ts` — node:test via tsx against a real throwaway Postgres (docker locally; `postgres:16` service in CI). 5 tests, all passing:
+  1. authz: getAuthorId/isWorkOwner with real ids (explicitly asserts work.authorId != user.id).
+  2. settlement: 70/30 split, collaborator 25% + translator 20% (translated language), self-view & creator-promo zeroed, 5 split rows, wallets (incl. lazily-created partner Author), idempotent rerun.
+  3. tips: $5 → $0.25 fee / $4.75 credited, notification, duplicate completeTip no-op.
+  4. premium pool: $200 revenue → $140 creator pool, premium-only reading seconds 3600/1800 → $93.33/$46.67, sums to pool, rerun already_distributed, invalid month rejects.
+  5. contest award: ad pooling excludes out-of-window impressions, 10% of (25+60)=8.50 funded once, 60/40 prizes on $108.50 → 65.10/43.40, wallets+notifications, idempotent re-award, validation errors.
+- `.github/workflows/integration-tests.yml` (push/PR/dispatch; postgres:16 service; prisma db push; **guard failing CI when a .js shadows a sibling .ts in src/**; runs the suite). Dispatched manually: all green.
+- `jest.config.js` via `next/jest` so the existing `src/__tests__` TS tests actually transform/run now (previously every .ts suite failed to parse — 45 tests pass, 7 suites still fail because they touch Prisma without a DB/mocks; left as known debt).
+
+**Migrations & backups**
+- Archived 17 broken legacy migrations (`prisma/legacy-migrations/`, never matched prod; the initial one didn't even run on Postgres — `type "datetime" does not exist`).
+- New baseline `prisma/migrations/20261225000000_init/migration.sql` (2705 lines) generated from the current schema; verified on a fresh DB: `migrate deploy` applies clean, `migrate diff` vs schema is empty. Marked applied on prod (`migrate resolve --applied`); `_prisma_migrations` now contains the baseline as finished.
+- `.github/workflows/deploy-vps.yml` step 2b: `prisma validate` + `prisma migrate deploy` — **`db push --accept-data-loss` is gone from prod deploys** (deploy of `dafdd7e` ran green with migrate deploy).
+- `scripts/chapturs-backup.sh` → installed `/usr/local/bin/chapturs-backup.sh`, cron `15 3 * * 0` (Sundays 03:15 UTC): pg_dump 17 (installed PGDG `postgresql-client-17`; Ubuntu's pg_dump 16 refused Supabase 17.6) → `/var/backups/chapturs/*.sql.gz` mode 600, 21-day retention, log `/var/log/chapturs-backup.log`. First backup 6.8 MB. **Restore verified** into a scratch Postgres: 12 users, 31 works, 956 sections, 216 ad impressions.
+- `docs/operations/db-migrations-and-backups.md` runbook (how to add migrations, restore, run integration tests).
+
+**Creator analytics + earnings**
+- Fixed two silent analytics bugs: avgReadTime read non-existent `s.duration` (always 0 → now `durationSeconds/60` minutes); chapterDropoff read `section.viewCount` which the query never selected (all zeros → now selected, ordered by chapterNumber, guarded division).
+- New `chapterCompletions` in `/api/creator/analytics` (per work → per chapter: views, sessions, avg scroll depth, avg duration, finished %) and a **Chapter completion** table in CreatorAnalyticsDashboard. Verified page renders it.
+- `/api/creator/earnings`: new `statement[]` — per month ads (RevenueSplit) / tips / premium pool / contests (prize month = contest endDate) / total — plus `?format=csv` download (`text/csv`, attachment). Monetization page gains an Earnings statement table with Export CSV (hidden while statement is empty). Verified API + CSV header + content-type.
+
+**Money-pipeline ops-check**
+- `POST /api/cron/ops-check` (CRON_SECRET) — daily 07:00 UTC via `chapturs-cron.sh ops`: alerts ADMIN_EMAIL (Resend) if platform impressions older than 2h are unsettled (settlement stalled), if any settled impression has revenue>0 but zero splits, or if last month has premium revenue but no PremiumPoolRun. Ran live: `{ok:true, issues:[]}`.
+
+**Still open from the approved list**: Stripe Connect payouts + live keys; RoyalRoad/Google-Doc bulk import; immutable ledger + chargeback adjustments; impression bot-anomaly flags; dead-table cleanup (AdPlacementMetrics, Work.statistics); staging environment; web push / collaboration suite / AI author / pgvector; offsite (R2) backup copy.
