@@ -224,6 +224,9 @@ Schema (`WorkCollaborator`, `CollaborationActivity`) is in the DB. Only the UI a
 | 125 | Creator analytics fixes + chapter completion funnel | ✅ | avgReadTime from durationSeconds, chapterDropoff uses selected viewCount; new `chapterCompletions` (views/sessions/avg depth/avg duration/finished %) + table on /creator/analytics. |
 | 126 | Earnings statement + CSV export | ✅ | `/api/creator/earnings` statement by month (ads/tips/premium/contests) + `?format=csv`; monetization page table + Export CSV link. |
 | 127 | Daily money-pipeline ops-check | ✅ | `/api/cron/ops-check` emails ADMIN_EMAIL on stalled settlement, zero-split revenue, or missed premium pool; VPS cron 07:00 UTC. |
+| 128 | Import chapters from a link (Google Docs / public text+HTML / RoyalRoad best-effort) | ✅ | `POST /api/works/[id]/import/url` + import-page UI (link, file upload .docx/.pdf/.txt/.md/.html, paste, custom split regex); shared `src/lib/import/*`; SSRF guard, 2 MB/60-chapter caps; tests in `tests/integration/import.test.ts` (CI). Verified live: Gutenberg Alice → 13 draft chapters. RoyalRoad Cloudflare 403 → clear paste/upload message. |
+| 129 | Offsite R2 database backup upload | ✅ | `scripts/chapturs-r2-upload.py`: weekly dump → `r2://chapturs-images/backups/chapturs/`, size verified, 21-day prune; wired into `chapturs-backup.sh`; verified live (6.8 MB dump uploaded). |
+
 
 ---
 

@@ -447,3 +447,23 @@ Ask: reopening a book (paginated chapter view or continuous "endless" scroll) sh
 - `POST /api/cron/ops-check` (CRON_SECRET) — daily 07:00 UTC via `chapturs-cron.sh ops`: alerts ADMIN_EMAIL (Resend) if platform impressions older than 2h are unsettled (settlement stalled), if any settled impression has revenue>0 but zero splits, or if last month has premium revenue but no PremiumPoolRun. Ran live: `{ok:true, issues:[]}`.
 
 **Still open from the approved list**: Stripe Connect payouts + live keys; RoyalRoad/Google-Doc bulk import; immutable ledger + chargeback adjustments; impression bot-anomaly flags; dead-table cleanup (AdPlacementMetrics, Work.statistics); staging environment; web push / collaboration suite / AI author / pgvector; offsite (R2) backup copy.
+
+
+## QA loop pass 23 — import from link + upload files, R2 offsite backups (2026-12-25)
+
+**Import (growth lever)**
+- Shared lib: `src/lib/import/manuscript.ts` (`splitManuscript`, `splitWithPattern`, `countWords`, `htmlToPlainText`, `decodeHtmlEntities`) — paste importer refactored onto it; `src/lib/import/createSections.ts` creates draft sections (continues chapter numbering, canonical prose blocks, content hash).
+- New `POST /api/works/[id]/import/url`: owner/collaborator gate + `checkRateLimitAsync(import-url:<user>, 10 / 10 min)`; SSRF guard (http(s) only, no credentials, blocks localhost/.local/.internal/private IP ranges); 2 MB text cap; 25 s timeout; 60-chapter cap.
+  - Google Docs: `/document/d/<id>` → `export?format=txt` (login-wall HTML detected → clear "share as Anyone with the link" error); published `/document/d/e/.../pub` → HTML→text.
+  - Generic public text/HTML URLs: fetch → HTML-to-text (scripts/styles/nav stripped, paragraphs kept, entities decoded) → chapter split.
+  - RoyalRoad: best-effort chapter scrape; **Cloudflare 403s this VPS** → returns a clear message to paste or upload instead (verified live).
+- Import page (`/creator/works/[id]/import`) now has three paths: Import From Link (URL), Upload a File (`.docx`/`.pdf` via existing `/api/upload/parse-document`, `.txt`/`.md`/`.html` client-side), Paste Manuscript — plus an optional custom split regex that applies to paste and URL imports; errors shown at top.
+- Tests: `tests/integration/import.test.ts` (5 tests — heading split, fallback single chapter, regex split, HTML→text with script/style/nav stripping + entity decode, 9 SSRF rejections), added to the integration CI workflow.
+- **Verified live**: created temp draft work → imported `https://www.gutenberg.org/files/11/11-0.txt` → **13 draft chapters** (Front Matter + CHAPTER I..XII; ch.1 2184 words, ch.2 2097 words); SSRF 400; bogus Google Doc 400 "returned 404"; RoyalRoad 400 with fallback guidance; missing URL 400. Test work + sections deleted (works back to 31).
+
+**Offsite backups (R2)**
+- Installed `boto3` on VPS; `scripts/chapturs-r2-upload.py` → `/usr/local/bin/chapturs-r2-upload.py`: uploads each weekly dump to `r2://chapturs-images/backups/chapturs/<name>.sql.gz` (SigV4, endpoint from R2_ACCOUNT_ID), verifies remote size via head_object, prunes offsite copies older than 21 days.
+- `chapturs-backup.sh` calls it after a successful local dump (logs "r2 upload ok" / "FAILED (local backup is fine)").
+- Verified: dump 7,040,215 bytes uploaded to R2, head_object size matched, log shows `r2 upload ok`. Backup now exists in two places (VPS disk + Cloudflare R2).
+
+**Remaining from the approved list**: Stripe Connect payouts + live Stripe keys; immutable ledger + chargeback/refund adjustments; impression bot-anomaly flag queue; dead-table cleanup (AdPlacementMetrics, Work.statistics); staging environment; web push; collaboration suite (version history / suggestions / realtime); AI-author pipeline; pgvector lore search. RoyalRoad direct scrape needs a proxy/browser-extension export path (blocked by Cloudflare from servers).
