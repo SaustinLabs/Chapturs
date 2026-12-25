@@ -40,9 +40,6 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
               <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 Chapturs
               </h1>
-              <span className="px-3 py-1 bg-yellow-400 text-yellow-900 text-sm font-semibold rounded-full">
-                BETA
-              </span>
             </div>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto dark:text-gray-400">
               A creator-first webnovel platform that combines TikTok-style discovery with YouTube-style monetization
@@ -235,9 +232,6 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
         <div className="mb-4">
           <div className="flex items-center gap-2 mb-2">
             <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Welcome to Chapturs</h3>
-            <span className="px-2 py-0.5 bg-yellow-400 text-yellow-900 text-xs font-semibold rounded">
-              BETA
-            </span>
           </div>
           <p className="text-sm text-gray-600 dark:text-gray-400">
             We're building something special together

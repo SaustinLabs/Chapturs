@@ -84,9 +84,6 @@ export default function AppShell({ children }: AppShellProps) {
             <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-gray-500 dark:text-gray-400">
               <div className="flex items-center gap-3">
                 <span className="font-semibold text-gray-200">Chapturs</span>
-                <span className="px-2 py-0.5 bg-yellow-900/30 text-yellow-200 text-xs font-semibold rounded">
-                  BETA
-                </span>
               </div>
               <div className="flex flex-wrap items-center gap-4">
                 <a href="/features" className="hover:text-blue-400 transition-colors">Features</a>

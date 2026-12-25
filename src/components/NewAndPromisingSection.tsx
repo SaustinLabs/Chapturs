@@ -20,7 +20,7 @@ export default function NewAndPromisingSection() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('/api/search?sortBy=recent&limit=8')
+    fetch('/api/search?sortBy=recent&limit=8&hideClassics=1')
       .then((r) => r.json())
       .then((data) => {
         const items: any[] = data.data?.items || []

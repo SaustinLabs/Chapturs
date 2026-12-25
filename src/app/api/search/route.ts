@@ -27,9 +27,15 @@ export async function GET(request: NextRequest) {
     const publishedWithinDays = parseInt(searchParams.get('publishedWithinDays') || '0', 10)
     const limit = Math.min(parseInt(searchParams.get('limit') || '24', 10), 100)
     const offset = parseInt(searchParams.get('offset') || '0', 10)
+    // Homepage "New & Promising" excludes the public-domain Classics archive so
+    // original work is shown first (classics stay searchable / browsable).
+    const hideClassics = searchParams.get('hideClassics') === '1'
 
     const where: Record<string, any> = {
       status: { not: 'draft' },
+    }
+    if (hideClassics) {
+      where.NOT = { author: { user: { email: 'bot-imports@chapturs.com' } } }
     }
 
     if (q) {
