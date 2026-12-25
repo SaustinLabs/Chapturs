@@ -158,19 +158,24 @@ jobs:
           NEXT_PUBLIC_SENTRY_DSN: ${{ secrets.NEXT_PUBLIC_SENTRY_DSN }}
 
       # -------------------------------------------------------------------
-      # Step 2b: Run prisma db push on the runner (correct version already installed)
-      # The VPS uses --omit=dev so prisma isn't installed there.
+      # Step 2b: Apply versioned Prisma migrations on the runner.
+      # History: prod was created with `db push`; on 2026-12-25 the schema was
+      # baselined as migration 20261225000000_init and marked applied on prod
+      # (`prisma migrate resolve --applied`). From now on every schema change
+      # MUST ship as a new prisma/migrations/<timestamp>_<name>/migration.sql
+      # (generate with: npx prisma migrate dev --create-only --name <name>).
+      # No more `db push --accept-data-loss` on production.
       # -------------------------------------------------------------------
-      - name: Prisma db push
+      - name: Prisma migrate deploy
         run: |
           # Use DIRECT_URL if set, otherwise fall back to DATABASE_URL for both vars
-          PUSH_URL="${{ secrets.DIRECT_URL }}"
-          [ -z "$PUSH_URL" ] && PUSH_URL="${{ secrets.DATABASE_URL }}"
-          export DATABASE_URL="$PUSH_URL"
-          export DIRECT_URL="$PUSH_URL"
+          MIGRATE_URL="${{ secrets.DIRECT_URL }}"
+          [ -z "$MIGRATE_URL" ] && MIGRATE_URL="${{ secrets.DATABASE_URL }}"
+          export DATABASE_URL="$MIGRATE_URL"
+          export DIRECT_URL="$MIGRATE_URL"
           # Fail fast on schema errors before touching the database
           npx prisma validate
-          npx prisma db push --skip-generate --accept-data-loss
+          npx prisma migrate deploy
 
       # -------------------------------------------------------------------
       # Step 3: Set up SSH on the runner for rsync
