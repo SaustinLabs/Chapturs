@@ -386,3 +386,30 @@ Ask: reopening a book (paginated chapter view or continuous "endless" scroll) sh
 - Collaborator invite form doesn't include the revenue-share field (only editable after invite in the edit row).
 - Continuous-scroll reader doesn't record reading sessions (views + ad impressions are recorded).
 - Web push notifications, real-time co-editing/presence, change-suggestion mode, version history, AI-author pipeline, pgvector lore search (all in TASKS.md backlog).
+
+
+## QA loop pass 21 — premium pool, contest ad pooling, collaborator fixes, endless-reader sessions (2026-12-25)
+
+**Premium pool (built, per creator agreement 70/30 + reading time)**
+- New models: `PremiumRevenue` (one row per paid Stripe invoice), `PremiumPoolRun` (unique per month), `PremiumPoolDistribution` (per author per month).
+- Stripe webhook now handles `invoice.payment_succeeded` / `invoice.paid` → upserts `PremiumRevenue` (amount_paid, UTC paid month, subscriber resolved from subscription). Verified with a signed synthetic event: $9.99 invoice → row `{amount: 9.99, periodMonth: 2026-12, status: paid}`, duplicate delivery skipped.
+- `src/lib/revenue/premiumPool.ts`: month gross × `premium_creator_share_pct` (default 70) = creator pool, platform = rest; pool split pro-rata by `ReadingSession.durationSeconds` for **Premium subscribers only** (per the agreement); credits AuthorEarnings `premiumRevenue/totalRevenue/pendingPayout`, notifies each author, reconciles rounding cents to the top payee. Idempotent (unique month, race-safe P2002 handling). Returns `already_distributed` / `no_revenue` / `no_reading_time` otherwise.
+- `POST /api/cron/premium-pool` (CRON_SECRET; VPS cron 3rd of each month 06:00 UTC via `chapturs-cron.sh premium [month]`) + `GET/POST /api/admin/premium-pool` (verified admin: revenue by month, runs+top payouts, manual run).
+- Verified live with fixtures: $200 revenue (2 invoices) for 2026-11, premium reader sessions 3600s on work A + 1800s on work B, a non-premium 7200s session → pool $140, payouts **$93.33 / $46.67** (non-premium session excluded), wallets credited, 2 notifications, re-run → `already_distributed`. All fixtures reverted.
+
+**Contest ad-revenue pooling (built)**
+- `Contest.adRevenueFunded`; `POST /api/admin/contests/[id]/award` now adds `adRevenueShare% × Σ settled AdImpression.revenue` for entry works inside the contest window to `prizePool` **once** (atomic claim on `adRevenueFunded = 0`), then computes prizes from the topped-up pool.
+- Verified live: $25 settled impression on the entered work, contest share 10%, pool $0 → funded $2.50 → 1st place prize $2.50, wallet credited, contest completed. Cleaned up.
+
+**Collaborators — three silent Author.id/User.id bugs fixed (all invites/edits were broken)**
+- `POST /api/works/[id]/collaborators` compared `Work.authorId` (Author.id) to `session.user.id` → **every invite 403'd "Only the author can invite collaborators"**. Same bug in `DELETE`, `GET`, and in `validatePatchCollaborator` (PATCH → 403/401).
+- **Root cause of PATCH 401**: `src/lib/collaborationPatchValidation.js` (stale JS duplicate of the `.ts` module) shadowed the `.ts` (webpack/Node resolve `.js` first) and required a `session` param the route never passed → always `401 Unauthorized`. Deleted the `.js`, kept/updated the `.ts`, rewrote the regression test.
+- Re-inviting a previously removed collaborator used to 400 forever (soft-deleted row blocks unique key) — POST now restores the row (role/share reset, status active).
+- Invite form (`CreatorCollaboratorsHub`) gained an optional **Rev %** field sent as `revenueShare`.
+- Verified live end-to-end: invite with revenueShare 20 → GET lists it → PATCH revenueShare 30 (200) → DELETE → re-invite 10 (200). Cleaned up.
+- Also fixed the same ownership mismatch in `works/[id]/assess` (author QA trigger 403'd) and `creator-ads/recommendations` self-recommendation guard.
+
+**Continuous-scroll reader sessions**
+- `ContinuousScrollReader` now records a `ReadingSession` per visible chapter (sendBeacon on chapter change / hide / unmount, ≥5s & ≥2% chapter progress), refs for latest sections/bookmark so loading chapters no longer restarts the session.
+
+**Remaining backlog (unchanged, larger features)**: web push notifications (needs VAPID keys + service worker), real-time co-editing/presence, change-suggestion mode, version history, AI-author pipeline, pgvector lore search. Stripe is still in TEST mode on the VPS — live keys + flipping `premium_enabled` / `creator_payouts` are owner actions.
