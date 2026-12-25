@@ -6,6 +6,7 @@ import AppLayout from '@/components/AppLayout'
 import { useUser } from '@/hooks/useUser'
 import { signIn } from 'next-auth/react'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { 
@@ -17,6 +18,7 @@ import {
 } from '@heroicons/react/24/outline'
 
 export default function SubscriptionsPage() {
+  const { t } = useT()
   const { isAuthenticated, userName, isLoading } = useUser()
 
   if (isLoading) {
@@ -43,27 +45,27 @@ export default function SubscriptionsPage() {
           <div className="text-center py-12">
             <BookOpenIcon className="mx-auto h-12 w-12 text-gray-500 dark:text-gray-400" />
             <h1 className="mt-4 text-3xl font-bold text-gray-900 dark:text-white">
-              Your Subscriptions
+              {t('subs.yourSubs')}
             </h1>
             <p className="mt-2 text-gray-600 dark:text-gray-400 max-w-md mx-auto">
-              Sign in to subscribe to your favorite authors and never miss a new chapter.
+              {t('subs.signInHint')}
             </p>
             <div className="mt-8">
               <button
                 onClick={() => signIn('google')}
                 className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
               >
-                Sign in to view subscriptions
+                {t('subs.signInButton')}
               </button>
             </div>
             <div className="mt-6 text-sm text-gray-500 dark:text-gray-400">
-              <p>Browse stories without signing in:</p>
+              <p>{t('subs.browseWithout')}</p>
               <div className="mt-2 space-x-4">
                 <a href="/browse" className="text-blue-600 hover:text-blue-800 dark:text-blue-200">
-                  Discover Stories
+                  {t('subs.discover')}
                 </a>
                 <a href="/" className="text-blue-600 hover:text-blue-800 dark:text-blue-200">
-                  Reading Feed
+                  {t('subs.readingFeed')}
                 </a>
               </div>
             </div>
@@ -77,6 +79,7 @@ export default function SubscriptionsPage() {
 }
 
 function AuthenticatedSubscriptionsView() {
+  const { t } = useT()
   const router = useRouter()
   const { toast } = useToast()
   const [subscriptions, setSubscriptions] = useState<Array<{
@@ -147,7 +150,7 @@ function AuthenticatedSubscriptionsView() {
         setHasPrevPage(Boolean(data?.hasPrevPage))
       } catch (fetchError) {
         console.error('Failed to load subscriptions:', fetchError)
-        setError('Could not load your subscriptions right now. Please try again.')
+        setError(t('subs.loadError'))
       } finally {
         setLoading(false)
       }
@@ -238,9 +241,9 @@ function AuthenticatedSubscriptionsView() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Subscriptions</h1>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{t('subs.title')}</h1>
             <p className="text-gray-600 dark:text-gray-400 mt-1">
-              Keep track of your favorite ongoing stories
+              {t('subs.subtitle')}
             </p>
           </div>
           <div className="flex items-center space-x-4">
@@ -250,7 +253,7 @@ function AuthenticatedSubscriptionsView() {
                 setPage(1)
                 setQuery(e.target.value)
               }}
-              placeholder="Search title, author, genre..."
+              placeholder={t('subs.searchPlaceholder')}
               className="w-60 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
             />
             <select
@@ -261,9 +264,9 @@ function AuthenticatedSubscriptionsView() {
               }}
               className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
             >
-              <option value="updated">Recently Updated</option>
-              <option value="subscribed">Recently Subscribed</option>
-              <option value="alphabetical">Alphabetical</option>
+              <option value="updated">{t('subs.recentlyUpdated')}</option>
+              <option value="subscribed">{t('subs.recentlySubscribed')}</option>
+              <option value="alphabetical">{t('subs.alphabetical')}</option>
             </select>
           </div>
         </div>
@@ -286,8 +289,8 @@ function AuthenticatedSubscriptionsView() {
         {!loading && subscriptions.length === 0 ? (
           <EmptyState
             icon={<span className="text-5xl">📚</span>}
-            title="No subscriptions yet"
-            description="Start following your favorite stories to see them here"
+            title={t('subs.noSubs')}
+            description={t('subs.noSubsHint')}
           />
         ) : (
           <div className="space-y-4">
@@ -361,7 +364,7 @@ function AuthenticatedSubscriptionsView() {
                                 ? 'text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20'
                                 : 'text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700'
                             }`}
-                            title={subscription.notificationsEnabled ? 'Disable notifications' : 'Enable notifications'}
+                            title={subscription.notificationsEnabled ? t('subs.disableNotif') : t('subs.enableNotif')}
                           >
                             {subscription.notificationsEnabled ? (
                               <BellIcon className="w-5 h-5" />
@@ -374,7 +377,7 @@ function AuthenticatedSubscriptionsView() {
                             onClick={() => unsubscribe(subscription.author.id)}
                             className="px-3 py-1.5 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors dark:text-red-400"
                           >
-                            Unsubscribe
+                            {t('subs.unsubscribe')}
                           </button>
                           
                           <button
@@ -387,7 +390,7 @@ function AuthenticatedSubscriptionsView() {
                               router.push(`/story/${subscription.story.id}`)
                             }}
                           >
-                            {readingStatus.status === 'unread' ? 'Start Reading' : 'Continue'}
+                            {readingStatus.status === 'unread' ? t('story.startReading') : t('subs.continue')}
                           </button>
                         </div>
                       </div>
@@ -400,7 +403,7 @@ function AuthenticatedSubscriptionsView() {
             {!loading && subscriptions.length > 0 && (
               <div className="flex items-center justify-between pt-2">
                 <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Showing {subscriptions.length} of {total} subscriptions
+                  {t('subs.showing', { count: subscriptions.length, total })}
                 </p>
                 <div className="flex items-center gap-2">
                   <button
@@ -409,10 +412,10 @@ function AuthenticatedSubscriptionsView() {
                     disabled={!hasPrevPage}
                     className="px-3 py-1.5 text-sm rounded border border-gray-300 dark:border-gray-600 disabled:opacity-50"
                   >
-                    Previous
+                    {t('reader.prev')}
                   </button>
                   <span className="text-sm text-gray-600 dark:text-gray-300">
-                    Page {page} of {totalPages}
+                    {t('subs.pageOf', { page, total: totalPages })}
                   </span>
                   <button
                     type="button"
@@ -420,7 +423,7 @@ function AuthenticatedSubscriptionsView() {
                     disabled={!hasNextPage}
                     className="px-3 py-1.5 text-sm rounded border border-gray-300 dark:border-gray-600 disabled:opacity-50"
                   >
-                    Next
+                    {t('reader.next')}
                   </button>
                 </div>
               </div>

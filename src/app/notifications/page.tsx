@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import AppLayout from '@/components/AppLayout'
 import { BellIcon, BellAlertIcon, CheckIcon } from '@heroicons/react/24/outline'
+import { useT } from '@/components/I18nProvider'
 
 interface Notification {
   id: string
@@ -36,6 +37,7 @@ function timeAgo(dateStr: string) {
 }
 
 function NotificationsPage() {
+  const { t } = useT()
   const { data: session, status } = useSession()
   const router = useRouter()
   const [notifications, setNotifications] = useState<Notification[]>([])
@@ -85,12 +87,12 @@ function NotificationsPage() {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
         <BellIcon className="w-12 h-12 text-gray-600 mx-auto mb-4 dark:text-gray-400" />
-        <p className="text-gray-300 font-medium mb-2">Sign in to see your notifications</p>
+        <p className="text-gray-300 font-medium mb-2">{t('notif.signInHint')}</p>
         <a
           href="/auth/signin?callbackUrl=/notifications"
           className="inline-block mt-4 px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
         >
-          Sign in
+          {t('notif.signIn')}
         </a>
       </div>
     )
@@ -115,10 +117,10 @@ function NotificationsPage() {
             ? <BellAlertIcon className="w-6 h-6 text-blue-400" />
             : <BellIcon className="w-6 h-6 text-gray-500 dark:text-gray-400" />
           }
-          <h1 className="text-xl font-bold text-white">Notifications</h1>
+          <h1 className="text-xl font-bold text-white">{t('notif.title')}</h1>
           {unreadCount > 0 && (
             <span className="px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 text-xs font-semibold">
-              {unreadCount} unread
+              {t('notif.unread', { count: unreadCount })}
             </span>
           )}
         </div>
@@ -129,7 +131,7 @@ function NotificationsPage() {
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-blue-400 hover:bg-blue-500/10 transition-colors disabled:opacity-50"
           >
             <CheckIcon className="w-3.5 h-3.5" />
-            Mark all read
+            {t('notif.markAllRead')}
           </button>
         )}
       </div>
@@ -138,9 +140,9 @@ function NotificationsPage() {
       {notifications.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <BellIcon className="w-12 h-12 text-gray-600 mb-4 dark:text-gray-400" />
-          <p className="text-gray-500 font-medium dark:text-gray-400">No notifications yet</p>
+          <p className="text-gray-500 font-medium dark:text-gray-400">{t('notif.empty')}</p>
           <p className="text-gray-600 text-sm mt-1 dark:text-gray-400">
-            You'll see new subscribers, comments, likes, and chapter alerts here.
+            {t('notif.emptyHint')}
           </p>
         </div>
       ) : (

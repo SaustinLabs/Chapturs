@@ -11,6 +11,7 @@ import {
   DocumentTextIcon,
 } from '@heroicons/react/24/outline'
 import { resolveCoverSrc } from '@/lib/images'
+import { useT } from '@/components/I18nProvider'
 
 interface ReadingStats {
   worksRead: number
@@ -58,6 +59,7 @@ function formatDuration(minutes: number): string {
 }
 
 export default function ReaderStatsPage() {
+  const { t } = useT()
   const { isAuthenticated, isLoading: userLoading } = useUser()
   const [stats, setStats] = useState<ReadingStats | null>(null)
   const [loading, setLoading] = useState(true)
@@ -103,15 +105,15 @@ export default function ReaderStatsPage() {
         <div className="min-h-[60vh] flex items-center justify-center px-4">
           <div className="text-center max-w-md">
             <BookOpenIcon className="w-16 h-16 text-gray-500 mx-auto mb-4 dark:text-gray-400" />
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Reading Stats</h1>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{t('stats.title')}</h1>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
-              Sign in to see your personalized reading statistics.
+              {t('stats.signInHint')}
             </p>
             <button
               onClick={() => signIn('google')}
               className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors"
             >
-              Sign In
+              {t('stats.signIn')}
             </button>
           </div>
         </div>
@@ -124,8 +126,8 @@ export default function ReaderStatsPage() {
       <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-1">Reading Stats</h1>
-          <p className="text-gray-500 dark:text-gray-400">Your reading journey at a glance.</p>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-1">{t('stats.title')}</h1>
+          <p className="text-gray-500 dark:text-gray-400">{t('stats.journey')}</p>
         </div>
 
         {loading ? (
@@ -153,25 +155,25 @@ export default function ReaderStatsPage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
               <StatCard
                 icon={<BookOpenIcon className="w-6 h-6" />}
-                label="Works Read"
+                label={t('stats.worksRead')}
                 value={stats.worksRead.toString()}
                 color="text-blue-600 bg-blue-50 dark:bg-blue-900/20 dark:text-blue-400"
               />
               <StatCard
                 icon={<ClockIcon className="w-6 h-6" />}
-                label="Time Spent"
+                label={t('stats.timeSpent')}
                 value={formatDuration(stats.totalMinutes)}
                 color="text-purple-600 bg-purple-50 dark:bg-purple-900/20 dark:text-purple-400"
               />
               <StatCard
                 icon={<DocumentTextIcon className="w-6 h-6" />}
-                label="Words Read"
+                label={t('stats.wordsRead')}
                 value={formatNumber(stats.totalWords)}
                 color="text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 dark:text-emerald-400"
               />
               <StatCard
                 icon={<FireIcon className="w-6 h-6" />}
-                label="Day Streak"
+                label={t('stats.dayStreak')}
                 value={stats.currentStreak.toString()}
                 color="text-orange-600 bg-orange-50 dark:bg-orange-900/20 dark:text-orange-400"
                 accent={stats.currentStreak > 0}
@@ -180,7 +182,7 @@ export default function ReaderStatsPage() {
 
             {/* ── Reading Heatmap ── */}
             <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 mb-8 shadow-sm">
-              <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Reading Activity</h2>
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">{t('stats.readingActivity')}</h2>
               <ReadingHeatmap data={stats.heatmap} />
             </div>
 
@@ -188,10 +190,10 @@ export default function ReaderStatsPage() {
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
               {/* Genre Breakdown */}
               <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
-                <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Genre Profile</h2>
+                <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">{t('stats.genreProfile')}</h2>
                 {stats.genreBreakdown.length === 0 ? (
                   <p className="text-gray-500 text-sm text-center py-8 dark:text-gray-400">
-                    Start reading to build your genre profile!
+                    {t('stats.startToBuild')}
                   </p>
                 ) : (
                   <GenreBreakdown data={stats.genreBreakdown} />
@@ -200,11 +202,11 @@ export default function ReaderStatsPage() {
 
               {/* Recent Reading */}
               <div className="lg:col-span-3 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
-                <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Recently Read</h2>
+                <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">{t('stats.recentlyRead')}</h2>
                 {stats.recentReads.length === 0 ? (
                   <div className="text-center py-8">
-                    <p className="text-gray-500 mb-3 dark:text-gray-400">No reading history yet.</p>
-                    <a href="/" className="text-blue-600 hover:text-blue-500 text-sm font-medium dark:text-blue-400">Explore stories →</a>
+                    <p className="text-gray-500 mb-3 dark:text-gray-400">{t('stats.noHistory')}</p>
+                    <a href="/" className="text-blue-600 hover:text-blue-500 text-sm font-medium dark:text-blue-400">{t('stats.explore')}</a>
                   </div>
                 ) : (
                   <div className="space-y-3 max-h-[400px] overflow-y-auto pr-1">
@@ -236,7 +238,7 @@ export default function ReaderStatsPage() {
                           <p className="text-xs text-gray-500 dark:text-gray-400">
                             {read.sectionTitle
                               ? `Ch. ${read.chapterNumber || '?'}: ${read.sectionTitle}`
-                              : 'Started reading'}
+                              : t('stats.startedReading')}
                           </p>
                         </div>
                         {/* Progress */}
