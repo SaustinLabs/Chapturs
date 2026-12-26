@@ -4,8 +4,10 @@ import { useRef, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import AppLayout from '@/components/AppLayout'
 import { CloudArrowUpIcon, CheckCircleIcon, LinkIcon } from '@heroicons/react/24/outline'
+import { useT } from '@/components/I18nProvider'
 
 export default function BulkImportPage() {
+  const { t } = useT()
   const { id } = useParams()
   const router = useRouter()
   const [text, setText] = useState('')
@@ -26,7 +28,7 @@ export default function BulkImportPage() {
       body: JSON.stringify({ text: payloadText, splitPattern: splitPattern.trim() || undefined }),
     })
     const data = await res.json().catch(() => ({}))
-    if (!res.ok) throw new Error(data?.error || data?.message || `Import failed (HTTP ${res.status})`)
+    if (!res.ok) throw new Error(data?.error || data?.message || t('import.failed'))
     setSuccess(data?.data?.count ?? 0)
   }
 
@@ -37,7 +39,7 @@ export default function BulkImportPage() {
     try {
       await importText('paste', text)
     } catch (e) {
-      fail(e instanceof Error ? e.message : 'Import failed — please check your connection and try again.')
+      fail(e instanceof Error ? e.message : t('import.failed'))
     } finally {
       setLoading(null)
     }
@@ -59,7 +61,7 @@ export default function BulkImportPage() {
       setNotice(data?.note || null)
       setSuccess(data?.count ?? 0)
     } catch (e) {
-      fail(e instanceof Error ? e.message : 'URL import failed.')
+      fail(e instanceof Error ? e.message : t('import.urlFailed'))
     } finally {
       setLoading(null)
     }
@@ -72,7 +74,7 @@ export default function BulkImportPage() {
       const name = file.name.toLowerCase()
       if (name.endsWith('.txt') || name.endsWith('.md')) {
         const body = await file.text()
-        if (!body.trim()) throw new Error('That file is empty.')
+        if (!body.trim()) throw new Error(t('import.empty'))
         await importText('file', body)
         return
       }
@@ -82,7 +84,7 @@ export default function BulkImportPage() {
         const html = await file.text()
         const doc = new DOMParser().parseFromString(html, 'text/html')
         const body = doc.body?.innerText || ''
-        if (!body.trim()) throw new Error('No readable text found in that HTML file.')
+        if (!body.trim()) throw new Error(t('import.noTextHtml'))
         await importText('file', body)
         return
       }
@@ -92,10 +94,10 @@ export default function BulkImportPage() {
       const res = await fetch('/api/upload/parse-document', { method: 'POST', body: fd })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data?.error || `Could not read that file (HTTP ${res.status})`)
-      if (!data?.text?.trim()) throw new Error('No readable text found in that file.')
+      if (!data?.text?.trim()) throw new Error(t('import.noText'))
       await importText('file', data.text)
     } catch (e) {
-      fail(e instanceof Error ? e.message : 'File import failed.')
+      fail(e instanceof Error ? e.message : t('import.fileFailed'))
     } finally {
       setLoading(null)
       if (fileRef.current) fileRef.current.value = ''
@@ -106,23 +108,23 @@ export default function BulkImportPage() {
     <AppLayout>
       <div className="max-w-4xl mx-auto p-8">
         <div className="mb-10">
-          <h1 className="text-3xl font-black text-gray-900 dark:text-white mb-2 tracking-tight">Bulk Chapter Import</h1>
+          <h1 className="text-3xl font-black text-gray-900 dark:text-white mb-2 tracking-tight">{t('import.bulkTitle')}</h1>
           <p className="text-gray-500 dark:text-gray-400">
-            Bring your chapters from anywhere — paste your manuscript, import from a link, or upload a file. We&apos;ll detect chapter breaks and create drafts.
+            {t('import.subtitle')}
           </p>
         </div>
 
         {success !== null ? (
           <div className="bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-800 p-8 rounded-[2rem] text-center">
             <CheckCircleIcon className="w-16 h-16 text-green-500 mx-auto mb-4" />
-            <h2 className="text-2xl font-black text-green-900 dark:text-green-100 mb-2">Import Successful!</h2>
-            <p className="text-green-700 dark:text-green-300 mb-2">Generated {success} draft chapters.</p>
+            <h2 className="text-2xl font-black text-green-900 dark:text-green-100 mb-2">{t('import.success')}</h2>
+            <p className="text-green-700 dark:text-green-300 mb-2">{t('import.generated', { count: success })}</p>
             {notice && <p className="text-sm text-green-700/80 dark:text-green-300/80 mb-6">{notice}</p>}
             <button
               onClick={() => router.push(`/creator/work/${id}/chapters`)}
               className="bg-green-600 text-white px-8 py-3 rounded-2xl font-black hover:bg-green-700 transition shadow-lg shadow-green-500/20"
             >
-              Go to Chapters
+              {t('import.goToChapters')}
             </button>
           </div>
         ) : (
@@ -135,7 +137,7 @@ export default function BulkImportPage() {
             {/* Import from link */}
             <div className="bg-white dark:bg-gray-800 rounded-[2rem] border border-gray-100 dark:border-gray-700 p-8 shadow-xl">
               <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-4 dark:text-gray-400">
-                Import From a Link
+                {t('import.fromLink')}
               </label>
               <div className="flex flex-col sm:flex-row gap-3">
                 <div className="flex-1 flex items-center gap-2 bg-gray-50 dark:bg-gray-900 rounded-2xl px-4 py-3">
@@ -144,7 +146,7 @@ export default function BulkImportPage() {
                     type="url"
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
-                    placeholder="Google Docs link, Syosetu link (ncode.syosetu.com/nXXXX/), or a public .txt / HTML page"
+                    placeholder={t('import.urlPlaceholder')}
                     className="w-full bg-transparent border-none focus:outline-none text-gray-900 dark:text-white text-sm"
                   />
                 </div>
@@ -158,18 +160,18 @@ export default function BulkImportPage() {
                   ) : (
                     <LinkIcon className="w-5 h-5" />
                   )}
-                  Import Link
+                  {t('import.importLink')}
                 </button>
               </div>
               <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
-                Google Docs: Share → General access → &ldquo;Anyone with the link&rdquo; (Viewer). Syosetu: paste the novel index URL (ncode.syosetu.com/nXXXX/) to import up to 60 chapters. RoyalRoad/Wattpad block automated downloads — paste or upload their text instead.
+                {t('import.linkHelp')}
               </p>
             </div>
 
             {/* Upload file */}
             <div className="bg-white dark:bg-gray-800 rounded-[2rem] border border-gray-100 dark:border-gray-700 p-8 shadow-xl">
               <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-4 dark:text-gray-400">
-                Upload a File
+                {t('import.uploadFile')}
               </label>
               <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <input
@@ -185,41 +187,41 @@ export default function BulkImportPage() {
                 {loading === 'file' && (
                   <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current"></div>
-                    Reading file…
+                    {t('import.reading')}
                   </div>
                 )}
               </div>
               <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
-                .docx, .pdf (text-based), .txt, .md, .html — up to 20 MB. Chapters split automatically on &ldquo;Chapter N&rdquo; / &ldquo;Part N&rdquo; headings.
+                {t('import.fileHelp')}
               </p>
             </div>
 
             {/* Paste manuscript */}
             <div className="bg-white dark:bg-gray-800 rounded-[2rem] border border-gray-100 dark:border-gray-700 p-8 shadow-xl">
               <label className="block text-xs font-black text-gray-500 uppercase tracking-widest mb-4 dark:text-gray-400">
-                Paste Manuscript Below
+                {t('import.pasteTitle')}
               </label>
               <textarea
                 className="w-full h-72 p-6 bg-gray-50 dark:bg-gray-900 rounded-2xl border-none focus:ring-2 focus:ring-blue-600 transition-all text-gray-900 dark:text-white font-serif text-lg leading-relaxed shadow-inner"
-                placeholder="Chapter 1: The Beginning... [rest of text] ... Chapter 2: The Journey..."
+                placeholder={t('import.manuscriptPlaceholder')}
                 value={text}
                 onChange={e => setText(e.target.value)}
               />
               <div className="mt-4">
                 <label className="block text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 dark:text-gray-400">
-                  Custom chapter split pattern (optional regex)
+                  {t('import.customPattern')}
                 </label>
                 <input
                   type="text"
                   value={splitPattern}
                   onChange={(e) => setSplitPattern(e.target.value)}
-                  placeholder="e.g.  ^(Chapter \d+.*)$   or   ^# (.+)$"
+                  placeholder={t('import.patternPlaceholder')}
                   className="w-full bg-gray-50 dark:bg-gray-900 rounded-xl px-4 py-2.5 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-600 focus:outline-none"
                 />
               </div>
               <div className="mt-6 flex items-center justify-between">
                 <div className="text-xs text-gray-500 font-bold dark:text-gray-400">
-                  Pro-tip: Start each chapter with &quot;Chapter [Number]&quot; or &quot;Section [Number]&quot; for best results.
+                  {t('import.tip')}
                 </div>
                 <button
                   onClick={handleImport}
@@ -231,7 +233,7 @@ export default function BulkImportPage() {
                   ) : (
                     <CloudArrowUpIcon className="w-6 h-6" />
                   )}
-                  Process Text
+                  {t('import.processText')}
                 </button>
               </div>
             </div>

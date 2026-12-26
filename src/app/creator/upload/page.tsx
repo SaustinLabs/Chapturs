@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import AppLayout from '@/components/AppLayout'
 import CoverUploadField from '@/components/CoverUploadField'
+import { useT } from '@/components/I18nProvider'
 import { useToast } from '@/components/ui/Toast'
 import { ContentFormat } from '@/types'
 import { 
@@ -34,6 +35,7 @@ const getFormatIcon = (format: ContentFormat): string => {
 }
 
 export default function UploadPage() {
+  const { t } = useT()
   const router = useRouter()
   const { toast } = useToast()
   const [newWork, setNewWork] = useState<NewWork>({
@@ -56,7 +58,7 @@ export default function UploadPage() {
 
   const handleCreateWork = async () => {
     if (!newWork.title || !newWork.description) {
-      toast.warning('Please fill in the title and description.')
+      toast.warning(t('creator.fillTitleDesc'))
       return
     }
 
@@ -112,12 +114,12 @@ export default function UploadPage() {
           toast.error(`Please fix the following errors: ${errorList}`)
         } else {
           // Generic error
-          toast.error(error.message || 'Failed to create work. Please try again.')
+          toast.error(error.message || t('creator.createFailed'))
         }
       }
     } catch (error) {
       console.error('Error creating work:', error)
-      toast.error('Failed to create work. Please try again.')
+      toast.error(t('creator.createFailedGeneric'))
     } finally {
       setIsSubmitting(false)
     }
@@ -153,27 +155,27 @@ export default function UploadPage() {
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Create New Work</h1>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{t('creator.newWork')}</h1>
           <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Start your creative journey by setting up a new work
+            {t('creator.newWorkSub')}
           </p>
         </div>
 
         <div className="space-y-6">
           {/* Basic Information */}
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Basic Information</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('creator.basicInfo')}</h3>
             
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Work Title *
+                  {t('creator.workTitle')} *
                 </label>
                 <input
                   type="text"
                   value={newWork.title}
                   onChange={(e) => setNewWork(prev => ({ ...prev, title: e.target.value }))}
-                  placeholder="Enter the title of your work..."
+                  placeholder={t('creator.titlePlaceholder')}
                   className={`w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white ${
                     errors.title 
                       ? 'border-red-500 dark:border-red-500' 
@@ -196,12 +198,12 @@ export default function UploadPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Description *
+                  {t('creator.description')} *
                 </label>
                 <textarea
                   value={newWork.description}
                   onChange={(e) => setNewWork(prev => ({ ...prev, description: e.target.value }))}
-                  placeholder="Describe your work - what is it about? What should readers expect?"
+                  placeholder={t('creator.descriptionPlaceholder')}
                   rows={4}
                   className={`w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white ${
                     errors.description 
@@ -218,7 +220,7 @@ export default function UploadPage() {
 
           {/* Format Type Selection */}
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Content Format</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('creator.contentFormat')}</h3>
             <div className="grid grid-cols-3 md:grid-cols-5 gap-4">
               {(['novel', 'article', 'comic', 'hybrid', 'experimental'] as ContentFormat[]).map((format) => (
                 <button
@@ -236,11 +238,11 @@ export default function UploadPage() {
                       {format}
                     </div>
                     <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                      {format === 'novel' && 'Chapters & Stories'}
-                      {format === 'article' && 'Essays & Analysis'}
-                      {format === 'comic' && 'Visual Stories'}
-                      {format === 'hybrid' && 'Mixed Media'}
-                      {format === 'experimental' && '🧪 Beta Features'}
+                      {format === 'novel' && t('creator.formatNovel')}
+                      {format === 'article' && t('creator.formatArticle')}
+                      {format === 'comic' && t('creator.formatComic')}
+                      {format === 'hybrid' && t('creator.formatHybrid')}
+                      {format === 'experimental' && '🧪 ' + t('creator.formatExperimental')}
                     </div>
                   </div>
                 </button>
@@ -250,7 +252,7 @@ export default function UploadPage() {
 
           {/* Genres */}
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Genres</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('creator.genres')}</h3>
             <div className="flex flex-wrap gap-2">
               {availableGenres.map((genre) => (
                 <button
@@ -270,12 +272,12 @@ export default function UploadPage() {
 
           {/* Tags */}
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Tags</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('creator.tags')}</h3>
             <div className="space-y-3">
               <div>
                 <input
                   type="text"
-                  placeholder="Add tags (press Enter)..."
+                  placeholder={t('creator.tagsPlaceholder')}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   onKeyPress={(e) => {
                     if (e.key === 'Enter') {
@@ -313,7 +315,7 @@ export default function UploadPage() {
               disabled={!newWork.title || !newWork.description || isSubmitting}
               className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors flex items-center space-x-2"
             >
-              <span>{isSubmitting ? 'Creating...' : 'Create Work & Start Writing'}</span>
+              <span>{isSubmitting ? t('creator.creating') : t('creator.createWorkStart')}</span>
               {!isSubmitting && <ArrowRightIcon className="w-5 h-5" />}
             </button>
           </div>
