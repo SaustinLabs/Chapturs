@@ -27,8 +27,11 @@ import {
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getServerLocale()
+  // the dictionary value already ends in '| Chapturs' and the root layout
+  // template appends '| Chapturs' again — strip it here.
+  const pageTitle = translate(locale, 'meta.features.title').replace(/ \| Chapturs$/, '')
   return {
-    title: translate(locale, 'meta.features.title'),
+    title: pageTitle,
     description: translate(locale, 'meta.features.description'),
     alternates: { canonical: 'https://chapturs.com/features', languages: alternateLanguages('/features') },
     openGraph: {

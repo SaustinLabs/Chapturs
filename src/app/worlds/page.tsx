@@ -7,7 +7,7 @@ import { OG_LOCALES } from '@/lib/metadata-i18n'
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getServerLocale()
-  const title = `${translate(locale, 'wv.title')} — Chapturs`
+  const title = translate(locale, 'wv.title')
   const description = translate(locale, 'wv.intro')
   return {
     title,

@@ -39,8 +39,19 @@ const NO_SHELL_PREFIXES = [
   '/admin-verify',
 ]
 
+// Locale-prefixed URLs (/es/worlds) reach the client with the prefix still on
+// usePathname() while the server rendered the rewritten path (/worlds). Strip
+// it before route checks so SSR and hydration agree (prevents React #418).
+const LOCALE_PREFIX_RE = /^\/(es|pt|fr|de|ja|zh)(?=\/|$)/
+
+export function stripLocalePrefix(pathname: string) {
+  const stripped = pathname.replace(LOCALE_PREFIX_RE, '')
+  return stripped || '/'
+}
+
 export function isNoShellRoute(pathname: string) {
-  return NO_SHELL_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + '/'))
+  const p = stripLocalePrefix(pathname)
+  return NO_SHELL_PREFIXES.some((prefix) => p === prefix || p.startsWith(prefix + '/'))
 }
 
 interface AppShellProps {
@@ -48,9 +59,10 @@ interface AppShellProps {
 }
 
 export default function AppShell({ children }: AppShellProps) {
-  const pathname = usePathname() || ''
+  const rawPathname = usePathname() || ''
+  const pathname = stripLocalePrefix(rawPathname)
   const { t } = useT()
-  const noShell = isNoShellRoute(pathname)
+  const noShell = isNoShellRoute(rawPathname)
   // Dark mode is applied globally via className="dark" on <html> in layout.tsx
   const currentHub: 'reader' | 'creator' | 'contributor' = pathname.startsWith('/contributor')
     ? 'contributor'
