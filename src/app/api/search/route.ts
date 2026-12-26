@@ -1,4 +1,5 @@
 import { workStatistics } from '@/lib/workStats'
+import { CLASSICS_AUTHOR_EMAIL } from '@/lib/classics'
 export const runtime = 'nodejs'
 
 import { NextRequest } from 'next/server'
@@ -27,15 +28,22 @@ export async function GET(request: NextRequest) {
     const publishedWithinDays = parseInt(searchParams.get('publishedWithinDays') || '0', 10)
     const limit = Math.min(parseInt(searchParams.get('limit') || '24', 10), 100)
     const offset = parseInt(searchParams.get('offset') || '0', 10)
-    // Homepage "New & Promising" excludes the public-domain Classics archive so
-    // original work is shown first (classics stay searchable / browsable).
-    const hideClassics = searchParams.get('hideClassics') === '1'
+    // Ranking policy (src/lib/classics.ts): original works come first.
+    // The public-domain Classics archive is excluded from discovery results by
+    // default; it stays reachable via a text query (searching a title still
+    // finds it), via includeClassics=1 (browse toggle), or via classicsOnly=1
+    // (the dedicated /classics library).
+    const includeClassics = searchParams.get('includeClassics') === '1'
+    const classicsOnly = searchParams.get('classicsOnly') === '1'
+    const qRaw = searchParams.get('q')?.trim() || ''
 
     const where: Record<string, any> = {
       status: { not: 'draft' },
     }
-    if (hideClassics) {
-      where.NOT = { author: { user: { email: 'bot-imports@chapturs.com' } } }
+    if (classicsOnly) {
+      where.author = { user: { email: CLASSICS_AUTHOR_EMAIL } }
+    } else if (!includeClassics && !qRaw) {
+      where.NOT = { author: { user: { email: CLASSICS_AUTHOR_EMAIL } } }
     }
 
     if (q) {

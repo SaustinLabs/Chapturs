@@ -39,6 +39,7 @@ function BrowseContent() {
   const [genre, setGenre] = useState(searchParams.get('genre') || '')
   const [status, setStatus] = useState(searchParams.get('status') || '')
   const [sort, setSort] = useState(searchParams.get('sort') || 'popular')
+  const [includeClassics, setIncludeClassics] = useState(searchParams.get('includeClassics') === '1')
 
   const [items, setItems] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
@@ -68,6 +69,7 @@ function BrowseContent() {
         if (genre) p.set('genre', genre)
         if (status) p.set('status', status)
         p.set('sortBy', sort)
+        if (includeClassics) p.set('includeClassics', '1')
         p.set('limit', String(PAGE_SIZE))
         p.set('offset', String(currentOffset))
 
@@ -91,7 +93,7 @@ function BrowseContent() {
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [query, genre, status, sort],
+    [query, genre, status, sort, includeClassics],
   )
 
   useEffect(() => {
@@ -192,6 +194,17 @@ function BrowseContent() {
           ))}
         </div>
         <div className="flex gap-1.5">
+          <button
+            onClick={() => setIncludeClassics((v) => !v)}
+            title={t('footer.classics')}
+            className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
+              includeClassics
+                ? 'bg-indigo-600 text-white'
+                : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
+            }`}
+          >
+            {t('browse.includeClassics')}
+          </button>
           {SORT_OPTIONS.map((s) => (
             <button
               key={s.value}

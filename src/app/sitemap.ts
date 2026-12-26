@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE_URL}/about/roadmap`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.4 },
     { url: `${BASE_URL}/features`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE_URL}/classics`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.6, alternates: { languages: alternateLanguages('/classics') } },
     { url: `${BASE_URL}/worlds`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8, alternates: { languages: alternateLanguages('/worlds') } },
     { url: `${BASE_URL}/contests`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.6 },
     { url: `${BASE_URL}/fan-content`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.5 },

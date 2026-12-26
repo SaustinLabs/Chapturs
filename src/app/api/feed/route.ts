@@ -16,6 +16,7 @@ import {
 import { z } from 'zod'
 import IntelligentRecommendationEngine from '@/lib/recommendations/IntelligentRecommendationEngine'
 import { getRedis } from '@/lib/redis'
+import { EXCLUDE_CLASSICS_WHERE, isClassicsItem } from '@/lib/classics'
 
 // use shared prisma instance from PrismaService
 
@@ -99,6 +100,12 @@ export async function GET(request: NextRequest) {
       feedItems = await getFallbackFeed(limit, offset, undefined, communityGenres.length > 0 ? communityGenres : undefined)
     }
 
+    // Classics demotion: the public-domain archive never leads the discovery
+    // feed — originals first everywhere. (Following feed is explicit, keep it.)
+    if (filter !== 'following' && Array.isArray(feedItems)) {
+      feedItems = feedItems.filter((item: any) => !isClassicsItem(item))
+    }
+
     // If we didn't get enough items, supplement with generic content
     if (feedItems.length < limit) {
       try {
@@ -171,7 +178,7 @@ async function getFallbackFeed(limit: number, offset: number, userId?: string, p
   // Community-genre-boosted and personalised results are never cached.
   if (!userId && (!preferredGenres || preferredGenres.length === 0)) {
     const redis = getRedis()
-    const cacheKey = `feed:fallback:${limit}:${offset}`
+    const cacheKey = `feed:fallback:v2:${limit}:${offset}`
     if (redis) {
       try {
         const cached = await redis.get<any[]>(cacheKey)
@@ -208,7 +215,8 @@ async function buildFallbackFeed(limit: number, offset: number, userId: string |
   try {
     works = await prisma.work.findMany({
       where: {
-        status: { in: ['published', 'ongoing', 'completed'] }
+        status: { in: ['published', 'ongoing', 'completed'] },
+        ...EXCLUDE_CLASSICS_WHERE,
       },
       include: {
         author: {

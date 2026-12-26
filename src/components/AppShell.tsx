@@ -102,6 +102,7 @@ export default function AppShell({ children }: AppShellProps) {
               </div>
               <div className="flex flex-wrap items-center gap-4">
                 <a href="/features" className="hover:text-blue-400 transition-colors">{t('footer.features')}</a>
+                <a href="/classics" className="hover:text-blue-400 transition-colors">{t('footer.classics')}</a>
                 <a href="/about" className="hover:text-blue-400 transition-colors">{t('footer.about')}</a>
                 <a href="/contests" className="hover:text-blue-400 transition-colors">{t('footer.contests')}</a>
                 <a href="/legal/privacy" className="hover:text-blue-400 transition-colors">{t('footer.privacy')}</a>
