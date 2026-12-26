@@ -97,6 +97,18 @@ export default function AppShell({ children }: AppShellProps) {
                 <a href="/legal/creator-agreement" className="hover:text-blue-400 transition-colors">{t('footer.creatorAgreement')}</a>
                 <a href="/about/roadmap" className="hover:text-blue-400 transition-colors">{t('footer.roadmap')}</a>
                 <LocaleSwitcher />
+                <a
+                  href="https://x.com/chapturs_dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-blue-400 transition-colors flex items-center gap-1"
+                  aria-label="Follow Chapturs on X"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                  <span>@chapturs_dev</span>
+                </a>
               </div>
             </div>
           </footer>
