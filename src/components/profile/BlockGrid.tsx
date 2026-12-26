@@ -19,6 +19,7 @@ interface ProfileBlock {
 interface BlockGridProps {
   blocks?: ProfileBlock[]
   isOwner?: boolean
+  authorId?: string
   onAddBlock?: () => void
   onDeleteBlock?: (blockId: string) => void
   onExpandBlock?: (blockId: string, direction: 'width' | 'height') => void
@@ -33,6 +34,7 @@ interface BlockGridProps {
 export default function BlockGrid({
   blocks = [],
   isOwner = false,
+  authorId,
   onAddBlock,
   onDeleteBlock,
   onExpandBlock
@@ -141,6 +143,7 @@ export default function BlockGrid({
               width={block.width}
               height={block.height}
               isOwner={isOwner}
+              authorId={authorId}
               onDelete={onDeleteBlock ? () => onDeleteBlock(block.id) : undefined}
               onExpand={onExpandBlock ? (direction) => onExpandBlock(block.id, direction) : undefined}
             />

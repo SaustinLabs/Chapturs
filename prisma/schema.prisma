@@ -44,6 +44,7 @@ model User {
   tipsSent               Tip[] @relation("TipSender")
   payoutRequests         Payout[]                @relation("PayoutRequestedBy")
   payoutProcessActions   Payout[]                @relation("PayoutProcessedBy")
+  profileQuestions       ProfileQuestion[]
 
   // Reader monetization preferences
   adSupportLevel       String? @default("normal") // 'normal', 'boosted', 'video'
@@ -191,6 +192,7 @@ model Author {
   premiumDistributions PremiumPoolDistribution[] @relation("PremiumPoolDistributions")
   earnings      AuthorEarnings?
   payouts       Payout[]
+  profileQuestions ProfileQuestion[]
 
   // Recommendation system relations
   userSignals UserSignal[]
@@ -2536,4 +2538,28 @@ model TrendingMetric {
   @@index([trendingScore(sort: Desc)])
   @@index([velocity24h(sort: Desc)])
   @@map("trending_metrics")
+}
+
+
+// ============================================================================
+// PROFILE FAQ — READER QUESTIONS
+// ============================================================================
+
+model ProfileQuestion {
+  id         String    @id @default(cuid())
+  authorId   String
+  userId     String?
+  askerName  String?
+  question   String    @db.Text
+  answer     String?   @db.Text
+  status     String    @default("pending") // 'pending' | 'answered' | 'dismissed'
+  answeredAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  author Author  @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([authorId, status])
+  @@index([userId])
+  @@map("profile_questions")
 }

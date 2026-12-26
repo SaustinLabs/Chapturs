@@ -167,6 +167,7 @@ export default function ProfilePage() {
           <BlockGrid
             blocks={profile?.blocks ?? []}
             isOwner={isOwner}
+            authorId={data?.author?.id}
             onAddBlock={isOwner ? () => window.location.assign('/creator/profile/edit') : undefined}
           />
         }
