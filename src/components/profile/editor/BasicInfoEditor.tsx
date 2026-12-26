@@ -104,6 +104,7 @@ export default function BasicInfoEditor({
           className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
           placeholder={t('prof.displayNamePlaceholder')}
         />
+        <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">{t('pen.desc')}</p>
       </div>
 
       {/* Bio */}

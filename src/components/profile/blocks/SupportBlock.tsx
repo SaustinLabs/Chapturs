@@ -9,14 +9,19 @@ interface SecondaryLink {
   icon?: string // emoji or short label
 }
 
+export type SupportMode = 'chapturs' | 'external'
+
 export interface SupportBlockData {
-  chaptursUrl: string // Primary first-party support URL (required)
+  mode?: SupportMode // 'chapturs' (default) = readers tip you on Chapturs; 'external' = Patreon/Ko-fi/etc.
+  chaptursUrl?: string // Chapturs support page (defaults to /support/<username>)
+  externalUrl?: string // Patreon / Ko-fi / Buy Me a Coffee / etc.
+  externalPlatform?: string // 'patreon' | 'kofi' | 'buymeacoffee' | 'subscribestar' | 'other'
   title?: string // Headline, defaults to "Support My Work"
   subtitle?: string // Short supporting copy
-  buttonLabel?: string // CTA text, defaults to "Support on Chapturs"
+  buttonLabel?: string // CTA text, defaults to "Support on Chapturs" (or "Support on Patreon" etc.)
   accentColor?: string // CSS color for gradients/badges
   backgroundImage?: string // Optional background image for tall variant
-  secondaryLinks?: SecondaryLink[] // Patreon / Ko-fi etc.; visually de-emphasized
+  secondaryLinks?: SecondaryLink[] // Extra links, visually de-emphasized
 }
 
 interface SupportBlockProps {
@@ -28,11 +33,32 @@ interface SupportBlockProps {
   onExpand?: (direction: 'width' | 'height') => void
 }
 
+const PLATFORM_LABEL: Record<string, string> = {
+  patreon: 'Patreon',
+  kofi: 'Ko-fi',
+  buymeacoffee: 'Buy Me a Coffee',
+  subscribestar: 'SubscribeStar',
+  other: '',
+}
+
+function resolveSupportTarget(data: SupportBlockData): { href: string; external: boolean } {
+  const mode: SupportMode =
+    data.mode ?? (data.externalUrl && !data.chaptursUrl ? 'external' : 'chapturs')
+  if (mode === 'external' && data.externalUrl) {
+    return { href: data.externalUrl, external: true }
+  }
+  if (data.chaptursUrl) {
+    return { href: data.chaptursUrl, external: false }
+  }
+  return { href: '', external: false }
+}
+
 /**
- * SupportBlock - v0.1
- * Platform-first support CTA with optional secondary links.
+ * SupportBlock - v0.2
+ * Support CTA. Defaults to the Chapturs tip page (/support/<username>, 95% to
+ * the creator) and can be switched to an external page (Patreon, Ko-fi, …)
+ * from the block config.
  * Size: 2x1 default, expandable in height to 2x2 (mega).
- * Expansion rule: height only.
  */
 export default function SupportBlock({
   data,
@@ -43,7 +69,14 @@ export default function SupportBlock({
   onExpand
 }: SupportBlockProps) {
   const accent = data.accentColor || '#ec4899' // tailwind pink-500
-  const buttonLabel = data.buttonLabel || 'Support on Chapturs'
+  const target = resolveSupportTarget(data)
+  const platform = data.externalPlatform ? PLATFORM_LABEL[data.externalPlatform] || '' : ''
+  const defaultLabel = target.external
+    ? platform
+      ? `Support on ${platform}`
+      : 'Support Me'
+    : 'Support on Chapturs'
+  const buttonLabel = data.buttonLabel || defaultLabel
   const title = data.title || 'Support My Work'
   const subtitle = data.subtitle || 'Your support helps me create more chapters, faster.'
 
@@ -95,20 +128,19 @@ export default function SupportBlock({
 
           {/* Primary CTA */}
           <div className="mt-4">
-            {data.chaptursUrl ? (
+            {target.href ? (
               <a
-                href={data.chaptursUrl}
+                href={target.href}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white shadow-sm hover:opacity-95 transition-opacity"
                 style={{ background: accent }}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(target.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               >
                 {buttonLabel}
                 <ArrowTopRightOnSquareIcon className="w-4 h-4" />
               </a>
             ) : (
               <span className="inline-flex px-4 py-2 rounded-lg text-sm font-medium text-white/60 bg-gray-700 cursor-not-allowed">
-                Configure Chapturs support link
+                Configure support link
               </span>
             )}
           </div>
@@ -132,13 +164,6 @@ export default function SupportBlock({
                   <span className="underline/10 underline-offset-2">{link.title}</span>
                 </a>
               ))}
-            </div>
-          )}
-
-          {/* Tall variant extras */}
-          {height > 1 && (
-            <div className="mt-auto pt-4 text-[11px] text-gray-300/80">
-              Tip: Prioritize your Chapturs link. External links are secondary.
             </div>
           )}
         </div>

@@ -400,6 +400,16 @@ export default function ProfileEditorWYSIWYG() {
         </div>
 
         <div className="flex items-center gap-2">
+          {username && (
+            <a
+              href={`/profile/${username}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex px-3 py-2 text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700 rounded-lg transition-colors"
+            >
+              {t('prof.viewProfile')}
+            </a>
+          )}
           <button
             onClick={() => setShowSettings(!showSettings)}
             className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
@@ -441,14 +451,8 @@ export default function ProfileEditorWYSIWYG() {
             type={profileData.featuredType}
             workData={getFeaturedWorkData()}
             blockData={getFeaturedBlockData()}
-            onSelectFeatured={() => {
-              // TODO: Open featured selection modal
-              toast.info(t('prof.featuredComingSoon'))
-            }}
-            onEditFeatured={() => {
-              // TODO: Open featured selection modal
-              toast.info(t('prof.featuredComingSoon'))
-            }}
+            onSelectFeatured={() => setShowSettings(true)}
+            onEditFeatured={() => setShowSettings(true)}
             onConfirmFeatured={(blockId: string) => {
               setProfileData(prev => ({ ...prev, featuredType: 'block', featuredBlockId: blockId }))
               setHasUnsavedChanges(true)
@@ -609,6 +613,7 @@ export default function ProfileEditorWYSIWYG() {
           onClose={() => setConfigModal({ isOpen: false, blockType: null })}
           onSave={handleConfigSave}
           initialData={configModal.initialData}
+          username={username}
         />
       )}
     </div>

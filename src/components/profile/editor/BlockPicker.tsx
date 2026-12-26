@@ -27,7 +27,10 @@ export default function BlockPicker({ onAddBlock, availableWorks = [], onQuickAd
   // Group blocks by category
   const categories = {
     content: allBlocks.filter(b => b.category === 'content'),
-    social: allBlocks.filter(b => b.category === 'social'),
+    // Support & Tips leads the social section — it's the monetization block
+    social: allBlocks
+      .filter(b => b.category === 'social')
+      .sort((a, b) => (a.type === 'support' ? -1 : 0) - (b.type === 'support' ? -1 : 0)),
     community: allBlocks.filter(b => b.category === 'community')
   }
 

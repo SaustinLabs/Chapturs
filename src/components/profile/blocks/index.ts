@@ -91,8 +91,8 @@ export const BLOCK_TYPES = {
   ,
   'support': {
     component: SupportBlock,
-    name: 'Support (Chapturs First)',
-    description: 'Prominent support CTA with optional secondary links',
+    name: 'Support & Tips',
+    description: 'Let readers tip you on Chapturs, or link Patreon/Ko-fi instead',
     defaultSize: { width: 2, height: 1 },
     icon: '❤️',
     category: 'social'
