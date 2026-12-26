@@ -1,4 +1,5 @@
 import { workStatistics } from '@/lib/workStats'
+import { penNameOf } from '@/lib/penName'
 import { PrismaClient } from '@prisma/client'
 import { Work, FeedItem, Author, User } from '@/types'
 
@@ -253,7 +254,7 @@ export default class DatabaseService {
         ? {
             id: authorUser.id,
             username: authorUser.username,
-            displayName: authorUser.displayName,
+            displayName: (work as any).author?.displayName?.trim() || authorUser.displayName,
             avatar: authorUser.avatar,
             verified: authorUser.verified || false
           }
@@ -358,7 +359,7 @@ export default class DatabaseService {
         ? {
             id: w.author.user.id,
             username: w.author.user.username,
-            displayName: w.author.user.displayName,
+            displayName: w.author.displayName?.trim() || w.author.user.displayName,
             avatar: w.author.user.avatar,
           }
         : null,

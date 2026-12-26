@@ -1,4 +1,5 @@
 import { workStatistics } from '@/lib/workStats'
+import { penNameOf } from '@/lib/penName'
 export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -100,7 +101,7 @@ export async function POST(request: NextRequest) {
           if (author.user.email) {
             await notifyNewSubscriber({
               authorEmail: author.user.email,
-              authorName: author.user.displayName ?? author.user.username,
+              authorName: penNameOf(author, author.user.username),
               subscriberName,
             })
           }
@@ -111,7 +112,7 @@ export async function POST(request: NextRequest) {
     const response = createSuccessResponse({
       subscribed: isSubscribed,
       authorId,
-      authorName: author.user.displayName || author.user.username
+      authorName: penNameOf(author, author.user.username)
     }, isSubscribed ? 'Subscribed successfully' : 'Unsubscribed successfully', requestId)
     
     return addCorsHeaders(response)
@@ -215,7 +216,7 @@ export async function GET(request: NextRequest) {
             author: {
               id: subscription.author.id,
               username: subscription.author.user.username,
-              displayName: subscription.author.user.displayName,
+              displayName: penNameOf(subscription.author, subscription.author.user.username),
               avatar: subscription.author.user.avatar,
             },
             story: {
@@ -303,7 +304,7 @@ export async function GET(request: NextRequest) {
     const response = createSuccessResponse({
       subscribed: isSubscribed,
       authorId,
-      authorName: author.user.displayName || author.user.username
+      authorName: penNameOf(author, author.user.username)
     }, undefined, requestId)
     
     return addCorsHeaders(response)

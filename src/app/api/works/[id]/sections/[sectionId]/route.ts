@@ -1,6 +1,7 @@
 export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse , after } from 'next/server'
+import { penNameOf } from '@/lib/penName'
 import { auth } from '@/auth'
 import DatabaseService, { prisma } from '../../../../../../lib/database/PrismaService'
 import { resolveDbUserId } from '@/lib/resolveDbUserId'
@@ -278,7 +279,7 @@ export async function PATCH(request: NextRequest, props: RouteParams) {
             },
           })
           if (!fullWork) return
-          const authorName = fullWork.author.user.displayName ?? 'An author'
+          const authorName = penNameOf(fullWork.author, 'An author')
           for (const sub of fullWork.author.subscriptions) {
             // In-app notification (doesn't require email)
             await createNotification({

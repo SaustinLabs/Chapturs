@@ -1,6 +1,7 @@
 ﻿export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
+import { penNameOf } from '@/lib/penName'
 import { prisma } from '@/lib/database/PrismaService'
 import { auth } from '@/auth'
 import { notifyNewComment } from '@/lib/email'
@@ -347,7 +348,7 @@ export async function POST(
         if (authorEmail) {
           await notifyNewComment({
             authorEmail,
-            authorName: workForNotify.author?.user?.displayName ?? 'Creator',
+            authorName: penNameOf(workForNotify.author, 'Creator'),
             commenterName: comment.user.displayName ?? comment.user.username ?? 'A reader',
             workTitle: workForNotify.title,
             workId: id,
@@ -386,7 +387,7 @@ export async function POST(
         if (!authorEmail || authorUserId === commentUserId) return // don't notify self
         await notifyNewComment({
           authorEmail,
-          authorName: work.author?.user?.displayName ?? 'Creator',
+          authorName: penNameOf(work.author, 'Creator'),
           commenterName: comment.user.displayName ?? comment.user.username ?? 'A reader',
           workTitle: work.title,
           workId: id,

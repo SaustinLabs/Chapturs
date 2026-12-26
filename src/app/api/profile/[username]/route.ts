@@ -55,6 +55,7 @@ export async function GET(request: Request, props: RouteParams) {
       where: { userId: user.id },
       select: {
         id: true,
+        displayName: true,
         verified: true,
         profileConfigured: true,
         bio: true,
@@ -124,7 +125,7 @@ export async function GET(request: Request, props: RouteParams) {
       user: {
         id: user.id,
         username: user.username,
-        displayName: user.displayName,
+        displayName: author?.displayName?.trim() || user.displayName,
         avatar: user.avatar,
         verified: user.verified,
         bio: user.bio,

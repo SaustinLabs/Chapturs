@@ -2,6 +2,7 @@ import AppLayout from '@/components/AppLayout';
 import ReaderMonetizationSettings from '@/components/ReaderMonetizationSettings';
 import ContributorHubToggleSettings from '@/components/ContributorHubToggleSettings';
 import WeeklyDigestToggle from '@/components/WeeklyDigestToggle';
+import PenNameSetting from '@/components/PenNameSetting';
 
 export default async function ReaderSettingsPage({
   searchParams,
@@ -16,6 +17,7 @@ export default async function ReaderSettingsPage({
         <ReaderMonetizationSettings premiumStatus={premium as 'success' | 'canceled' | undefined} />
         <ContributorHubToggleSettings />
         <WeeklyDigestToggle />
+        <PenNameSetting />
       </div>
     </AppLayout>
   );

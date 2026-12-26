@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation'
+import { penNameOf } from '@/lib/penName'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/database/PrismaService'
 import { getServerT } from '@/lib/i18n-server'
@@ -95,7 +96,7 @@ export default async function WritersRoomPage({ params }: Props) {
         works={attachedWorks.map((w) => ({
           id: w.id,
           title: w.title,
-          authorName: w.author.user.displayName ?? w.author.user.username,
+          authorName: penNameOf(w.author, w.author.user.username),
         }))}
         myWorks={myWorks}
         maxWorksPerWriter={world.maxWorksPerWriter}

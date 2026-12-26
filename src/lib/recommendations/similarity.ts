@@ -17,6 +17,7 @@
 // getRelatedWorks() cascades through all three plus trending/popular fallbacks.
 
 import { prisma } from '@/lib/database/PrismaService'
+import { penNameOf } from '@/lib/penName'
 import type { WorkSemanticProfileData } from '@/lib/quality-assessment/types'
 
 // Minimum unique readers before collaborative signals are considered meaningful
@@ -229,7 +230,7 @@ function parseRelatedWork(
     })(),
     author: {
       username: w.author.user.username,
-      displayName: w.author.user.displayName,
+      displayName: penNameOf(w.author, w.author.user.username),
     },
     signalSource,
   }

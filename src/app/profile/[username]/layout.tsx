@@ -12,14 +12,15 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
   try {
     const user = await prisma.user.findUnique({
       where: { username },
-      select: { displayName: true, bio: true, avatar: true, username: true },
+      select: { displayName: true, bio: true, avatar: true, username: true, authorProfile: { select: { displayName: true, bio: true } } },
     })
 
     if (!user) return { title: 'Profile Not Found | Chapturs' }
 
-    const name = user.displayName ?? user.username
-    const description = user.bio
-      ? user.bio.slice(0, 160)
+    const name = user.authorProfile?.displayName?.trim() || user.displayName || user.username
+    const bioText = user.authorProfile?.bio || user.bio || ''
+    const description = bioText
+      ? bioText.slice(0, 160)
       : `Read works by ${name} on Chapturs.`
 
     return {

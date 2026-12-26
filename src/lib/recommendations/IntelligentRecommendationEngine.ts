@@ -6,6 +6,7 @@
  */
 
 import { Work, FeedItem, User } from '@/types'
+import { penNameOf } from '@/lib/penName'
 import { prisma } from '@/lib/database/PrismaService'
 import { SignalTracker, SignalType, UserSignal } from './SignalTracker'
 import { getEngagementWeights, getSignalWeight, EngagementWeightConfig } from './engagement-weights'
@@ -753,7 +754,7 @@ export class IntelligentRecommendationEngine {
       author: {
         id: work.author.id,
         username: work.author.user.username,
-        displayName: work.author.user.displayName,
+        displayName: penNameOf(work.author, work.author.user.username),
         avatar: work.author.user.avatar,
         verified: work.author.verified,
         bio: work.author.user.bio,

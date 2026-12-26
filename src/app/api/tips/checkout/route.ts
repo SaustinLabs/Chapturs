@@ -1,6 +1,7 @@
 export const runtime = 'nodejs'
 
 import crypto from 'crypto'
+import { penNameOf } from '@/lib/penName'
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { auth } from '@/auth'
@@ -110,7 +111,7 @@ export async function POST(request: NextRequest) {
       select: { id: true },
     })
 
-    const authorName = author.user.displayName || author.user.username || 'a creator'
+    const authorName = penNameOf(author, author.user.username || 'a creator')
     const productName = workTitle ? `Tip for ${authorName} — ${workTitle}` : `Tip for ${authorName}`
     const returnPath = workId ? `/story/${workId}` : `/profile/${author.user.username}`
 

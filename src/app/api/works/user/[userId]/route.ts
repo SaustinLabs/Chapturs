@@ -1,4 +1,5 @@
 import { workStatistics } from '@/lib/workStats'
+import { penNameOf } from '@/lib/penName'
 export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -99,7 +100,7 @@ export async function GET(
       author: {
         id: work.author.id,
         username: work.author.user.username,
-        displayName: work.author.user.displayName,
+        displayName: penNameOf(work.author, work.author.user.username),
         avatar: work.author.user.avatar,
         verified: work.author.verified
       },

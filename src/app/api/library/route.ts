@@ -1,6 +1,7 @@
 export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
+import { penNameOf } from '@/lib/penName'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/database/PrismaService'
 
@@ -57,7 +58,7 @@ export async function GET(request: NextRequest) {
 
     // Transform subscriptions into library items
     const subscriptionItems = subscriptions.map((subscription: any) => {
-      const authorName = subscription.author?.user?.displayName || subscription.author?.user?.username || 'Unknown Author'
+      const authorName = penNameOf(subscription.author, subscription.author?.user?.username || 'Unknown Author')
       const authorBio = subscription.author?.user?.bio || `All works by ${authorName}`
       
       return {

@@ -1,4 +1,5 @@
 import { workStatistics } from '@/lib/workStats'
+import { penNameOf } from '@/lib/penName'
 export const runtime = 'nodejs'
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -263,7 +264,7 @@ async function buildFallbackFeed(limit: number, offset: number, userId: string |
         author: {
           id: work.author.id,
           username: work.author.user.username,
-          displayName: work.author.user.displayName,
+          displayName: penNameOf(work.author, work.author.user.username),
           avatar: work.author.user.avatar,
           verified: work.author.verified
         },
@@ -354,7 +355,7 @@ async function getFollowingFeed(userId: string, limit: number, offset: number) {
         author: {
           id: work.author.id,
           username: work.author.user.username,
-          displayName: work.author.user.displayName,
+          displayName: penNameOf(work.author, work.author.user.username),
           avatar: work.author.user.avatar,
           verified: work.author.verified,
         },

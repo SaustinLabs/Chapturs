@@ -12,6 +12,7 @@
  */
 
 import { prisma } from '@/lib/database/PrismaService'
+import { penNameOf } from '@/lib/penName'
 
 export interface DigestPayload {
   userId: string
@@ -115,7 +116,7 @@ export async function buildWeeklyDigests(): Promise<DigestPayload[]> {
       newChapters = recentSections.map(sec => ({
         workTitle: sec.work.title,
         chapterTitle: sec.title || `Chapter ${sec.chapterNumber || '?'}`,
-        authorName: sec.work.author.user.displayName || sec.work.author.user.username,
+        authorName: penNameOf(sec.work.author, sec.work.author.user.username),
         url: `/story/${sec.work.id}/chapter/${sec.id}`,
       }))
     }
