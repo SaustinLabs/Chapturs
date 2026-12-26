@@ -44,7 +44,7 @@ export async function GET(
         where: {
           authorId: author.id,
           status: {
-            in: ['published', 'ongoing', 'completed']
+            in: ['published', 'ongoing', 'completed', 'hiatus']
           }
         },
         include: {

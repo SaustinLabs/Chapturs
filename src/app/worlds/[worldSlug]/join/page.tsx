@@ -51,7 +51,7 @@ export default async function JoinWorldPage({ params }: Props) {
   const author = await prisma.author.findUnique({ where: { userId }, select: { id: true } })
   const works = author
     ? await prisma.work.findMany({
-        where: { authorId: author.id, status: { in: ['published', 'ongoing', 'completed'] } },
+        where: { authorId: author.id, status: { in: ['published', 'ongoing', 'completed', 'hiatus'] } },
         orderBy: { updatedAt: 'desc' },
         take: 50,
         select: { id: true, title: true, status: true },

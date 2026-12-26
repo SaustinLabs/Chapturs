@@ -35,7 +35,7 @@ export async function GET(_request: NextRequest) {
   // Don't trigger the survey until there are at least a few published works for
   // the content picker to offer meaningful genre variety.
   const workCount = await prisma.work.count({
-    where: { status: { in: ['published', 'ongoing', 'completed'] } },
+    where: { status: { in: ['published', 'ongoing', 'completed', 'hiatus'] } },
   })
   if (workCount < 3) {
     return NextResponse.json({ needsOnboarding: false })

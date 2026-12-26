@@ -94,7 +94,7 @@ export async function GET(request: Request, props: RouteParams) {
     const works = author ? await prisma.work.findMany({
       where: {
         authorId: author.id,
-        status: { in: ['published', 'ongoing', 'completed'] }
+        status: { in: ['published', 'ongoing', 'completed', 'hiatus'] }
       },
       select: {
         id: true,

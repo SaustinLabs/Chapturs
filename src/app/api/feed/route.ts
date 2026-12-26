@@ -215,7 +215,7 @@ async function buildFallbackFeed(limit: number, offset: number, userId: string |
   try {
     works = await prisma.work.findMany({
       where: {
-        status: { in: ['published', 'ongoing', 'completed'] },
+        status: { in: ['published', 'ongoing', 'completed', 'hiatus'] },
         ...EXCLUDE_CLASSICS_WHERE,
       },
       include: {
@@ -322,7 +322,7 @@ async function getFollowingFeed(userId: string, limit: number, offset: number) {
   const works = await prisma.work.findMany({
     where: {
       authorId: { in: authorIds },
-      status: { in: ['published', 'ongoing', 'completed'] },
+      status: { in: ['published', 'ongoing', 'completed', 'hiatus'] },
     },
     include: {
       author: { include: { user: true } },

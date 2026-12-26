@@ -20,7 +20,7 @@ export interface SampleWork {
 export async function GET() {
   try {
     const raw = await prisma.work.findMany({
-      where: { status: { in: ['published', 'ongoing', 'completed'] } },
+      where: { status: { in: ['published', 'ongoing', 'completed', 'hiatus'] } },
       select: {
         id: true,
         title: true,

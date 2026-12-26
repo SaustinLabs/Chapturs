@@ -614,7 +614,7 @@ export class IntelligentRecommendationEngine {
     const rows: any[] = await prisma.work.findMany({
       where: {
         id: { notIn: excludedIds },
-        status: { in: ['published', 'ongoing', 'completed'] },
+        status: { in: ['published', 'ongoing', 'completed', 'hiatus'] },
         ...(settings?.maxMaturityRating && {
           maturityRating: { lte: settings.maxMaturityRating }
         }),
@@ -655,7 +655,7 @@ export class IntelligentRecommendationEngine {
     // Return high-quality popular content as fallback
     const popularWorks = await prisma.work.findMany({
       where: {
-        status: { in: ['published', 'ongoing', 'completed'] }
+        status: { in: ['published', 'ongoing', 'completed', 'hiatus'] }
       },
       include: {
         author: { include: { user: true } },

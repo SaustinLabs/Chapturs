@@ -61,7 +61,7 @@ export async function computeAuthorCredibility(
   const works = await prisma.work.findMany({
     where: {
       authorId,
-      status: { in: ['published', 'ongoing', 'completed'] },
+      status: { in: ['published', 'ongoing', 'completed', 'hiatus'] },
     },
     select: { id: true, status: true },
   })
@@ -263,7 +263,7 @@ export async function computeAllAuthorCredibility(): Promise<{
   // Find all unique authors with published works
   const authors = await prisma.work.groupBy({
     by: ['authorId'],
-    where: { status: { in: ['published', 'ongoing', 'completed'] } },
+    where: { status: { in: ['published', 'ongoing', 'completed', 'hiatus'] } },
   })
 
   const results: AuthorCredibilityScore[] = []
