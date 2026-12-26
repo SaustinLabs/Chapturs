@@ -3,8 +3,10 @@ import { auth } from '@/auth';
 import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/database/PrismaService';
 import Link from 'next/link';
+import { getServerT } from '@/lib/i18n-server';
 
 export default async function ContributorDashboardPage() {
+  const t = await getServerT();
   const session = await auth();
   if (!session?.user?.id) {
     redirect('/api/auth/signin');
@@ -19,12 +21,12 @@ export default async function ContributorDashboardPage() {
     return (
       <AppLayout>
         <div className="max-w-4xl mx-auto py-10 text-center">
-          <h1 className="text-3xl font-bold mb-4">Contributor Hub Offline</h1>
+          <h1 className="text-3xl font-bold mb-4">{t('onb.hubOffline')}</h1>
           <p className="text-gray-500 mb-6 dark:text-gray-400">
-            You must enable the Contributor Hub from your reader settings to access this page.
+            {t('onb.hubOfflineBody')}
           </p>
           <Link href="/reader/settings" className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
-            Go to Settings
+            {t('onb.goToSettings')}
           </Link>
         </div>
       </AppLayout>
@@ -37,8 +39,8 @@ export default async function ContributorDashboardPage() {
       <div className="max-w-6xl mx-auto py-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
           <div>
-            <h1 className="text-3xl font-bold mb-2">Contributor Dashboard</h1>
-            <p className="text-gray-500 dark:text-gray-400">Track your translations, fan-art, and reputation.</p>
+            <h1 className="text-3xl font-bold mb-2">{t('onb.contributorDashboard')}</h1>
+            <p className="text-gray-500 dark:text-gray-400">{t('onb.dashboardSub')}</p>
           </div>
           <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-4 rounded-xl shadow-lg border border-white/10 flex items-center gap-4 text-white">
             <div className="bg-white/20 p-2 rounded-lg">
@@ -47,7 +49,7 @@ export default async function ContributorDashboardPage() {
               </svg>
             </div>
             <div>
-              <p className="text-sm font-medium text-blue-100">Reputation Score</p>
+              <p className="text-sm font-medium text-blue-100">{t('onb.reputationScore')}</p>
               <p className="text-2xl font-bold">{user?.reputationScore || 0}</p>
             </div>
           </div>
@@ -59,12 +61,12 @@ export default async function ContributorDashboardPage() {
               <svg className="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
               </svg>
-              Recent Translations
+              {t('onb.recentTranslations')}
             </h2>
             <div className="flex flex-col items-center justify-center py-8 text-center border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-lg">
-              <p className="text-gray-500 mb-2 dark:text-gray-400">No translation submissions yet.</p>
+              <p className="text-gray-500 mb-2 dark:text-gray-400">{t('onb.noTranslations')}</p>
               <Link href="/contributor/translations" className="text-sm font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400">
-                Start a translation →
+                {t('onb.startTranslation')}
               </Link>
             </div>
           </div>
@@ -74,12 +76,12 @@ export default async function ContributorDashboardPage() {
               <svg className="w-5 h-5 text-pink-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
-              Recent Fan Art
+              {t('onb.recentFanArt')}
             </h2>
             <div className="flex flex-col items-center justify-center py-8 text-center border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-lg">
-              <p className="text-gray-500 mb-2 dark:text-gray-400">No fan art uploaded yet.</p>
+              <p className="text-gray-500 mb-2 dark:text-gray-400">{t('onb.noFanArt')}</p>
               <Link href="/contributor/fanart" className="text-sm font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400">
-                Submit Fan Art →
+                {t('onb.submitFanArtArrow')}
               </Link>
             </div>
           </div>

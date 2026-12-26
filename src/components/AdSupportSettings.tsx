@@ -1,8 +1,10 @@
 'use client'
 
 import React, { useState, useEffect } from 'react';
+import { useT } from '@/components/I18nProvider';
 
 const AdSupportSettings: React.FC = () => {
+  const { t } = useT();
   const [adSupportLevel, setAdSupportLevel] = useState<'normal' | 'boosted' | 'video'>('normal');
   const [supportCreator, setSupportCreator] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -29,8 +31,8 @@ const AdSupportSettings: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {loading && <div>Loading ad support settings...</div>}
-      <h2 className="text-xl font-bold">Ad Support Settings</h2>
+      {loading && <div>{t('tool.adSupport.loading')}</div>}
+      <h2 className="text-xl font-bold">{t('tool.adSupport.title')}</h2>
       <div>
         <label className="flex items-center space-x-2">
           <input
@@ -39,22 +41,22 @@ const AdSupportSettings: React.FC = () => {
             onChange={e => setSupportCreator(e.target.checked)}
             className="w-4 h-4"
           />
-          <span>Show me more ads to support my favorite creators</span>
+          <span>{t('tool.adSupport.supportCreator')}</span>
         </label>
       </div>
       {supportCreator && (
         <div className="space-y-2">
-          <label className="block font-medium">Ad Support Level</label>
+          <label className="block font-medium">{t('tool.adSupport.level')}</label>
           <select
             value={adSupportLevel}
             onChange={e => setAdSupportLevel(e.target.value as any)}
             className="border rounded px-2 py-1"
           >
-            <option value="normal">Normal (default)</option>
-            <option value="boosted">Boosted (more frequent ads)</option>
-            <option value="video">Video Ads (higher value, e.g. 30s between chapters)</option>
+            <option value="normal">{t('tool.adSupport.levelNormal')}</option>
+            <option value="boosted">{t('tool.adSupport.levelBoosted')}</option>
+            <option value="video">{t('tool.adSupport.levelVideo')}</option>
           </select>
-          <p className="text-xs text-gray-500 dark:text-gray-400">Boosted and video ads increase creator earnings.</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">{t('tool.adSupport.hint')}</p>
         </div>
       )}
     </div>

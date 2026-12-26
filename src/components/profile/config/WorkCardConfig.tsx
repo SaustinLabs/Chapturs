@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { resolveCoverSrc } from '@/lib/images'
 import Modal from '@/components/ui/Modal'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface WorkCardConfigProps {
   isOpen: boolean
@@ -32,6 +33,7 @@ export default function WorkCardConfig({
   availableWorks
 }: WorkCardConfigProps) {
   const { toast } = useToast()
+  const { t } = useT()
   const [selectedWorkId, setSelectedWorkId] = useState(initialData?.workId || '')
   const [customText, setCustomText] = useState(initialData?.customText || '')
 
@@ -39,7 +41,7 @@ export default function WorkCardConfig({
 
   const handleSave = () => {
     if (!selectedWorkId) {
-      toast.warning('Please select a work')
+      toast.warning(t('prof.workRequired'))
       return
     }
 
@@ -51,19 +53,19 @@ export default function WorkCardConfig({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Configure Work Card" size="md">
+    <Modal isOpen={isOpen} onClose={onClose} title={t('prof.configureWorkCard')} size="md">
       <div className="space-y-4">
         {/* Work Selection */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Select Work
+            {t('prof.selectWork')}
           </label>
           <select
             value={selectedWorkId}
             onChange={(e) => setSelectedWorkId(e.target.value)}
             className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
           >
-            <option value="">Choose a work...</option>
+            <option value="">{t('prof.chooseWorkPlaceholder')}</option>
             {availableWorks.map(work => (
               <option key={work.id} value={work.id}>
                 {work.title}{work.status ? ` (${work.status})` : ''}
@@ -75,7 +77,7 @@ export default function WorkCardConfig({
         {/* Preview */}
         {selectedWork && (
           <div className="p-4 bg-gray-900 border border-gray-700 rounded-lg">
-            <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">Preview</p>
+            <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">{t('canvas.preview')}</p>
             <div className="flex items-start gap-3">
               {selectedWork.coverImage && (
                 <img
@@ -106,9 +108,9 @@ export default function WorkCardConfig({
         {/* Custom Text (for expanded view) */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Custom Text (optional)
+            {t('prof.customTextOptional')}
             <span className="text-xs text-gray-500 ml-2 dark:text-gray-400">
-              Shown when block is expanded
+              {t('prof.shownWhenExpanded')}
             </span>
           </label>
           <textarea
@@ -116,7 +118,7 @@ export default function WorkCardConfig({
             onChange={(e) => setCustomText(e.target.value)}
             className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
             rows={3}
-            placeholder="Add a note about this work..."
+            placeholder={t('prof.workNotePlaceholder')}
           />
         </div>
 
@@ -126,13 +128,13 @@ export default function WorkCardConfig({
             onClick={onClose}
             className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors"
           >
-            Cancel
+            {t('canvas.cancel')}
           </button>
           <button
             onClick={handleSave}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium transition-colors"
           >
-            Save
+            {t('canvas.save')}
           </button>
         </div>
       </div>

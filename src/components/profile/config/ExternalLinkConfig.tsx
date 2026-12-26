@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Modal from '@/components/ui/Modal'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface ExternalLinkConfigProps {
   isOpen: boolean
@@ -23,6 +24,7 @@ export default function ExternalLinkConfig({
   initialData
 }: ExternalLinkConfigProps) {
   const { toast } = useToast()
+  const { t } = useT()
   const [url, setUrl] = useState(initialData?.url || '')
   const [title, setTitle] = useState(initialData?.title || '')
   const [description, setDescription] = useState(initialData?.description || '')
@@ -33,28 +35,28 @@ export default function ExternalLinkConfig({
   const suggestedIcons = [
     { icon: '💰', label: 'Patreon' },
     { icon: '☕', label: 'Ko-fi' },
-    { icon: '🌐', label: 'Website' },
-    { icon: '✉️', label: 'Email' },
-    { icon: '🔗', label: 'Generic Link' },
-    { icon: '📧', label: 'Newsletter' },
-    { icon: '🛒', label: 'Shop' },
-    { icon: '🎨', label: 'Portfolio' }
+    { icon: '🌐', label: t('prof.iconWebsite') },
+    { icon: '✉️', label: t('prof.iconEmail') },
+    { icon: '🔗', label: t('prof.iconGenericLink') },
+    { icon: '📧', label: t('prof.iconNewsletter') },
+    { icon: '🛒', label: t('prof.iconShop') },
+    { icon: '🎨', label: t('prof.iconPortfolio') }
   ]
 
   const handleSave = () => {
     if (!url.trim()) {
-      toast.warning('Please enter a URL')
+      toast.warning(t('prof.urlRequired'))
       return
     }
     if (!title.trim()) {
-      toast.warning('Please enter a title')
+      toast.warning(t('prof.titleRequired'))
       return
     }
 
     try {
       new URL(url) // Validate URL
     } catch {
-      toast.warning('Please enter a valid URL (include https://)')
+      toast.warning(t('prof.urlInvalid'))
       return
     }
 
@@ -69,12 +71,12 @@ export default function ExternalLinkConfig({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Configure External Link" size="md">
+    <Modal isOpen={isOpen} onClose={onClose} title={t('prof.configureExternalLink')} size="md">
       <div className="space-y-4">
         {/* URL */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Link URL *
+            {t('prof.linkUrl')}
           </label>
           <input
             type="url"
@@ -88,35 +90,35 @@ export default function ExternalLinkConfig({
         {/* Title */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Title *
+            {t('work.title')} *
           </label>
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
-            placeholder="Support me on Patreon"
+            placeholder={t('prof.externalTitlePlaceholder')}
           />
         </div>
 
         {/* Description */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Description (optional)
+            {t('prof.descriptionOptional')}
           </label>
           <input
             type="text"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
-            placeholder="Get exclusive content and early access"
+            placeholder={t('prof.externalDescPlaceholder')}
           />
         </div>
 
         {/* Icon Selection */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Icon
+            {t('prof.icon')}
           </label>
           <div className="grid grid-cols-4 gap-2 mb-2">
             {suggestedIcons.map(({ icon: suggIcon, label }) => (
@@ -147,7 +149,7 @@ export default function ExternalLinkConfig({
         {/* Background Color */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Background Color (optional)
+            {t('prof.backgroundOptional')}
           </label>
           <div className="flex gap-2">
             <input
@@ -161,7 +163,7 @@ export default function ExternalLinkConfig({
               value={backgroundColor}
               onChange={(e) => setBackgroundColor(e.target.value)}
               className="flex-1 px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
-              placeholder="#1f2937 or leave empty"
+              placeholder={t('prof.bgPlaceholder')}
             />
           </div>
         </div>
@@ -169,7 +171,7 @@ export default function ExternalLinkConfig({
         {/* Preview */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Preview
+            {t('canvas.preview')}
           </label>
           <div 
             className="p-4 rounded-lg border border-gray-700"
@@ -178,7 +180,7 @@ export default function ExternalLinkConfig({
             <div className="flex items-center gap-3">
               <span className="text-3xl">{icon}</span>
               <div>
-                <h4 className="font-semibold text-gray-100 text-sm">{title || 'Your Title'}</h4>
+                <h4 className="font-semibold text-gray-100 text-sm">{title || t('prof.yourTitleFallback')}</h4>
                 {description && (
                   <p className="text-xs text-gray-500 dark:text-gray-400">{description}</p>
                 )}
@@ -193,13 +195,13 @@ export default function ExternalLinkConfig({
             onClick={onClose}
             className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors"
           >
-            Cancel
+            {t('canvas.cancel')}
           </button>
           <button
             onClick={handleSave}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium transition-colors"
           >
-            Save
+            {t('canvas.save')}
           </button>
         </div>
       </div>

@@ -5,6 +5,7 @@ import { PhotoIcon, PencilIcon } from '@heroicons/react/24/outline'
 import ReactMarkdown from 'react-markdown'
 import ImageUpload from '@/components/upload/ImageUpload'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface BasicInfoEditorProps {
   displayName: string
@@ -40,6 +41,7 @@ export default function BasicInfoEditor({
   const [isEditingBio, setIsEditingBio] = useState(false)
   const [bioText, setBioText] = useState(bio)
   const { toast } = useToast()
+  const { t } = useT()
 
   const handleBioSave = () => {
     onUpdate('bio', bioText)
@@ -51,7 +53,7 @@ export default function BasicInfoEditor({
       {/* Cover Image */}
       <div>
         <label className="block text-sm font-medium text-gray-300 mb-2">
-          Cover Image
+          {t('prof.coverImage')}
         </label>
         <ImageUpload
           entityType="cover"
@@ -62,17 +64,17 @@ export default function BasicInfoEditor({
           }}
           onUploadError={(error) => {
             console.error('Cover upload error:', error)
-            toast.error(`Failed to upload cover image: ${error}`)
+            toast.error(t('prof.coverUploadFailed', { error }))
           }}
-          label="Profile Cover"
-          hint="Recommended: 1200×300px or wider"
+          label={t('prof.coverLabel')}
+          hint={t('prof.coverHint')}
         />
       </div>
 
       {/* Profile Image */}
       <div>
         <label className="block text-sm font-medium text-gray-300 mb-2">
-          Profile Image
+          {t('prof.profileImage')}
         </label>
         <ImageUpload
           entityType="profile"
@@ -83,24 +85,24 @@ export default function BasicInfoEditor({
           }}
           onUploadError={(error) => {
             console.error('Profile upload error:', error)
-            toast.error(`Failed to upload profile image: ${error}`)
+            toast.error(t('prof.profileUploadFailed', { error }))
           }}
-          label="Profile Picture"
-          hint="Recommended: Square image, at least 200×200px"
+          label={t('prof.profileLabel')}
+          hint={t('prof.profileHint')}
         />
       </div>
 
       {/* Display Name */}
       <div>
         <label className="block text-sm font-medium text-gray-300 mb-2">
-          Display Name
+          {t('prof.displayName')}
         </label>
         <input
           type="text"
           value={displayName}
           onChange={(e) => onUpdate('displayName', e.target.value)}
           className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
-          placeholder="Your display name"
+          placeholder={t('prof.displayNamePlaceholder')}
         />
       </div>
 
@@ -108,13 +110,13 @@ export default function BasicInfoEditor({
       <div>
         <div className="flex items-center justify-between mb-2">
           <label className="block text-sm font-medium text-gray-300">
-            Bio
+            {t('prof.bio')}
           </label>
           <button
             onClick={() => isEditingBio ? handleBioSave() : setIsEditingBio(true)}
             className="text-xs text-blue-400 hover:text-blue-300"
           >
-            {isEditingBio ? 'Save' : 'Edit'}
+            {isEditingBio ? t('canvas.save') : t('canvas.edit')}
           </button>
         </div>
         
@@ -124,18 +126,18 @@ export default function BasicInfoEditor({
               value={bioText}
               onChange={(e) => setBioText(e.target.value)}
               className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none font-mono text-sm"
-              placeholder="Write your bio... (Markdown supported)"
+              placeholder={t('prof.bioPlaceholder')}
               rows={6}
             />
             <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
-              Supports Markdown formatting
+              {t('prof.bioMarkdownHint')}
             </p>
             <div className="flex gap-2 mt-2">
               <button
                 onClick={handleBioSave}
                 className="px-3 py-1 bg-blue-600 hover:bg-blue-700 rounded text-sm font-medium"
               >
-                Save
+                {t('canvas.save')}
               </button>
               <button
                 onClick={() => {
@@ -144,7 +146,7 @@ export default function BasicInfoEditor({
                 }}
                 className="px-3 py-1 bg-gray-700 hover:bg-gray-600 rounded text-sm font-medium"
               >
-                Cancel
+                {t('canvas.cancel')}
               </button>
             </div>
           </div>
@@ -155,7 +157,7 @@ export default function BasicInfoEditor({
                 <ReactMarkdown>{bio}</ReactMarkdown>
               </div>
             ) : (
-              <p className="text-gray-500 text-sm dark:text-gray-400">No bio yet. Click Edit to add one.</p>
+              <p className="text-gray-500 text-sm dark:text-gray-400">{t('prof.noBioYet')}</p>
             )}
           </div>
         )}
@@ -164,9 +166,9 @@ export default function BasicInfoEditor({
       {/* Featured Content */}
       <div>
         <label className="block text-sm font-medium text-gray-300 mb-2">
-          Featured Content
+          {t('prof.featuredContent')}
           <span className="text-xs text-gray-500 ml-2 dark:text-gray-400">
-            (appears prominently on your profile)
+            {t('prof.featuredContentHint')}
           </span>
         </label>
         
@@ -183,9 +185,9 @@ export default function BasicInfoEditor({
               className="mt-1"
             />
             <div className="flex-1">
-              <div className="font-medium text-gray-100">Featured Work</div>
+              <div className="font-medium text-gray-100">{t('prof.featuredWork')}</div>
               <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
-                Showcase one of your published works
+                {t('prof.featuredWorkDesc')}
               </p>
               
               {featuredType === 'work' && (
@@ -194,7 +196,7 @@ export default function BasicInfoEditor({
                   onChange={(e) => onUpdate('featuredWorkId', e.target.value)}
                   className="w-full mt-2 px-3 py-2 bg-gray-800 border border-gray-600 rounded text-sm text-gray-100 focus:border-blue-500 focus:outline-none"
                 >
-                  <option value="">Select a work...</option>
+                  <option value="">{t('prof.selectWorkPlaceholder')}</option>
                   {availableWorks.map((work) => (
                     <option key={work.id} value={work.id}>
                       {work.title}
@@ -205,7 +207,7 @@ export default function BasicInfoEditor({
               
               {featuredType === 'work' && availableWorks.length === 0 && (
                 <p className="text-xs text-yellow-500 mt-2">
-                  You don't have any published works yet.
+                  {t('prof.noPublishedWorks')}
                 </p>
               )}
             </div>
@@ -222,9 +224,9 @@ export default function BasicInfoEditor({
               className="mt-1"
             />
             <div className="flex-1">
-              <div className="font-medium text-gray-100">Featured Block</div>
+              <div className="font-medium text-gray-100">{t('prof.featuredBlock')}</div>
               <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
-                Feature a YouTube video, text, or other block instead
+                {t('prof.featuredBlockDesc')}
               </p>
               
               {featuredType === 'block' && (
@@ -233,7 +235,7 @@ export default function BasicInfoEditor({
                   onChange={(e) => onUpdate('featuredBlockId', e.target.value)}
                   className="w-full mt-2 px-3 py-2 bg-gray-800 border border-gray-600 rounded text-sm text-gray-100 focus:border-blue-500 focus:outline-none"
                 >
-                  <option value="">Select a block...</option>
+                  <option value="">{t('prof.selectBlockPlaceholder')}</option>
                   {availableBlocks.map((block) => (
                     <option key={block.id} value={block.id}>
                       {block.type.replace('-', ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())} - {block.id.slice(0, 8)}
@@ -244,7 +246,7 @@ export default function BasicInfoEditor({
               
               {featuredType === 'block' && availableBlocks.length === 0 && (
                 <p className="text-xs text-yellow-500 mt-2">
-                  Add some blocks first, then you can feature one.
+                  {t('prof.noBlocksToFeature')}
                 </p>
               )}
             </div>
@@ -261,9 +263,9 @@ export default function BasicInfoEditor({
               className="mt-1"
             />
             <div className="flex-1">
-              <div className="font-medium text-gray-100">No Featured Content</div>
+              <div className="font-medium text-gray-100">{t('prof.noFeaturedContentOption')}</div>
               <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
-                Leave the featured space empty
+                {t('prof.noFeaturedOptionDesc')}
               </p>
             </div>
           </label>

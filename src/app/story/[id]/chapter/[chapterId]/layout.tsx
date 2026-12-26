@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { prisma } from '@/lib/database/PrismaService'
 import { resolveCoverSrc } from '@/lib/images'
-import { alternateLanguages } from '@/lib/i18n'
+import { alternateLanguages, translate } from '@/lib/i18n'
+import { getServerLocale } from '@/lib/i18n-server'
+import { OG_LOCALES } from '@/lib/metadata-i18n'
 
 const BASE_URL = process.env.NEXTAUTH_URL || 'https://chapturs.com'
 
@@ -16,6 +18,7 @@ export async function generateMetadata({
   params: Promise<{ id: string; chapterId: string }>
 }): Promise<Metadata> {
   const { id, chapterId } = await params
+  const locale = await getServerLocale()
 
   try {
     const [section, work] = await Promise.all([
@@ -30,14 +33,16 @@ export async function generateMetadata({
     ])
 
     if (!section || !work) {
-      return { title: 'Chapter Not Found | Chapturs' }
+      return { title: translate(locale, 'meta.chapter.notFound') }
     }
 
     const authorUser = (work as any).author?.user
-    const authorName = authorUser?.displayName || authorUser?.username || 'Unknown Author'
-    const chapterLabel = section.chapterNumber ? `Chapter ${section.chapterNumber}` : section.title
-    const title = `${chapterLabel} — ${work.title} by ${authorName} | Chapturs`
-    const description = `Read ${chapterLabel} of "${work.title}" by ${authorName} on Chapturs.`
+    const authorName = authorUser?.displayName || authorUser?.username || translate(locale, 'meta.chapter.authorUnknown')
+    const chapterLabel = section.chapterNumber
+      ? translate(locale, 'meta.chapter.label', { n: section.chapterNumber })
+      : section.title
+    const title = translate(locale, 'meta.chapter.title', { chapter: chapterLabel, title: work.title, author: authorName })
+    const description = translate(locale, 'meta.chapter.description', { chapter: chapterLabel, title: work.title, author: authorName })
 
     const coverImage = work.coverImage ? resolveCoverSrc(id, work.coverImage) : null
     const imageUrl = coverImage?.startsWith('http') ? coverImage : coverImage ? `${BASE_URL}${coverImage}` : null
@@ -51,17 +56,18 @@ export async function generateMetadata({
       },
       openGraph: {
         type: 'article',
-        title: `${chapterLabel} — ${work.title}`,
+        title: translate(locale, 'meta.chapter.ogTitle', { chapter: chapterLabel, title: work.title }),
         description,
         url: `${BASE_URL}/story/${id}/chapter/${chapterId}`,
         siteName: 'Chapturs',
+        locale: OG_LOCALES[locale],
         ...(imageUrl && {
           images: [{ url: imageUrl, width: 800, height: 1200, alt: work.title }]
         })
       },
       twitter: {
         card: imageUrl ? 'summary_large_image' : 'summary',
-        title: `${chapterLabel} — ${work.title}`,
+        title: translate(locale, 'meta.chapter.ogTitle', { chapter: chapterLabel, title: work.title }),
         description,
         ...(imageUrl && { images: [imageUrl] })
       }

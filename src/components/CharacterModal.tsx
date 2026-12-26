@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { X, Loader2 } from 'lucide-react'
 import { measureTextRows } from '@/hooks/usePretext'
+import { useT } from '@/components/I18nProvider'
 
 interface CharacterProfile {
   id?: string
@@ -44,6 +45,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
   })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const { t } = useT()
   const textareaRows = {
     quickGlance: measureTextRows(formData.quickGlance, '14px Inter', 680, 20, { whiteSpace: 'pre-wrap' }, 2, 6),
     physicalDescription: measureTextRows(formData.physicalDescription, '14px Inter', 680, 20, { whiteSpace: 'pre-wrap' }, 3, 10),
@@ -88,7 +90,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
 
       if (!res.ok) {
         const data = await res.json()
-        throw new Error(data.error || 'Failed to save character')
+        throw new Error(data.error || t('extra.saveCharacterFailed'))
       }
 
       onSuccess()
@@ -106,7 +108,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
         {/* Header */}
         <div className="flex items-center justify-between mb-6 sticky top-0 bg-white dark:bg-gray-800 pb-4 border-b border-gray-200 dark:border-gray-700">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-            {isEditing ? 'Edit Character Profile' : 'Add New Character'}
+            {isEditing ? t('extra.charProfileEdit') : t('extra.addNewCharacter')}
           </h2>
           <button
             onClick={onClose}
@@ -127,20 +129,20 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Basic Info Section */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Basic Information</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{t('creator.basicInfo')}</h3>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Name */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Character Name <span className="text-red-500">*</span>
+                  {t('reader.characterName')} <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="e.g., Sarah Chen"
+                  placeholder={t('extra.charNamePlaceholder')}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
                 />
               </div>
@@ -148,13 +150,13 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
               {/* Role */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Role <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
+                  {t('extra.role')} <span className="text-gray-500 text-xs dark:text-gray-400">{t('social.optional')}</span>
                 </label>
                 <input
                   type="text"
                   value={formData.role}
                   onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                  placeholder="e.g., Protagonist, Antagonist, Supporting"
+                  placeholder={t('extra.rolePlaceholder')}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
                 />
               </div>
@@ -163,13 +165,13 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Aliases */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Aliases / Other Names <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
+                {t('extra.aliasesOtherNames')} <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <input
                 type="text"
                 value={formData.aliases}
                 onChange={(e) => setFormData({ ...formData, aliases: e.target.value })}
-                placeholder="e.g., The Shadow, Phantom Thief"
+                placeholder={t('extra.aliasesPlaceholder')}
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
               />
             </div>
@@ -177,7 +179,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Image URL */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Character Image URL <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
+                {t('extra.characterImageUrl')} <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <input
                 type="url"
@@ -187,21 +189,21 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
               />
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                Paste an image URL or upload to an image hosting service
+                {t('extra.imageUrlHelp')}
               </p>
             </div>
 
             {/* First Appearance */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                First Appearance (Chapter) <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
+                {t('extra.firstAppearanceChapter')} <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <input
                 type="number"
                 min="1"
                 value={formData.firstAppearance}
                 onChange={(e) => setFormData({ ...formData, firstAppearance: e.target.value })}
-                placeholder="e.g., 1"
+                placeholder={t('extra.firstAppearancePlaceholder')}
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
               />
             </div>
@@ -209,35 +211,35 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
 
           {/* Character Details Section */}
           <div className="space-y-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Character Details</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{t('extra.characterDetails')}</h3>
 
             {/* Quick Glance */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Quick Glance <span className="text-gray-500 text-xs dark:text-gray-400">(max 500 chars)</span>
+                {t('extra.quickGlance')} <span className="text-gray-500 text-xs dark:text-gray-400">{t('extra.max500Chars')}</span>
               </label>
               <textarea
                 value={formData.quickGlance}
                 onChange={(e) => setFormData({ ...formData, quickGlance: e.target.value.slice(0, 500) })}
-                placeholder="A brief description shown on hover (e.g., 'A mysterious wanderer with a dark past')"
+                placeholder={t('extra.quickGlancePlaceholder')}
                 rows={textareaRows.quickGlance}
                 maxLength={500}
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 resize-none"
               />
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                {formData.quickGlance.length}/500 characters
+                {t('extra.charCount500', { n: formData.quickGlance.length })}
               </p>
             </div>
 
             {/* Physical Description */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Physical Description <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
+                {t('extra.physicalDescription')} <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <textarea
                 value={formData.physicalDescription}
                 onChange={(e) => setFormData({ ...formData, physicalDescription: e.target.value })}
-                placeholder="Describe their appearance, height, build, distinctive features..."
+                placeholder={t('extra.physicalDescPlaceholder2')}
                 rows={textareaRows.physicalDescription}
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 resize-none"
               />
@@ -246,12 +248,12 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Personality */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Personality <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
+                {t('extra.personality')} <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <textarea
                 value={formData.personality}
                 onChange={(e) => setFormData({ ...formData, personality: e.target.value })}
-                placeholder="Describe their personality traits, quirks, behavior patterns..."
+                placeholder={t('extra.personalityPlaceholder')}
                 rows={textareaRows.personality}
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 resize-none"
               />
@@ -260,12 +262,12 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Backstory */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Backstory <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
+                {t('extra.backstory')} <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <textarea
                 value={formData.backstory}
                 onChange={(e) => setFormData({ ...formData, backstory: e.target.value })}
-                placeholder="Their history, origins, important past events..."
+                placeholder={t('extra.backstoryPlaceholder2')}
                 rows={textareaRows.backstory}
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 resize-none"
               />
@@ -274,12 +276,12 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Motivations */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Motivations <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
+                {t('extra.motivations')} <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <textarea
                 value={formData.motivations}
                 onChange={(e) => setFormData({ ...formData, motivations: e.target.value })}
-                placeholder="What drives them? Goals, desires, fears..."
+                placeholder={t('extra.motivationsPlaceholder2')}
                 rows={textareaRows.motivations}
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 resize-none"
               />
@@ -288,12 +290,12 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
             {/* Character Arc */}
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Character Arc <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
+                {t('extra.characterArc')} <span className="text-gray-500 text-xs dark:text-gray-400">(optional)</span>
               </label>
               <textarea
                 value={formData.characterArc}
                 onChange={(e) => setFormData({ ...formData, characterArc: e.target.value })}
-                placeholder="How do they change throughout the story?"
+                placeholder={t('extra.characterArcPlaceholder2')}
                 rows={textareaRows.characterArc}
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 resize-none"
               />
@@ -302,7 +304,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
 
           {/* Fanart Settings */}
           <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Fanart Settings</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('extra.fanartSettings')}</h3>
             <label className="flex items-start gap-3 cursor-pointer">
               <input
                 type="checkbox"
@@ -312,10 +314,10 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
               />
               <div>
                 <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Allow fan-submitted artwork
+                  {t('extra.allowFanSubmittedArtwork')}
                 </span>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Readers can submit fanart for this character (requires your approval)
+                  {t('extra.allowFanSubmittedArtworkDesc')}
                 </p>
               </div>
             </label>
@@ -329,7 +331,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
               disabled={loading}
               className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Cancel
+              {t('translation.cancel')}
             </button>
             <button
               type="submit"
@@ -337,7 +339,7 @@ export default function CharacterModal({ workId, character, onClose, onSuccess }
               className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading && <Loader2 className="animate-spin" size={16} />}
-              {loading ? 'Saving...' : isEditing ? 'Update Character' : 'Add Character'}
+              {loading ? t('monet.saving') : isEditing ? t('extra.updateCharacter') : t('extra.addCharacter')}
             </button>
           </div>
         </form>

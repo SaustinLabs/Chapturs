@@ -10,6 +10,7 @@ import {
   UserCircleIcon,
 } from '@heroicons/react/24/outline'
 import ImageUpload from '@/components/upload/ImageUpload'
+import { useT } from '@/components/I18nProvider'
 
 interface WorkOption {
   id: string
@@ -32,6 +33,7 @@ type ActiveTab = 'browse' | 'submit'
 const ART_EMOJI = String.fromCodePoint(0x1f3a8)
 
 export default function FanContentHub() {
+  const { t } = useT()
   const { data: session, status } = useSession()
   const [activeTab, setActiveTab] = useState<ActiveTab>('browse')
   const [loadingBrowse, setLoadingBrowse] = useState(true)
@@ -63,14 +65,14 @@ export default function FanContentHub() {
       try {
         const response = await fetch('/api/works')
         if (!response.ok) {
-          throw new Error('Failed to load works.')
+          throw new Error(t('tool.fanContent.errLoadWorks'))
         }
 
         const data = await response.json()
         const nextWorks = data?.data?.works
 
         if (!Array.isArray(nextWorks)) {
-          throw new Error('Unexpected works response.')
+          throw new Error(t('tool.fanContent.errWorksResponse'))
         }
 
         setWorks(
@@ -94,14 +96,14 @@ export default function FanContentHub() {
       try {
         const feedResponse = await fetch('/api/feed?hubMode=reader&limit=10&offset=0')
         if (!feedResponse.ok) {
-          throw new Error('Failed to load fan content feed.')
+          throw new Error(t('tool.fanContent.errFeed'))
         }
 
         const feedData = await feedResponse.json()
         const feedItems = feedData?.data?.items
 
         if (!Array.isArray(feedItems)) {
-          throw new Error('Unexpected feed response.')
+          throw new Error(t('tool.fanContent.errFeedResponse'))
         }
 
         const seenWorkIds = new Set<string>()
@@ -166,7 +168,7 @@ export default function FanContentHub() {
         )
       } catch (error) {
         console.error(error)
-        setBrowseError(error instanceof Error ? error.message : 'Failed to load fan content.')
+        setBrowseError(error instanceof Error ? error.message : t('tool.fanContent.errLoadContent'))
       } finally {
         setLoadingBrowse(false)
       }
@@ -190,7 +192,7 @@ export default function FanContentHub() {
 
     try {
       if (!resolvedWorkId) {
-        throw new Error('Choose or enter a work ID.')
+        throw new Error(t('tool.fanContent.errChooseWork'))
       }
 
       const response = await fetch(`/api/works/${resolvedWorkId}/fanart`, {
@@ -211,10 +213,10 @@ export default function FanContentHub() {
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data?.error || 'Failed to submit fan art.')
+        throw new Error(data?.error || t('tool.fanContent.errSubmit'))
       }
 
-      setSubmitSuccess(data?.message || 'Fan art submitted successfully.')
+      setSubmitSuccess(data?.message || t('tool.fanContent.submitted'))
       setSelectedWorkId('')
       setWorkIdInput('')
       setCharacterName('')
@@ -225,7 +227,7 @@ export default function FanContentHub() {
       setImageUrl('')
     } catch (error) {
       console.error(error)
-      setSubmitError(error instanceof Error ? error.message : 'Failed to submit fan art.')
+      setSubmitError(error instanceof Error ? error.message : t('tool.fanContent.errSubmit'))
     } finally {
       setSubmitting(false)
     }
@@ -246,9 +248,9 @@ export default function FanContentHub() {
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gray-900 text-3xl">
             {ART_EMOJI}
           </div>
-          <h1 className="mt-6 text-3xl font-bold text-white">Fan Content</h1>
+          <h1 className="mt-6 text-3xl font-bold text-white">{t('tool.fanContent.title')}</h1>
           <p className="mt-3 text-gray-500 dark:text-gray-400">
-            Sign in to browse approved fan art and submit your own creations.
+            {t('tool.fanContent.signInDesc')}
           </p>
           <button
             type="button"
@@ -256,7 +258,7 @@ export default function FanContentHub() {
             className="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
           >
             <SparklesIcon className="h-5 w-5" />
-            Sign In to Continue
+            {t('dash.dashboard.signInCta')}
           </button>
         </div>
       </div>
@@ -266,9 +268,9 @@ export default function FanContentHub() {
   return (
     <div className="max-w-7xl mx-auto p-6 space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-white">Fan Content</h1>
+        <h1 className="text-3xl font-bold text-white">{t('tool.fanContent.title')}</h1>
         <p className="mt-2 text-gray-500 dark:text-gray-400">
-          Browse approved fan art and submit new pieces for your favorite characters.
+          {t('tool.fanContent.subtitle')}
         </p>
       </div>
 
@@ -284,7 +286,7 @@ export default function FanContentHub() {
                 : 'border-transparent text-gray-400 hover:text-white'
             }`}
           >
-            {tab === 'browse' ? 'Browse' : 'Submit'}
+            {tab === 'browse' ? t('tool.fanContent.tabBrowse') : t('translation.submit')}
           </button>
         ))}
       </div>
@@ -300,8 +302,8 @@ export default function FanContentHub() {
           ) : approvedArt.length === 0 ? (
             <EmptyState
               emoji={ART_EMOJI}
-              title="No approved fan art yet"
-              description="Once fan art is approved by creators, it will show up here."
+              title={t('tool.fanContent.emptyTitle')}
+              description={t('tool.fanContent.emptyDesc')}
             />
           ) : (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -314,7 +316,7 @@ export default function FanContentHub() {
                   <div className="relative aspect-[4/3] overflow-hidden bg-gray-900">
                     <Image
                       src={card.imageUrl}
-                      alt={`${card.characterName} fan art by ${card.artistName}`}
+                      alt={t('tool.fanContent.artAlt', { character: card.characterName, artist: card.artistName })}
                       fill
                       className="object-cover transition duration-300 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 33vw"
@@ -342,9 +344,9 @@ export default function FanContentHub() {
       ) : (
         <div className="rounded-3xl border border-gray-700 bg-gray-800 p-6">
           <div className="mb-6">
-            <h2 className="text-xl font-semibold text-white">Submit Fan Art</h2>
+            <h2 className="text-xl font-semibold text-white">{t('reader.submitFanArt')}</h2>
             <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-              The existing API accepts a work-scoped submission, so choose a work or paste its ID.
+              {t('tool.fanContent.submitDesc')}
             </p>
           </div>
 
@@ -354,20 +356,20 @@ export default function FanContentHub() {
               variant="dark"
               onUploadComplete={(image) => setImageUrl(image.urls.optimized)}
               onUploadError={(error) => setSubmitError(error)}
-              label="Artwork Upload"
-              hint="Upload your fan art first. The optimized URL will be submitted to the work-scoped fan art endpoint."
+              label={t('tool.fanContent.artworkUpload')}
+              hint={t('tool.fanContent.artworkHint')}
             />
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-300">Work Selector</label>
+                <label className="block text-sm font-medium text-gray-300">{t('tool.fanContent.workSelector')}</label>
                 <select
                   value={selectedWorkId}
                   onChange={(event) => setSelectedWorkId(event.target.value)}
                   disabled={loadingWorks}
                   className="w-full rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white focus:border-blue-500 focus:outline-none"
                 >
-                  <option value="">Select one of your works</option>
+                  <option value="">{t('tool.fanContent.selectWork')}</option>
                   {works.map((work) => (
                     <option key={work.id} value={work.id}>
                       {work.title}
@@ -376,12 +378,12 @@ export default function FanContentHub() {
                 </select>
               </div>
               <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-300">Or Enter Work ID</label>
+                <label className="block text-sm font-medium text-gray-300">{t('tool.fanContent.orEnterWorkId')}</label>
                 <input
                   type="text"
                   value={workIdInput}
                   onChange={(event) => setWorkIdInput(event.target.value)}
-                  placeholder="Paste the parent work ID"
+                  placeholder={t('tool.fanContent.workIdPlaceholder')}
                   className="w-full rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none dark:text-gray-400"
                 />
               </div>
@@ -391,32 +393,32 @@ export default function FanContentHub() {
               <div className="rounded-2xl border border-gray-700 bg-gray-900 p-4">
                 <div className="text-sm font-semibold text-white">{selectedWork.title}</div>
                 <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                  {selectedWork.description || 'No description available for this work.'}
+                  {selectedWork.description || t('tool.fanContent.noDescription')}
                 </p>
               </div>
             )}
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <Field
-                label="Character Name"
+                label={t('reader.characterName')}
                 value={characterName}
                 onChange={setCharacterName}
-                placeholder="Who is featured in the piece?"
+                placeholder={t('tool.fanContent.characterPlaceholder')}
               />
               <Field
-                label="Artist Name"
+                label={t('reader.artistName')}
                 value={artistName}
                 onChange={setArtistName}
-                placeholder="Credit the artist"
+                placeholder={t('tool.fanContent.artistPlaceholder')}
               />
               <Field
-                label="Artist Link"
+                label={t('reader.artistLink')}
                 value={artistLink}
                 onChange={setArtistLink}
                 placeholder="https://portfolio.example"
               />
               <Field
-                label="Artist Handle"
+                label={t('tool.fanContent.artistHandle')}
                 value={artistHandle}
                 onChange={setArtistHandle}
                 placeholder="@artist"
@@ -424,12 +426,12 @@ export default function FanContentHub() {
             </div>
 
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-gray-300">Notes</label>
+              <label className="block text-sm font-medium text-gray-300">{t('tool.fanContent.notes')}</label>
               <textarea
                 value={notes}
                 onChange={(event) => setNotes(event.target.value)}
                 rows={4}
-                placeholder="Add context or a short note for the creator."
+                placeholder={t('tool.fanContent.notesPlaceholder')}
                 className="w-full rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none dark:text-gray-400"
               />
             </div>
@@ -447,7 +449,7 @@ export default function FanContentHub() {
               className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <ArrowUpTrayIcon className="h-5 w-5" />
-              Submit Fan Art
+              {t('reader.submitFanArt')}
             </button>
           </form>
         </div>

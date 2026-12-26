@@ -3,6 +3,8 @@
 import { useState, useEffect } from 'react'
 import { CheckCircleIcon, XCircleIcon, ExclamationTriangleIcon } from '@heroicons/react/24/outline'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
+import type { TranslationKey } from '@/lib/i18n'
 
 interface ModerationItem {
   id: string
@@ -58,7 +60,22 @@ interface ValidationResult {
   createdAt: string
 }
 
+const ACTION_VERB_KEYS: Record<string, TranslationKey> = {
+  approve: 'tool.moderation.actApprove',
+  reject: 'tool.moderation.actReject',
+  flag: 'tool.moderation.actFlag',
+  claim: 'tool.moderation.actClaim',
+  release: 'tool.moderation.actRelease',
+}
+
+const ACTION_SUCCESS_KEYS: Record<string, TranslationKey> = {
+  approve: 'tool.moderation.itemApproved',
+  reject: 'tool.moderation.itemRejected',
+  flag: 'tool.moderation.itemFlagged',
+}
+
 export default function ModerationDashboard() {
+  const { t } = useT()
   const [queue, setQueue] = useState<ModerationItem[]>([])
   const [selectedItem, setSelectedItem] = useState<ModerationItem | null>(null)
   const [validations, setValidations] = useState<ValidationResult[]>([])
@@ -85,7 +102,7 @@ export default function ModerationDashboard() {
       }
     } catch (error) {
       console.error('Failed to load moderation queue:', error)
-      toast.error('Failed to load moderation queue.')
+      toast.error(t('tool.moderation.loadQueueFailed'))
     } finally {
       setLoading(false)
     }
@@ -101,7 +118,7 @@ export default function ModerationDashboard() {
       }
     } catch (error) {
       console.error('Failed to load item details:', error)
-      toast.error('Failed to load item details.')
+      toast.error(t('tool.moderation.loadItemFailed'))
     }
   }
 
@@ -125,18 +142,18 @@ export default function ModerationDashboard() {
         }
         toast.success(
           action === 'claim'
-            ? 'Item claimed for review.'
+            ? t('tool.moderation.claimed')
             : action === 'release'
-              ? 'Item released back to queue.'
-              : `Item ${action}d successfully.`
+              ? t('tool.moderation.released')
+              : t(ACTION_SUCCESS_KEYS[action])
         )
       } else {
         const error = await response.json()
-        toast.error(`Failed to ${action}: ${error.error || 'Unknown error'}`)
+        toast.error(t('tool.moderation.failedAction', { action: t(ACTION_VERB_KEYS[action]), error: error.error || t('canvas.unknownError') }))
       }
     } catch (error) {
       console.error(`Failed to ${action} item:`, error)
-      toast.error(`Failed to ${action} item.`)
+      toast.error(t('tool.moderation.failedActionItem', { action: t(ACTION_VERB_KEYS[action]) }))
     } finally {
       setProcessing(false)
     }
@@ -194,12 +211,12 @@ export default function ModerationDashboard() {
   return (
     <div className="max-w-7xl mx-auto p-6">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Content Moderation</h1>
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{t('tool.moderation.title')}</h1>
         <p className="text-gray-600 dark:text-gray-400 mt-2">
-          Review and moderate user-generated content
+          {t('tool.moderation.subtitle')}
         </p>
         <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-          Claimed items auto-release after {claimTimeoutMinutes} minutes of inactivity.
+          {t('tool.moderation.autoRelease', { n: claimTimeoutMinutes })}
         </p>
       </div>
 
@@ -209,13 +226,13 @@ export default function ModerationDashboard() {
           <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
             <div className="p-4 border-b border-gray-200 dark:border-gray-700">
               <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-                Moderation Queue ({queue.length})
+                {t('tool.moderation.queueTitle', { n: queue.length })}
               </h2>
             </div>
             <div className="max-h-96 overflow-y-auto">
               {queue.length === 0 ? (
                 <div className="p-4 text-center text-gray-500 dark:text-gray-400">
-                  No items in queue
+                  {t('tool.moderation.queueEmpty')}
                 </div>
               ) : (
                 queue.map((item) => (
@@ -244,8 +261,8 @@ export default function ModerationDashboard() {
                         </p>
                         <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                           {item.assignee
-                            ? `Assigned: ${item.assignee.displayName || item.assignee.username}`
-                            : 'Unassigned'}
+                            ? t('tool.moderation.assignedTo', { name: item.assignee.displayName || item.assignee.username })
+                            : t('tool.moderation.unassigned')}
                         </p>
                         <p className="text-xs text-gray-400 dark:text-gray-400 mt-1">
                           {new Date(item.createdAt).toLocaleDateString()}
@@ -266,12 +283,12 @@ export default function ModerationDashboard() {
               <div className="p-4 border-b border-gray-200 dark:border-gray-700">
                 <div className="flex items-center justify-between">
                   <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-                    Content Review
+                    {t('tool.moderation.contentReview')}
                   </h2>
                   <div className="text-xs text-gray-500 dark:text-gray-400 mr-3">
                     {selectedItem.assignee
-                      ? `Assigned to ${selectedItem.assignee.displayName || selectedItem.assignee.username}`
-                      : 'Unassigned'}
+                      ? t('tool.moderation.assignedToLabel', { name: selectedItem.assignee.displayName || selectedItem.assignee.username })
+                      : t('tool.moderation.unassigned')}
                   </div>
                   <div className="flex space-x-2">
                     {(isSelectedUnassigned || !isSelectedAssignedToCurrentUser) && (
@@ -280,7 +297,7 @@ export default function ModerationDashboard() {
                         disabled={processing}
                         className="px-3 py-1 bg-indigo-600 text-white text-sm rounded hover:bg-indigo-700 disabled:opacity-50"
                       >
-                        Claim
+                        {t('tool.moderation.claim')}
                       </button>
                     )}
                     {isSelectedAssignedToCurrentUser && (
@@ -289,7 +306,7 @@ export default function ModerationDashboard() {
                         disabled={processing}
                         className="px-3 py-1 bg-gray-600 text-white text-sm rounded hover:bg-gray-700 disabled:opacity-50"
                       >
-                        Release
+                        {t('tool.moderation.release')}
                       </button>
                     )}
                     <button
@@ -298,7 +315,7 @@ export default function ModerationDashboard() {
                       className="flex items-center space-x-2 px-3 py-1 bg-green-600 text-white text-sm rounded hover:bg-green-700 disabled:opacity-50"
                     >
                       <CheckCircleIcon className="w-4 h-4" />
-                      <span>Approve</span>
+                      <span>{t('monet.approve')}</span>
                     </button>
                     <button
                       onClick={() => handleModerationAction(selectedItem.id, 'reject')}
@@ -306,7 +323,7 @@ export default function ModerationDashboard() {
                       className="flex items-center space-x-2 px-3 py-1 bg-red-600 text-white text-sm rounded hover:bg-red-700 disabled:opacity-50"
                     >
                       <XCircleIcon className="w-4 h-4" />
-                      <span>Reject</span>
+                      <span>{t('monet.reject')}</span>
                     </button>
                     <button
                       onClick={() => handleModerationAction(selectedItem.id, 'flag')}
@@ -314,7 +331,7 @@ export default function ModerationDashboard() {
                       className="flex items-center space-x-2 px-3 py-1 bg-yellow-600 text-white text-sm rounded hover:bg-yellow-700 disabled:opacity-50"
                     >
                       <ExclamationTriangleIcon className="w-4 h-4" />
-                      <span>Flag</span>
+                      <span>{t('tool.moderation.flag')}</span>
                     </button>
                   </div>
                 </div>
@@ -327,17 +344,17 @@ export default function ModerationDashboard() {
                     {selectedItem.work?.title || selectedItem.section?.title}
                   </h3>
                   <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
-                    By: {selectedItem.work?.author?.displayName || selectedItem.section?.work?.author?.displayName}
+                    {t('tool.moderation.byAuthor', { name: selectedItem.work?.author?.displayName || selectedItem.section?.work?.author?.displayName || '' })}
                   </p>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
-                    Reason: {selectedItem.reason}
+                    {t('tool.moderation.reason', { reason: selectedItem.reason })}
                   </p>
                 </div>
 
                 {/* Validation Results */}
                 {validations.length > 0 && (
                   <div className="mb-6">
-                    <h4 className="font-medium text-gray-900 dark:text-white mb-3">Validation Results</h4>
+                    <h4 className="font-medium text-gray-900 dark:text-white mb-3">{t('tool.moderation.validationResults')}</h4>
                     <div className="space-y-2">
                       {validations.map((validation) => (
                         <div key={validation.id} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded">
@@ -350,7 +367,7 @@ export default function ModerationDashboard() {
                             </span>
                             {validation.score && (
                               <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">
-                                Score: {(validation.score * 100).toFixed(0)}%
+                                {t('tool.moderation.score', { n: (validation.score * 100).toFixed(0) })}
                               </span>
                             )}
                           </div>
@@ -362,18 +379,18 @@ export default function ModerationDashboard() {
 
                 {/* Content Preview */}
                 <div className="mb-6">
-                  <h4 className="font-medium text-gray-900 dark:text-white mb-3">Content Preview</h4>
+                  <h4 className="font-medium text-gray-900 dark:text-white mb-3">{t('tool.moderation.contentPreview')}</h4>
                   <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded max-h-96 overflow-y-auto">
                     <div className="prose prose-sm dark:prose-invert max-w-none">
                       {selectedItem.work?.description && (
                         <div className="mb-4">
-                          <h5 className="font-medium mb-2">Description:</h5>
+                          <h5 className="font-medium mb-2">{t('tool.moderation.descriptionLabel')}</h5>
                           <p>{selectedItem.work.description}</p>
                         </div>
                       )}
                       {selectedItem.section?.content && (
                         <div>
-                          <h5 className="font-medium mb-2">Content:</h5>
+                          <h5 className="font-medium mb-2">{t('tool.moderation.contentLabel')}</h5>
                           <div className="whitespace-pre-wrap text-sm">
                             {getPreviewText(selectedItem.section.content)}
                           </div>
@@ -381,7 +398,7 @@ export default function ModerationDashboard() {
                       )}
                       {selectedItem.work?.sections?.[0]?.content && (
                         <div>
-                          <h5 className="font-medium mb-2">First Chapter:</h5>
+                          <h5 className="font-medium mb-2">{t('tool.moderation.firstChapter')}</h5>
                           <div className="whitespace-pre-wrap text-sm">
                             {getPreviewText(selectedItem.work.sections[0].content)}
                           </div>
@@ -395,7 +412,7 @@ export default function ModerationDashboard() {
           ) : (
             <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-8 text-center">
               <p className="text-gray-500 dark:text-gray-400">
-                Select an item from the queue to review
+                {t('tool.moderation.selectItem')}
               </p>
             </div>
           )}

@@ -7,6 +7,8 @@
 'use client'
 
 import React, { useEffect, useMemo, useState } from 'react'
+import { useT } from '@/components/I18nProvider'
+import type { TranslationKey } from '@/lib/i18n'
 import { resolveCoverSrc } from '@/lib/images'
 import { 
   Heart, 
@@ -102,11 +104,21 @@ const RECOMMENDATION_TEMPLATES: RecommendationAdTemplate[] = [
   }
 ]
 
+const TEMPLATE_LABEL_KEYS: Record<string, { title: TranslationKey; description: TranslationKey }> = {
+  [RecommendationTemplate.SIMILAR_VIBES]: { title: 'tool.rec.tplSimilarVibes', description: 'tool.rec.tplSimilarVibesDesc' },
+  [RecommendationTemplate.PERSONAL_FAVORITE]: { title: 'tool.rec.tplPersonalFavorite', description: 'tool.rec.tplPersonalFavoriteDesc' },
+  [RecommendationTemplate.HIDDEN_GEM]: { title: 'tool.rec.tplHiddenGem', description: 'tool.rec.tplHiddenGemDesc' },
+  [RecommendationTemplate.BINGE_WORTHY]: { title: 'tool.rec.tplBingeWorthy', description: 'tool.rec.tplBingeWorthyDesc' },
+  [RecommendationTemplate.WRITING_STYLE]: { title: 'tool.rec.tplWritingStyle', description: 'tool.rec.tplWritingStyleDesc' },
+  [RecommendationTemplate.COLLABORATION]: { title: 'tool.rec.tplCollaboration', description: 'tool.rec.tplCollaborationDesc' },
+}
+
 export default function CreatorRecommendationSetup({ 
   creatorId, 
   creatorWorks, 
   onRecommendationCreated 
 }: CreatorRecommendationSetupProps) {
+  const { t } = useT()
   const [step, setStep] = useState<'search' | 'template' | 'customize' | 'preview'>('search')
   const [searchQuery, setSearchQuery] = useState('')
   const [searchResults, setSearchResults] = useState<any[]>([])
@@ -244,20 +256,20 @@ export default function CreatorRecommendationSetup({
       <div className="text-center mb-8">
         <div className="flex items-center justify-center space-x-2 mb-4">
           <Heart className="text-red-500" size={24} />
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Recommend a Story You Love</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t('tool.rec.heading')}</h1>
         </div>
         <p className="text-gray-600 dark:text-gray-400">
-          Share amazing stories with your readers and earn revenue while supporting fellow creators
+          {t('tool.rec.subtitle')}
         </p>
       </div>
 
       {/* Progress Steps */}
       <div className="flex items-center justify-center space-x-4 mb-8">
         {[
-          { key: 'search', label: 'Find Story', icon: Search },
-          { key: 'template', label: 'Choose Style', icon: Sparkles },
-          { key: 'customize', label: 'Customize', icon: Edit3 },
-          { key: 'preview', label: 'Preview', icon: Eye }
+          { key: 'search', label: t('tool.rec.stepFind'), icon: Search },
+          { key: 'template', label: t('tool.rec.stepStyle'), icon: Sparkles },
+          { key: 'customize', label: t('tool.rec.stepCustomize'), icon: Edit3 },
+          { key: 'preview', label: t('editor.preview'), icon: Eye }
         ].map(({ key, label, icon: Icon }, index) => (
           <div key={key} className="flex items-center">
             <div className={`flex items-center space-x-2 px-3 py-2 rounded-lg ${
@@ -276,13 +288,13 @@ export default function CreatorRecommendationSetup({
       {/* Step 1: Search for Stories */}
       {step === 'search' && (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4 dark:text-gray-100">Find a Story to Recommend</h2>
+          <h2 className="text-xl font-semibold text-gray-900 mb-4 dark:text-gray-100">{t('tool.rec.findTitle')}</h2>
           
           <div className="relative mb-6">
             <Search className="absolute left-3 top-3 text-gray-500 dark:text-gray-400" size={20} />
             <input
               type="text"
-              placeholder="Search for stories by title, author, or genre..."
+              placeholder={t('tool.rec.searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
@@ -311,11 +323,11 @@ export default function CreatorRecommendationSetup({
                   
                   <div>
                     <h3 className="font-medium text-gray-900 dark:text-gray-100">{work.title}</h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">by {work.author?.displayName || work.author?.username}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{t('pub.byAuthor', { name: work.author?.displayName || work.author?.username || '' })}</p>
                     <div className="flex items-center space-x-3 mt-1 text-xs text-gray-500 dark:text-gray-400">
                       <span>📚 {work.formatType}</span>
-                      <span>⭐ {work.statistics?.averageRating || 'New'}</span>
-                      <span>👥 {work.statistics?.totalReaders || 0} readers</span>
+                      <span>⭐ {work.statistics?.averageRating || t('tool.rec.new')}</span>
+                      <span>👥 {t('tool.rec.readers', { count: work.statistics?.totalReaders || 0 })}</span>
                     </div>
                   </div>
                 </div>
@@ -335,8 +347,8 @@ export default function CreatorRecommendationSetup({
           {searchQuery && searchResults.length === 0 && (
             <div className="text-center py-8 text-gray-500 dark:text-gray-400">
               <BookOpen size={48} className="mx-auto mb-4 opacity-50" />
-              <p>No stories found matching "{searchQuery}"</p>
-              <p className="text-sm mt-1">Try different keywords or browse by genre</p>
+              <p>{t('tool.rec.noResults', { query: searchQuery })}</p>
+              <p className="text-sm mt-1">{t('tool.rec.noResultsHint')}</p>
             </div>
           )}
         </div>
@@ -351,9 +363,9 @@ export default function CreatorRecommendationSetup({
             </div>
             <div>
               <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-                Choose Your Recommendation Style
+                {t('tool.rec.chooseStyle')}
               </h2>
-              <p className="text-gray-600 dark:text-gray-400">for "{selectedWork.title}" by {selectedWork.author?.displayName}</p>
+              <p className="text-gray-600 dark:text-gray-400">{t('tool.rec.forWork', { title: selectedWork.title, author: selectedWork.author?.displayName || '' })}</p>
             </div>
           </div>
 
@@ -365,14 +377,14 @@ export default function CreatorRecommendationSetup({
                 onClick={() => selectTemplate(template)}
               >
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-medium text-gray-900 dark:text-gray-100">{template.title}</h3>
+                  <h3 className="font-medium text-gray-900 dark:text-gray-100">{t(TEMPLATE_LABEL_KEYS[template.template].title)}</h3>
                   <div className="flex items-center space-x-1 text-sm text-gray-500 dark:text-gray-400">
                     <TrendingUp size={14} />
                     <span>{Math.round(template.estimatedEngagement * 100)}%</span>
                   </div>
                 </div>
                 
-                <p className="text-sm text-gray-600 mb-3 dark:text-gray-400">{template.description}</p>
+                <p className="text-sm text-gray-600 mb-3 dark:text-gray-400">{t(TEMPLATE_LABEL_KEYS[template.template].description)}</p>
                 
                 <div className="bg-gray-50 rounded p-3 text-sm text-gray-700 italic dark:text-gray-300">
                   "{template.defaultMessage.replace('{my_work}', 'My Story').replace('{recommended_work}', selectedWork.title).replace('{recommended_author}', selectedWork.author?.displayName || 'Author')}"
@@ -386,7 +398,7 @@ export default function CreatorRecommendationSetup({
                       </span>
                     ))}
                   </div>
-                  <span>Est. ${(estimateReach() * template.estimatedEngagement * 0.05).toFixed(2)}/month</span>
+                  <span>{t('tool.rec.estPerMonth', { amount: (estimateReach() * template.estimatedEngagement * 0.05).toFixed(2) })}</span>
                 </div>
               </div>
             ))}
@@ -397,7 +409,7 @@ export default function CreatorRecommendationSetup({
               onClick={() => setStep('search')}
               className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors dark:text-gray-400"
             >
-              ← Back to Search
+              {t('tool.rec.backToSearch')}
             </button>
           </div>
         </div>
@@ -406,13 +418,13 @@ export default function CreatorRecommendationSetup({
       {/* Step 3: Customize */}
       {step === 'customize' && selectedTemplate && (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-6 dark:text-gray-100">Customize Your Recommendation</h2>
+          <h2 className="text-xl font-semibold text-gray-900 mb-6 dark:text-gray-100">{t('tool.rec.customizeTitle')}</h2>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="space-y-6">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300">
-                  Your Personal Message
+                  {t('tool.rec.personalMessage')}
                 </label>
                 <textarea
                   value={customMessage}
@@ -422,13 +434,13 @@ export default function CreatorRecommendationSetup({
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 />
                 <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
-                  Make it personal! Readers love authentic recommendations.
+                  {t('tool.rec.personalMessageHint')}
                 </p>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300">
-                  Your Rating
+                  {t('tool.rec.yourRating')}
                 </label>
                 <div className="flex items-center space-x-1">
                   {[1, 2, 3, 4, 5].map((star) => (
@@ -440,26 +452,26 @@ export default function CreatorRecommendationSetup({
                       ⭐
                     </button>
                   ))}
-                  <span className="ml-2 text-sm text-gray-600 dark:text-gray-400">{personalRating}/5 stars</span>
+                  <span className="ml-2 text-sm text-gray-600 dark:text-gray-400">{t('tool.rec.stars', { n: personalRating })}</span>
                 </div>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300">
-                  Why is it similar to your work? (Optional)
+                  {t('tool.rec.similarityLabel')}
                 </label>
                 <input
                   type="text"
                   value={similarityReason}
                   onChange={(e) => setSimilarityReason(e.target.value)}
-                  placeholder="Similar themes, writing style, character development..."
+                  placeholder={t('tool.rec.similarityPlaceholder')}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-3 dark:text-gray-300">
-                  Show On These Works
+                  {t('tool.rec.showOnWorks')}
                 </label>
                 <div className="space-y-2">
                   {creatorWorks.map((work) => (
@@ -486,7 +498,7 @@ export default function CreatorRecommendationSetup({
 
             <div className="space-y-6">
               <div>
-                <h3 className="font-medium text-gray-900 mb-3 dark:text-gray-100">Display Settings</h3>
+                <h3 className="font-medium text-gray-900 mb-3 dark:text-gray-100">{t('settings.title')}</h3>
                 <div className="space-y-3">
                   <label className="flex items-center space-x-3">
                     <input
@@ -495,7 +507,7 @@ export default function CreatorRecommendationSetup({
                       onChange={(e) => setSettings(prev => ({ ...prev, showCreatorAvatar: e.target.checked }))}
                       className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:text-blue-400"
                     />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">Show your avatar</span>
+                    <span className="text-sm text-gray-700 dark:text-gray-300">{t('tool.rec.showAvatar')}</span>
                   </label>
                   
                   <label className="flex items-center space-x-3">
@@ -505,7 +517,7 @@ export default function CreatorRecommendationSetup({
                       onChange={(e) => setSettings(prev => ({ ...prev, showRating: e.target.checked }))}
                       className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:text-blue-400"
                     />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">Show your star rating</span>
+                    <span className="text-sm text-gray-700 dark:text-gray-300">{t('tool.rec.showRating')}</span>
                   </label>
                   
                   <label className="flex items-center space-x-3">
@@ -515,14 +527,14 @@ export default function CreatorRecommendationSetup({
                       onChange={(e) => setSettings(prev => ({ ...prev, animateEntrance: e.target.checked }))}
                       className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:text-blue-400"
                     />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">Animated entrance</span>
+                    <span className="text-sm text-gray-700 dark:text-gray-300">{t('tool.rec.animatedEntrance')}</span>
                   </label>
                 </div>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2 dark:text-gray-300">
-                  Revenue Share with Recommended Author
+                  {t('tool.rec.revenueShare')}
                 </label>
                 <div className="space-y-2">
                   <input
@@ -535,32 +547,32 @@ export default function CreatorRecommendationSetup({
                     className="w-full"
                   />
                   <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400">
-                    <span>Keep all revenue</span>
+                    <span>{t('tool.rec.keepAll')}</span>
                     <span className="font-medium">
-                      Share {Math.round(settings.revenueShareWithRecommendee * 100)}% with author
+                      {t('tool.rec.shareWithAuthor', { n: Math.round(settings.revenueShareWithRecommendee * 100) })}
                     </span>
-                    <span>Share 50%</span>
+                    <span>{t('tool.rec.share50')}</span>
                   </div>
                 </div>
                 <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
-                  Sharing revenue shows support and may encourage reciprocal recommendations
+                  {t('tool.rec.revenueHint')}
                 </p>
               </div>
 
               <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                <h4 className="font-medium text-green-900 mb-2">Estimated Performance</h4>
+                <h4 className="font-medium text-green-900 mb-2">{t('tool.rec.estPerformance')}</h4>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-green-700 dark:text-green-300">Monthly Reach:</span>
-                    <span className="font-medium">{estimateReach().toLocaleString()} readers</span>
+                    <span className="text-green-700 dark:text-green-300">{t('tool.rec.monthlyReach')}</span>
+                    <span className="font-medium">{t('tool.rec.readers', { count: estimateReach().toLocaleString() })}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-green-700 dark:text-green-300">Expected Clicks:</span>
+                    <span className="text-green-700 dark:text-green-300">{t('tool.rec.expectedClicks')}</span>
                     <span className="font-medium">{Math.round(estimateReach() * (selectedTemplate?.estimatedEngagement || 0.1))}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-green-700 dark:text-green-300">Estimated Revenue:</span>
-                    <span className="font-medium text-green-800 dark:text-green-200">${estimateRevenue().toFixed(2)}/month</span>
+                    <span className="text-green-700 dark:text-green-300">{t('tool.rec.estimatedRevenue')}</span>
+                    <span className="font-medium text-green-800 dark:text-green-200">{t('tool.rec.perMonth', { amount: estimateRevenue().toFixed(2) })}</span>
                   </div>
                 </div>
               </div>
@@ -572,7 +584,7 @@ export default function CreatorRecommendationSetup({
               onClick={() => setStep('template')}
               className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors dark:text-gray-400"
             >
-              ← Back to Templates
+              {t('tool.rec.backToTemplates')}
             </button>
             
             <div className="space-x-3">
@@ -580,13 +592,13 @@ export default function CreatorRecommendationSetup({
                 onClick={() => setStep('preview')}
                 className="px-6 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors"
               >
-                Preview
+                {t('editor.preview')}
               </button>
               <button
                 onClick={createRecommendation}
                 className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
               >
-                Create Recommendation
+                {t('tool.rec.create')}
               </button>
             </div>
           </div>
@@ -596,25 +608,25 @@ export default function CreatorRecommendationSetup({
       {/* Step 4: Preview */}
       {step === 'preview' && (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-          <h2 className="text-xl font-semibold text-gray-900 mb-6 dark:text-gray-100">Preview Your Recommendation</h2>
+          <h2 className="text-xl font-semibold text-gray-900 mb-6 dark:text-gray-100">{t('tool.rec.previewTitle')}</h2>
           
           {/* Preview of the actual ad */}
           <div className="max-w-md mx-auto mb-8">
             <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-4 relative">
               <div className="absolute top-2 right-2 text-xs text-blue-600 bg-blue-100 px-2 py-1 rounded dark:text-blue-400">
-                Recommendation
+                {t('tool.rec.recommendationBadge')}
               </div>
               
               <div className="flex items-start space-x-3">
                 {settings.showCreatorAvatar && (
                   <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-bold text-sm">
-                    You
+                    {t('canvas.you')}
                   </div>
                 )}
                 
                 <div className="flex-1">
                   <div className="flex items-center space-x-2 mb-2">
-                    <span className="font-medium text-gray-900 dark:text-gray-100">Your Recommendation</span>
+                    <span className="font-medium text-gray-900 dark:text-gray-100">{t('tool.rec.yourRecommendation')}</span>
                     {settings.showRating && (
                       <div className="flex">
                         {[1, 2, 3, 4, 5].map((star) => (
@@ -640,7 +652,7 @@ export default function CreatorRecommendationSetup({
                     </div>
                     
                     <button className="px-3 py-1 bg-blue-600 text-white text-sm rounded hover:bg-blue-700">
-                      Read Now
+                      {t('tool.rec.readNow')}
                     </button>
                   </div>
                 </div>
@@ -653,7 +665,7 @@ export default function CreatorRecommendationSetup({
               onClick={() => setStep('customize')}
               className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors dark:text-gray-400"
             >
-              ← Back to Customize
+              {t('tool.rec.backToCustomize')}
             </button>
             
             <button
@@ -661,7 +673,7 @@ export default function CreatorRecommendationSetup({
               className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center space-x-2"
             >
               <Check size={16} />
-              <span>Create Recommendation</span>
+              <span>{t('tool.rec.create')}</span>
             </button>
           </div>
         </div>

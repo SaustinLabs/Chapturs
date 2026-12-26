@@ -3,12 +3,14 @@
 import { useState, useEffect } from 'react'
 import { X, Rocket, DollarSign, Trophy, Sparkles, Users, TrendingUp } from 'lucide-react'
 import Link from 'next/link'
+import { useT } from '@/components/I18nProvider'
 
 interface BetaWelcomeProps {
   isLoggedIn?: boolean
 }
 
 export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
+  const { t } = useT()
   const [isVisible, setIsVisible] = useState(true)
   const [isDismissed, setIsDismissed] = useState(false)
 
@@ -42,7 +44,7 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
               </h1>
             </div>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto dark:text-gray-400">
-              A creator-first webnovel platform that combines TikTok-style discovery with YouTube-style monetization
+              {t('extra.beta.tagline')}
             </p>
           </div>
 
@@ -50,14 +52,13 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2 dark:text-gray-100">
               <Sparkles className="text-purple-600 dark:text-purple-400" />
-              Our Vision
+              {t('extra.beta.vision')}
             </h2>
             <p className="text-gray-700 mb-4 dark:text-gray-300">
-              We're building a grassroots platform where creators retain full ownership of their work, readers discover 
-              stories through infinite scroll, and everyone benefits from fair, transparent monetization.
+              {t('extra.beta.visionBody')}
             </p>
             <p className="text-gray-700 font-semibold dark:text-gray-300">
-              No paywalls. No data selling. No predatory contracts. Just great stories and fair compensation.
+              {t('extra.beta.visionPledge')}
             </p>
           </div>
 
@@ -67,24 +68,24 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
               <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2 dark:text-gray-100">
                 <Users className="text-blue-600 dark:text-blue-400" />
-                For Readers
+                {t('extra.beta.forReaders')}
               </h3>
               <ul className="space-y-3 text-gray-700 dark:text-gray-300">
                 <li className="flex items-start gap-2">
                   <span className="text-green-600 mt-1 dark:text-green-400">✓</span>
-                  <span><strong>Infinite Scroll Discovery:</strong> TikTok-style content feed mixing your subscriptions and new finds</span>
+                  <span><strong>{t('extra.beta.r1Title')}:</strong> {t('extra.beta.r1Desc')}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-600 mt-1 dark:text-green-400">✓</span>
-                  <span><strong>All Content Free:</strong> No paywalled chapters, ever</span>
+                  <span><strong>{t('extra.beta.r2Title')}:</strong> {t('extra.beta.r2Desc')}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-600 mt-1 dark:text-green-400">✓</span>
-                  <span><strong>Community Translation:</strong> Help bring stories to more languages</span>
+                  <span><strong>{t('extra.beta.r3Title')}:</strong> {t('extra.beta.r3Desc')}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-600 mt-1 dark:text-green-400">✓</span>
-                  <span><strong>Premium Option (Coming):</strong> Ad-free reading + support all creators you read</span>
+                  <span><strong>{t('extra.beta.r4Title')}:</strong> {t('extra.beta.r4Desc')}</span>
                 </li>
               </ul>
             </div>
@@ -93,24 +94,24 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
             <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
               <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2 dark:text-gray-100">
                 <Rocket className="text-purple-600 dark:text-purple-400" />
-                For Creators
+                {t('extra.beta.forCreators')}
               </h3>
               <ul className="space-y-3 text-gray-700 dark:text-gray-300">
                 <li className="flex items-start gap-2">
                   <span className="text-green-600 mt-1 dark:text-green-400">✓</span>
-                  <span><strong>You Own Your Work:</strong> 100% IP rights, publish anywhere</span>
+                  <span><strong>{t('extra.beta.c1Title')}:</strong> {t('extra.beta.c1Desc')}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-600 mt-1 dark:text-green-400">✓</span>
-                  <span><strong>Advanced Editor:</strong> Dynamic glossary, bulk upload, AI quality checks</span>
+                  <span><strong>{t('extra.beta.c2Title')}:</strong> {t('extra.beta.c2Desc')}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-600 mt-1 dark:text-green-400">✓</span>
-                  <span><strong>Fair Monetization:</strong> 70/30 ad splits, 95/5 tips, Premium pool revenue</span>
+                  <span><strong>{t('extra.beta.c3Title')}:</strong> {t('extra.beta.c3Desc')}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-green-600 mt-1 dark:text-green-400">✓</span>
-                  <span><strong>No Lock-In:</strong> Export all your content anytime</span>
+                  <span><strong>{t('extra.beta.c4Title')}:</strong> {t('extra.beta.c4Desc')}</span>
                 </li>
               </ul>
             </div>
@@ -120,44 +121,43 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
           <div className="bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-950/40 dark:to-blue-950/40 rounded-lg shadow-lg p-8 mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2 dark:text-gray-100">
               <DollarSign className="text-green-600 dark:text-green-400" />
-              Monetization Roadmap (Coming Soon)
+              {t('extra.beta.monetizationRoadmap')}
             </h2>
             
             <div className="grid md:grid-cols-3 gap-6 mb-6">
               <div>
-                <h4 className="font-semibold text-gray-900 mb-2 dark:text-gray-100">Tips & Donations</h4>
-                <p className="text-sm text-gray-700 dark:text-gray-300">95% to creator, 5% platform fee</p>
+                <h4 className="font-semibold text-gray-900 mb-2 dark:text-gray-100">{t('extra.beta.tipsTitle')}</h4>
+                <p className="text-sm text-gray-700 dark:text-gray-300">{t('extra.beta.tipsDesc')}</p>
               </div>
               <div>
-                <h4 className="font-semibold text-gray-900 mb-2 dark:text-gray-100">Direct Subscriptions</h4>
-                <p className="text-sm text-gray-700 dark:text-gray-300">95% to creator + supporter badge</p>
+                <h4 className="font-semibold text-gray-900 mb-2 dark:text-gray-100">{t('extra.beta.subsTitle')}</h4>
+                <p className="text-sm text-gray-700 dark:text-gray-300">{t('extra.beta.subsDesc')}</p>
               </div>
               <div>
-                <h4 className="font-semibold text-gray-900 mb-2 dark:text-gray-100">Ad Revenue</h4>
-                <p className="text-sm text-gray-700 dark:text-gray-300">70% to creator (customizable)</p>
+                <h4 className="font-semibold text-gray-900 mb-2 dark:text-gray-100">{t('extra.beta.adsTitle')}</h4>
+                <p className="text-sm text-gray-700 dark:text-gray-300">{t('extra.beta.adsDesc')}</p>
               </div>
             </div>
 
             <div className="bg-white/50 dark:bg-gray-900/50 rounded-lg p-4 mb-4">
               <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2 dark:text-gray-100">
                 <TrendingUp className="text-blue-600 w-5 h-5 dark:text-blue-400" />
-                Platform Premium (Like YouTube Premium)
+                {t('extra.beta.premiumTitle')}
               </h4>
               <p className="text-sm text-gray-700 dark:text-gray-300">
-                One subscription for ad-free reading. Revenue distributed to creators based on actual reading time. 
-                70% of Premium revenue goes to creators, 30% to platform operations.
+                {t('extra.beta.premiumDesc')}
               </p>
             </div>
 
             <div className="bg-white/50 dark:bg-gray-900/50 rounded-lg p-4">
-              <h4 className="font-semibold text-gray-900 mb-2 dark:text-gray-100">Advanced Ad Controls</h4>
+              <h4 className="font-semibold text-gray-900 mb-2 dark:text-gray-100">{t('extra.beta.adControlsTitle')}</h4>
               <p className="text-sm text-gray-700 mb-2 dark:text-gray-300">
-                Creators can customize ad density and revenue splits:
+                {t('extra.beta.adControlsDesc')}
               </p>
               <ul className="text-sm text-gray-700 space-y-1 ml-4 dark:text-gray-300">
-                <li>• Fewer ads, lower revenue (better reader experience)</li>
-                <li>• More ads, higher revenue (maximize earnings)</li>
-                <li>• Featured placement programs (trade revenue for visibility)</li>
+                <li>{t('extra.beta.adControls1')}</li>
+                <li>{t('extra.beta.adControls2')}</li>
+                <li>{t('extra.beta.adControls3')}</li>
               </ul>
             </div>
           </div>
@@ -166,28 +166,27 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2 dark:text-gray-100">
               <Trophy className="text-yellow-600 dark:text-yellow-400" />
-              <Link href="/contests" className="hover:text-yellow-700 transition-colors dark:text-yellow-300">Writing Contests →</Link>
+              <Link href="/contests" className="hover:text-yellow-700 transition-colors dark:text-yellow-300">{t('extra.beta.contests')}</Link>
             </h2>
             <p className="text-gray-700 mb-4 dark:text-gray-300">
-              Compete in writing contests where ad revenue from contest entries pools together to fund prizes. 
-              Platform-hosted contests may include additional prize money. Winner and runner-ups share the pool!
+              {t('extra.beta.contestsBody')}
             </p>
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              Completely opt-in. Your regular content keeps its normal revenue splits.
+              {t('extra.beta.contestsNote')}
             </p>
           </div>
 
           {/* Beta Status */}
           <div className="bg-yellow-50 border-2 border-yellow-400 rounded-lg p-6 mb-8">
-            <h3 className="text-lg font-bold text-yellow-900 mb-2">🚧 We're in Beta!</h3>
+            <h3 className="text-lg font-bold text-yellow-900 mb-2">{t('extra.beta.betaTitle')}</h3>
             <p className="text-yellow-800 mb-2 dark:text-yellow-200">
-              The platform is functional but actively being built. Expect bugs, missing features, and rapid improvements.
+              {t('extra.beta.betaBody')}
             </p>
             <p className="text-yellow-800 font-semibold dark:text-yellow-200">
-              Current features: Story upload, reading feed, glossary system, translation collaboration
+              {t('extra.beta.betaCurrent')}
             </p>
             <p className="text-yellow-800 dark:text-yellow-200">
-              Coming soon: Monetization, Premium subscriptions, mobile apps
+              {t('extra.beta.betaComing')}
             </p>
           </div>
 
@@ -197,13 +196,13 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
               href="/auth/signin"
               className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg"
             >
-              Sign In with Google
+              {t('hero.signInGoogle')}
             </Link>
             <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">
-              By signing in, you agree to our{' '}
-              <Link href="/legal/terms" className="text-blue-600 hover:underline dark:text-blue-400">Terms of Service</Link>
-              {' and '}
-              <Link href="/legal/privacy" className="text-blue-600 hover:underline dark:text-blue-400">Privacy Policy</Link>
+              {t('extra.beta.agreePrefix')}{' '}
+              <Link href="/legal/terms" className="text-blue-600 hover:underline dark:text-blue-400">{t('extra.beta.termsLink')}</Link>
+              {' '}{t('extra.beta.andWord')}{' '}
+              <Link href="/legal/privacy" className="text-blue-600 hover:underline dark:text-blue-400">{t('extra.beta.privacyLink')}</Link>
             </p>
           </div>
         </div>
@@ -223,7 +222,7 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
         <button
           onClick={handleDismiss}
           className="absolute top-2 right-2 text-gray-500 hover:text-gray-600 transition-colors dark:text-gray-400"
-          aria-label="Dismiss"
+          aria-label={t('extra.beta.dismiss')}
         >
           <X className="w-5 h-5" />
         </button>
@@ -231,10 +230,10 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
         {/* Header */}
         <div className="mb-4">
           <div className="flex items-center gap-2 mb-2">
-            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">Welcome to Chapturs</h3>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">{t('auth.welcome')}</h3>
           </div>
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            We're building something special together
+            {t('extra.beta.sidebarSubtitle')}
           </p>
         </div>
 
@@ -243,17 +242,17 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
           <div className="flex items-start gap-2">
             <Sparkles className="w-4 h-4 text-purple-600 mt-0.5 flex-shrink-0 dark:text-purple-400" />
             <div>
-              <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">No Paywalls</p>
-              <p className="text-xs text-gray-600 dark:text-gray-400">All stories remain free to read, always</p>
+              <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">{t('extra.beta.noPaywalls')}</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400">{t('extra.beta.noPaywallsDesc')}</p>
             </div>
           </div>
           
           <div className="flex items-start gap-2">
             <DollarSign className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0 dark:text-green-400" />
             <div>
-              <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">Fair Revenue Sharing</p>
-              <p className="text-xs text-gray-600 dark:text-gray-400">70/30 ad splits, 95/5 tips & subscriptions</p>
-              <p className="text-xs text-gray-600 mt-1 dark:text-gray-400">Platform Premium pool distributed by reading time</p>
+              <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">{t('extra.beta.fairRevenue')}</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400">{t('extra.beta.fairRevenueDesc')}</p>
+              <p className="text-xs text-gray-600 mt-1 dark:text-gray-400">{t('extra.beta.fairRevenueNote')}</p>
             </div>
           </div>
           
@@ -261,19 +260,19 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
             <Trophy className="w-4 h-4 text-yellow-600 mt-0.5 flex-shrink-0 dark:text-yellow-400" />
             <div>
               <Link href="/contests" className="text-sm font-semibold text-gray-900 hover:text-yellow-700 transition-colors dark:text-gray-100">
-                Writing Contests →
+                {t('extra.beta.contests')}
               </Link>
-              <p className="text-xs text-gray-600 dark:text-gray-400">Create or enter community contests</p>
-              <p className="text-xs text-gray-600 mt-1 dark:text-gray-400">Contest entries pool ad revenue to fund prizes for winners</p>
-              <p className="text-xs text-gray-600 dark:text-gray-400">Platform may add bonus prizes to official contests</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400">{t('extra.beta.contestsSideDesc')}</p>
+              <p className="text-xs text-gray-600 mt-1 dark:text-gray-400">{t('extra.beta.contestsSideNote1')}</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400">{t('extra.beta.contestsSideNote2')}</p>
             </div>
           </div>
 
           <div className="flex items-start gap-2">
             <Users className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0 dark:text-blue-400" />
             <div>
-              <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">You Own Your Work</p>
-              <p className="text-xs text-gray-600 dark:text-gray-400">100% IP rights, publish anywhere, export anytime</p>
+              <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">{t('extra.beta.c1Title')}</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400">{t('extra.beta.ownWorkDesc')}</p>
             </div>
           </div>
         </div>
@@ -284,13 +283,13 @@ export default function BetaWelcome({ isLoggedIn = false }: BetaWelcomeProps) {
             href="/about/roadmap"
             className="block text-sm text-blue-600 hover:text-blue-700 font-medium mb-2 dark:text-blue-300"
           >
-            View Full Roadmap →
+            {t('extra.beta.viewRoadmap')}
           </Link>
           <Link 
             href="/legal/creator-agreement"
             className="block text-sm text-blue-600 hover:text-blue-700 font-medium dark:text-blue-300"
           >
-            Creator Agreement →
+            {t('extra.beta.creatorAgreement')}
           </Link>
         </div>
       </div>

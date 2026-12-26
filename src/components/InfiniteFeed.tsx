@@ -11,6 +11,7 @@ import DataService from '@/lib/api/DataService'
 import { useUser } from '@/hooks/useUser'
 import { SignalType } from '@/lib/recommendations/SignalTracker'
 import TasteProfileSurvey from './onboarding/TasteProfileSurvey'
+import { useT } from '@/components/I18nProvider'
 
 interface InfiniteFeedProps {
   hubMode: 'reader' | 'creator'
@@ -23,6 +24,7 @@ const FEED_END_EMOJI = String.fromCodePoint(0x1f389)
 
 export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
   const { userId, isAuthenticated, isLoading: authLoading } = useUser()
+  const { t } = useT()
   const { data: session } = useSession()
   const router = useRouter()
   const [items, setItems] = useState<FeedItem[]>([])
@@ -56,7 +58,7 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
       setPage(2)
       setHasMore(initialItems.length >= 20)
     } catch (err) {
-      setError('Failed to load feed. Please try again.')
+      setError(t('extra.feedLoadFailed'))
       console.error('Error loading initial items:', err)
     } finally {
       setLoading(false)
@@ -148,7 +150,7 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
         setHasMore(newItems.length >= 20)
       }
     } catch (err) {
-      setError('Failed to load more items. Please try again.')
+      setError(t('extra.feedLoadMoreFailed'))
       console.error('Error loading more items:', err)
     } finally {
       setLoading(false)
@@ -301,26 +303,24 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
   const getEmptyStateMessage = () => {
     if (hubMode === 'reader' && feedFilter === 'following') {
       return {
-        title: 'No updates yet',
-        message: "You're not following anyone yet. Subscribe to authors you love to see their latest chapters here.",
-        action: 'Browse Stories',
+        title: t('extra.noUpdatesYet'),
+        message: t('extra.noUpdatesDesc'),
+        action: t('browse.title'),
         href: '/browse',
       }
     }
     if (hubMode === 'reader') {
       return {
-        title: 'Welcome to Chapturs!',
-        message:
-          'Your personalized feed will appear here. Start by subscribing to some stories or exploring our catalog.',
-        action: 'Browse Stories',
+        title: t('auth.welcome'),
+        message: t('extra.welcomeFeedDesc'),
+        action: t('browse.title'),
         href: '/browse',
       }
     }
     return {
-      title: 'Creator Dashboard',
-      message:
-        'Track your story performance and reader engagement here. Upload your first story to get started!',
-      action: 'Upload Story',
+      title: t('extra.creatorDashTitle'),
+      message: t('extra.creatorDashDesc'),
+      action: t('dash.uploadStory'),
       href: '/creator/upload',
     }
   }
@@ -346,14 +346,14 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
       <div className="flex flex-col items-center justify-center min-h-96 text-center">
         <div className="text-red-500 text-6xl mb-4">{WARNING_EMOJI}</div>
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-          Something went wrong
+          {t('story.somethingWrong')}
         </h3>
         <p className="text-gray-600 dark:text-gray-300 mb-4">{error}</p>
         <button
           onClick={loadInitialItems}
           className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
         >
-          Try Again
+          {t('story.tryAgain')}
         </button>
       </div>
     )
@@ -364,7 +364,16 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
 
     // Enhanced empty state for the "all" reader feed — most likely a brand new user
     if (hubMode === 'reader' && feedFilter === 'all') {
-      const QUICK_GENRES = ['Fantasy', 'Romance', 'Sci-Fi', 'Thriller', 'Horror', 'Mystery', 'Drama', 'Adventure']
+      const QUICK_GENRES = [
+        { value: 'Fantasy', key: 'genre.fantasy' },
+        { value: 'Romance', key: 'genre.romance' },
+        { value: 'Sci-Fi', key: 'genre.scifi' },
+        { value: 'Thriller', key: 'genre.thriller' },
+        { value: 'Horror', key: 'genre.horror' },
+        { value: 'Mystery', key: 'genre.mystery' },
+        { value: 'Drama', key: 'genre.drama' },
+        { value: 'Adventure', key: 'genre.adventure' },
+      ] as const
 
       // Authenticated users get the full onboarding taste-picker survey
       if (isAuthenticated) {
@@ -381,22 +390,22 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
             <div className="flex flex-col items-center justify-center min-h-96 text-center px-4">
               <div className="text-gray-300 dark:text-gray-600 text-6xl mb-4">{BOOKS_EMOJI}</div>
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                Your feed is getting ready
+                {t('extra.feedGettingReady')}
               </h3>
               <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-md text-sm">
-                Tell us what you like and we&apos;ll tune your feed to match.
+                {t('extra.feedTuneDesc')}
               </p>
               <button
                 onClick={() => setShowOnboarding(true)}
                 className="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-sm font-semibold rounded-xl transition-all shadow-md hover:shadow-lg mb-4"
               >
-                Personalize my feed
+                {t('extra.personalizeFeed')}
               </button>
               <button
                 onClick={() => router.push(emptyState.href)}
                 className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
               >
-                Browse all stories instead
+                {t('extra.browseAllInstead')}
               </button>
             </div>
           </>
@@ -408,19 +417,19 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
         <div className="flex flex-col items-center justify-center min-h-96 text-center px-4">
           <div className="text-gray-300 dark:text-gray-600 text-6xl mb-4">{BOOKS_EMOJI}</div>
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-            Welcome to Chapturs
+            {t('auth.welcome')}
           </h3>
           <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-md text-sm">
-            Discover stories across every genre, from independent writers worldwide.
+            {t('extra.guestFeedDesc')}
           </p>
           <div className="flex flex-wrap gap-2 justify-center mb-6 max-w-sm">
             {QUICK_GENRES.map(genre => (
               <button
-                key={genre}
-                onClick={() => router.push(`/browse?genre=${encodeURIComponent(genre)}`)}
+                key={genre.value}
+                onClick={() => router.push(`/browse?genre=${encodeURIComponent(genre.value)}`)}
                 className="px-3 py-1.5 bg-gray-100 dark:bg-gray-800 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600 dark:hover:text-blue-400 text-gray-700 dark:text-gray-300 text-xs font-medium rounded-full border border-gray-200 dark:border-gray-700 transition-colors"
               >
-                {genre}
+                {t(genre.key)}
               </button>
             ))}
           </div>
@@ -459,12 +468,12 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
     <div className="w-full">
       <div className="mb-6">
         <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-          {hubMode === 'reader' ? 'Your Reading Feed' : 'Creator Analytics'}
+          {hubMode === 'reader' ? t('home.readingFeed') : t('extra.creatorAnalytics')}
         </h2>
         <p className="text-sm text-gray-600 dark:text-gray-300">
           {hubMode === 'reader'
-            ? 'Discover new stories and continue your reading journey'
-            : 'Monitor your stories and reader engagement'}
+            ? t('home.discover')
+            : t('extra.creatorFeedSubtitle')}
         </p>
       </div>
 
@@ -478,7 +487,7 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
                 : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
             }`}
           >
-            For You
+            {t('extra.forYou')}
           </button>
           <button
             onClick={() => handleFilterSwitch('following')}
@@ -488,7 +497,7 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
                 : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
             }`}
           >
-            Following
+            {t('nav.following')}
           </button>
         </div>
       )}
@@ -509,7 +518,7 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
       {loading && (
         <div className="flex justify-center items-center py-8">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" />
-          <span className="ml-2 text-gray-600 dark:text-gray-300">Loading more stories...</span>
+          <span className="ml-2 text-gray-600 dark:text-gray-300">{t('extra.loadingMoreStories')}</span>
         </div>
       )}
 
@@ -520,7 +529,7 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
             onClick={loadMoreItems}
             className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm rounded-lg transition-colors"
           >
-            Retry
+            {t('extra.retry')}
           </button>
         </div>
       )}
@@ -528,9 +537,9 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
       {!hasMore && items.length > 0 && (
         <div className="text-center py-8">
           <div className="text-gray-400 dark:text-gray-400 text-4xl mb-2">{FEED_END_EMOJI}</div>
-          <p className="text-gray-500 dark:text-gray-400">You&rsquo;ve reached the end of your feed</p>
+          <p className="text-gray-500 dark:text-gray-400">{t('extra.feedEnd')}</p>
           <p className="text-sm text-gray-400 dark:text-gray-400 mt-1">
-            Check back later for new stories!
+            {t('extra.feedEndDesc')}
           </p>
         </div>
       )}

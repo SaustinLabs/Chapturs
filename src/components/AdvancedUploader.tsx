@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import { ContentFormat } from '@/types'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface FileUploadResult {
   id: string
@@ -59,6 +60,7 @@ export default function AdvancedUploader({
   allowedFormats
 }: AdvancedUploaderProps) {
   const { toast } = useToast()
+  const { t } = useT()
   const [uploadedFiles, setUploadedFiles] = useState<FileUploadResult[]>([])
   const [dragOver, setDragOver] = useState(false)
   const [processing, setProcessing] = useState(false)
@@ -136,7 +138,7 @@ export default function AdvancedUploader({
       } 
       else if (file.name.endsWith('.docx') || file.name.toLowerCase().endsWith('.pdf')) {
         sections = await parseDocumentFile(file)
-        preview = `${file.name} parsed successfully`
+        preview = t('tool.uploader.parsedOk', { name: file.name })
       }
       else if (file.type.startsWith('image/') || file.name.match(/\.(jpg|jpeg|png|gif|webp)$/i)) {
         sections = await processImageFile(file)
@@ -144,7 +146,7 @@ export default function AdvancedUploader({
       }
       else if (file.name.match(/\.(zip|rar|cbz|cbr|7z)$/i)) {
         sections = await processArchiveFile(file)
-        preview = `Archive containing ${sections.length} items`
+        preview = t('tool.uploader.archiveItems', { n: sections.length })
       }
 
       // Save sections to the database if workId is provided
@@ -190,7 +192,7 @@ export default function AdvancedUploader({
         fileType: file.type || 'unknown',
         size: file.size,
         status: 'error',
-        error: error instanceof Error ? error.message : 'Processing failed'
+        error: error instanceof Error ? error.message : t('tool.uploader.processingFailed')
       }
     }
   }, [formatType])
@@ -295,12 +297,12 @@ export default function AdvancedUploader({
 
     if (!res.ok) {
       const err = await res.json().catch(() => ({}))
-      throw new Error(err.error || `Failed to parse ${file.name}`)
+      throw new Error(err.error || t('tool.uploader.parseFailed', { name: file.name }))
     }
 
     const { text } = await res.json()
     if (!text?.trim()) {
-      throw new Error('No readable text found in this document. It may be a scanned image PDF.')
+      throw new Error(t('tool.uploader.noText'))
     }
 
     const sections = await processTextFile(text, formatType)
@@ -330,11 +332,11 @@ export default function AdvancedUploader({
     
     // Simulate finding multiple images/files in archive
     const mockFiles = Array.from({ length: Math.floor(Math.random() * 10) + 1 }, (_, i) => ({
-      title: `Page ${i + 1}`,
+      title: t('tool.uploader.page', { n: i + 1 }),
       content: {
         type: 'image',
         url: '/placeholder-comic-page.jpg',
-        alt: `Page ${i + 1}`
+        alt: t('tool.uploader.page', { n: i + 1 })
       },
       order: i + 1,
       type: 'page' as const
@@ -357,11 +359,11 @@ export default function AdvancedUploader({
     setProcessing(true)
     const validFiles = files.filter(file => {
       if (!validateFileSize(file)) {
-        toast.warning(`${file.name} is too large. Max size is ${maxFileSize}MB.`)
+        toast.warning(t('tool.uploader.fileTooLarge', { name: file.name, size: maxFileSize }))
         return false
       }
       if (!validateFileType(file)) {
-        toast.warning(`${file.name} is not a supported format.`)
+        toast.warning(t('tool.uploader.unsupportedFormat', { name: file.name }))
         return false
       }
       return true
@@ -405,7 +407,7 @@ export default function AdvancedUploader({
     const scheduledFiles = uploadedFiles.filter(file => file.status === 'completed')
 
     // In production, this would call an API to set up the publishing schedule
-    toast.success(`Scheduled ${scheduledFiles.length} file${scheduledFiles.length !== 1 ? 's' : ''} for publication starting ${scheduleSettings.startDate}`)
+    toast.success(t('tool.uploader.scheduled', { n: scheduledFiles.length, date: scheduleSettings.startDate }))
     setSchedulingMode(false)
   }, [uploadedFiles, scheduleSettings])
 
@@ -431,10 +433,10 @@ export default function AdvancedUploader({
           
           <div>
             <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
-              Upload your {formatType} content
+              {t('tool.uploader.uploadHeading', { format: formatType })}
             </h3>
             <p className="text-gray-600 dark:text-gray-400 mb-4">
-              Drag and drop files here, or click to browse
+              {t('tool.uploader.dropHint')}
             </p>
             
             <button
@@ -443,7 +445,7 @@ export default function AdvancedUploader({
               className="inline-flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               <Upload size={16} className="mr-2" />
-              Choose Files
+              {t('tool.uploader.chooseFiles')}
             </button>
             
             <input
@@ -457,10 +459,10 @@ export default function AdvancedUploader({
           </div>
           
           <div className="text-sm text-gray-500 dark:text-gray-400 space-y-1">
-            <p>Supported formats: {getAcceptedTypes().join(', ')}</p>
-            <p>Maximum file size: {maxFileSize}MB</p>
-            {formatType === 'comic' && <p>For comics: Upload individual images or zip archives</p>}
-            {formatType === 'novel' && <p>Auto-detection of chapters and sections</p>}
+            <p>{t('tool.uploader.supportedFormats', { list: getAcceptedTypes().join(', ') })}</p>
+            <p>{t('tool.uploader.maxFileSize', { size: maxFileSize })}</p>
+            {formatType === 'comic' && <p>{t('tool.uploader.comicHint')}</p>}
+            {formatType === 'novel' && <p>{t('tool.uploader.novelHint')}</p>}
           </div>
         </div>
       </div>
@@ -470,7 +472,7 @@ export default function AdvancedUploader({
         <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
           <div className="flex items-center">
             <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-500 mr-3"></div>
-            <span className="text-blue-700 dark:text-blue-300">Processing files...</span>
+            <span className="text-blue-700 dark:text-blue-300">{t('tool.uploader.processingFiles')}</span>
           </div>
         </div>
       )}
@@ -480,7 +482,7 @@ export default function AdvancedUploader({
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-medium text-gray-900 dark:text-white">
-              Uploaded Files ({uploadedFiles.length})
+              {t('tool.uploader.uploadedFiles', { n: uploadedFiles.length })}
             </h3>
             <div className="flex items-center space-x-2">
               <button
@@ -488,17 +490,17 @@ export default function AdvancedUploader({
                 className="px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600 text-sm flex items-center"
               >
                 <Calendar size={14} className="mr-1" />
-                Schedule
+                {t('tool.uploader.schedule')}
               </button>
               <button
                 onClick={() => {
                   const completedFiles = uploadedFiles.filter(f => f.status === 'completed')
-                  toast.info(`Publishing ${completedFiles.length} file${completedFiles.length !== 1 ? 's' : ''} immediately`)
+                  toast.info(t('tool.uploader.publishingNow', { n: completedFiles.length }))
                 }}
                 className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-sm flex items-center"
               >
                 <Zap size={14} className="mr-1" />
-                Publish Now
+                {t('tool.uploader.publishNow')}
               </button>
             </div>
           </div>
@@ -530,7 +532,7 @@ export default function AdvancedUploader({
                           {file.status === 'processing' && <Clock size={14} className="text-yellow-500 mr-1" />}
                           {file.status}
                         </span>
-                        {file.sections && <span>{file.sections.length} sections detected</span>}
+                        {file.sections && <span>{t('tool.uploader.sectionsDetected', { n: file.sections.length })}</span>}
                       </div>
 
                       {/* Progress bar */}
@@ -551,7 +553,7 @@ export default function AdvancedUploader({
                           {file.fileType.startsWith('image/') ? (
                             <img 
                               src={file.preview} 
-                              alt="Preview" 
+                              alt={t('editor.preview')} 
                               className="max-w-32 max-h-32 object-cover rounded"
                             />
                           ) : (
@@ -571,7 +573,7 @@ export default function AdvancedUploader({
                       {file.sections && file.sections.length > 0 && (
                         <div className="mt-3">
                           <h5 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Detected Sections:
+                            {t('tool.uploader.detectedSections')}
                           </h5>
                           <div className="space-y-1">
                             {file.sections.map((section, index) => (
@@ -583,7 +585,7 @@ export default function AdvancedUploader({
                                 <div className="flex items-center justify-between">
                                   <span className="font-medium text-sm">{section.title}</span>
                                   <div className="flex items-center space-x-2 text-xs text-gray-500 dark:text-gray-400">
-                                    {section.wordCount && <span>{section.wordCount} words</span>}
+                                    {section.wordCount && <span>{t('reader.words', { count: section.wordCount })}</span>}
                                     <Eye size={12} />
                                   </div>
                                 </div>
@@ -613,7 +615,7 @@ export default function AdvancedUploader({
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white dark:bg-gray-800 rounded-lg p-6 w-full max-w-md mx-4">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-medium">Schedule Publication</h3>
+              <h3 className="text-lg font-medium">{t('tool.uploader.scheduleTitle')}</h3>
               <button
                 onClick={() => setSchedulingMode(false)}
                 className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
@@ -625,7 +627,7 @@ export default function AdvancedUploader({
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Start Date
+                  {t('tool.uploader.startDate')}
                 </label>
                 <input
                   type="date"
@@ -637,7 +639,7 @@ export default function AdvancedUploader({
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Start Time
+                  {t('tool.uploader.startTime')}
                 </label>
                 <input
                   type="time"
@@ -649,7 +651,7 @@ export default function AdvancedUploader({
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Publishing Frequency
+                  {t('tool.uploader.frequency')}
                 </label>
                 <select
                   value={scheduleSettings.frequency}
@@ -659,10 +661,10 @@ export default function AdvancedUploader({
                   }))}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700"
                 >
-                  <option value="daily">Daily</option>
-                  <option value="weekly">Weekly</option>
-                  <option value="biweekly">Bi-weekly</option>
-                  <option value="monthly">Monthly</option>
+                  <option value="daily">{t('tool.uploader.freqDaily')}</option>
+                  <option value="weekly">{t('tool.uploader.freqWeekly')}</option>
+                  <option value="biweekly">{t('tool.uploader.freqBiweekly')}</option>
+                  <option value="monthly">{t('tool.uploader.freqMonthly')}</option>
                 </select>
               </div>
 
@@ -675,7 +677,7 @@ export default function AdvancedUploader({
                   className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:text-blue-400"
                 />
                 <label htmlFor="autoPublish" className="ml-2 text-sm text-gray-700 dark:text-gray-300">
-                  Auto-publish sections
+                  {t('tool.uploader.autoPublish')}
                 </label>
               </div>
             </div>
@@ -685,13 +687,13 @@ export default function AdvancedUploader({
                 onClick={() => setSchedulingMode(false)}
                 className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
               >
-                Cancel
+                {t('editor.cancel')}
               </button>
               <button
                 onClick={handleSchedulePublish}
                 className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
               >
-                Schedule Publication
+                {t('tool.uploader.scheduleTitle')}
               </button>
             </div>
           </div>

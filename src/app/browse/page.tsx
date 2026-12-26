@@ -1,19 +1,25 @@
 ﻿import type { Metadata } from 'next'
 import BrowsePageClient from '@/components/BrowsePageClient'
-import { alternateLanguages } from '@/lib/i18n'
+import { alternateLanguages, translate } from '@/lib/i18n'
+import { getServerLocale } from '@/lib/i18n-server'
+import { OG_LOCALES } from '@/lib/metadata-i18n'
 
-export const metadata: Metadata = {
-  title: 'Browse Stories',
-  description: 'Discover webnovels by genre, status, and popularity on Chapturs — the creator-first reading platform.',
-  alternates: {
-    canonical: 'https://chapturs.com/browse',
-    languages: alternateLanguages('/browse'),
-  },
-  openGraph: {
-    title: 'Browse Stories | Chapturs',
-    description: 'Discover webnovels by genre, status, and popularity.',
-    url: 'https://chapturs.com/browse',
-  },
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getServerLocale()
+  return {
+    title: translate(locale, 'meta.browse.title'),
+    description: translate(locale, 'meta.browse.description'),
+    alternates: {
+      canonical: 'https://chapturs.com/browse',
+      languages: alternateLanguages('/browse'),
+    },
+    openGraph: {
+      title: translate(locale, 'meta.browse.ogTitle'),
+      description: translate(locale, 'meta.browse.ogDescription'),
+      url: 'https://chapturs.com/browse',
+      locale: OG_LOCALES[locale],
+    },
+  }
 }
 
 export default function BrowsePage() {

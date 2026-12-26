@@ -3,6 +3,7 @@
 import { getAllBlockTypes } from '../blocks'
 import { PlusIcon } from '@heroicons/react/24/outline'
 import { resolveCoverSrc } from '@/lib/images'
+import { useT } from '@/components/I18nProvider'
 
 interface BlockPickerProps {
   onAddBlock: (blockType: string) => void
@@ -20,6 +21,7 @@ interface BlockPickerProps {
  * Organized by category with visual previews
  */
 export default function BlockPicker({ onAddBlock, availableWorks = [], onQuickAddWork }: BlockPickerProps) {
+  const { t } = useT()
   const allBlocks = getAllBlockTypes()
   
   // Group blocks by category
@@ -32,8 +34,8 @@ export default function BlockPicker({ onAddBlock, availableWorks = [], onQuickAd
   return (
     <div className="w-full max-h-[70vh] overflow-y-auto p-4">
       <div className="mb-4">
-        <h2 className="text-lg font-bold text-gray-100">Add to Profile</h2>
-        <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">Choose a block or quickly add one of your works</p>
+        <h2 className="text-lg font-bold text-gray-100">{t('prof.addToProfile')}</h2>
+        <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">{t('prof.addToProfileHint')}</p>
       </div>
 
       {/* Quick Add: Your Works */}
@@ -41,7 +43,7 @@ export default function BlockPicker({ onAddBlock, availableWorks = [], onQuickAd
         <div className="mb-6">
           <h3 className="text-sm font-semibold text-gray-300 mb-3 flex items-center gap-2">
             <span>📚</span>
-            <span>Your Works</span>
+            <span>{t('prof.yourWorks')}</span>
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
             {(availableWorks || []).slice(0, 9).map(work => (
@@ -49,18 +51,18 @@ export default function BlockPicker({ onAddBlock, availableWorks = [], onQuickAd
                 key={work.id}
                 onClick={() => onQuickAddWork && onQuickAddWork(work.id)}
                 className="group rounded-lg border border-gray-700 hover:border-blue-500/60 overflow-hidden bg-gray-900/60 hover:bg-gray-800/70 transition-colors text-left"
-                title={`Add "${work.title}" as a Work Card`}
+                title={t('prof.addWorkAsCardTitle', { title: work.title })}
               >
                 <div className="aspect-[3/4] w-full bg-gray-800 flex items-center justify-center overflow-hidden">
                   {work.coverImage ? (
                     <img src={resolveCoverSrc(work.id, work.coverImage)} alt={work.title} className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform" />
                   ) : (
-                    <div className="text-gray-600 text-sm dark:text-gray-400">No Cover</div>
+                    <div className="text-gray-600 text-sm dark:text-gray-400">{t('prof.noCover')}</div>
                   )}
                 </div>
                 <div className="p-2">
                   <p className="text-xs font-medium text-gray-100 truncate" title={work.title}>{work.title}</p>
-                  <p className="text-[10px] text-gray-500 dark:text-gray-400">Work Card</p>
+                  <p className="text-[10px] text-gray-500 dark:text-gray-400">{t('prof.workCard')}</p>
                 </div>
               </button>
             ))}
@@ -72,7 +74,7 @@ export default function BlockPicker({ onAddBlock, availableWorks = [], onQuickAd
       <div className="">
         <h3 className="text-sm font-semibold text-gray-300 mb-3 flex items-center gap-2">
           <span>🧩</span>
-          <span>Blocks: Content</span>
+          <span>{t('prof.blocksContent')}</span>
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           {categories.content.map((block) => (
@@ -92,7 +94,7 @@ export default function BlockPicker({ onAddBlock, availableWorks = [], onQuickAd
       <div className="mt-6 border-t border-gray-700 pt-4">
         <h3 className="text-sm font-semibold text-gray-300 mb-3 flex items-center gap-2">
           <span>🌐</span>
-          <span>Blocks: Social</span>
+          <span>{t('prof.blocksSocial')}</span>
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           {categories.social.map((block) => (
@@ -112,7 +114,7 @@ export default function BlockPicker({ onAddBlock, availableWorks = [], onQuickAd
       <div className="mt-6 border-t border-gray-700 pt-4">
         <h3 className="text-sm font-semibold text-gray-300 mb-3 flex items-center gap-2">
           <span>👥</span>
-          <span>Blocks: Community</span>
+          <span>{t('prof.blocksCommunity')}</span>
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           {categories.community.map((block) => (
@@ -140,6 +142,7 @@ interface BlockTypeCardProps {
 }
 
 function BlockTypeCard({ icon, name, description, size, onClick }: BlockTypeCardProps) {
+  const { t } = useT()
   return (
     <button
       onClick={onClick}
@@ -154,7 +157,7 @@ function BlockTypeCard({ icon, name, description, size, onClick }: BlockTypeCard
           </div>
           <p className="text-xs text-gray-500 line-clamp-2 mb-2 dark:text-gray-400">{description}</p>
           <div className="text-xs text-gray-500 dark:text-gray-400">
-            Size: {size.width}×{size.height}
+            {t('prof.sizeLabel', { width: size.width, height: size.height })}
           </div>
         </div>
       </div>

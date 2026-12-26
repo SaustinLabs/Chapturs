@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { X, User, Image as ImageIcon, BookOpen, Users as UsersIcon, Save } from 'lucide-react'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface CategoryLabels {
   role?: string
@@ -80,6 +81,7 @@ export default function CharacterProfileModal({
   const [saving, setSaving] = useState(false)
   const [showCustomizeLabels, setShowCustomizeLabels] = useState(false)
   const { toast } = useToast()
+  const { t } = useT()
 
   useEffect(() => {
     if (initialCharacter) {
@@ -91,7 +93,7 @@ export default function CharacterProfileModal({
 
   const handleSave = async () => {
     if (!character.name) {
-      toast.warning('Character name is required')
+      toast.warning(t('extra.characterNameRequired'))
       return
     }
 
@@ -101,7 +103,7 @@ export default function CharacterProfileModal({
       onClose()
     } catch (error) {
       console.error('Error saving character:', error)
-      toast.error('Failed to save character. Please try again.')
+      toast.error(t('extra.saveCharacterFailed'))
     } finally {
       setSaving(false)
     }
@@ -162,7 +164,7 @@ export default function CharacterProfileModal({
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
             <User size={24} />
-            {initialCharacter ? 'Edit Character Profile' : 'Add Character Profile'}
+            {initialCharacter ? t('extra.charProfileEdit') : t('extra.charProfileAdd')}
           </h2>
           <button
             onClick={onClose}
@@ -175,60 +177,60 @@ export default function CharacterProfileModal({
         <div className="space-y-6">
           {/* Basic Info Section */}
           <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Basic Information</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('creator.basicInfo')}</h3>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Name *
+                  {t('extra.nameRequired')}
                 </label>
                 <input
                   type="text"
                   value={character.name}
                   onChange={(e) => setCharacter(prev => ({ ...prev, name: e.target.value }))}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  placeholder="Character name"
+                  placeholder={t('reader.characterNamePlaceholder')}
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Role/Archetype
+                  {t('extra.roleArchetype')}
                 </label>
                 <select
                   value={character.role}
                   onChange={(e) => setCharacter(prev => ({ ...prev, role: e.target.value }))}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                 >
-                  <option value="">Select role...</option>
-                  <option value="protagonist">Protagonist</option>
-                  <option value="antagonist">Antagonist</option>
-                  <option value="supporting">Supporting</option>
-                  <option value="mentor">Mentor</option>
-                  <option value="love_interest">Love Interest</option>
-                  <option value="comic_relief">Comic Relief</option>
-                  <option value="sidekick">Sidekick</option>
-                  <option value="villain">Villain</option>
-                  <option value="other">Other</option>
+                  <option value="">{t('extra.selectRole')}</option>
+                  <option value="protagonist">{t('extra.roleProtagonist')}</option>
+                  <option value="antagonist">{t('extra.roleAntagonist')}</option>
+                  <option value="supporting">{t('extra.roleSupporting')}</option>
+                  <option value="mentor">{t('extra.roleMentor')}</option>
+                  <option value="love_interest">{t('extra.roleLoveInterest')}</option>
+                  <option value="comic_relief">{t('extra.roleComicRelief')}</option>
+                  <option value="sidekick">{t('extra.roleSidekick')}</option>
+                  <option value="villain">{t('extra.roleVillain')}</option>
+                  <option value="other">{t('extra.roleOther')}</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  First Appearance (Chapter)
+                  {t('extra.firstAppearanceChapter')}
                 </label>
                 <input
                   type="number"
                   value={character.firstAppearance || ''}
                   onChange={(e) => setCharacter(prev => ({ ...prev, firstAppearance: parseInt(e.target.value) || undefined }))}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  placeholder="Chapter number"
+                  placeholder={t('extra.chapterNumberPlaceholder')}
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Aliases
+                  {t('extra.aliases')}
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -237,13 +239,13 @@ export default function CharacterProfileModal({
                     onChange={(e) => setAliasInput(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addAlias())}
                     className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                    placeholder="Add alias..."
+                    placeholder={t('extra.addAliasPlaceholder')}
                   />
                   <button
                     onClick={addAlias}
                     className="px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
                   >
-                    Add
+                    {t('canvas.add')}
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-2 mt-2">
@@ -267,13 +269,13 @@ export default function CharacterProfileModal({
           <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
               <ImageIcon size={20} />
-              Visual Information
+              {t('extra.visualInformation')}
             </h3>
             
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Profile Image URL
+                  {t('extra.profileImageUrl')}
                 </label>
                 <input
                   type="text"
@@ -286,71 +288,71 @@ export default function CharacterProfileModal({
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Quick Glance (Tooltip Text)
+                  {t('extra.quickGlanceTooltip')}
                 </label>
                 <textarea
                   value={character.quickGlance || ''}
                   onChange={(e) => setCharacter(prev => ({ ...prev, quickGlance: e.target.value }))}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  placeholder="Jimbo is Dave's dad who we first saw carrying a big bag out of his backdoor Tuesday night after Vince went missing."
+                  placeholder={t('extra.quickGlanceExamplePlaceholder')}
                   rows={3}
                 />
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  This short description appears when readers hover over the character's name. Keep it brief and intriguing!
+                  {t('extra.quickGlanceHelp')}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                    Age
+                    {t('extra.age')}
                   </label>
                   <input
                     type="text"
                     value={character.age || ''}
                     onChange={(e) => setCharacter(prev => ({ ...prev, age: e.target.value }))}
                     className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                    placeholder="e.g., 25"
+                    placeholder={t('extra.agePlaceholder')}
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                    Height
+                    {t('extra.height')}
                   </label>
                   <input
                     type="text"
                     value={character.height || ''}
                     onChange={(e) => setCharacter(prev => ({ ...prev, height: e.target.value }))}
                     className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                    placeholder="e.g., 5'10&quot;"
+                    placeholder={t('extra.heightPlaceholder')}
                   />
                 </div>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Physical Description
+                  {t('extra.physicalDescription')}
                 </label>
                 <textarea
                   value={character.physicalDescription || ''}
                   onChange={(e) => setCharacter(prev => ({ ...prev, physicalDescription: e.target.value }))}
                   rows={3}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  placeholder="Describe the character's physical appearance..."
+                  placeholder={t('extra.physicalDescPlaceholder')}
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Appearance Notes
+                  {t('extra.appearanceNotes')}
                 </label>
                 <input
                   type="text"
                   value={character.appearanceNotes || ''}
                   onChange={(e) => setCharacter(prev => ({ ...prev, appearanceNotes: e.target.value }))}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  placeholder="Additional appearance details..."
+                  placeholder={t('extra.appearanceNotesPlaceholder')}
                 />
               </div>
             </div>
@@ -360,26 +362,26 @@ export default function CharacterProfileModal({
           <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
               <BookOpen size={20} />
-              Background & Personality
+              {t('extra.backgroundPersonality')}
             </h3>
             
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Backstory
+                  {t('extra.backstory')}
                 </label>
                 <textarea
                   value={character.backstory || ''}
                   onChange={(e) => setCharacter(prev => ({ ...prev, backstory: e.target.value }))}
                   rows={4}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  placeholder="Character's background and history..."
+                  placeholder={t('extra.backstoryPlaceholder')}
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Personality Traits
+                  {t('extra.personalityTraits')}
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -388,13 +390,13 @@ export default function CharacterProfileModal({
                     onChange={(e) => setTraitInput(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addTrait())}
                     className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                    placeholder="Add trait..."
+                    placeholder={t('extra.addTraitPlaceholder')}
                   />
                   <button
                     onClick={addTrait}
                     className="px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
                   >
-                    Add
+                    {t('canvas.add')}
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-2 mt-2">
@@ -414,14 +416,14 @@ export default function CharacterProfileModal({
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Motivations/Goals
+                  {t('extra.motivationsGoals')}
                 </label>
                 <textarea
                   value={character.motivations || ''}
                   onChange={(e) => setCharacter(prev => ({ ...prev, motivations: e.target.value }))}
                   rows={3}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  placeholder="What drives this character..."
+                  placeholder={t('extra.motivationsPlaceholder')}
                 />
               </div>
             </div>
@@ -429,17 +431,17 @@ export default function CharacterProfileModal({
 
           {/* Customization Section */}
           <div className="border-b border-gray-200 dark:border-gray-700 pb-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Profile Customization</h3>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{t('extra.profileCustomization')}</h3>
             
             <div className="space-y-4">
               {/* Allow User Submissions Toggle */}
               <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Allow Fanart Submissions
+                    {t('extra.allowFanartSubmissions')}
                   </label>
                   <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    Let readers submit fanart with artist credit
+                    {t('extra.allowFanartSubmissionsDesc')}
                   </p>
                 </div>
                 <button
@@ -464,27 +466,27 @@ export default function CharacterProfileModal({
                   onClick={() => setShowCustomizeLabels(!showCustomizeLabels)}
                   className="w-full flex items-center justify-between text-sm font-medium text-gray-700 dark:text-gray-300"
                 >
-                  <span>Customize Category Labels</span>
+                  <span>{t('extra.customizeCategoryLabels')}</span>
                   <span className="text-xs text-gray-500 dark:text-gray-400">
-                    {showCustomizeLabels ? 'Hide' : 'Show'}
+                    {showCustomizeLabels ? t('extra.hide') : t('extra.show')}
                   </span>
                 </button>
                 
                 {showCustomizeLabels && (
                   <div className="mt-4 space-y-3">
                     <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
-                      Rename categories to customize this profile (e.g., "Backstory" → "Inner Thoughts")
+                      {t('extra.renameCategoriesHelp')}
                     </p>
                     
                     {[
-                      { key: 'role', default: 'Role/Archetype' },
-                      { key: 'visualInfo', default: 'Visual Information' },
-                      { key: 'physicalDescription', default: 'Physical Description' },
-                      { key: 'backstory', default: 'Backstory' },
-                      { key: 'personalityTraits', default: 'Personality Traits' },
-                      { key: 'motivations', default: 'Motivations/Goals' },
-                      { key: 'characterArc', default: 'Character Arc Notes' },
-                      { key: 'authorNotes', default: 'Private Author Notes' }
+                      { key: 'role', default: t('extra.roleArchetype') },
+                      { key: 'visualInfo', default: t('extra.visualInformation') },
+                      { key: 'physicalDescription', default: t('extra.physicalDescription') },
+                      { key: 'backstory', default: t('extra.backstory') },
+                      { key: 'personalityTraits', default: t('extra.personalityTraits') },
+                      { key: 'motivations', default: t('extra.motivationsGoals') },
+                      { key: 'characterArc', default: t('extra.characterArcNotes') },
+                      { key: 'authorNotes', default: t('extra.privateAuthorNotes') }
                     ].map(({ key, default: defaultLabel }) => (
                       <div key={key} className="grid grid-cols-2 gap-2 items-center">
                         <span className="text-xs text-gray-600 dark:text-gray-400">{defaultLabel}</span>
@@ -512,33 +514,33 @@ export default function CharacterProfileModal({
           {/* Author Notes Section */}
           <div>
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-              {character.categoryLabels?.authorNotes || 'Author Notes'}
+              {character.categoryLabels?.authorNotes || t('extra.authorNotes')}
             </h3>
             
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Character Arc Notes
+                  {t('extra.characterArcNotes')}
                 </label>
                 <textarea
                   value={character.characterArc || ''}
                   onChange={(e) => setCharacter(prev => ({ ...prev, characterArc: e.target.value }))}
                   rows={3}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  placeholder="Track character development through the story..."
+                  placeholder={t('extra.characterArcPlaceholder')}
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Private Author Notes
+                  {t('extra.privateAuthorNotes')}
                 </label>
                 <textarea
                   value={character.authorNotes || ''}
                   onChange={(e) => setCharacter(prev => ({ ...prev, authorNotes: e.target.value }))}
                   rows={2}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  placeholder="Private notes (not shown to readers)..."
+                  placeholder={t('extra.authorNotesPlaceholder')}
                 />
               </div>
             </div>
@@ -552,7 +554,7 @@ export default function CharacterProfileModal({
             disabled={saving}
             className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded disabled:opacity-50"
           >
-            Cancel
+            {t('translation.cancel')}
           </button>
           <button
             onClick={handleSave}
@@ -560,7 +562,7 @@ export default function CharacterProfileModal({
             className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
           >
             <Save size={16} />
-            {saving ? 'Saving...' : 'Save Character'}
+            {saving ? t('monet.saving') : t('extra.saveCharacter')}
           </button>
         </div>
       </div>

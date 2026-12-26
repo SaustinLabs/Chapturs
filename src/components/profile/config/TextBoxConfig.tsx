@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Modal from '@/components/ui/Modal'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface TextBoxConfigProps {
   isOpen: boolean
@@ -23,13 +24,14 @@ export default function TextBoxConfig({
   initialData
 }: TextBoxConfigProps) {
   const { toast } = useToast()
+  const { t } = useT()
   const [content, setContent] = useState(initialData?.content || '')
   const [alignment, setAlignment] = useState(initialData?.alignment || 'left')
   const [fontSize, setFontSize] = useState(initialData?.fontSize || 'normal')
 
   const handleSave = () => {
     if (!content.trim()) {
-      toast.warning('Please enter some content')
+      toast.warning(t('prof.contentRequired'))
       return
     }
 
@@ -42,22 +44,22 @@ export default function TextBoxConfig({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Configure Text Box" size="lg">
+    <Modal isOpen={isOpen} onClose={onClose} title={t('prof.configureTextBox')} size="lg">
       <div className="space-y-4">
         {/* Content Editor */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Content (Markdown Supported)
+            {t('prof.contentMarkdown')}
           </label>
           <textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
             className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none font-mono text-sm"
             rows={8}
-            placeholder="Enter your text here... You can use **bold**, *italic*, [links](url), etc."
+            placeholder={t('prof.textBoxPlaceholder')}
           />
           <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
-            Supports Markdown: **bold**, *italic*, [links](url), lists, etc.
+            {t('prof.markdownSupports')}
           </p>
         </div>
 
@@ -65,31 +67,31 @@ export default function TextBoxConfig({
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-300 mb-2">
-              Text Alignment
+              {t('prof.textAlignment')}
             </label>
             <select
               value={alignment}
               onChange={(e) => setAlignment(e.target.value)}
               className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
             >
-              <option value="left">Left</option>
-              <option value="center">Center</option>
-              <option value="right">Right</option>
+              <option value="left">{t('prof.left')}</option>
+              <option value="center">{t('prof.center')}</option>
+              <option value="right">{t('prof.right')}</option>
             </select>
           </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-300 mb-2">
-              Font Size
+              {t('settings.fontSize')}
             </label>
             <select
               value={fontSize}
               onChange={(e) => setFontSize(e.target.value)}
               className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
             >
-              <option value="small">Small</option>
-              <option value="normal">Normal</option>
-              <option value="large">Large</option>
+              <option value="small">{t('prof.small')}</option>
+              <option value="normal">{t('prof.normal')}</option>
+              <option value="large">{t('prof.large')}</option>
             </select>
           </div>
         </div>
@@ -97,7 +99,7 @@ export default function TextBoxConfig({
         {/* Preview */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Preview
+            {t('canvas.preview')}
           </label>
           <div 
             className={`
@@ -113,7 +115,7 @@ export default function TextBoxConfig({
                 ))}
               </div>
             ) : (
-              <p className="text-gray-500 italic dark:text-gray-400">Your text will appear here...</p>
+              <p className="text-gray-500 italic dark:text-gray-400">{t('prof.yourTextHere')}</p>
             )}
           </div>
         </div>
@@ -124,13 +126,13 @@ export default function TextBoxConfig({
             onClick={onClose}
             className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors"
           >
-            Cancel
+            {t('canvas.cancel')}
           </button>
           <button
             onClick={handleSave}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium transition-colors"
           >
-            Save
+            {t('canvas.save')}
           </button>
         </div>
       </div>

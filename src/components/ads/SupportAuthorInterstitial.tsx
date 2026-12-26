@@ -3,6 +3,7 @@ import { useRouter } from 'next/navigation'
 
 import React, { useState, useEffect, useCallback } from 'react'
 import { Heart, Play, SkipForward, X, Volume2, VolumeX } from 'lucide-react'
+import { useT } from '@/components/I18nProvider'
 
 interface SupportAuthorInterstitialProps {
   authorName: string
@@ -23,6 +24,7 @@ export default function SupportAuthorInterstitial({
   onAdComplete,
   onSkip,
 }: SupportAuthorInterstitialProps) {
+  const { t } = useT()
   const router = useRouter()
   const [phase, setPhase] = useState<'choice' | 'playing' | 'complete'>('choice')
   const [timeRemaining, setTimeRemaining] = useState(adDuration)
@@ -77,12 +79,11 @@ export default function SupportAuthorInterstitial({
           <div className="text-6xl">📖</div>
           
           <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-            Support {authorName}?
+            {t('tool.supportAd.heading', { name: authorName })}
           </h2>
           
           <p className="text-gray-600 dark:text-gray-400">
-            Watch a short {adDuration}-second ad to support the author of{' '}
-            <span className="font-semibold">{workTitle}</span>. Your support helps them keep writing!
+            {t('tool.supportAd.body', { seconds: adDuration, title: workTitle })}
           </p>
 
           <div className="flex flex-col gap-3 pt-4">
@@ -91,7 +92,7 @@ export default function SupportAuthorInterstitial({
               className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-medium hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg hover:shadow-xl"
             >
               <Heart className="w-5 h-5" />
-              Watch Ad & Support Author
+              {t('tool.supportAd.watchAd')}
             </button>
             
             <button
@@ -99,12 +100,12 @@ export default function SupportAuthorInterstitial({
               className="flex items-center justify-center gap-2 px-6 py-3 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
             >
               <SkipForward className="w-4 h-4" />
-              Skip to {chapterTitle}
+              {t('tool.supportAd.skipTo', { chapter: chapterTitle })}
             </button>
           </div>
           
           <p className="text-xs text-gray-400 dark:text-gray-400">
-            Ads help keep Chapturs free for readers everywhere
+            {t('tool.supportAd.footnote')}
           </p>
         </div>
       </div>
@@ -120,7 +121,7 @@ export default function SupportAuthorInterstitial({
           <div className="relative aspect-video bg-gray-900 rounded-xl overflow-hidden flex items-center justify-center">
             <div className="text-white text-center">
               <Play className="w-16 h-16 mx-auto mb-2 opacity-50" />
-              <p className="text-sm opacity-70">Ad playing...</p>
+              <p className="text-sm opacity-70">{t('tool.supportAd.adPlaying')}</p>
             </div>
             
             {/* Timer overlay */}
@@ -146,7 +147,7 @@ export default function SupportAuthorInterstitial({
           </div>
 
           <p className="text-center text-sm text-gray-500 dark:text-gray-400">
-            Thank you for supporting {authorName}! ❤️
+            {t('tool.supportAd.thanksSupporting', { name: authorName })}
           </p>
         </div>
       </div>
@@ -160,18 +161,18 @@ export default function SupportAuthorInterstitial({
         <div className="text-6xl">🎉</div>
         
         <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-          Thanks for supporting!
+          {t('tool.supportAd.thanksTitle')}
         </h2>
         
         <p className="text-gray-600 dark:text-gray-400">
-          You just helped {authorName} earn a bit more from their writing.
+          {t('tool.supportAd.thanksBody', { name: authorName })}
         </p>
 
         <button
           onClick={handleAdComplete}
           className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-medium hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg mx-auto"
         >
-          Continue to {chapterTitle}
+          {t('tool.supportAd.continueTo', { chapter: chapterTitle })}
           <SkipForward className="w-4 h-4" />
         </button>
       </div>

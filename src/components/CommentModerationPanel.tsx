@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react'
 import { formatDistanceToNow } from 'date-fns'
 import { AlertTriangle, Eye, Check, X } from 'lucide-react'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
+import type { TranslationKey } from '@/lib/i18n'
 
 interface CommentReport {
   id: string
@@ -38,8 +40,16 @@ interface CommentReport {
   }
 }
 
+const TAB_LABEL_KEYS: Record<string, TranslationKey> = {
+  pending: 'monet.tabPending',
+  reviewed: 'tool.commentMod.reviewed',
+  actioned: 'tool.commentMod.actioned',
+  all: 'browse.all',
+}
+
 export default function CommentModerationPanel() {
   const { toast } = useToast()
+  const { t } = useT()
   const [reports, setReports] = useState<CommentReport[]>([])
   const [loading, setLoading] = useState(true)
   const [status, setStatus] = useState<'pending' | 'reviewed' | 'actioned' | 'all'>('pending')
@@ -63,18 +73,18 @@ export default function CommentModerationPanel() {
         setCounts(data.counts)
       } else {
         console.error('Failed to fetch reports:', data.error)
-        toast.error(data.error || 'Failed to fetch moderation reports.')
+        toast.error(data.error || t('tool.commentMod.fetchFailed'))
       }
     } catch (error) {
       console.error('Error fetching reports:', error)
-      toast.error('Failed to fetch moderation reports.')
+      toast.error(t('tool.commentMod.fetchFailed'))
     } finally {
       setLoading(false)
     }
   }
 
   const handleReportAction = async (reportId: string, action: 'dismiss' | 'hide' | 'delete') => {
-    if (action === 'delete' && !confirm('Are you sure you want to delete this comment?')) return
+    if (action === 'delete' && !confirm(t('social.confirmDelete'))) return
 
     setProcessingReportId(reportId)
     try {
@@ -87,19 +97,19 @@ export default function CommentModerationPanel() {
       if (response.ok) {
         toast.success(
           action === 'dismiss'
-            ? 'Report dismissed.'
+            ? t('tool.commentMod.dismissed')
             : action === 'hide'
-              ? 'Comment hidden successfully.'
-              : 'Comment deleted successfully.'
+              ? t('tool.commentMod.hidden')
+              : t('tool.commentMod.deleted')
         )
         fetchReports() // Refresh list
       } else {
         const data = await response.json().catch(() => ({}))
-        toast.error(data?.error || 'Failed to process moderation action.')
+        toast.error(data?.error || t('tool.commentMod.actionFailed'))
       }
     } catch (error) {
       console.error('Error processing moderation action:', error)
-      toast.error('Failed to process moderation action.')
+      toast.error(t('tool.commentMod.actionFailed'))
     } finally {
       setProcessingReportId(null)
     }
@@ -130,26 +140,26 @@ export default function CommentModerationPanel() {
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-100 mb-2">Comment Moderation</h1>
-        <p className="text-gray-500 dark:text-gray-400">Manage reported comments on your works</p>
+        <h1 className="text-2xl font-bold text-gray-100 mb-2">{t('tool.commentMod.title')}</h1>
+        <p className="text-gray-500 dark:text-gray-400">{t('tool.commentMod.subtitle')}</p>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-4 gap-4">
         <div className="bg-gray-800 rounded-lg border border-gray-700 p-4">
-          <div className="text-sm text-gray-500 dark:text-gray-400">Pending</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">{t('monet.tabPending')}</div>
           <div className="text-2xl font-bold text-orange-400">{counts.pending || 0}</div>
         </div>
         <div className="bg-gray-800 rounded-lg border border-gray-700 p-4">
-          <div className="text-sm text-gray-500 dark:text-gray-400">Reviewed</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">{t('tool.commentMod.reviewed')}</div>
           <div className="text-2xl font-bold text-blue-400">{counts.reviewed || 0}</div>
         </div>
         <div className="bg-gray-800 rounded-lg border border-gray-700 p-4">
-          <div className="text-sm text-gray-500 dark:text-gray-400">Actioned</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">{t('tool.commentMod.actioned')}</div>
           <div className="text-2xl font-bold text-green-400">{counts.actioned || 0}</div>
         </div>
         <div className="bg-gray-800 rounded-lg border border-gray-700 p-4">
-          <div className="text-sm text-gray-500 dark:text-gray-400">Total</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">{t('dash.total')}</div>
           <div className="text-2xl font-bold text-gray-100">
             {Object.values(counts).reduce((sum, count) => sum + count, 0)}
           </div>
@@ -168,7 +178,7 @@ export default function CommentModerationPanel() {
                 : 'border-transparent text-gray-400 hover:text-gray-200'
             }`}
           >
-            {tab.charAt(0).toUpperCase() + tab.slice(1)}
+            {t(TAB_LABEL_KEYS[tab])}
           </button>
         ))}
       </div>
@@ -177,11 +187,11 @@ export default function CommentModerationPanel() {
       {reports.length === 0 ? (
         <div className="text-center py-12 bg-gray-800 rounded-lg border border-gray-700">
           <AlertTriangle className="w-12 h-12 mx-auto text-gray-600 mb-3 dark:text-gray-400" />
-          <p className="text-gray-300 font-medium">No reports found</p>
+          <p className="text-gray-300 font-medium">{t('tool.commentMod.noReports')}</p>
           <p className="text-sm text-gray-500 mt-1 dark:text-gray-400">
             {status === 'pending'
-              ? 'No pending reports at the moment'
-              : `No ${status} reports to show`}
+              ? t('tool.commentMod.noPending')
+              : t('tool.commentMod.noStatusReports', { status: t(TAB_LABEL_KEYS[status]).toLowerCase() })}
           </p>
         </div>
       ) : (
@@ -199,11 +209,11 @@ export default function CommentModerationPanel() {
                       {report.reason}
                     </span>
                     <span className="text-sm text-gray-500 dark:text-gray-400">
-                      Reported {formatDistanceToNow(new Date(report.createdAt), { addSuffix: true })}
+                      {t('tool.commentMod.reportedAgo', { time: formatDistanceToNow(new Date(report.createdAt), { addSuffix: true }) })}
                     </span>
                   </div>
                   <div className="text-sm text-gray-500 dark:text-gray-400">
-                    Reported by{' '}
+                    {t('tool.commentMod.reportedBy')}{' '}
                     <span className="font-medium text-gray-300">
                       {report.user.displayName || report.user.username}
                     </span>
@@ -237,7 +247,7 @@ export default function CommentModerationPanel() {
               {/* Report details */}
               {report.details && (
                 <div className="text-sm text-gray-500 dark:text-gray-400">
-                  <span className="font-medium text-gray-300">Details:</span> {report.details}
+                  <span className="font-medium text-gray-300">{t('tool.commentMod.details')}</span> {report.details}
                 </div>
               )}
 
@@ -250,7 +260,7 @@ export default function CommentModerationPanel() {
                     className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-orange-600 rounded-lg hover:bg-orange-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <Eye className="w-4 h-4" />
-                    Hide Comment
+                    {t('tool.commentMod.hideComment')}
                   </button>
                   <button
                     onClick={() => handleReportAction(report.id, 'delete')}
@@ -258,7 +268,7 @@ export default function CommentModerationPanel() {
                     className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <X className="w-4 h-4" />
-                    Delete Comment
+                    {t('tool.commentMod.deleteComment')}
                   </button>
                   <button
                     onClick={() => handleReportAction(report.id, 'dismiss')}
@@ -266,7 +276,7 @@ export default function CommentModerationPanel() {
                     className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-300 bg-gray-700 rounded-lg hover:bg-gray-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <Check className="w-4 h-4" />
-                    {processingReportId === report.id ? 'Processing...' : 'Dismiss Report'}
+                    {processingReportId === report.id ? t('tool.commentMod.processing') : t('tool.commentMod.dismissReport')}
                   </button>
                 </div>
               )}

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { StarIcon } from '@heroicons/react/24/solid'
 import { StarIcon as StarOutline } from '@heroicons/react/24/outline'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface QualityVoteModalProps {
   contentId: string
@@ -37,10 +38,11 @@ export default function QualityVoteModal({
   const [polish, setPolish] = useState(existingVote?.polish || 0)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const { toast } = useToast()
+  const { t } = useT()
 
   const handleSubmit = async () => {
     if (readability === 0 || comprehension === 0 || polish === 0) {
-      toast.warning('Please rate all three dimensions')
+      toast.warning(t('tool.qualityVote.rateAll'))
       return
     }
 
@@ -67,11 +69,11 @@ export default function QualityVoteModal({
         onSubmit({ readability, comprehension, polish })
         onClose()
       } else {
-        toast.error('Failed to submit vote. Please try again.')
+        toast.error(t('tool.qualityVote.submitFailed'))
       }
     } catch (error) {
       console.error('Failed to submit vote:', error)
-      toast.error('Failed to submit vote. Please try again.')
+      toast.error(t('tool.qualityVote.submitFailed'))
     } finally {
       setIsSubmitting(false)
     }
@@ -85,15 +87,15 @@ export default function QualityVoteModal({
   const getRatingDescription = (contentType: 'translation' | 'audiobook') => {
     if (contentType === 'translation') {
       return {
-        readability: 'Grammar, sentence structure, natural flow',
-        comprehension: 'Meaning preserved, tone conveyed',
-        polish: 'Typos, consistency, prose quality',
+        readability: t('tool.qualityVote.trReadability'),
+        comprehension: t('tool.qualityVote.trComprehension'),
+        polish: t('tool.qualityVote.trPolish'),
       }
     } else {
       return {
-        readability: 'Clarity, pacing, pronunciation',
-        comprehension: 'Story understandable, character voices',
-        polish: 'Audio quality, consistency, production value',
+        readability: t('tool.qualityVote.auReadability'),
+        comprehension: t('tool.qualityVote.auComprehension'),
+        polish: t('tool.qualityVote.auPolish'),
       }
     }
   }
@@ -108,7 +110,7 @@ export default function QualityVoteModal({
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
-                Rate Quality
+                {t('tool.qualityVote.title')}
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">
                 {contentTitle}
@@ -140,19 +142,19 @@ export default function QualityVoteModal({
           {/* Overall Score Display */}
           <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 text-center">
             <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">
-              Overall Quality Score
+              {t('tool.qualityVote.overallScore')}
             </div>
             <div className="text-4xl font-bold text-blue-600 dark:text-blue-400">
               {overallScore}/5
             </div>
             <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-              Average of three dimensions
+              {t('tool.qualityVote.averageOfThree')}
             </div>
           </div>
 
           {/* Readability */}
           <RatingDimension
-            title="Readability"
+            title={t('tool.qualityVote.dimReadability')}
             description={descriptions.readability}
             rating={readability}
             onRate={setReadability}
@@ -160,7 +162,7 @@ export default function QualityVoteModal({
 
           {/* Comprehension */}
           <RatingDimension
-            title="Comprehension"
+            title={t('tool.qualityVote.dimComprehension')}
             description={descriptions.comprehension}
             rating={comprehension}
             onRate={setComprehension}
@@ -168,7 +170,7 @@ export default function QualityVoteModal({
 
           {/* Polish */}
           <RatingDimension
-            title="Polish"
+            title={t('tool.qualityVote.dimPolish')}
             description={descriptions.polish}
             rating={polish}
             onRate={setPolish}
@@ -177,12 +179,10 @@ export default function QualityVoteModal({
           {/* Info Box */}
           <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-4">
             <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">
-              Why separate from story likes?
+              {t('tool.qualityVote.whyTitle')}
             </h3>
             <p className="text-xs text-gray-600 dark:text-gray-400">
-              Stories can be amazing but have terrible translations/narrations.
-              Story &quot;Like&quot; = love the narrative. Quality Rating = rate the
-              adaptation/performance quality.
+              {t('tool.qualityVote.whyBody')}
             </p>
           </div>
         </div>
@@ -195,7 +195,7 @@ export default function QualityVoteModal({
               disabled={isSubmitting}
               className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors disabled:opacity-50"
             >
-              Cancel
+              {t('editor.cancel')}
             </button>
             <button
               onClick={handleSubmit}
@@ -207,7 +207,7 @@ export default function QualityVoteModal({
               }
               className="px-6 py-2 text-sm font-medium text-white bg-blue-500 hover:bg-blue-600 rounded-lg transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
             >
-              {isSubmitting ? 'Submitting...' : 'Submit Rating'}
+              {isSubmitting ? t('reader.submitting') : t('tool.qualityVote.submit')}
             </button>
           </div>
         </div>
@@ -227,6 +227,7 @@ function RatingDimension({
   rating: number
   onRate: (rating: number) => void
 }) {
+  const { t } = useT()
   return (
     <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
       <div className="mb-2">
@@ -252,7 +253,7 @@ function RatingDimension({
           </button>
         ))}
         <span className="ml-2 text-lg font-medium text-gray-700 dark:text-gray-300">
-          {rating > 0 ? `${rating}/5` : 'Not rated'}
+          {rating > 0 ? `${rating}/5` : t('tool.qualityVote.notRated')}
         </span>
       </div>
     </div>

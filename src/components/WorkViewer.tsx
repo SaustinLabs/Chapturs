@@ -9,6 +9,7 @@ import { BookmarkIcon as BookmarkSolidIcon, HeartIcon as HeartSolidIcon } from '
 import { resolveCoverSrc } from '@/lib/images'
 import CommentSection from './CommentSection'
 import { useUser } from '@/hooks/useUser'
+import { useT } from '@/components/I18nProvider'
 
 interface WorkViewerProps {
   work: Work
@@ -40,6 +41,7 @@ export default function WorkViewer({
   const [activeTab, setActiveTab] = useState<'overview' | 'sections' | 'glossary' | 'comments'>('overview')
   const router = useRouter()
   const { userId, isAuthenticated } = useUser()
+  const { t } = useT()
 
   const formatNumber = (num: number): string => {
     if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M'
@@ -94,14 +96,14 @@ export default function WorkViewer({
             <div className="flex items-center gap-2 mb-2">
               <span className="text-2xl">{getFormatIcon(work.formatType)}</span>
               <span className="px-2 py-1 bg-white/20 backdrop-blur-sm rounded text-sm font-medium">
-                {work.formatType.charAt(0).toUpperCase() + work.formatType.slice(1)}
+                {({ novel: t('search.novel'), comic: t('search.comic'), article: t('search.article'), hybrid: t('search.hybrid') } as Record<string, string>)[work.formatType] ?? work.formatType}
               </span>
               <span className="px-2 py-1 bg-white/20 backdrop-blur-sm rounded text-sm">
-                {work.status === 'ongoing' ? 'Ongoing' : 'Completed'}
+                {work.status === 'ongoing' ? t('browse.ongoing') : t('browse.completed')}
               </span>
             </div>
             <h1 className="text-3xl font-bold mb-2">{work.title}</h1>
-            <p className="text-lg opacity-90">by {work.author.displayName || work.author.username}</p>
+            <p className="text-lg opacity-90">{t('pub.byAuthor', { name: work.author.displayName || work.author.username })}</p>
           </div>
         </div>
 
@@ -111,13 +113,13 @@ export default function WorkViewer({
             <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-300">
               <span className="flex items-center gap-1">
                 <EyeIcon className="w-4 h-4" />
-                {formatNumber(work.statistics.views)} views
+                {t('extra.viewsCount', { n: formatNumber(work.statistics.views) })}
               </span>
               <span className="flex items-center gap-1">
                 <StarIcon className="w-4 h-4" />
                 {(work.statistics.averageRating ?? 0).toFixed(1)} ({formatNumber(work.statistics.ratingCount ?? 0)})
               </span>
-              <span>{formatNumber(work.statistics.subscribers ?? 0)} subscribers</span>
+              <span>{t('extra.subscribersCount', { n: formatNumber(work.statistics.subscribers ?? 0) })}</span>
             </div>
             
             <div className="flex items-center gap-2">
@@ -130,7 +132,7 @@ export default function WorkViewer({
                 ) : (
                   <BookmarkIcon className="w-4 h-4" />
                 )}
-                Bookmark
+                {t('topbar.bookmark')}
               </button>
               
               <button
@@ -142,7 +144,7 @@ export default function WorkViewer({
                 ) : (
                   <HeartIcon className="w-4 h-4" />
                 )}
-                Like
+                {t('topbar.like')}
               </button>
               
               <button
@@ -153,7 +155,7 @@ export default function WorkViewer({
                     : 'bg-blue-600 hover:bg-blue-700 text-white'
                 }`}
               >
-                {isSubscribed ? 'Subscribed' : 'Subscribe'}
+                {isSubscribed ? t('topbar.subscribed') : t('topbar.subscribe')}
               </button>
               
               <button className="p-1.5 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
@@ -175,7 +177,7 @@ export default function WorkViewer({
                   : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'
               }`}
             >
-              {tab.charAt(0).toUpperCase() + tab.slice(1)}
+              {tab === 'glossary' ? t('reader.glossary') : tab === 'comments' ? t('reader.comments') : tab === 'overview' ? t('extra.tabOverview') : t('extra.tabSections')}
             </button>
           ))}
         </div>
@@ -186,14 +188,14 @@ export default function WorkViewer({
         {activeTab === 'overview' && (
           <div className="space-y-6">
             <div>
-              <h3 className="text-lg font-semibold mb-3">Description</h3>
+              <h3 className="text-lg font-semibold mb-3">{t('creator.description')}</h3>
               <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
                 {work.description}
               </p>
             </div>
             
             <div>
-              <h3 className="text-lg font-semibold mb-3">Genres & Tags</h3>
+              <h3 className="text-lg font-semibold mb-3">{t('extra.genresTags')}</h3>
               <div className="flex flex-wrap gap-2 mb-4">
                 {work.genres.map((genre) => (
                   <span
@@ -217,31 +219,31 @@ export default function WorkViewer({
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold mb-3">Statistics</h3>
+              <h3 className="text-lg font-semibold mb-3">{t('extra.statistics')}</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="text-center p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
                   <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">
                     {formatNumber(work.statistics?.views ?? 0)}
                   </div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Views</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">{t('story.views')}</div>
                 </div>
                 <div className="text-center p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
                   <div className="text-2xl font-bold text-green-600 dark:text-green-400">
                     {formatNumber(work.statistics?.subscribers ?? 0)}
                   </div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Subscribers</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">{t('story.subscribers')}</div>
                 </div>
                 <div className="text-center p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
                   <div className="text-2xl font-bold text-yellow-600 dark:text-yellow-400">
                     {(work.statistics?.averageRating ?? 0).toFixed(1)}
                   </div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Rating</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">{t('extra.rating')}</div>
                 </div>
                 <div className="text-center p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
                   <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
                     {Math.round((work.statistics?.completionRate ?? 0) * 100)}%
                   </div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">Completion</div>
+                  <div className="text-sm text-gray-600 dark:text-gray-400">{t('extra.completion')}</div>
                 </div>
               </div>
             </div>
@@ -253,7 +255,7 @@ export default function WorkViewer({
                 className="flex items-center space-x-3 px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold text-lg transition-colors shadow-lg hover:shadow-xl"
               >
                 <PlayIcon className="w-6 h-6" />
-                <span>Start Reading</span>
+                <span>{t('story.startReading')}</span>
                 <span className="text-sm opacity-90">
                   {getFormatIcon(work.formatType)}
                 </span>
@@ -270,7 +272,7 @@ export default function WorkViewer({
 
         {activeTab === 'glossary' && (
           <div>
-            <h3 className="text-lg font-semibold mb-4">Glossary</h3>
+            <h3 className="text-lg font-semibold mb-4">{t('reader.glossary')}</h3>
             {work.glossary.length > 0 ? (
               <div className="space-y-4">
                 {work.glossary.map((entry) => (
@@ -283,7 +285,7 @@ export default function WorkViewer({
                       </span>
                       {entry.spoilerLevel !== 'none' && (
                         <span className="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded text-xs">
-                          Spoiler: {entry.spoilerLevel}
+                          {t('extra.spoilerLevel', { n: entry.spoilerLevel })}
                         </span>
                       )}
                     </div>
@@ -292,7 +294,7 @@ export default function WorkViewer({
               </div>
             ) : (
               <p className="text-gray-500 dark:text-gray-400">
-                No glossary entries available for this work.
+                {t('extra.noGlossaryEntries')}
               </p>
             )}
           </div>
@@ -314,15 +316,16 @@ export default function WorkViewer({
 
 // Format-specific reader components
 function NovelReader({ work }: { work: Work }) {
+  const { t } = useT()
   return (
     <div className="prose dark:prose-invert max-w-none">
-      <h3 className="text-xl font-semibold mb-4">📖 Novel Chapters</h3>
+      <h3 className="text-xl font-semibold mb-4">{t('extra.novelChapters')}</h3>
       <p className="text-gray-600 dark:text-gray-400 mb-6">
-        This novel contains multiple chapters for immersive reading.
+        {t('extra.novelChaptersDesc')}
       </p>
       <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg border-l-4 border-blue-500">
         <p className="text-blue-800 dark:text-blue-200">
-          📚 Use the &ldquo;Start Reading&rdquo; button in the Overview tab to begin this novel from the first chapter.
+          {t('extra.novelChaptersHint')}
         </p>
       </div>
     </div>
@@ -330,15 +333,16 @@ function NovelReader({ work }: { work: Work }) {
 }
 
 function ComicReader({ work }: { work: Work }) {
+  const { t } = useT()
   return (
     <div>
-      <h3 className="text-xl font-semibold mb-4">🎨 Comic Panels</h3>
+      <h3 className="text-xl font-semibold mb-4">{t('extra.comicPanels')}</h3>
       <p className="text-gray-600 dark:text-gray-400 mb-6">
-        This comic features visual storytelling with dynamic artwork.
+        {t('extra.comicPanelsDesc')}
       </p>
       <div className="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg border-l-4 border-purple-500">
         <p className="text-purple-800 dark:text-purple-200">
-          🎨 Use the &ldquo;Start Reading&rdquo; button to view this comic chapter by chapter!
+          {t('extra.comicPanelsHint')}
         </p>
       </div>
     </div>
@@ -346,15 +350,16 @@ function ComicReader({ work }: { work: Work }) {
 }
 
 function ArticleReader({ work }: { work: Work }) {
+  const { t } = useT()
   return (
     <div>
-      <h3 className="text-xl font-semibold mb-4">📰 Article Sections</h3>
+      <h3 className="text-xl font-semibold mb-4">{t('extra.articleSections')}</h3>
       <p className="text-gray-600 dark:text-gray-400 mb-6">
-        This article provides in-depth analysis and insights.
+        {t('extra.articleSectionsDesc')}
       </p>
       <div className="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg border-l-4 border-green-500">
         <p className="text-green-800 dark:text-green-200">
-          📰 Use the &ldquo;Start Reading&rdquo; button to read this article from the beginning!
+          {t('extra.articleSectionsHint')}
         </p>
       </div>
     </div>
@@ -362,15 +367,16 @@ function ArticleReader({ work }: { work: Work }) {
 }
 
 function HybridReader({ work }: { work: Work }) {
+  const { t } = useT()
   return (
     <div>
-      <h3 className="text-xl font-semibold mb-4">📚 Hybrid Content</h3>
+      <h3 className="text-xl font-semibold mb-4">{t('extra.hybridContent')}</h3>
       <p className="text-gray-600 dark:text-gray-400 mb-6">
-        This work combines multiple content formats for a rich experience.
+        {t('extra.hybridContentDesc')}
       </p>
       <div className="bg-orange-50 dark:bg-orange-900/20 p-4 rounded-lg border-l-4 border-orange-500">
         <p className="text-orange-800 dark:text-orange-200">
-          📚 Use the &ldquo;Start Reading&rdquo; button to experience this multimedia content!
+          {t('extra.hybridContentHint')}
         </p>
       </div>
     </div>
@@ -378,11 +384,12 @@ function HybridReader({ work }: { work: Work }) {
 }
 
 function DefaultReader({ work }: { work: Work }) {
+  const { t } = useT()
   return (
     <div>
-      <h3 className="text-xl font-semibold mb-4">📄 Content</h3>
+      <h3 className="text-xl font-semibold mb-4">{t('extra.contentHeading')}</h3>
       <p className="text-gray-600 dark:text-gray-400">
-        Content reader for this format is being developed.
+        {t('extra.contentReaderInProgress')}
       </p>
     </div>
   )

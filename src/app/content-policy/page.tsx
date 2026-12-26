@@ -1,65 +1,67 @@
 import { Metadata } from 'next'
+import { getServerT } from '@/lib/i18n-server'
 
 export const metadata: Metadata = {
   title: 'Content Policy | Chapturs',
   description: 'Content Policy for Chapturs - Guidelines for publishing content on our platform.',
 }
 
-export default function ContentPolicy() {
+export default async function ContentPolicy() {
+  const t = await getServerT()
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 prose dark:prose-invert">
-      <h1>Content Policy</h1>
-      <p><em>Last updated: March 17, 2026</em></p>
+      <h1>{t('pages.policy.title')}</h1>
+      <p><em>{t('pages.policy.lastUpdated')}</em></p>
 
-      <h2>Our Commitment</h2>
+      <h2>{t('pages.policy.commitment')}</h2>
       <p>
-        Chapturs is a platform for creative expression through webnovels and serial fiction. We are committed to fostering a creative environment while maintaining safety and legal compliance.
+        {t('pages.policy.commitmentBody')}
       </p>
 
-      <h2>Allowed Content</h2>
+      <h2>{t('pages.policy.allowed')}</h2>
       <ul>
-        <li>Original fiction, including webnovels, serial stories, and fan fiction (with proper attribution)</li>
-        <li>Comments and discussions related to published works</li>
-        <li>Creator profiles and promotional content for your own works</li>
+        <li>{t('pages.policy.allowed1')}</li>
+        <li>{t('pages.policy.allowed2')}</li>
+        <li>{t('pages.policy.allowed3')}</li>
       </ul>
 
-      <h2>Prohibited Content</h2>
-      <p>The following content is strictly prohibited and will be removed:</p>
+      <h2>{t('pages.policy.prohibited')}</h2>
+      <p>{t('pages.policy.prohibitedIntro')}</p>
       <ul>
-        <li><strong>Child Sexual Abuse Material (CSAM):</strong> Any sexual content involving minors. Zero tolerance. Immediate account termination and reporting to authorities.</li>
-        <li><strong>Non-consensual intimate content:</strong> Content shared without the subject&apos;s consent.</li>
-        <li><strong>Real-world threats:</strong> Credible threats of violence against individuals or groups.</li>
-        <li><strong>Hate speech:</strong> Content that promotes violence or discrimination based on race, ethnicity, religion, gender, sexual orientation, or disability.</li>
-        <li><strong>Spam and scams:</strong> Deceptive content, phishing, or misleading commercial content.</li>
-        <li><strong>Copyright infringement:</strong> Content that infringes on others&apos; intellectual property rights.</li>
-        <li><strong>Malware:</strong> Content containing malicious code or links to harmful software.</li>
+        <li><strong>{t('pages.policy.p1Title')}</strong> {t('pages.policy.p1Body')}</li>
+        <li><strong>{t('pages.policy.p2Title')}</strong> {t('pages.policy.p2Body')}</li>
+        <li><strong>{t('pages.policy.p3Title')}</strong> {t('pages.policy.p3Body')}</li>
+        <li><strong>{t('pages.policy.p4Title')}</strong> {t('pages.policy.p4Body')}</li>
+        <li><strong>{t('pages.policy.p5Title')}</strong> {t('pages.policy.p5Body')}</li>
+        <li><strong>{t('pages.policy.p6Title')}</strong> {t('pages.policy.p6Body')}</li>
+        <li><strong>{t('pages.policy.p7Title')}</strong> {t('pages.policy.p7Body')}</li>
       </ul>
 
-      <h2>Content Ratings</h2>
-      <p>All works must be accurately rated by the creator:</p>
+      <h2>{t('pages.policy.ratings')}</h2>
+      <p>{t('pages.policy.ratingsIntro')}</p>
       <ul>
-        <li><strong>All Ages:</strong> Suitable for all readers. No graphic violence, sexual content, or mature themes.</li>
-        <li><strong>Mature:</strong> Contains violence, dark themes, strong language, or suggestive content. Not sexually explicit.</li>
-        <li><strong>Explicit:</strong> Contains sexual content. Must be clearly marked. Readers must opt in to view.</li>
+        <li><strong>{t('pages.policy.r1Title')}</strong> {t('pages.policy.r1Body')}</li>
+        <li><strong>{t('pages.policy.r2Title')}</strong> {t('pages.policy.r2Body')}</li>
+        <li><strong>{t('pages.policy.r3Title')}</strong> {t('pages.policy.r3Body')}</li>
       </ul>
 
-      <h2>Reporting</h2>
+      <h2>{t('pages.policy.reporting')}</h2>
       <p>
-        If you encounter content that violates this policy, please report it using the report button on the content page or email <strong>report@chapturs.com</strong>. We review all reports within 24-48 hours.
+        {t('pages.policy.reportingPre')}<strong>report@chapturs.com</strong>{t('pages.policy.reportingPost')}
       </p>
 
-      <h2>Enforcement</h2>
-      <p>Violations may result in:</p>
+      <h2>{t('pages.policy.enforcement')}</h2>
+      <p>{t('pages.policy.enforcementIntro')}</p>
       <ul>
-        <li>Content removal</li>
-        <li>Warning or temporary suspension</li>
-        <li>Permanent account termination</li>
-        <li>Reporting to law enforcement (for illegal content)</li>
+        <li>{t('pages.policy.e1')}</li>
+        <li>{t('pages.policy.e2')}</li>
+        <li>{t('pages.policy.e3')}</li>
+        <li>{t('pages.policy.e4')}</li>
       </ul>
 
-      <h2>Appeals</h2>
+      <h2>{t('pages.policy.appeals')}</h2>
       <p>
-        If you believe your content was removed in error, you may appeal via our <a href="/contact">contact page</a> (Support) with the subject line &quot;Content Appeal.&quot;
+        {t('pages.policy.appealsPre')}<a href="/contact">{t('pages.policy.appealsLink')}</a>{t('pages.policy.appealsPost')}
       </p>
     </div>
   )

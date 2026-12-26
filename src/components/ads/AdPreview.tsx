@@ -7,6 +7,7 @@
 'use client'
 
 import React from 'react'
+import { useT } from '@/components/I18nProvider'
 import { AdPlacement, AdFormat, AdPlacementType } from '@/types/ads'
 import { 
   Eye, 
@@ -32,6 +33,7 @@ export default function AdPreview({
   onClose, 
   onInteraction 
 }: AdPreviewProps) {
+  const { t } = useT()
   const [isVideoPlaying, setIsVideoPlaying] = React.useState(false)
   const [isMuted, setIsMuted] = React.useState(true)
   const [showSkip, setShowSkip] = React.useState(false)
@@ -71,10 +73,10 @@ export default function AdPreview({
           >
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-lg">Epic Fantasy Adventure</h3>
-                <p className="text-sm opacity-90">Discover new realms in this immersive experience</p>
+                <h3 className="font-bold text-lg">{t('tool.adPreview.bannerTitle')}</h3>
+                <p className="text-sm opacity-90">{t('tool.adPreview.bannerDesc')}</p>
                 <button className="mt-2 bg-white text-blue-600 px-4 py-1 rounded text-sm font-medium hover:bg-blue-50 dark:text-blue-400">
-                  Learn More
+                  {t('tool.adPreview.learnMore')}
                 </button>
               </div>
               <div className="text-4xl">🏰</div>
@@ -89,10 +91,10 @@ export default function AdPreview({
             onClick={handleClick}
           >
             <div className="text-6xl mb-4">📱</div>
-            <h3 className="font-bold text-lg text-gray-900 mb-2 dark:text-gray-100">Reading App Pro</h3>
-            <p className="text-sm text-gray-600 mb-3 dark:text-gray-400">Enhanced reading experience with premium features</p>
+            <h3 className="font-bold text-lg text-gray-900 mb-2 dark:text-gray-100">{t('tool.adPreview.squareTitle')}</h3>
+            <p className="text-sm text-gray-600 mb-3 dark:text-gray-400">{t('tool.adPreview.squareDesc')}</p>
             <button className="bg-blue-600 text-white px-4 py-2 rounded font-medium hover:bg-blue-700">
-              Download Now
+              {t('tool.adPreview.downloadNow')}
             </button>
           </div>
         )
@@ -109,17 +111,16 @@ export default function AdPreview({
               </div>
               <div className="flex-1">
                 <div className="flex items-center space-x-2 mb-1">
-                  <h3 className="font-medium text-gray-900 dark:text-gray-100">Sponsored Story</h3>
-                  <span className="text-xs text-gray-500 bg-gray-200 px-2 py-1 rounded dark:text-gray-400">Ad</span>
+                  <h3 className="font-medium text-gray-900 dark:text-gray-100">{t('tool.adPreview.sponsoredStory')}</h3>
+                  <span className="text-xs text-gray-500 bg-gray-200 px-2 py-1 rounded dark:text-gray-400">{t('tool.adPreview.adLabel')}</span>
                 </div>
                 <p className="text-sm text-gray-700 mb-2 dark:text-gray-300">
-                  "The Chronicles of Aetheria" - A captivating tale that readers can&apos;t put down. 
-                  Join thousands discovering this epic series.
+                  {t('tool.adPreview.nativeDesc')}
                 </p>
                 <div className="flex items-center space-x-4 text-xs text-gray-500 dark:text-gray-400">
-                  <span>⭐ 4.8/5 rating</span>
-                  <span>👥 50K+ readers</span>
-                  <span className="text-blue-600 hover:underline dark:text-blue-400">Read Chapter 1</span>
+                  <span>{t('tool.adPreview.ratingLine')}</span>
+                  <span>{t('tool.adPreview.readersLine')}</span>
+                  <span className="text-blue-600 hover:underline dark:text-blue-400">{t('tool.adPreview.readChapter1')}</span>
                 </div>
               </div>
             </div>
@@ -133,8 +134,8 @@ export default function AdPreview({
             <div className="aspect-video bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 flex items-center justify-center">
               <div className="text-center text-white">
                 <div className="text-4xl mb-4">🎮</div>
-                <h3 className="text-xl font-bold mb-2">Epic Gaming Experience</h3>
-                <p className="text-sm opacity-75">Immersive worlds await your discovery</p>
+                <h3 className="text-xl font-bold mb-2">{t('tool.adPreview.videoTitle')}</h3>
+                <p className="text-sm opacity-75">{t('tool.adPreview.videoDesc')}</p>
               </div>
             </div>
 
@@ -175,7 +176,7 @@ export default function AdPreview({
                     className="flex items-center space-x-1 bg-white bg-opacity-20 px-3 py-1 rounded hover:bg-opacity-30"
                   >
                     <SkipForward size={14} />
-                    <span>Skip</span>
+                    <span>{t('tool.adPreview.skip')}</span>
                   </button>
                 )}
               </div>
@@ -206,18 +207,17 @@ export default function AdPreview({
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="font-medium text-blue-900 mb-1">
-                  📖 Looking for your next great read?
+                  {t('tool.adPreview.textTitle')}
                 </h3>
                 <p className="text-sm text-blue-800 dark:text-blue-200">
-                  Discover personalized recommendations based on your reading history. 
-                  Join our community of passionate readers today.
+                  {t('tool.adPreview.textDesc')}
                 </p>
                 <span className="inline-block mt-2 text-xs text-blue-600 hover:underline dark:text-blue-400">
-                  Explore recommendations →
+                  {t('tool.adPreview.exploreRecs')}
                 </span>
               </div>
               <span className="text-xs text-blue-500 bg-blue-100 px-2 py-1 rounded ml-3">
-                Sponsored
+                {t('tool.adPreview.sponsored')}
               </span>
             </div>
           </div>
@@ -231,8 +231,8 @@ export default function AdPreview({
           >
             <div className="text-gray-500 dark:text-gray-400">
               <div className="text-2xl mb-2">📢</div>
-              <p className="font-medium">Advertisement</p>
-              <p className="text-sm mt-1">Ad content would appear here</p>
+              <p className="font-medium">{t('tool.adPreview.advertisement')}</p>
+              <p className="text-sm mt-1">{t('tool.adPreview.adPlaceholderDesc')}</p>
             </div>
           </div>
         )
@@ -269,7 +269,7 @@ export default function AdPreview({
           <button
             onClick={handleClose}
             className="absolute -top-2 -right-2 w-6 h-6 bg-gray-600 hover:bg-gray-700 text-white rounded-full flex items-center justify-center text-xs z-10 shadow-lg"
-            title="Close ad"
+            title={t('tool.adPreview.closeAd')}
           >
             <X size={12} />
           </button>
@@ -284,7 +284,7 @@ export default function AdPreview({
         <div className="absolute top-2 left-2 flex items-center space-x-1">
           <Eye size={12} className="text-gray-500 dark:text-gray-400" />
           <span className="text-xs text-gray-500 bg-white bg-opacity-80 px-1 rounded dark:text-gray-400">
-            Ad
+            {t('tool.adPreview.adLabel')}
           </span>
         </div>
 
@@ -301,6 +301,7 @@ export default function AdPreview({
 
 // Demo component to show different ad placements
 export function AdPlacementDemo() {
+  const { t } = useT()
   const [visibleAds, setVisibleAds] = React.useState<string[]>(['demo-1'])
 
   const demoAds: AdPlacement[] = [
@@ -350,15 +351,15 @@ export function AdPlacementDemo() {
   return (
     <div className="space-y-8 p-6 max-w-4xl mx-auto">
       <div className="text-center">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2 dark:text-gray-100">Ad Placement Preview</h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2 dark:text-gray-100">{t('tool.adPreview.demoTitle')}</h2>
         <p className="text-gray-600 dark:text-gray-400">
-          This demonstrates how different ad formats and placements appear to readers
+          {t('tool.adPreview.demoDesc')}
         </p>
       </div>
 
       <div className="space-y-6">
         <div>
-          <h3 className="text-lg font-medium text-gray-900 mb-3 dark:text-gray-100">Sample Content with Ads</h3>
+          <h3 className="text-lg font-medium text-gray-900 mb-3 dark:text-gray-100">{t('tool.adPreview.sampleContent')}</h3>
           
           <div className="prose prose-gray max-w-none">
             <p>
@@ -402,19 +403,19 @@ export function AdPlacementDemo() {
         )}
 
         <div className="mt-8 p-4 bg-gray-50 rounded-lg">
-          <h4 className="font-medium text-gray-900 mb-2 dark:text-gray-100">Demo Controls</h4>
+          <h4 className="font-medium text-gray-900 mb-2 dark:text-gray-100">{t('tool.adPreview.demoControls')}</h4>
           <div className="flex space-x-3">
             <button
               onClick={() => setVisibleAds(['demo-1', 'demo-2'])}
               className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
             >
-              Reset Ads
+              {t('tool.adPreview.resetAds')}
             </button>
             <button
               onClick={() => setVisibleAds([])}
               className="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700"
             >
-              Hide All Ads
+              {t('tool.adPreview.hideAllAds')}
             </button>
           </div>
         </div>

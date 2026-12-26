@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Modal from '@/components/ui/Modal'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface TwitchChannelConfigProps {
   isOpen: boolean
@@ -22,13 +23,14 @@ export default function TwitchChannelConfig({
   initialData
 }: TwitchChannelConfigProps) {
   const { toast } = useToast()
+  const { t } = useT()
   const [channelName, setChannelName] = useState(initialData?.channelName || '')
   const [displayName, setDisplayName] = useState(initialData?.displayName || '')
   const [profileImage, setProfileImage] = useState(initialData?.profileImage || '')
 
   const handleSave = () => {
     if (!channelName.trim()) {
-      toast.warning('Please enter a channel name')
+      toast.warning(t('prof.channelNameRequired'))
       return
     }
 
@@ -41,14 +43,14 @@ export default function TwitchChannelConfig({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Configure Twitch Channel" size="md">
+    <Modal isOpen={isOpen} onClose={onClose} title={t('prof.configureTwitch')} size="md">
       <div className="space-y-4">
         {/* Channel Name */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Twitch Username *
+            {t('prof.twitchUsername')}
             <span className="text-xs text-gray-500 ml-2 dark:text-gray-400">
-              (your twitch.tv/username)
+              {t('prof.twitchUsernameHint')}
             </span>
           </label>
           <input
@@ -68,24 +70,24 @@ export default function TwitchChannelConfig({
         {/* Display Name */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Display Name (optional)
+            {t('prof.displayNameOptional')}
           </label>
           <input
             type="text"
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
             className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
-            placeholder="Your Display Name"
+            placeholder={t('prof.displayNamePlaceholder')}
           />
           <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
-            Leave empty to use username
+            {t('prof.leaveEmptyUsername')}
           </p>
         </div>
 
         {/* Profile Image */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Profile Image URL (optional)
+            {t('prof.profileImageUrlOptional')}
           </label>
           <input
             type="url"
@@ -99,14 +101,14 @@ export default function TwitchChannelConfig({
         {/* Note about live data */}
         <div className="bg-blue-900/20 border border-blue-700 rounded-lg p-3">
           <p className="text-xs text-blue-300">
-            💡 <strong>Note:</strong> Live status, stream title, viewer count, and game will be fetched automatically from Twitch when you're streaming!
+            💡 <strong>{t('prof.note')}</strong> {t('prof.twitchLiveNote')}
           </p>
         </div>
 
         {/* Preview */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Preview (Offline State)
+            {t('prof.previewOffline')}
           </label>
           <div className="p-4 rounded-lg bg-gradient-to-br from-[#9146FF] to-[#772CE8] text-white">
             <div className="flex items-center gap-3 mb-3">
@@ -118,15 +120,15 @@ export default function TwitchChannelConfig({
                 </div>
               )}
               <div className="flex-1">
-                <h4 className="font-bold text-sm">{displayName || channelName || 'Channel Name'}</h4>
-                <p className="text-xs text-white/70">twitch.tv/{channelName || 'username'}</p>
+                <h4 className="font-bold text-sm">{displayName || channelName || t('prof.channelNameFallback')}</h4>
+                <p className="text-xs text-white/70">twitch.tv/{channelName || t('prof.usernameFallback')}</p>
               </div>
             </div>
             <div className="text-center py-4 text-white/60 text-sm">
-              Channel is offline
+              {t('prof.channelOffline')}
             </div>
             <div className="flex items-center justify-between text-xs text-white/70">
-              <span>Watch on Twitch</span>
+              <span>{t('prof.watchOnTwitch')}</span>
               <span>→</span>
             </div>
           </div>
@@ -138,13 +140,13 @@ export default function TwitchChannelConfig({
             onClick={onClose}
             className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors"
           >
-            Cancel
+            {t('canvas.cancel')}
           </button>
           <button
             onClick={handleSave}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium transition-colors"
           >
-            Save
+            {t('canvas.save')}
           </button>
         </div>
       </div>

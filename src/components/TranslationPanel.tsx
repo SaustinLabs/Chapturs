@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Edit3, Send, Star, Globe } from 'lucide-react'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface TranslationPanelProps {
   blockId: string
@@ -39,6 +40,7 @@ export default function TranslationPanel({
   translationId
 }: TranslationPanelProps) {
   const { toast } = useToast()
+  const { t } = useT()
   const [suggestionText, setSuggestionText] = useState('')
   const [reason, setReason] = useState('')
   const [sending, setSending] = useState(false)
@@ -48,7 +50,7 @@ export default function TranslationPanel({
 
   const submitSuggestion = async () => {
     if (!userId) {
-      toast.warning('Please sign in to submit suggestions')
+      toast.warning(t('extra.signInToSuggest'))
       return
     }
     if (!translationId) return
@@ -68,12 +70,12 @@ export default function TranslationPanel({
         setSubmitted(true)
         setSuggestionText('')
         setReason('')
-        toast.success('Suggestion submitted — thank you!')
+        toast.success(t('extra.suggestionThanks'))
       } else {
-        toast.error(data.error || 'Failed to submit suggestion')
+        toast.error(data.error || t('translation.failed'))
       }
     } catch {
-      toast.error('Failed to submit suggestion')
+      toast.error(t('translation.failed'))
     } finally {
       setSending(false)
     }
@@ -81,7 +83,7 @@ export default function TranslationPanel({
 
   const submitRating = async (value: number) => {
     if (!userId) {
-      toast.warning('Please sign in to rate translations')
+      toast.warning(t('extra.signInToRate'))
       return
     }
     if (!translationId) return
@@ -95,12 +97,12 @@ export default function TranslationPanel({
       const data = await res.json().catch(() => ({}))
       if (res.ok) {
         setRating(value)
-        toast.success('Thanks for rating this translation!')
+        toast.success(t('extra.ratingThanks'))
       } else {
-        toast.error(data.error || 'Failed to save rating')
+        toast.error(data.error || t('extra.ratingFailed'))
       }
     } catch {
-      toast.error('Failed to save rating')
+      toast.error(t('extra.ratingFailed'))
     } finally {
       setRatingBusy(false)
     }
@@ -111,12 +113,12 @@ export default function TranslationPanel({
       <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Edit3 size={18} className="text-blue-600 dark:text-blue-400" />
-          <h3 className="font-semibold text-gray-900 dark:text-gray-100">Suggest a translation correction</h3>
+          <h3 className="font-semibold text-gray-900 dark:text-gray-100">{t('extra.suggestCorrection')}</h3>
         </div>
         <button
           onClick={() => onLanguageChange?.(targetLanguage)}
           className="text-xs px-2 py-1 bg-blue-50 text-blue-600 rounded hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-400 flex items-center gap-1"
-          title="Current reading language"
+          title={t('extra.currentReadingLanguage')}
         >
           <Globe size={12} />
           {targetLanguage.toUpperCase()}
@@ -126,17 +128,15 @@ export default function TranslationPanel({
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {!userId ? (
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            Sign in to suggest corrections or rate translations.
+            {t('extra.signInToSuggestOrRate')}
           </p>
         ) : !translationId ? (
           <div className="text-sm text-gray-600 dark:text-gray-300 space-y-2">
             <p>
-              You are reading the original ({currentLanguage.toUpperCase()}). Pick a language with the globe
-              button at the top of the chapter to read a translation — then you can suggest corrections and
-              rate it here.
+              {t('extra.readingOriginalHint', { lang: currentLanguage.toUpperCase() })}
             </p>
             <p className="text-xs text-gray-500 dark:text-gray-400">
-              Want to translate this chapter yourself? Use “Submit full chapter” above.
+              {t('extra.translateYourselfHint')}
             </p>
           </div>
         ) : (
@@ -144,7 +144,7 @@ export default function TranslationPanel({
             {initialHighlightedText && (
               <div className="text-xs text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-3">
                 <span className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1 dark:text-gray-400">
-                  Selected passage
+                  {t('extra.selectedPassage')}
                 </span>
                 “{initialHighlightedText}”
               </div>
@@ -152,17 +152,17 @@ export default function TranslationPanel({
 
             {submitted ? (
               <div className="text-sm bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-800 dark:text-green-300 rounded-lg p-4">
-                Your suggestion was submitted for review. Thanks for helping improve this translation!
+                {t('extra.suggestionReviewThanks')}
               </div>
             ) : (
               <div className="space-y-2">
                 <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                  Improved translation
+                  {t('extra.improvedTranslation')}
                 </label>
                 <textarea
                   value={suggestionText}
                   onChange={(e) => setSuggestionText(e.target.value)}
-                  placeholder="Type the corrected translation for this passage…"
+                  placeholder={t('extra.correctedTranslationPlaceholder')}
                   rows={5}
                   className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100"
                 />
@@ -170,7 +170,7 @@ export default function TranslationPanel({
                   type="text"
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  placeholder="Reason (optional) — e.g. more natural phrasing"
+                  placeholder={t('extra.reasonPlaceholder')}
                   className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100"
                 />
                 <button
@@ -179,14 +179,14 @@ export default function TranslationPanel({
                   className="w-full px-4 py-2 text-sm font-semibold bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-40 flex items-center justify-center gap-2"
                 >
                   <Send size={14} />
-                  {sending ? 'Submitting…' : 'Submit suggestion'}
+                  {sending ? t('reader.submitting') : t('extra.submitSuggestion')}
                 </button>
               </div>
             )}
 
             <div className="pt-2 border-t border-gray-200 dark:border-gray-700">
               <div className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
-                Rate this translation
+                {t('extra.rateTranslation')}
               </div>
               <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((n) => (
@@ -197,13 +197,13 @@ export default function TranslationPanel({
                     className={`p-1 rounded transition ${
                       (rating ?? 0) >= n ? 'text-amber-500' : 'text-gray-300 dark:text-gray-600 hover:text-amber-400'
                     }`}
-                    title={`${n} star${n > 1 ? 's' : ''}`}
+                    title={n > 1 ? t('extra.starN', { n }) : t('extra.starOne')}
                   >
                     <Star size={20} fill="currentColor" />
                   </button>
                 ))}
                 {rating !== null && (
-                  <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">Your rating: {rating}/5</span>
+                  <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">{t('extra.yourRating', { n: rating })}</span>
                 )}
               </div>
             </div>

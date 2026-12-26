@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Edit3, Check, X, AlertCircle, ThumbsUp, ThumbsDown } from 'lucide-react'
+import { useT } from '@/components/I18nProvider'
 
 export interface EditSuggestion {
   id: string
@@ -48,6 +49,7 @@ export default function EditSuggestionModal({
   const [reason, setReason] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const { t } = useT()
 
   useEffect(() => {
     // Reset when selected text changes
@@ -58,17 +60,17 @@ export default function EditSuggestionModal({
 
   const handleSubmit = async () => {
     if (!suggestedText.trim()) {
-      setError('Please provide a suggested correction')
+      setError(t('extra.provideCorrection'))
       return
     }
 
     if (suggestedText === selectedText) {
-      setError('Your suggestion is the same as the original text')
+      setError(t('extra.sameAsOriginal'))
       return
     }
 
     if (!currentUserId) {
-      setError('Please sign in to submit suggestions')
+      setError(t('extra.signInToSuggest'))
       return
     }
 
@@ -83,7 +85,7 @@ export default function EditSuggestionModal({
         suggestedText: suggestedText.trim(),
         reason: reason.trim() || undefined,
         suggestedBy: currentUserId,
-        suggestedByName: currentUserName || 'Anonymous'
+        suggestedByName: currentUserName || t('extra.anonymous')
       }
 
       if (onSubmit) {
@@ -100,13 +102,13 @@ export default function EditSuggestionModal({
         })
 
         if (!response.ok) {
-          throw new Error('Failed to submit suggestion')
+          throw new Error(t('translation.failed'))
         }
       }
 
       onClose()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to submit suggestion')
+      setError(err instanceof Error ? err.message : t('translation.failed'))
     } finally {
       setLoading(false)
     }
@@ -119,11 +121,11 @@ export default function EditSuggestionModal({
     return (
       <div className="text-sm space-y-2">
         <div className="p-2 bg-red-50 dark:bg-red-900/20 rounded border border-red-200 dark:border-red-800">
-          <div className="text-xs font-medium text-red-700 dark:text-red-400 mb-1">Original:</div>
+          <div className="text-xs font-medium text-red-700 dark:text-red-400 mb-1">{t('extra.originalLabel')}</div>
           <div className="text-gray-900 dark:text-gray-100 line-through">{selectedText}</div>
         </div>
         <div className="p-2 bg-green-50 dark:bg-green-900/20 rounded border border-green-200 dark:border-green-800">
-          <div className="text-xs font-medium text-green-700 dark:text-green-400 mb-1">Suggested:</div>
+          <div className="text-xs font-medium text-green-700 dark:text-green-400 mb-1">{t('extra.suggestedLabel')}</div>
           <div className="text-gray-900 dark:text-gray-100 font-medium">{suggestedText}</div>
         </div>
       </div>
@@ -139,7 +141,7 @@ export default function EditSuggestionModal({
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <Edit3 size={18} className="text-blue-600 dark:text-blue-400" />
-          <h4 className="font-semibold text-gray-900 dark:text-gray-100">Suggest Edit</h4>
+          <h4 className="font-semibold text-gray-900 dark:text-gray-100">{t('reader.suggestEdit')}</h4>
         </div>
         <button
           onClick={onClose}
@@ -152,7 +154,7 @@ export default function EditSuggestionModal({
       {/* Original Text (Read-only) */}
       <div className="mb-3">
         <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
-          Original text:
+          {t('extra.originalTextLabel')}
         </label>
         <div className="px-3 py-2 bg-gray-50 dark:bg-gray-800 rounded border border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-400">
           {selectedText}
@@ -162,12 +164,12 @@ export default function EditSuggestionModal({
       {/* Suggested Text */}
       <div className="mb-3">
         <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
-          Your suggestion:
+          {t('extra.yourSuggestionLabel')}
         </label>
         <textarea
           value={suggestedText}
           onChange={(e) => setSuggestedText(e.target.value)}
-          placeholder="Enter your suggested correction..."
+          placeholder={t('extra.correctionPlaceholder')}
           className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded resize-none bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
           rows={3}
           autoFocus
@@ -177,13 +179,13 @@ export default function EditSuggestionModal({
       {/* Reason */}
       <div className="mb-3">
         <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
-          Reason (optional):
+          {t('extra.reasonOptionalLabel')}
         </label>
         <input
           type="text"
           value={reason}
           onChange={(e) => setReason(e.target.value)}
-          placeholder="e.g., Grammar error, typo, better phrasing..."
+          placeholder={t('extra.reasonPlaceholder2')}
           className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
         />
       </div>
@@ -206,17 +208,17 @@ export default function EditSuggestionModal({
           className="px-4 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
           disabled={loading}
         >
-          Cancel
+          {t('translation.cancel')}
         </button>
         <button
           onClick={handleSubmit}
           disabled={loading || !suggestedText.trim() || suggestedText === selectedText}
           className="px-4 py-2 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
         >
-          {loading ? 'Submitting...' : (
+          {loading ? t('reader.submitting') : (
             <>
               <Check size={16} />
-              Submit Suggestion
+              {t('extra.submitSuggestion')}
             </>
           )}
         </button>
@@ -224,7 +226,7 @@ export default function EditSuggestionModal({
 
       {/* Help Text */}
       <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">
-        The author will review your suggestion and can choose to accept or reject it.
+        {t('extra.authorReviewNote')}
       </p>
     </div>
   )
@@ -253,6 +255,7 @@ export function EditSuggestionCard({
 }: EditSuggestionCardProps) {
   
   const [loading, setLoading] = useState(false)
+  const { t } = useT()
 
   const handleAction = async (action: 'approve' | 'reject') => {
     setLoading(true)
@@ -278,12 +281,12 @@ export function EditSuggestionCard({
   const getStatusBadge = () => {
     switch (suggestion.status) {
       case 'approved':
-        return <span className="text-xs px-2 py-0.5 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-full flex items-center gap-1"><Check size={10} /> Approved</span>
+        return <span className="text-xs px-2 py-0.5 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-full flex items-center gap-1"><Check size={10} /> {t('extra.statusApproved')}</span>
       case 'rejected':
-        return <span className="text-xs px-2 py-0.5 bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 rounded-full flex items-center gap-1"><X size={10} /> Rejected</span>
+        return <span className="text-xs px-2 py-0.5 bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 rounded-full flex items-center gap-1"><X size={10} /> {t('extra.statusRejected')}</span>
       case 'pending':
       default:
-        return <span className="text-xs px-2 py-0.5 bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400 rounded-full">Pending</span>
+        return <span className="text-xs px-2 py-0.5 bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400 rounded-full">{t('extra.statusPending')}</span>
     }
   }
 
@@ -305,11 +308,11 @@ export function EditSuggestionCard({
       {/* Diff */}
       <div className="space-y-2 mb-3">
         <div className="p-2 bg-red-50 dark:bg-red-900/20 rounded border border-red-200 dark:border-red-800">
-          <div className="text-xs font-medium text-red-700 dark:text-red-400 mb-1">Original:</div>
+          <div className="text-xs font-medium text-red-700 dark:text-red-400 mb-1">{t('extra.originalLabel')}</div>
           <div className="text-sm text-gray-900 dark:text-gray-100 line-through">{suggestion.originalText}</div>
         </div>
         <div className="p-2 bg-green-50 dark:bg-green-900/20 rounded border border-green-200 dark:border-green-800">
-          <div className="text-xs font-medium text-green-700 dark:text-green-400 mb-1">Suggested:</div>
+          <div className="text-xs font-medium text-green-700 dark:text-green-400 mb-1">{t('extra.suggestedLabel')}</div>
           <div className="text-sm text-gray-900 dark:text-gray-100 font-medium">{suggestion.suggestedText}</div>
         </div>
       </div>
@@ -317,7 +320,7 @@ export function EditSuggestionCard({
       {/* Reason */}
       {suggestion.reason && (
         <div className="mb-3 p-2 bg-gray-50 dark:bg-gray-800 rounded">
-          <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Reason:</div>
+          <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{t('extra.reasonLabel')}</div>
           <p className="text-sm text-gray-600 dark:text-gray-400">{suggestion.reason}</p>
         </div>
       )}
@@ -359,7 +362,7 @@ export function EditSuggestionCard({
               disabled={loading}
               className="px-3 py-1.5 text-sm text-red-600 dark:text-red-400 border border-red-300 dark:border-red-800 rounded hover:bg-red-50 dark:hover:bg-red-900/20 disabled:opacity-50"
             >
-              Reject
+              {t('monet.reject')}
             </button>
             <button
               onClick={() => handleAction('approve')}
@@ -367,7 +370,7 @@ export function EditSuggestionCard({
               className="px-3 py-1.5 text-sm bg-green-600 text-white rounded hover:bg-green-700 disabled:opacity-50 flex items-center gap-1"
             >
               <Check size={14} />
-              {loading ? 'Approving...' : 'Approve'}
+              {loading ? t('extra.approving') : t('monet.approve')}
             </button>
           </div>
         )}

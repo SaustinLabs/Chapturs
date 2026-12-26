@@ -7,7 +7,9 @@ import PrismaService from '@/lib/database/PrismaService'
 import { prisma } from '@/lib/database/PrismaService'
 import { resolveCoverSrc } from '@/lib/images'
 import { getRelatedWorks } from '@/lib/recommendations/similarity'
-import { alternateLanguages } from '@/lib/i18n'
+import { alternateLanguages, translate } from '@/lib/i18n'
+import { getServerLocale } from '@/lib/i18n-server'
+import { OG_LOCALES } from '@/lib/metadata-i18n'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -15,13 +17,14 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params
+  const locale = await getServerLocale()
   const work = await PrismaService.getWork(id)
-  if (!work) return { title: 'Story Not Found | Chapturs' }
+  if (!work) return { title: translate(locale, 'meta.story.notFound') }
 
-  const authorName = (work as any).author?.displayName || (work as any).author?.username || 'Unknown'
-  const title = `${work.title} by ${authorName}`
+  const authorName = (work as any).author?.displayName || (work as any).author?.username || translate(locale, 'meta.story.authorUnknown')
+  const title = translate(locale, 'meta.story.titleWithAuthor', { title: work.title, author: authorName })
   const description = ((work as any).description ?? '').slice(0, 160) ||
-    `Read ${work.title} on Chapturs 窶・a webnovel platform for independent creators.`
+    translate(locale, 'meta.story.fallbackDescription', { title: work.title })
   const coverUrl = (work as any).coverImage
     ? resolveCoverSrc(id, (work as any).coverImage)
     : undefined
@@ -37,7 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'book',
       url: `https://chapturs.com/story/${id}`,
       siteName: 'Chapturs',
-      ...(coverUrl && { images: [{ url: coverUrl, alt: `${work.title} cover` }] }),
+      locale: OG_LOCALES[locale],
+      ...(coverUrl && { images: [{ url: coverUrl, alt: translate(locale, 'meta.story.coverAlt', { title: work.title }) }] }),
     },
     twitter: {
       card: coverUrl ? 'summary_large_image' : 'summary',

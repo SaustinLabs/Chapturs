@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Modal from '@/components/ui/Modal'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface DiscordInviteConfigProps {
   isOpen: boolean
@@ -22,6 +23,7 @@ export default function DiscordInviteConfig({
   initialData
 }: DiscordInviteConfigProps) {
   const { toast } = useToast()
+  const { t } = useT()
   const [serverName, setServerName] = useState(initialData?.serverName || '')
   const [inviteCode, setInviteCode] = useState(initialData?.inviteCode || '')
   const [description, setDescription] = useState(initialData?.description || '')
@@ -31,11 +33,11 @@ export default function DiscordInviteConfig({
 
   const handleSave = () => {
     if (!serverName.trim()) {
-      toast.warning('Please enter a server name')
+      toast.warning(t('prof.serverNameRequired'))
       return
     }
     if (!inviteCode.trim()) {
-      toast.warning('Please enter an invite code')
+      toast.warning(t('prof.inviteCodeRequired'))
       return
     }
 
@@ -51,28 +53,28 @@ export default function DiscordInviteConfig({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Configure Discord Invite" size="md">
+    <Modal isOpen={isOpen} onClose={onClose} title={t('prof.configureDiscord')} size="md">
       <div className="space-y-4">
         {/* Server Name */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Server Name *
+            {t('prof.serverName')}
           </label>
           <input
             type="text"
             value={serverName}
             onChange={(e) => setServerName(e.target.value)}
             className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
-            placeholder="My Awesome Community"
+            placeholder={t('prof.serverNamePlaceholder')}
           />
         </div>
 
         {/* Invite Code */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Invite Code *
+            {t('prof.inviteCode')}
             <span className="text-xs text-gray-500 ml-2 dark:text-gray-400">
-              (e.g., "abcd1234" from discord.gg/abcd1234)
+              {t('prof.inviteCodeHint')}
             </span>
           </label>
           <input
@@ -92,7 +94,7 @@ export default function DiscordInviteConfig({
         {/* Server Icon URL */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Server Icon URL (optional)
+            {t('prof.serverIconUrl')}
           </label>
           <input
             type="url"
@@ -106,14 +108,14 @@ export default function DiscordInviteConfig({
         {/* Description */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Description (optional)
+            {t('prof.descriptionOptional')}
           </label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
             rows={3}
-            placeholder="Join our community for updates, discussions, and more!"
+            placeholder={t('prof.discordDescPlaceholder')}
           />
         </div>
 
@@ -121,7 +123,7 @@ export default function DiscordInviteConfig({
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-300 mb-2">
-              Members (optional)
+              {t('prof.membersOptional')}
             </label>
             <input
               type="number"
@@ -133,7 +135,7 @@ export default function DiscordInviteConfig({
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-300 mb-2">
-              Online (optional)
+              {t('prof.onlineOptional')}
             </label>
             <input
               type="number"
@@ -148,7 +150,7 @@ export default function DiscordInviteConfig({
         {/* Preview */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Preview
+            {t('canvas.preview')}
           </label>
           <div className="p-4 rounded-lg bg-gradient-to-br from-[#5865F2] to-[#4752C4] text-white">
             <div className="flex items-center gap-3 mb-2">
@@ -160,11 +162,11 @@ export default function DiscordInviteConfig({
                 </div>
               )}
               <div className="flex-1">
-                <h4 className="font-bold text-sm">{serverName || 'Server Name'}</h4>
+                <h4 className="font-bold text-sm">{serverName || t('prof.serverNameFallback')}</h4>
                 {(memberCount || onlineCount) && (
                   <div className="flex gap-2 text-xs">
-                    {onlineCount && <span>🟢 {parseInt(onlineCount).toLocaleString()} online</span>}
-                    {memberCount && <span>⚪ {parseInt(memberCount).toLocaleString()} members</span>}
+                    {onlineCount && <span>🟢 {t('prof.onlineCount', { n: parseInt(onlineCount).toLocaleString() })}</span>}
+                    {memberCount && <span>⚪ {t('prof.memberCount', { n: parseInt(memberCount).toLocaleString() })}</span>}
                   </div>
                 )}
               </div>
@@ -173,7 +175,7 @@ export default function DiscordInviteConfig({
               <p className="text-xs text-white/80 mb-2">{description}</p>
             )}
             <button className="w-full bg-white text-[#5865F2] font-semibold py-2 rounded-md text-sm">
-              Join Server
+              {t('prof.joinServer')}
             </button>
           </div>
         </div>
@@ -184,13 +186,13 @@ export default function DiscordInviteConfig({
             onClick={onClose}
             className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors"
           >
-            Cancel
+            {t('canvas.cancel')}
           </button>
           <button
             onClick={handleSave}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium transition-colors"
           >
-            Save
+            {t('canvas.save')}
           </button>
         </div>
       </div>

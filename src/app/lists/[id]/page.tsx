@@ -5,6 +5,7 @@ import Image from 'next/image'
 import AppLayout from '@/components/AppLayout'
 import { prisma } from '@/lib/database/PrismaService'
 import { resolveCoverSrc } from '@/lib/images'
+import { getServerT } from '@/lib/i18n-server'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -35,6 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ReadingListPage({ params }: Props) {
+  const t = await getServerT()
   const { id } = await params
 
   const list = await prisma.readingList.findUnique({
@@ -74,7 +76,7 @@ export default async function ReadingListPage({ params }: Props) {
 
   if (!list || !list.isPublic) notFound()
 
-  const creatorName = list.user.displayName || list.user.username || 'Unknown'
+  const creatorName = list.user.displayName || list.user.username || t('onb.unknown')
   const createdAt = new Date(list.createdAt).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
@@ -93,7 +95,7 @@ export default async function ReadingListPage({ params }: Props) {
             {creatorName}
           </Link>
           <span>/</span>
-          <span className="text-gray-200">Reading List</span>
+          <span className="text-gray-200">{t('onb.readingList')}</span>
         </div>
 
         {/* Header */}
@@ -118,13 +120,13 @@ export default async function ReadingListPage({ params }: Props) {
                 {creatorName.charAt(0).toUpperCase()}
               </span>
             )}
-            by {creatorName}
+            {t('pub.byAuthor', { name: creatorName })}
           </Link>
 
           <div className="flex items-center gap-3 mt-3 flex-wrap text-xs text-gray-500 dark:text-gray-400">
-            <span>{list._count.items} work{list._count.items !== 1 ? 's' : ''}</span>
+            <span>{t(list._count.items === 1 ? 'onb.worksCountOne' : 'onb.worksCount', { n: list._count.items })}</span>
             <span>·</span>
-            <span>Created {createdAt}</span>
+            <span>{t('work.createdOn', { n: createdAt })}</span>
           </div>
 
           {list.description && (
@@ -139,10 +141,10 @@ export default async function ReadingListPage({ params }: Props) {
           <div className="text-center py-16">
             <div className="text-5xl mb-4">📚</div>
             <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
-              No works in this list yet
+              {t('onb.noWorksInList')}
             </h3>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              Check back later for new additions.
+              {t('onb.noWorksInListBody')}
             </p>
           </div>
         ) : (
@@ -178,7 +180,7 @@ export default async function ReadingListPage({ params }: Props) {
                     )}
                     {work.status === 'completed' && (
                       <span className="absolute top-2 left-2 text-[10px] font-semibold bg-green-600 text-white px-1.5 py-0.5 rounded">
-                        Complete
+                        {t('onb.completeBadge')}
                       </span>
                     )}
                   </div>

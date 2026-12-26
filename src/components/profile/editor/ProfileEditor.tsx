@@ -21,6 +21,7 @@ import {
   FavoriteAuthorConfig,
   SupportBlockConfig
 } from '@/components/profile/config'
+import { useT } from '@/components/I18nProvider'
 import { 
   EyeIcon, 
   ArrowLeftIcon, 
@@ -60,6 +61,7 @@ interface ConfigModalState {
  */
 export default function ProfileEditor() {
   const router = useRouter()
+  const { t } = useT()
   const [activeTab, setActiveTab] = useState<'basic' | 'blocks' | 'style'>('basic')
   const [previewMode, setPreviewMode] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
@@ -335,10 +337,10 @@ export default function ProfileEditor() {
         <div className="sticky top-0 z-10 h-16 bg-gray-800 border-b border-gray-700 flex items-center justify-between px-6">
           <div className="flex items-center gap-4">
             <h1 className="text-lg font-bold text-gray-100">
-              Edit Profile
+              {t('prof.editProfile')}
             </h1>
             {hasUnsavedChanges && (
-              <span className="text-xs text-yellow-500">• Unsaved changes</span>
+              <span className="text-xs text-yellow-500">{t('prof.unsavedChanges')}</span>
             )}
           </div>
 
@@ -354,7 +356,7 @@ export default function ProfileEditor() {
                 }`}
               >
                 <Cog6ToothIcon className="w-4 h-4 inline mr-1" />
-                Basic Info
+                {t('prof.basicInfoTab')}
               </button>
               <button
                 onClick={() => setActiveTab('blocks')}
@@ -364,7 +366,7 @@ export default function ProfileEditor() {
                     : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                 }`}
               >
-                Blocks
+                {t('prof.blocks')}
               </button>
               <button
                 onClick={() => setActiveTab('style')}
@@ -375,7 +377,7 @@ export default function ProfileEditor() {
                 }`}
               >
                 <PaintBrushIcon className="w-4 h-4 inline mr-1" />
-                Style
+                {t('prof.styleTab')}
               </button>
             </div>
           )}
@@ -387,14 +389,14 @@ export default function ProfileEditor() {
               className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
             >
               <EyeIcon className="w-4 h-4" />
-              {previewMode ? 'Edit' : 'Preview'}
+              {previewMode ? t('canvas.edit') : t('canvas.preview')}
             </button>
             <button
               onClick={() => handleSave(false)}
               disabled={!hasUnsavedChanges || isSaving}
               className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-700 disabled:text-gray-500 rounded-lg text-sm font-medium transition-colors dark:text-gray-400"
             >
-              {isSaving ? 'Saving...' : 'Save Draft'}
+              {isSaving ? t('prof.saving') : t('prof.saveDraft')}
             </button>
             <button
               onClick={() => handleSave(true)}
@@ -402,7 +404,7 @@ export default function ProfileEditor() {
               className="px-4 py-2 bg-green-600 hover:bg-green-700 disabled:bg-gray-700 rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
             >
               <CheckIcon className="w-4 h-4" />
-              Publish
+              {t('canvas.publish')}
             </button>
           </div>
         </div>
@@ -418,14 +420,14 @@ export default function ProfileEditor() {
                     <div className="flex items-center gap-2">
                       <EyeIcon className="w-5 h-5 text-blue-400" />
                       <p className="text-sm text-blue-300 font-medium">
-                        Preview Mode - This is how your profile appears to visitors
+                        {t('prof.previewBanner')}
                       </p>
                     </div>
                     <button
                       onClick={() => setPreviewMode(false)}
                       className="text-sm text-blue-400 hover:text-blue-300 font-medium"
                     >
-                      Exit Preview
+                      {t('prof.exitPreview')}
                     </button>
                   </div>
                 </div>
@@ -436,8 +438,8 @@ export default function ProfileEditor() {
                 sidebar={
                   <ProfileSidebar
                     profileImage={profileData.profileImage}
-                    displayName={profileData.displayName || 'Your Name'}
-                    username={username || 'username'}
+                    displayName={profileData.displayName || t('prof.yourName')}
+                    username={username || t('prof.usernamePlaceholder')}
                     bio={profileData.bio}
                     isOwner={false} // Show visitor view
                   />
@@ -467,25 +469,25 @@ export default function ProfileEditor() {
                 {/* Editor Instructions */}
                 <div className="bg-gray-800 border border-gray-700 rounded-lg p-6">
                   <h3 className="font-semibold text-gray-100 mb-2">
-                    {activeTab === 'basic' && '✏️ Edit Your Basic Info'}
-                    {activeTab === 'blocks' && '🧩 Add Content Blocks'}
-                    {activeTab === 'style' && '🎨 Customize Your Style'}
+                    {activeTab === 'basic' && t('prof.editBasicInfoTitle')}
+                    {activeTab === 'blocks' && t('prof.addBlocksTitle')}
+                    {activeTab === 'style' && t('prof.customizeStyleTitle')}
                   </h3>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
-                    {activeTab === 'basic' && 'Use the panel on the left to edit your profile picture, display name, and bio.'}
-                    {activeTab === 'blocks' && 'Click blocks from the left panel to add them to your profile. Blocks can be expanded in one direction.'}
-                    {activeTab === 'style' && 'Choose your accent color, font style, and background to match your brand.'}
+                    {activeTab === 'basic' && t('prof.editBasicInfoDesc')}
+                    {activeTab === 'blocks' && t('prof.addBlocksDesc')}
+                    {activeTab === 'style' && t('prof.customizeStyleDesc')}
                   </p>
                 </div>
 
                 {/* Block List (when in blocks tab) */}
                 {activeTab === 'blocks' && (
                   <div className="space-y-3">
-                    <h4 className="font-semibold text-gray-200">Your Blocks ({profileData.blocks.length})</h4>
+                    <h4 className="font-semibold text-gray-200">{t('prof.yourBlocks', { count: profileData.blocks.length })}</h4>
                     {profileData.blocks.length === 0 ? (
                       <div className="bg-gray-800 border border-gray-700 rounded-lg p-8 text-center">
                         <p className="text-gray-500 dark:text-gray-400">
-                          No blocks yet. Add some from the left panel!
+                          {t('prof.noBlocksHint')}
                         </p>
                       </div>
                     ) : (
@@ -496,10 +498,10 @@ export default function ProfileEditor() {
                         >
                           <div className="flex-1">
                             <h5 className="font-medium text-gray-100">
-                              Block {index + 1}: {block.type}
+                              {t('prof.blockLabel', { index: index + 1, type: block.type })}
                             </h5>
                             <p className="text-xs text-gray-500 dark:text-gray-400">
-                              Size: {block.width}×{block.height} | Position: ({block.gridX}, {block.gridY})
+                              {t('prof.blockSizePosition', { width: block.width, height: block.height, x: block.gridX, y: block.gridY })}
                             </p>
                           </div>
                           <div className="flex gap-2">
@@ -507,13 +509,13 @@ export default function ProfileEditor() {
                               onClick={() => handleEditBlock(block.id)}
                               className="px-3 py-1 bg-blue-600 hover:bg-blue-700 rounded text-sm"
                             >
-                              Configure
+                              {t('prof.configure')}
                             </button>
                             <button
                               onClick={() => handleDeleteBlock(block.id)}
                               className="px-3 py-1 bg-red-600 hover:bg-red-700 rounded text-sm"
                             >
-                              Delete
+                              {t('canvas.delete')}
                             </button>
                           </div>
                         </div>
@@ -634,23 +636,24 @@ function StyleEditor({
   backgroundStyle: string
   onUpdate: (field: string, value: string) => void
 }) {
+  const { t } = useT()
   const colors = [
-    { name: 'Blue', value: '#3B82F6' },
-    { name: 'Purple', value: '#9333EA' },
-    { name: 'Pink', value: '#EC4899' },
-    { name: 'Red', value: '#EF4444' },
-    { name: 'Orange', value: '#F97316' },
-    { name: 'Green', value: '#10B981' },
+    { name: t('prof.colorBlue'), value: '#3B82F6' },
+    { name: t('prof.colorPurple'), value: '#9333EA' },
+    { name: t('prof.colorPink'), value: '#EC4899' },
+    { name: t('prof.colorRed'), value: '#EF4444' },
+    { name: t('prof.colorOrange'), value: '#F97316' },
+    { name: t('prof.colorGreen'), value: '#10B981' },
   ]
 
   return (
     <div className="w-80 bg-gray-800 border-r border-gray-700 p-4 overflow-y-auto">
-      <h2 className="text-lg font-bold text-gray-100 mb-4">Style Settings</h2>
+      <h2 className="text-lg font-bold text-gray-100 mb-4">{t('prof.styleSettings')}</h2>
 
       {/* Accent Color */}
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-300 mb-3">
-          Accent Color
+          {t('prof.accentColor')}
         </label>
         <div className="grid grid-cols-3 gap-2">
           {colors.map(color => (
@@ -672,32 +675,32 @@ function StyleEditor({
       {/* Font Style */}
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-300 mb-3">
-          Font Style
+          {t('prof.fontStyle')}
         </label>
         <select
           value={fontStyle}
           onChange={(e) => onUpdate('fontStyle', e.target.value)}
           className="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100"
         >
-          <option value="default">Default</option>
-          <option value="serif">Serif</option>
-          <option value="mono">Monospace</option>
+          <option value="default">{t('prof.fontDefault')}</option>
+          <option value="serif">{t('prof.fontSerif')}</option>
+          <option value="mono">{t('prof.fontMono')}</option>
         </select>
       </div>
 
       {/* Background Style */}
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-300 mb-3">
-          Background
+          {t('prof.background')}
         </label>
         <select
           value={backgroundStyle}
           onChange={(e) => onUpdate('backgroundStyle', e.target.value)}
           className="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100"
         >
-          <option value="solid">Solid</option>
-          <option value="gradient">Gradient</option>
-          <option value="pattern">Pattern</option>
+          <option value="solid">{t('prof.bgSolid')}</option>
+          <option value="gradient">{t('prof.bgGradient')}</option>
+          <option value="pattern">{t('prof.bgPattern')}</option>
         </select>
       </div>
     </div>

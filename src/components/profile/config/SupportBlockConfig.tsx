@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Modal from '@/components/ui/Modal'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface SupportBlockConfigProps {
   isOpen: boolean
@@ -28,6 +29,7 @@ export default function SupportBlockConfig({
   initialData
 }: SupportBlockConfigProps) {
   const { toast } = useToast()
+  const { t } = useT()
   const [chaptursUrl, setChaptursUrl] = useState<string>(initialData?.chaptursUrl || '')
   // Autofill Chapturs support URL if user is the author
   useEffect(() => {
@@ -60,13 +62,13 @@ export default function SupportBlockConfig({
 
   const handleSave = () => {
     if (!chaptursUrl.trim()) {
-      toast.warning('Please enter your Chapturs support URL')
+      toast.warning(t('prof.supportUrlRequired'))
       return
     }
     try {
       new URL(chaptursUrl)
     } catch {
-      toast.warning('Please enter a valid Chapturs URL (include https://)')
+      toast.warning(t('prof.supportUrlInvalid'))
       return
     }
 
@@ -91,12 +93,12 @@ export default function SupportBlockConfig({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Configure Support Block" size="md">
+    <Modal isOpen={isOpen} onClose={onClose} title={t('prof.configureSupport')} size="md">
       <div className="space-y-4">
         {/* Primary Chapturs URL (autofilled if possible) */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Chapturs Support URL *
+            {t('prof.chaptursSupportUrl')}
           </label>
           <input
             type="url"
@@ -107,48 +109,48 @@ export default function SupportBlockConfig({
             disabled={!!chaptursUrl}
           />
           <p className="text-xs text-gray-500 mt-1 dark:text-gray-400">
-            This is your Chapturs support link. External links (Patreon, Ko-fi, etc.) are optional and de-emphasized.
+            {t('prof.chaptursSupportUrlHint')}
           </p>
         </div>
 
         {/* Title and Subtitle */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Title</label>
+            <label className="block text-sm font-medium text-gray-300 mb-2">{t('work.title')}</label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
-              placeholder="Support My Work"
+              placeholder={t('prof.supportTitlePlaceholder')}
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Button Label</label>
+            <label className="block text-sm font-medium text-gray-300 mb-2">{t('prof.buttonLabel')}</label>
             <input
               type="text"
               value={buttonLabel}
               onChange={(e) => setButtonLabel(e.target.value)}
               className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
-              placeholder="Support on Chapturs"
+              placeholder={t('prof.supportButtonPlaceholder')}
             />
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">Subtitle</label>
+          <label className="block text-sm font-medium text-gray-300 mb-2">{t('prof.subtitle')}</label>
           <input
             type="text"
             value={subtitle}
             onChange={(e) => setSubtitle(e.target.value)}
             className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
-            placeholder="Your support helps me create more chapters, faster."
+            placeholder={t('prof.supportSubtitlePlaceholder')}
           />
         </div>
 
         {/* Accent and Background */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Accent Color</label>
+            <label className="block text-sm font-medium text-gray-300 mb-2">{t('prof.accentColor')}</label>
             <div className="flex items-center gap-2">
               <input
                 type="color"
@@ -166,13 +168,13 @@ export default function SupportBlockConfig({
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Background Image (for tall 2×)</label>
+            <label className="block text-sm font-medium text-gray-300 mb-2">{t('prof.backgroundImageTall')}</label>
             <input
               type="url"
               value={backgroundImage}
               onChange={(e) => setBackgroundImage(e.target.value)}
               className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
-              placeholder="https://... (optional)"
+              placeholder="https://..."
             />
           </div>
         </div>
@@ -180,17 +182,17 @@ export default function SupportBlockConfig({
         {/* Secondary Links */}
         <div>
           <div className="flex items-center justify-between mb-2">
-            <label className="block text-sm font-medium text-gray-300">Secondary Links (Patreon, Ko‑fi, ...)</label>
+            <label className="block text-sm font-medium text-gray-300">{t('prof.secondaryLinks')}</label>
             <button
               onClick={addSecondary}
               className="px-2 py-1 text-xs bg-gray-700 hover:bg-gray-600 rounded"
             >
-              Add
+              {t('work.add')}
             </button>
           </div>
           <div className="space-y-2">
             {secondaryLinks.length === 0 && (
-              <p className="text-xs text-gray-500 dark:text-gray-400">No secondary links added</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{t('prof.noSecondaryLinks')}</p>
             )}
             {secondaryLinks.map((link, idx) => (
               <div key={idx} className="grid grid-cols-12 gap-2 items-center">
@@ -199,7 +201,7 @@ export default function SupportBlockConfig({
                   value={link.title}
                   onChange={(e) => updateSecondary(idx, 'title', e.target.value)}
                   className="col-span-4 px-3 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-blue-500 focus:outline-none"
-                  placeholder="Title (Patreon)"
+                  placeholder={t('prof.titlePatreonPlaceholder')}
                 />
                 <input
                   type="url"
@@ -221,7 +223,7 @@ export default function SupportBlockConfig({
                     onClick={() => removeSecondary(idx)}
                     className="px-2 py-1 text-xs bg-red-600 hover:bg-red-700 rounded"
                   >
-                    Remove
+                    {t('library.remove')}
                   </button>
                 </div>
               </div>
@@ -235,13 +237,13 @@ export default function SupportBlockConfig({
             onClick={onClose}
             className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors"
           >
-            Cancel
+            {t('canvas.cancel')}
           </button>
           <button
             onClick={handleSave}
             className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-sm font-medium transition-colors"
           >
-            Save
+            {t('canvas.save')}
           </button>
         </div>
       </div>

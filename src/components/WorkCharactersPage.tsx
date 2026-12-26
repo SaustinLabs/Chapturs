@@ -11,6 +11,7 @@ import {
 import Link from 'next/link'
 import CharacterModal from './CharacterModal'
 import PretextClampText from './PretextClampText'
+import { useT } from '@/components/I18nProvider'
 
 interface CharacterProfile {
   id: string
@@ -41,6 +42,7 @@ interface Work {
 export default function WorkCharactersPage() {
   const params = useParams()
   const { toast } = useToast()
+  const { t } = useT()
   const { isAuthenticated, isLoading: userLoading } = useUser()
   const [work, setWork] = useState<Work | null>(null)
   const [characters, setCharacters] = useState<CharacterProfile[]>([])
@@ -74,14 +76,14 @@ export default function WorkCharactersPage() {
       setCharacters(charsData.characters || [])
     } catch (error) {
       console.error('Failed to fetch:', error)
-      toast.error('Failed to load characters.')
+      toast.error(t('extra.loadCharactersFailed'))
     } finally {
       setLoading(false)
     }
   }
 
   const handleDelete = async (characterId: string) => {
-    if (!confirm('Are you sure you want to delete this character? This will also delete all associated fanart submissions.')) return
+    if (!confirm(t('extra.confirmDeleteCharacter'))) return
 
     try {
       const res = await fetch(`/api/works/${workId}/characters/${characterId}`, {
@@ -91,10 +93,10 @@ export default function WorkCharactersPage() {
       
       // Refresh list
       await fetchWorkAndCharacters()
-      toast.success('Character deleted.')
+      toast.success(t('extra.characterDeleted'))
     } catch (error) {
       console.error('Failed to delete character:', error)
-      toast.error('Failed to delete character.')
+      toast.error(t('extra.deleteCharacterFailed'))
     }
   }
 
@@ -124,8 +126,8 @@ export default function WorkCharactersPage() {
       <div className="max-w-7xl mx-auto p-6">
         <div className="text-center py-12">
           <Users className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Unauthorized</h2>
-          <p className="text-gray-600 dark:text-gray-400">Please sign in to manage characters.</p>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{t('dash.unauthorized')}</h2>
+          <p className="text-gray-600 dark:text-gray-400">{t('extra.signInManageCharacters')}</p>
         </div>
       </div>
     )
@@ -140,16 +142,16 @@ export default function WorkCharactersPage() {
           className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline mb-4"
         >
           <ArrowLeft size={20} />
-          Back to Stories
+          {t('extra.backToStories')}
         </Link>
         
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-              {work?.title || 'Loading...'} - Characters
+              {t('extra.charactersTitle', { title: work?.title || t('comments.loading') })}
             </h1>
             <p className="text-gray-600 dark:text-gray-400">
-              Manage interactive character profiles for this story
+              {t('extra.charactersSubtitle')}
             </p>
           </div>
           <button
@@ -157,7 +159,7 @@ export default function WorkCharactersPage() {
             className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
           >
             <Plus size={20} />
-            Add Character
+            {t('extra.addCharacter')}
           </button>
         </div>
       </div>
@@ -167,7 +169,7 @@ export default function WorkCharactersPage() {
         <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Total Characters</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">{t('extra.totalCharacters')}</p>
               <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">{characters.length}</p>
             </div>
             <Users className="text-purple-500" size={24} />
@@ -176,7 +178,7 @@ export default function WorkCharactersPage() {
         <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Total Fanart</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">{t('extra.totalFanart')}</p>
               <p className="text-2xl font-bold text-pink-600 dark:text-pink-400">
                 {characters.reduce((sum, c) => sum + (c._count?.imageSubmissions || 0), 0)}
               </p>
@@ -187,7 +189,7 @@ export default function WorkCharactersPage() {
         <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Roles</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">{t('extra.roles')}</p>
               <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{roles.length - 1}</p>
             </div>
             <Star className="text-blue-500" size={24} />
@@ -203,7 +205,7 @@ export default function WorkCharactersPage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400" size={20} />
             <input
               type="text"
-              placeholder="Search characters or aliases..."
+              placeholder={t('extra.searchCharsAliases')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
@@ -219,7 +221,7 @@ export default function WorkCharactersPage() {
             >
               {roles.map(role => (
                 <option key={role} value={role}>
-                  {role === 'all' ? 'All Roles' : role}
+                  {role === 'all' ? t('extra.allRoles') : role}
                 </option>
               ))}
             </select>
@@ -232,12 +234,12 @@ export default function WorkCharactersPage() {
         <div className="bg-white dark:bg-gray-800 rounded-lg p-12 text-center border border-gray-200 dark:border-gray-700">
           <Users className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-            {characters.length === 0 ? 'No Characters Yet' : 'No Results Found'}
+            {characters.length === 0 ? t('extra.noCharactersYet') : t('extra.noResultsFound')}
           </h3>
           <p className="text-gray-600 dark:text-gray-400 mb-4">
             {characters.length === 0 
-              ? 'Start adding character profiles to bring your story to life.'
-              : 'Try adjusting your search or filter.'}
+              ? t('extra.noCharactersDesc')
+              : t('extra.tryAdjustSearch')}
           </p>
           {characters.length === 0 && (
             <button
@@ -245,7 +247,7 @@ export default function WorkCharactersPage() {
               className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
             >
               <Plus size={16} />
-              Add First Character
+              {t('extra.addFirstCharacter')}
             </button>
           )}
         </div>
@@ -283,7 +285,7 @@ export default function WorkCharactersPage() {
                 </h3>
                 {character.aliases && (
                   <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
-                    aka {character.aliases}
+                    {t('extra.aka', { n: character.aliases })}
                   </p>
                 )}
                 {character.quickGlance && (
@@ -301,13 +303,13 @@ export default function WorkCharactersPage() {
                   {character.firstAppearance && (
                     <span className="flex items-center gap-1">
                       <BookOpen size={12} />
-                      Chapter {character.firstAppearance}
+                      {t('editor.chapterN', { n: character.firstAppearance })}
                     </span>
                   )}
                   {character._count && character._count.imageSubmissions > 0 && (
                     <span className="flex items-center gap-1">
                       <ImageIcon size={12} />
-                      {character._count.imageSubmissions} fanart
+                      {t('extra.fanartCount', { n: character._count.imageSubmissions })}
                     </span>
                   )}
                 </div>
@@ -319,7 +321,7 @@ export default function WorkCharactersPage() {
                     className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm"
                   >
                     <Edit2 size={14} />
-                    Edit
+                    {t('dash.edit')}
                   </button>
                   <button
                     onClick={() => handleDelete(character.id)}

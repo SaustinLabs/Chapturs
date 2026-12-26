@@ -2,8 +2,10 @@ import AppLayout from '@/components/AppLayout';
 import { prisma } from '@/lib/database/PrismaService';
 import Link from 'next/link';
 import { UserIcon } from '@heroicons/react/24/outline';
+import { getServerT } from '@/lib/i18n-server';
 
 export default async function ArtBountyBoardPage() {
+  const t = await getServerT();
   // Query 1: Find characters without images from published works that allow user submissions
   const charactersNeedingArtRaw = await prisma.$queryRaw`
     SELECT 
@@ -26,20 +28,19 @@ export default async function ArtBountyBoardPage() {
         <div className="mb-8">
           <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
             <span className="text-4xl text-pink-500">🎨</span>
-            Art Bounty Board
+            {t('onb.artBountyBoard')}
           </h1>
           <p className="text-gray-500 max-w-2xl dark:text-gray-400">
-            These characters were introduced by authors but don&apos;t have any official or fan-art visuals yet.
-            Read their descriptions, spark your imagination, and submit the first illustration!
+            {t('onb.artBountySub')}
           </p>
         </div>
 
         {charactersNeedingArtRaw.length === 0 ? (
           <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-12 text-center">
             <div className="text-6xl mb-4">✨</div>
-            <h2 className="text-2xl font-bold mb-2">No Active Bounties</h2>
+            <h2 className="text-2xl font-bold mb-2">{t('onb.noActiveBounties')}</h2>
             <p className="text-gray-500 dark:text-gray-400">
-              All tracked characters currently have visual representations!
+              {t('onb.noActiveBountiesBody')}
             </p>
           </div>
         ) : (
@@ -54,13 +55,13 @@ export default async function ArtBountyBoardPage() {
                     {char.name}
                   </h3>
                   <p className="text-xs font-semibold text-pink-600 dark:text-pink-400 uppercase tracking-wider mb-3">
-                    From: {char.workTitle}
+                    {t('onb.fromWork', { title: char.workTitle })}
                   </p>
                   
                   <div className="bg-gray-50 dark:bg-gray-900/50 p-3 rounded-lg border border-dashed border-gray-300 dark:border-gray-700">
-                    <h4 className="text-xs font-bold text-gray-500 mb-1 dark:text-gray-400">PHYSICAL DESCRIPTION:</h4>
+                    <h4 className="text-xs font-bold text-gray-500 mb-1 dark:text-gray-400">{t('onb.physicalDescription')}</h4>
                     <p className="text-sm text-gray-600 dark:text-gray-300 italic line-clamp-4">
-                      "{char.physicalDescription || 'No physical description provided yet. Interpret freely!'}"
+                      "{char.physicalDescription || t('onb.noDescription')}"
                     </p>
                   </div>
                 </div>
@@ -70,7 +71,7 @@ export default async function ArtBountyBoardPage() {
                     href={`/contributor/fanart/new?workId=${char.workId}&characterId=${char.id}`}
                     className="block w-full py-2.5 flex items-center justify-center gap-2 text-sm font-semibold text-white bg-pink-600 hover:bg-pink-700 border border-transparent rounded-lg transition-colors"
                   >
-                    Submit Fan Art 🖌️
+                    {t('onb.submitFanArtBrush')}
                   </Link>
                 </div>
               </div>

@@ -3,6 +3,7 @@
 import { useState, useRef, useMemo, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { useT } from '@/components/I18nProvider'
 
 /** Execute a reCAPTCHA v3 action and return the token (or empty string if not loaded). */
 async function getRecaptchaToken(action: string): Promise<string> {
@@ -107,6 +108,7 @@ type BookResult = {
 }
 
 export default function OnboardingForm() {
+  const { t } = useT()
   const { update } = useSession()
   const router = useRouter()
 
@@ -155,10 +157,10 @@ export default function OnboardingForm() {
 
   const validateUsername = (value: string): string | null => {
     if (!value) return null
-    if (value.length < 3) return 'Must be at least 3 characters'
-    if (value.length > 20) return 'Must be less than 20 characters'
-    if (!/^[a-zA-Z0-9_]+$/.test(value)) return 'Only letters, numbers, and underscores'
-    if (/^[0-9]/.test(value)) return 'Cannot start with a number'
+    if (value.length < 3) return t('onb.usernameMin')
+    if (value.length > 20) return t('onb.usernameMax')
+    if (!/^[a-zA-Z0-9_]+$/.test(value)) return t('onb.usernameChars')
+    if (/^[0-9]/.test(value)) return t('onb.usernameNoNumber')
     return null
   }
 
@@ -180,7 +182,7 @@ export default function OnboardingForm() {
           setUsernameState('available')
         } else {
           setUsernameState('taken')
-          setUsernameError('Username already taken')
+          setUsernameError(t('onb.usernameTaken'))
         }
       } catch {
         setUsernameState('idle')
@@ -247,7 +249,7 @@ export default function OnboardingForm() {
   // ── Actions ─────────────────────────────────────────────
 
   const handleNext = () => {
-    if (!username) { setUsernameError('Please choose a username'); return }
+    if (!username) { setUsernameError(t('onb.chooseUsername')); return }
     if (usernameState === 'taken' || usernameState === 'invalid') return
     setStep(2)
   }
@@ -293,15 +295,15 @@ export default function OnboardingForm() {
         {/* ── Step 1: Username ── */}
         {step === 1 && (
           <div>
-            <h1 className="text-2xl font-bold text-white mb-2">Choose your username</h1>
+            <h1 className="text-2xl font-bold text-white mb-2">{t('onb.chooseUsernameTitle')}</h1>
             <p className="text-gray-500 text-sm mb-6 dark:text-gray-400">
-              This is how you&apos;ll appear to other readers and creators.
+              {t('onb.chooseUsernameSub')}
             </p>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 select-none dark:text-gray-400">@</span>
               <input
                 className="w-full bg-gray-800 border border-gray-700 rounded-lg pl-8 pr-10 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors"
-                placeholder="yourname"
+                placeholder={t('onb.usernamePlaceholder')}
                 value={username}
                 onChange={handleUsernameChange}
                 maxLength={20}
@@ -316,17 +318,17 @@ export default function OnboardingForm() {
               </div>
             </div>
             {usernameError && <p className="text-red-400 text-sm mt-2">{usernameError}</p>}
-            {usernameState === 'available' && !usernameError && <p className="text-green-400 text-sm mt-2">✓ Available!</p>}
-            <p className="text-gray-600 text-xs mt-2 dark:text-gray-400">3–20 characters, letters, numbers and underscores only.</p>
+            {usernameState === 'available' && !usernameError && <p className="text-green-400 text-sm mt-2">✓ {t('onb.usernameAvailable')}</p>}
+            <p className="text-gray-600 text-xs mt-2 dark:text-gray-400">{t('onb.usernameHint')}</p>
             <button
               onClick={handleNext}
               disabled={!username || usernameState === 'taken' || usernameState === 'invalid' || usernameState === 'checking'}
               className="w-full mt-6 bg-blue-600 hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-colors"
             >
-              Continue →
+              {t('onb.continue')}
             </button>
             <button onClick={skipAll} className="w-full mt-3 text-gray-600 hover:text-gray-500 text-sm py-2 transition-colors dark:text-gray-400">
-              Skip for now
+              {t('onb.skipForNow')}
             </button>
           </div>
         )}
@@ -334,9 +336,9 @@ export default function OnboardingForm() {
         {/* ── Step 2: Taste ── */}
         {step === 2 && (
           <div>
-            <h1 className="text-2xl font-bold text-white mb-2">What do you love?</h1>
+            <h1 className="text-2xl font-bold text-white mb-2">{t('onb.loveTitle')}</h1>
             <p className="text-gray-500 text-sm mb-5 dark:text-gray-400">
-              Type a book, series, or trope — we&apos;ll tune your feed around it. Books you search will automatically add their genres and related tropes.
+              {t('onb.loveSub')}
             </p>
 
             {/* Unified search box */}
@@ -344,7 +346,7 @@ export default function OnboardingForm() {
               <input
                 ref={inputRef}
                 className="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors"
-                placeholder="Harry Potter, Isekai, Magic Academy, Vampires…"
+                placeholder={t('onb.lovePlaceholder')}
                 value={query}
                 onChange={handleSearchChange}
                 onFocus={() => { if (query.trim()) setDropdownOpen(true) }}
@@ -365,7 +367,7 @@ export default function OnboardingForm() {
                   {/* Genre/trope tag matches */}
                   {matchingTags.length > 0 && (
                     <div className="p-2">
-                      <p className="text-xs text-gray-500 uppercase tracking-wider font-medium px-1 mb-1.5 dark:text-gray-400">Genres &amp; Tropes</p>
+                      <p className="text-xs text-gray-500 uppercase tracking-wider font-medium px-1 mb-1.5 dark:text-gray-400">{t('onb.genresTropes')}</p>
                       <div className="flex flex-wrap gap-1.5">
                         {matchingTags.map(tag => (
                           <button
@@ -388,7 +390,7 @@ export default function OnboardingForm() {
                   {/* Book results */}
                   {bookResults.length > 0 && (
                     <div>
-                      <p className="text-xs text-gray-500 uppercase tracking-wider font-medium px-3 pt-2 pb-1 dark:text-gray-400">Books &amp; Series</p>
+                      <p className="text-xs text-gray-500 uppercase tracking-wider font-medium px-3 pt-2 pb-1 dark:text-gray-400">{t('onb.booksSeries')}</p>
                       {bookResults.map(book => {
                         const preview = [...new Set([...book.genres, ...getTropesForTitle(book.title)])]
                         return (
@@ -419,7 +421,7 @@ export default function OnboardingForm() {
                                 </div>
                               )}
                             </div>
-                            <span className="text-blue-500 text-xs flex-shrink-0 font-medium">add</span>
+                            <span className="text-blue-500 text-xs flex-shrink-0 font-medium">{t('onb.add')}</span>
                           </button>
                         )
                       })}
@@ -428,12 +430,12 @@ export default function OnboardingForm() {
 
                   {/* Loading state when no results yet */}
                   {isSearching && bookResults.length === 0 && matchingTags.length === 0 && (
-                    <p className="px-4 py-4 text-gray-500 text-sm text-center dark:text-gray-400">Searching books…</p>
+                    <p className="px-4 py-4 text-gray-500 text-sm text-center dark:text-gray-400">{t('onb.searchingBooks')}</p>
                   )}
 
                   {/* No results state */}
                   {!isSearching && bookResults.length === 0 && matchingTags.length === 0 && (
-                    <p className="px-4 py-4 text-gray-500 text-sm text-center dark:text-gray-400">No matches — try a different search</p>
+                    <p className="px-4 py-4 text-gray-500 text-sm text-center dark:text-gray-400">{t('onb.noMatches')}</p>
                   )}
                 </div>
               )}
@@ -442,7 +444,7 @@ export default function OnboardingForm() {
             {/* Selected tags */}
             {selectedTags.size > 0 ? (
               <div className="mb-6">
-                <p className="text-xs text-gray-500 uppercase tracking-wider font-medium mb-2 dark:text-gray-400">Your interests</p>
+                <p className="text-xs text-gray-500 uppercase tracking-wider font-medium mb-2 dark:text-gray-400">{t('onb.yourInterests')}</p>
                 <div className="flex flex-wrap gap-2">
                   {[...selectedTags].map(tag => (
                     <div key={tag} className="flex items-center gap-1 bg-blue-900/30 border border-blue-700/50 rounded-full pl-3 pr-2 py-1">
@@ -450,7 +452,7 @@ export default function OnboardingForm() {
                       <button
                         onClick={() => removeTag(tag)}
                         className="text-blue-500 hover:text-white text-sm leading-none ml-0.5 transition-colors"
-                        aria-label={`Remove ${tag}`}
+                        aria-label={t('onb.removeTag', { tag })}
                       >×</button>
                     </div>
                   ))}
@@ -459,7 +461,7 @@ export default function OnboardingForm() {
             ) : (
               <div className="mb-6">
                 <p className="text-gray-600 text-sm dark:text-gray-400">
-                  Try:{' '}
+                  {t('onb.tryPrefix')}{' '}
                   {['Fantasy', 'Isekai', 'LitRPG', 'Vampires', 'Cyberpunk'].map((t, i) => (
                     <span key={t}>
                       {i > 0 && <span className="text-gray-700 dark:text-gray-300">, </span>}
@@ -475,14 +477,14 @@ export default function OnboardingForm() {
               disabled={isSubmitting || selectedTags.size === 0}
               className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-lg transition-colors"
             >
-              {isSubmitting ? 'Setting up your feed…' : 'Start Reading →'}
+              {isSubmitting ? t('onb.settingUpFeed') : t('onb.startReadingArrow')}
             </button>
 
             <button
               onClick={skipAll}
               className="w-full mt-3 text-gray-600 hover:text-gray-500 text-sm py-2 transition-colors dark:text-gray-400"
             >
-              Skip, show me everything
+              {t('onb.skipShowAll')}
             </button>
           </div>
         )}

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Upload } from 'lucide-react'
 import ImageUpload from '@/components/upload/ImageUpload'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 import {
   useFloating,
   autoUpdate,
@@ -47,6 +48,7 @@ interface CharacterProfileViewModalProps {
 }
 
 function FirstSeenChip({ character }: { character: Character }) {
+  const { t } = useT()
   const [snippetOpen, setSnippetOpen] = useState(false)
   const [snippet, setSnippet] = useState<{ text: string | null; chapterTitle: string | null } | null>(null)
   const [snippetLoading, setSnippetLoading] = useState(false)
@@ -86,7 +88,7 @@ function FirstSeenChip({ character }: { character: Character }) {
         {...getReferenceProps()}
         className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-xs text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 cursor-help"
       >
-        First seen: Ch. {character.firstAppearance}
+        {t('extra.firstSeen', { n: character.firstAppearance ?? '' })}
       </span>
 
       {snippetOpen && (
@@ -98,7 +100,7 @@ function FirstSeenChip({ character }: { character: Character }) {
             className="z-[9999] w-80 p-3 rounded-xl text-sm bg-gray-900/97 backdrop-blur-md border border-gray-700/60 shadow-2xl shadow-black/50 pointer-events-none"
           >
             {snippetLoading ? (
-              <span className="text-gray-500 italic dark:text-gray-400">Loading excerpt…</span>
+              <span className="text-gray-500 italic dark:text-gray-400">{t('extra.loadingExcerpt')}</span>
             ) : snippet?.text ? (
               <>
                 {snippet.chapterTitle && (
@@ -107,7 +109,7 @@ function FirstSeenChip({ character }: { character: Character }) {
                 <p className="text-gray-200 leading-relaxed">&ldquo;{snippet.text}&rdquo;</p>
               </>
             ) : (
-              <span className="text-gray-500 italic dark:text-gray-400">No excerpt available</span>
+              <span className="text-gray-500 italic dark:text-gray-400">{t('extra.noExcerpt')}</span>
             )}
           </div>
         </FloatingPortal>
@@ -123,6 +125,7 @@ export default function CharacterProfileViewModal({
 }: CharacterProfileViewModalProps) {
   const [showSubmitFanart, setShowSubmitFanart] = useState(false)
   const { toast } = useToast()
+  const { t } = useT()
   const [approvedFanart, setApprovedFanart] = useState<any[]>([])
   const [submitting, setSubmitting] = useState(false)
   const [formData, setFormData] = useState({
@@ -154,7 +157,7 @@ export default function CharacterProfileViewModal({
 
   const handleSubmitFanart = async () => {
     if (!formData.imageUrl || !formData.artistName) {
-      toast.warning('Image URL and Artist Name are required')
+      toast.warning(t('extra.imageUrlArtistRequired'))
       return
     }
 
@@ -169,14 +172,14 @@ export default function CharacterProfileViewModal({
       const data = await res.json()
       
       if (!res.ok) {
-        throw new Error(data.error || 'Submission failed')
+        throw new Error(data.error || t('extra.submissionFailed'))
       }
 
-      toast.success('Fanart submitted! It will appear once the author approves it.')
+      toast.success(t('extra.fanartSubmitted'))
       setShowSubmitFanart(false)
       setFormData({ imageUrl: '', artistName: '', artistLink: '', artistHandle: '', notes: '' })
     } catch (error: any) {
-      toast.error(error.message || 'Failed to submit fanart')
+      toast.error(error.message || t('extra.fanartSubmitFailed'))
     } finally {
       setSubmitting(false)
     }
@@ -218,7 +221,7 @@ export default function CharacterProfileViewModal({
             onClick={onClose}
             className="px-2 py-1 text-xs text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
           >
-            Close
+            {t('reader.close')}
           </button>
         </div>
 
@@ -236,7 +239,7 @@ export default function CharacterProfileViewModal({
               <div className="flex-1 min-w-0">
                 {character.aliases && character.aliases.length > 0 && (
                   <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">
-                    aka {character.aliases.join(', ')}
+                    {t('extra.aka', { n: character.aliases.join(', ') })}
                   </p>
                 )}
                 {character.quickGlance && (
@@ -253,12 +256,12 @@ export default function CharacterProfileViewModal({
             <div className="flex flex-wrap gap-2">
               {character.age && (
                 <span className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-xs text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
-                  Age: {character.age}
+                  {t('extra.ageValue', { n: character.age })}
                 </span>
               )}
               {character.height && (
                 <span className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-xs text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
-                  Height: {character.height}
+                  {t('extra.heightValue', { n: character.height })}
                 </span>
               )}
               {character.firstAppearance && (
@@ -271,7 +274,7 @@ export default function CharacterProfileViewModal({
           {character.personalityTraits && character.personalityTraits.length > 0 && (
             <div>
               <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
-                {getLabel('personalityTraits', 'Personality')}
+                {getLabel('personalityTraits', t('extra.personality'))}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {character.personalityTraits.map((trait, index) => (
@@ -290,7 +293,7 @@ export default function CharacterProfileViewModal({
           {character.physicalDescription && (
             <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3">
               <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">
-                {getLabel('physicalDescription', 'Appearance')}
+                {getLabel('physicalDescription', t('extra.appearance'))}
               </p>
               <p className="text-xs text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed">
                 {character.physicalDescription}
@@ -306,7 +309,7 @@ export default function CharacterProfileViewModal({
           {!character.physicalDescription && character.appearanceNotes && (
             <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3">
               <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">
-                {getLabel('appearanceNotes', 'Appearance Notes')}
+                {getLabel('appearanceNotes', t('extra.appearanceNotes'))}
               </p>
               <p className="text-xs text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed">
                 {character.appearanceNotes}
@@ -317,7 +320,7 @@ export default function CharacterProfileViewModal({
           {character.backstory && (
             <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3">
               <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">
-                {getLabel('backstory', 'Backstory')}
+                {getLabel('backstory', t('extra.backstory'))}
               </p>
               <p className="text-xs text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed">
                 {character.backstory}
@@ -328,7 +331,7 @@ export default function CharacterProfileViewModal({
           {character.motivations && (
             <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3">
               <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">
-                {getLabel('motivations', 'Motivations')}
+                {getLabel('motivations', t('extra.motivations'))}
               </p>
               <p className="text-xs text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed">
                 {character.motivations}
@@ -339,7 +342,7 @@ export default function CharacterProfileViewModal({
           {character.characterArc && (
             <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3">
               <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">
-                {getLabel('characterArc', 'Arc')}
+                {getLabel('characterArc', t('extra.arcLabel'))}
               </p>
               <p className="text-xs text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed">
                 {character.characterArc}
@@ -351,7 +354,7 @@ export default function CharacterProfileViewModal({
           {character.allowUserSubmissions && (
             <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
               <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
-                {getLabel('images', 'Fan Art')}
+                {getLabel('images', t('extra.fanArt'))}
               </p>
               
               {/* Display approved fanart */}
@@ -361,7 +364,7 @@ export default function CharacterProfileViewModal({
                     <div key={art.id} className="relative">
                       <img
                         src={art.imageUrl}
-                        alt={`Fan art by ${art.artistName}`}
+                        alt={t('extra.fanArtBy', { name: art.artistName })}
                         className="w-full h-36 object-cover rounded-xl"
                       />
                       <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-2 rounded-b-xl">
@@ -373,7 +376,7 @@ export default function CharacterProfileViewModal({
                             rel="noopener noreferrer"
                             className="text-blue-300 hover:text-blue-200 text-xs"
                           >
-                            Portfolio →
+                            {t('extra.portfolioLink')}
                           </a>
                         )}
                       </div>
@@ -383,7 +386,7 @@ export default function CharacterProfileViewModal({
               )}
 
               <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">
-                The author is accepting fan art submissions for this character!
+                {t('extra.acceptingFanart')}
               </p>
               
               {!showSubmitFanart ? (
@@ -392,13 +395,13 @@ export default function CharacterProfileViewModal({
                   className="flex items-center gap-2 px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs hover:bg-blue-700 transition-colors"
                 >
                   <Upload size={14} />
-                  Submit Fan Art
+                  {t('reader.submitFanArt')}
                 </button>
               ) : (
                 <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 space-y-3">
-                  <h4 className="text-xs font-semibold text-gray-700 dark:text-gray-300">Submit Your Fan Art</h4>
+                  <h4 className="text-xs font-semibold text-gray-700 dark:text-gray-300">{t('extra.submitYourFanArt')}</h4>
                   <div>
-                    <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Fan Art Image *</label>
+                    <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{t('extra.fanArtImageRequired')}</label>
                     <ImageUpload
                       entityType="fanart"
                       entityId={character.id}
@@ -408,26 +411,26 @@ export default function CharacterProfileViewModal({
                       }}
                       onUploadError={(error) => {
                         console.error('Fanart upload error:', error)
-                        toast.error(`Failed to upload fanart: ${error}`)
+                        toast.error(t('extra.fanartUploadFailed', { error }))
                       }}
-                      hint="Any size, 1200px recommended. Max 8MB."
+                      hint={t('reader.fanArtNote')}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Artist Name *</label>
+                    <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{t('reader.artistName')} *</label>
                     <input
                       type="text"
                       value={formData.artistName}
                       onChange={(e) => setFormData(prev => ({ ...prev, artistName: e.target.value }))}
                       className="w-full px-3 py-2 text-xs border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                      placeholder="Your name or handle"
+                      placeholder={t('extra.artistNamePlaceholder')}
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Portfolio Link</label>
+                      <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{t('extra.portfolioLinkLabel')}</label>
                       <input
                         type="text"
                         value={formData.artistLink}
@@ -437,7 +440,7 @@ export default function CharacterProfileViewModal({
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Social Handle</label>
+                      <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{t('extra.socialHandle')}</label>
                       <input
                         type="text"
                         value={formData.artistHandle}
@@ -449,12 +452,12 @@ export default function CharacterProfileViewModal({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">Notes</label>
+                    <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">{t('extra.notes')}</label>
                     <textarea
                       value={formData.notes}
                       onChange={(e) => setFormData(prev => ({ ...prev, notes: e.target.value }))}
                       className="w-full px-3 py-2 text-xs border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white resize-none"
-                      placeholder="Any notes..."
+                      placeholder={t('extra.notesPlaceholder')}
                       rows={2}
                     />
                   </div>
@@ -465,14 +468,14 @@ export default function CharacterProfileViewModal({
                       disabled={submitting || !formData.imageUrl}
                       className="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      {submitting ? 'Submitting...' : 'Submit'}
+                      {submitting ? t('reader.submitting') : t('translation.submit')}
                     </button>
                     <button
                       onClick={() => setShowSubmitFanart(false)}
                       disabled={submitting}
                       className="px-3 py-1.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-xs hover:bg-gray-300 dark:hover:bg-gray-600 disabled:opacity-50"
                     >
-                      Cancel
+                      {t('translation.cancel')}
                     </button>
                   </div>
                 </div>

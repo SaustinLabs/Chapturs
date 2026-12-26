@@ -18,6 +18,7 @@ export interface Comment {
 }
 
 import { EditSuggestion, EditSuggestionCard } from './EditSuggestionModal'
+import { useT } from '@/components/I18nProvider'
 
 interface ReviewQueueProps {
   workId: string
@@ -41,6 +42,7 @@ export default function ReviewQueue({
   onResolveComment,
   onNavigateToBlock
 }: ReviewQueueProps) {
+  const { t } = useT()
   
   const [comments, setComments] = useState<Comment[]>([])
   const [editSuggestions, setEditSuggestions] = useState<EditSuggestion[]>([])
@@ -146,9 +148,9 @@ export default function ReviewQueue({
           <div className="flex items-center gap-3">
             <Inbox size={24} className="text-blue-600 dark:text-blue-400" />
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Review Queue</h2>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t('tool.reviewQueue.title')}</h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                {totalPending} pending item{totalPending !== 1 ? 's' : ''} to review
+                {t('tool.reviewQueue.pendingCount', { count: totalPending })}
               </p>
             </div>
           </div>
@@ -166,7 +168,7 @@ export default function ReviewQueue({
                   : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
               }`}
             >
-              All ({comments.length + editSuggestions.length})
+              {t('tool.reviewQueue.filterAll', { count: comments.length + editSuggestions.length })}
             </button>
             <button
               onClick={() => setFilterType('comments')}
@@ -177,7 +179,7 @@ export default function ReviewQueue({
               }`}
             >
               <MessageSquare size={14} />
-              Comments ({comments.length})
+              {t('tool.reviewQueue.commentsCount', { count: comments.length })}
             </button>
             <button
               onClick={() => setFilterType('suggestions')}
@@ -188,7 +190,7 @@ export default function ReviewQueue({
               }`}
             >
               <Edit3 size={14} />
-              Suggestions ({editSuggestions.length})
+              {t('tool.reviewQueue.suggestionsCount', { count: editSuggestions.length })}
             </button>
           </div>
 
@@ -202,7 +204,7 @@ export default function ReviewQueue({
                   : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
               }`}
             >
-              Pending ({totalPending})
+              {t('tool.reviewQueue.pendingTab', { count: totalPending })}
             </button>
             <button
               onClick={() => setStatusFilter('all')}
@@ -212,7 +214,7 @@ export default function ReviewQueue({
                   : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
               }`}
             >
-              All
+              {t('browse.all')}
             </button>
           </div>
         </div>
@@ -223,15 +225,14 @@ export default function ReviewQueue({
         {loading ? (
           <div className="text-center py-12">
             <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-3">Loading review items...</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-3">{t('tool.reviewQueue.loading')}</p>
           </div>
         ) : filteredComments.length === 0 && filteredSuggestions.length === 0 ? (
           <div className="text-center py-12">
             <Inbox size={48} className="mx-auto text-gray-300 dark:text-gray-700 mb-3" />
-            <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-1">All caught up!</h3>
+            <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-1">{t('tool.reviewQueue.caughtUp')}</h3>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              No {statusFilter === 'pending' ? 'pending ' : ''}
-              {filterType === 'all' ? 'items' : filterType} to review.
+              {t(statusFilter === 'pending' ? 'tool.reviewQueue.nonePending' : 'tool.reviewQueue.noneAll')}
             </p>
           </div>
         ) : (
@@ -266,7 +267,7 @@ export default function ReviewQueue({
                             </span>
                             {comment.resolved && (
                               <span className="text-xs px-2 py-0.5 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-full">
-                                Resolved
+                                {t('tool.reviewQueue.resolved')}
                               </span>
                             )}
                           </div>
@@ -275,7 +276,7 @@ export default function ReviewQueue({
                               onClick={() => onNavigateToBlock(comment.blockId)}
                               className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
                             >
-                              View in context
+                              {t('tool.reviewQueue.viewInContext')}
                             </button>
                           )}
                         </div>
@@ -290,7 +291,7 @@ export default function ReviewQueue({
                             className="text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 flex items-center gap-1 mb-2"
                           >
                             {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-                            {replyCount} {replyCount === 1 ? 'reply' : 'replies'}
+                            {replyCount === 1 ? t('social.replyOne') : t('social.replyCount', { count: replyCount })}
                           </button>
                         )}
 
@@ -316,7 +317,7 @@ export default function ReviewQueue({
                             className="text-sm px-3 py-1.5 bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded hover:bg-green-200 dark:hover:bg-green-900/50 flex items-center gap-1"
                           >
                             <Check size={14} />
-                            Mark as Resolved
+                            {t('tool.reviewQueue.markResolved')}
                           </button>
                         )}
                       </div>
@@ -332,7 +333,7 @@ export default function ReviewQueue({
                 {filterType === 'all' && (
                   <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3 mt-6 flex items-center gap-2">
                     <Edit3 size={16} />
-                    Edit Suggestions ({filteredSuggestions.length})
+                    {t('tool.reviewQueue.editSuggestionsCount', { count: filteredSuggestions.length })}
                   </h3>
                 )}
                 <div className="space-y-3">
@@ -350,7 +351,7 @@ export default function ReviewQueue({
                           onClick={() => onNavigateToBlock(suggestion.blockId)}
                           className="text-xs text-blue-600 dark:text-blue-400 hover:underline mt-2 ml-4"
                         >
-                          View in context →
+                          {t('tool.reviewQueue.viewInContextArrow')}
                         </button>
                       )}
                     </div>

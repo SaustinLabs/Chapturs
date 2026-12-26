@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Modal from '@/components/ui/Modal'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface YouTubeChannelConfigProps {
   isOpen: boolean
@@ -22,6 +23,7 @@ export default function YouTubeChannelConfig({
   initialData
 }: YouTubeChannelConfigProps) {
   const { toast } = useToast()
+  const { t } = useT()
   const [channelHandle, setChannelHandle] = useState(initialData?.channelHandle || '')
   const [channelName, setChannelName] = useState(initialData?.channelName || '')
   const [channelImage, setChannelImage] = useState(initialData?.channelImage || '')
@@ -29,7 +31,7 @@ export default function YouTubeChannelConfig({
 
   const handleSave = () => {
     if (!channelHandle.trim()) {
-      toast.warning('Please enter a channel handle or ID')
+      toast.warning(t('prof.channelHandleRequired'))
       return
     }
 
@@ -64,14 +66,14 @@ export default function YouTubeChannelConfig({
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Configure YouTube Channel" size="md">
+    <Modal isOpen={isOpen} onClose={onClose} title={t('prof.configureYouTubeChannel')} size="md">
       <div className="space-y-4">
         {/* Channel Handle/ID */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Channel Handle or ID *
+            {t('prof.channelHandle')}
             <span className="text-xs text-gray-500 ml-2 dark:text-gray-400">
-              (@yourhandle or channel ID)
+              {t('prof.channelHandleHint')}
             </span>
           </label>
           <input
@@ -94,21 +96,21 @@ export default function YouTubeChannelConfig({
         {/* Channel Name */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Channel Name (optional)
+            {t('prof.channelNameOptional')}
           </label>
           <input
             type="text"
             value={channelName}
             onChange={(e) => setChannelName(e.target.value)}
             className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-red-500 focus:outline-none"
-            placeholder="Your Channel Name"
+            placeholder={t('prof.channelNamePlaceholder')}
           />
         </div>
 
         {/* Channel Image */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Channel Image URL (optional)
+            {t('prof.channelImageUrl')}
           </label>
           <input
             type="url"
@@ -122,28 +124,28 @@ export default function YouTubeChannelConfig({
         {/* Description */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Description (optional)
+            {t('prof.descriptionOptional')}
           </label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={3}
             className="w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-lg text-gray-100 focus:border-red-500 focus:outline-none resize-none"
-            placeholder="What's your channel about?"
+            placeholder={t('prof.channelDescPlaceholder')}
           />
         </div>
 
         {/* Note about live data */}
         <div className="bg-red-900/20 border border-red-700 rounded-lg p-3">
           <p className="text-xs text-red-300">
-            💡 <strong>Note:</strong> Subscriber count and latest videos will be fetched automatically from YouTube API!
+            💡 <strong>{t('prof.note')}</strong> {t('prof.youtubeLiveNote')}
           </p>
         </div>
 
         {/* Preview */}
         <div>
           <label className="block text-sm font-medium text-gray-300 mb-2">
-            Preview
+            {t('canvas.preview')}
           </label>
           <div className="p-4 rounded-lg bg-gradient-to-br from-red-600 to-red-800 text-white">
             <div className="flex items-center gap-3 mb-3">
@@ -155,7 +157,7 @@ export default function YouTubeChannelConfig({
                 </div>
               )}
               <div className="flex-1">
-                <h4 className="font-bold text-lg">{channelName || channelHandle || 'Channel Name'}</h4>
+                <h4 className="font-bold text-lg">{channelName || channelHandle || t('prof.channelNameFallback')}</h4>
                 <p className="text-sm text-white/80">{channelHandle || '@channel'}</p>
               </div>
             </div>
@@ -163,7 +165,7 @@ export default function YouTubeChannelConfig({
               <p className="text-sm text-white/90 mb-3 line-clamp-2">{description}</p>
             )}
             <div className="flex items-center justify-between pt-3 border-t border-white/20">
-              <span className="text-sm text-white/70">Subscribe on YouTube</span>
+              <span className="text-sm text-white/70">{t('prof.subscribeOnYouTube')}</span>
               <span>→</span>
             </div>
           </div>
@@ -175,13 +177,13 @@ export default function YouTubeChannelConfig({
             onClick={onClose}
             className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors"
           >
-            Cancel
+            {t('canvas.cancel')}
           </button>
           <button
             onClick={handleSave}
             className="px-4 py-2 bg-red-600 hover:bg-red-700 rounded-lg text-sm font-medium transition-colors"
           >
-            Save
+            {t('canvas.save')}
           </button>
         </div>
       </div>

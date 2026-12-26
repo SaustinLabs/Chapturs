@@ -8,6 +8,8 @@
 'use client'
 
 import React, { useState, useCallback, useEffect } from 'react'
+import { useT } from '@/components/I18nProvider'
+import type { TranslationKey } from '@/lib/i18n'
 import { 
   DollarSign, 
   Target, 
@@ -54,6 +56,7 @@ export default function AdPlacementEditor({
   onMarkerUpdate,
   isEnabled
 }: AdPlacementEditorProps) {
+  const { t } = useT()
   const [placements, setPlacements] = useState<AdPlacement[]>([])
   const [markers, setMarkers] = useState<EditorAdMarker[]>([])
   const [suggestedPlacements, setSuggestedPlacements] = useState<SuggestedAdPlacement[]>([])
@@ -103,7 +106,7 @@ export default function AdPlacementEditor({
       suggestions.push({
         position: 0,
         placementType: AdPlacementType.CHAPTER_START,
-        reason: 'High engagement at chapter beginning',
+        reason: t('tool.adEditor.reasonChapterStart'),
         confidence: 0.85,
         estimatedRevenue: 2.50
       })
@@ -111,7 +114,7 @@ export default function AdPlacementEditor({
       suggestions.push({
         position: content.length,
         placementType: AdPlacementType.CHAPTER_END,
-        reason: 'Natural break point for readers',
+        reason: t('tool.adEditor.reasonChapterEnd'),
         confidence: 0.80,
         estimatedRevenue: 2.20
       })
@@ -123,7 +126,7 @@ export default function AdPlacementEditor({
       suggestions.push({
         position: midPoint,
         placementType: AdPlacementType.SCENE_BREAK,
-        reason: 'Natural pause in content flow',
+        reason: t('tool.adEditor.reasonSceneBreak'),
         confidence: 0.75,
         estimatedRevenue: 1.80
       })
@@ -256,6 +259,19 @@ export default function AdPlacementEditor({
     setSuggestedPlacements(prev => prev.filter(s => s !== suggestion))
   }
 
+  const getPlacementTypeLabel = (type: AdPlacementType): string => {
+    const labels: Record<string, TranslationKey> = {
+      [AdPlacementType.INLINE_CONTENT]: 'tool.adEditor.ptInline',
+      [AdPlacementType.SCENE_BREAK]: 'tool.adEditor.ptSceneBreak',
+      [AdPlacementType.CHAPTER_START]: 'tool.adEditor.ptChapterStart',
+      [AdPlacementType.CHAPTER_END]: 'tool.adEditor.ptChapterEnd',
+      [AdPlacementType.SIDEBAR_LEFT]: 'tool.adEditor.ptSidebarLeft',
+      [AdPlacementType.SIDEBAR_RIGHT]: 'tool.adEditor.ptSidebarRight',
+    }
+    const key = labels[type]
+    return key ? t(key) : type.replace('_', ' ').toLowerCase()
+  }
+
   const getPlacementTypeColor = (type: AdPlacementType): string => {
     const colors = {
       [AdPlacementType.INLINE_CONTENT]: '#3B82F6',      // Blue
@@ -344,9 +360,9 @@ export default function AdPlacementEditor({
         <div className="flex items-center space-x-3">
           <DollarSign className="text-gray-500 dark:text-gray-400" size={20} />
           <div>
-            <h3 className="font-medium text-gray-900 dark:text-white">Monetization Disabled</h3>
+            <h3 className="font-medium text-gray-900 dark:text-white">{t('tool.adEditor.monetizationDisabled')}</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              Enable ads in your creator settings to start earning revenue from your content.
+              {t('tool.adEditor.monetizationDisabledDesc')}
             </p>
           </div>
         </div>
@@ -361,9 +377,9 @@ export default function AdPlacementEditor({
         <div className="flex items-center space-x-3">
           <DollarSign className="text-green-600 dark:text-green-400" size={20} />
           <div>
-            <h3 className="font-medium text-gray-900 dark:text-white">Ad Placements</h3>
+            <h3 className="font-medium text-gray-900 dark:text-white">{t('dash.tool.ads')}</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              {placements.length} active • Est. ${(placements.reduce((sum, p) => sum + estimateDailyRevenue(p), 0)).toFixed(2)}/day
+              {t('tool.adEditor.activeEst', { n: placements.length, amount: (placements.reduce((sum, p) => sum + estimateDailyRevenue(p), 0)).toFixed(2) })}
             </p>
           </div>
         </div>
@@ -376,7 +392,7 @@ export default function AdPlacementEditor({
                 ? 'bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400' 
                 : 'hover:bg-gray-100 dark:hover:bg-gray-700'
             }`}
-            title="Drag to reposition ads"
+            title={t('tool.adEditor.dragToReposition')}
           >
             <Move size={16} />
           </button>
@@ -384,7 +400,7 @@ export default function AdPlacementEditor({
           <button
             onClick={() => setIsCreatingPlacement(true)}
             className="p-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors"
-            title="Add new ad placement"
+            title={t('tool.adEditor.addNew')}
           >
             <Plus size={16} />
           </button>
@@ -392,7 +408,7 @@ export default function AdPlacementEditor({
           <button
             onClick={() => setShowPlacementPanel(!showPlacementPanel)}
             className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
-            title="Ad settings"
+            title={t('monet.adSettings')}
           >
             <Settings size={16} />
           </button>
@@ -404,7 +420,7 @@ export default function AdPlacementEditor({
         <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 border border-blue-200 dark:border-blue-800">
           <div className="flex items-center space-x-2 mb-3">
             <Wand2 className="text-blue-600 dark:text-blue-400" size={16} />
-            <h4 className="font-medium text-blue-900 dark:text-blue-100">AI Suggestions</h4>
+            <h4 className="font-medium text-blue-900 dark:text-blue-100">{t('tool.adEditor.aiSuggestions')}</h4>
           </div>
           
           <div className="space-y-2">
@@ -414,11 +430,11 @@ export default function AdPlacementEditor({
                   <div className="flex items-center space-x-2">
                     <span className="text-lg">{getPlacementTypeIcon(suggestion.placementType)}</span>
                     <span className="font-medium text-gray-900 dark:text-white">
-                      {suggestion.placementType.replace('_', ' ').replace(/\\b\\w/g, l => l.toUpperCase())}
+                      {getPlacementTypeLabel(suggestion.placementType)}
                     </span>
                   </div>
                   <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                    {suggestion.reason} • Est. ${suggestion.estimatedRevenue.toFixed(2)}/day
+                    {suggestion.reason} • {t('tool.adEditor.estPerDay', { amount: suggestion.estimatedRevenue.toFixed(2) })}
                   </p>
                   <div className="flex items-center mt-1">
                     <div className="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
@@ -428,7 +444,7 @@ export default function AdPlacementEditor({
                       />
                     </div>
                     <span className="text-xs text-gray-500 ml-2 dark:text-gray-400">
-                      {Math.round(suggestion.confidence * 100)}% confidence
+                      {t('tool.adEditor.confidence', { n: Math.round(suggestion.confidence * 100) })}
                     </span>
                   </div>
                 </div>
@@ -438,13 +454,13 @@ export default function AdPlacementEditor({
                     onClick={() => acceptSuggestion(suggestion)}
                     className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded transition-colors"
                   >
-                    Accept
+                    {t('tool.adEditor.accept')}
                   </button>
                   <button
                     onClick={() => setSuggestedPlacements(prev => prev.filter(s => s !== suggestion))}
                     className="px-3 py-1 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 text-sm rounded transition-colors"
                   >
-                    Dismiss
+                    {t('tool.adEditor.dismiss')}
                   </button>
                 </div>
               </div>
@@ -473,22 +489,22 @@ export default function AdPlacementEditor({
               <div>
                 <div className="flex items-center space-x-2">
                   <span className="font-medium text-gray-900 dark:text-white">
-                    {placement.placementType.replace('_', ' ').replace(/\\b\\w/g, l => l.toUpperCase())}
+                    {getPlacementTypeLabel(placement.placementType)}
                   </span>
                   <span className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-xs rounded">
                     {placement.format}
                   </span>
                   {!placement.isActive && (
                     <span className="px-2 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-xs rounded">
-                      Paused
+                      {t('tool.adEditor.paused')}
                     </span>
                   )}
                 </div>
                 <div className="flex items-center space-x-4 text-sm text-gray-600 dark:text-gray-400 mt-1">
-                  <span>Revenue: {Math.round(placement.revenueShare * 100)}%</span>
-                  <span>Est. ${estimateDailyRevenue(placement).toFixed(2)}/day</span>
+                  <span>{t('tool.adEditor.revenuePct', { n: Math.round(placement.revenueShare * 100) })}</span>
+                  <span>{t('tool.adEditor.estPerDay', { amount: estimateDailyRevenue(placement).toFixed(2) })}</span>
                   {placement.performanceMetrics.impressions > 0 && (
-                    <span>CTR: {(placement.performanceMetrics.ctr * 100).toFixed(1)}%</span>
+                    <span>{t('tool.adEditor.ctr', { n: (placement.performanceMetrics.ctr * 100).toFixed(1) })}</span>
                   )}
                 </div>
               </div>
@@ -505,7 +521,7 @@ export default function AdPlacementEditor({
                     ? 'text-green-600 hover:bg-green-100 dark:hover:bg-green-900'
                     : 'text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
-                title={placement.isActive ? 'Pause placement' : 'Activate placement'}
+                title={placement.isActive ? t('tool.adEditor.pausePlacement') : t('tool.adEditor.activatePlacement')}
               >
                 {placement.isActive ? <Eye size={16} /> : <Eye size={16} className="opacity-50" />}
               </button>
@@ -516,7 +532,7 @@ export default function AdPlacementEditor({
                   // Open placement editor modal
                 }}
                 className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
-                title="Edit placement"
+                title={t('tool.adEditor.editPlacement')}
               >
                 <Edit size={16} />
               </button>
@@ -524,12 +540,12 @@ export default function AdPlacementEditor({
               <button
                 onClick={(e) => {
                   e.stopPropagation()
-                  if (confirm('Delete this ad placement?')) {
+                  if (confirm(t('tool.adEditor.confirmDelete'))) {
                     deletePlacement(placement.id)
                   }
                 }}
                 className="p-2 text-red-600 hover:bg-red-100 dark:hover:bg-red-900 rounded transition-colors dark:text-red-400"
-                title="Delete placement"
+                title={t('tool.adEditor.deletePlacement')}
               >
                 <Trash2 size={16} />
               </button>
@@ -542,7 +558,7 @@ export default function AdPlacementEditor({
       {isCreatingPlacement && (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4">
           <div className="flex items-center justify-between mb-4">
-            <h4 className="font-medium text-gray-900 dark:text-white">New Ad Placement</h4>
+            <h4 className="font-medium text-gray-900 dark:text-white">{t('tool.adEditor.newPlacement')}</h4>
             <button
               onClick={() => setIsCreatingPlacement(false)}
               className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
@@ -554,7 +570,7 @@ export default function AdPlacementEditor({
           <div className="grid grid-cols-2 gap-4 mb-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Placement Type
+                {t('tool.adEditor.placementType')}
               </label>
               <select
                 value={newPlacement.placementType}
@@ -564,18 +580,18 @@ export default function AdPlacementEditor({
                 }))}
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700"
               >
-                <option value={AdPlacementType.INLINE_CONTENT}>Inline Content</option>
-                <option value={AdPlacementType.SCENE_BREAK}>Scene Break</option>
-                <option value={AdPlacementType.CHAPTER_START}>Chapter Start</option>
-                <option value={AdPlacementType.CHAPTER_END}>Chapter End</option>
-                <option value={AdPlacementType.SIDEBAR_LEFT}>Left Sidebar</option>
-                <option value={AdPlacementType.SIDEBAR_RIGHT}>Right Sidebar</option>
+                <option value={AdPlacementType.INLINE_CONTENT}>{t('tool.adEditor.ptInline')}</option>
+                <option value={AdPlacementType.SCENE_BREAK}>{t('tool.adEditor.ptSceneBreak')}</option>
+                <option value={AdPlacementType.CHAPTER_START}>{t('tool.adEditor.ptChapterStart')}</option>
+                <option value={AdPlacementType.CHAPTER_END}>{t('tool.adEditor.ptChapterEnd')}</option>
+                <option value={AdPlacementType.SIDEBAR_LEFT}>{t('tool.adEditor.ptSidebarLeft')}</option>
+                <option value={AdPlacementType.SIDEBAR_RIGHT}>{t('tool.adEditor.ptSidebarRight')}</option>
               </select>
             </div>
             
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Ad Format
+                {t('tool.adEditor.adFormat')}
               </label>
               <select
                 value={newPlacement.format}
@@ -585,17 +601,17 @@ export default function AdPlacementEditor({
                 }))}
                 className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700"
               >
-                <option value={AdFormat.BANNER}>Banner</option>
-                <option value={AdFormat.SQUARE}>Square</option>
-                <option value={AdFormat.NATIVE}>Native</option>
-                <option value={AdFormat.TEXT_ONLY}>Text Only</option>
+                <option value={AdFormat.BANNER}>{t('tool.adEditor.fmtBanner')}</option>
+                <option value={AdFormat.SQUARE}>{t('tool.adEditor.fmtSquare')}</option>
+                <option value={AdFormat.NATIVE}>{t('tool.adEditor.fmtNative')}</option>
+                <option value={AdFormat.TEXT_ONLY}>{t('tool.adEditor.fmtTextOnly')}</option>
               </select>
             </div>
           </div>
           
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Your Revenue Share: {Math.round((newPlacement.revenueShare || 0.7) * 100)}%
+              {t('tool.adEditor.yourRevenueShare', { n: Math.round((newPlacement.revenueShare || 0.7) * 100) })}
             </label>
             <input
               type="range"
@@ -620,13 +636,13 @@ export default function AdPlacementEditor({
               onClick={() => setIsCreatingPlacement(false)}
               className="px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md transition-colors"
             >
-              Cancel
+              {t('editor.cancel')}
             </button>
             <button
               onClick={() => createPlacement(newPlacement)}
               className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors"
             >
-              Create Placement
+              {t('tool.adEditor.createPlacement')}
             </button>
           </div>
         </div>
@@ -636,7 +652,7 @@ export default function AdPlacementEditor({
       <div className="bg-green-50 dark:bg-green-900/20 rounded-lg p-4 border border-green-200 dark:border-green-800">
         <div className="flex items-center space-x-2 mb-2">
           <BarChart3 className="text-green-600 dark:text-green-400" size={16} />
-          <h4 className="font-medium text-green-900 dark:text-green-100">Revenue Projection</h4>
+          <h4 className="font-medium text-green-900 dark:text-green-100">{t('tool.adEditor.revenueProjection')}</h4>
         </div>
         
         <div className="grid grid-cols-3 gap-4 text-sm">
@@ -644,19 +660,19 @@ export default function AdPlacementEditor({
             <p className="text-green-700 dark:text-green-300 font-medium">
               ${(placements.reduce((sum, p) => sum + estimateDailyRevenue(p), 0) * 7).toFixed(2)}
             </p>
-            <p className="text-green-600 dark:text-green-400">Weekly</p>
+            <p className="text-green-600 dark:text-green-400">{t('tool.adEditor.weekly')}</p>
           </div>
           <div>
             <p className="text-green-700 dark:text-green-300 font-medium">
               ${(placements.reduce((sum, p) => sum + estimateDailyRevenue(p), 0) * 30).toFixed(2)}
             </p>
-            <p className="text-green-600 dark:text-green-400">Monthly</p>
+            <p className="text-green-600 dark:text-green-400">{t('tool.adEditor.monthly')}</p>
           </div>
           <div>
             <p className="text-green-700 dark:text-green-300 font-medium">
               {placements.filter(p => p.isActive).length}/{placements.length}
             </p>
-            <p className="text-green-600 dark:text-green-400">Active</p>
+            <p className="text-green-600 dark:text-green-400">{t('tool.adEditor.active')}</p>
           </div>
         </div>
       </div>

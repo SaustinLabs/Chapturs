@@ -13,6 +13,7 @@ import { useMeasureTextHeight } from '@/hooks/usePretext'
 import { buildReaderSelectionActions } from '@/lib/selectionActionRegistry'
 import { SelectionRole } from '@/lib/selectionActionRegistry'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface ReaderCharacter {
   id: string
@@ -78,6 +79,7 @@ export default function ChaptursReader({
   
   const observerRef = useRef<IntersectionObserver | null>(null)
   const { toast } = useToast()
+  const { t } = useT()
 
   // Initialize Intersection Observer for scroll-based animations
   useEffect(() => {
@@ -329,7 +331,7 @@ export default function ChaptursReader({
       return
     }
 
-    toast.info('Fan art is character-specific. Click a highlighted character name in the text to open their profile and submit fan art.')
+    toast.info(t('extra.fanArtCharacterHint'))
     clearSelection()
   }
 
@@ -381,7 +383,7 @@ export default function ChaptursReader({
             <div>
               <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{document.metadata.title}</h1>
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                by {document.metadata.author.name} · {document.metadata.wordCount} words
+                {t('pub.byAuthor', { name: document.metadata.author.name })} · {t('reader.words', { count: document.metadata.wordCount })}
               </p>
             </div>
 
@@ -392,7 +394,7 @@ export default function ChaptursReader({
                   <button
                     onClick={toggleLanguage}
                     className="px-3 py-2 text-sm border border-gray-300 rounded hover:bg-gray-50 flex items-center gap-2"
-                    title="Switch language"
+                    title={t('extra.switchLanguage')}
                   >
                     <Globe size={16} />
                     {activeLanguage.toUpperCase()}
@@ -405,9 +407,9 @@ export default function ChaptursReader({
                         ? 'bg-blue-50 border-blue-300 text-blue-700' 
                         : 'border-gray-300 hover:bg-gray-50'
                     }`}
-                    title="Show both languages"
+                    title={t('extra.showBothLanguages')}
                   >
-                    Dual
+                    {t('extra.dual')}
                   </button>
                 </>
               )}
@@ -421,7 +423,7 @@ export default function ChaptursReader({
                       ? 'bg-blue-50 text-blue-600'
                       : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                   }`}
-                  title="Translation panel"
+                  title={t('extra.translationPanel')}
                 >
                   <PanelRight size={20} />
                 </button>
@@ -432,7 +434,7 @@ export default function ChaptursReader({
                 <button
                   onClick={onBookmark}
                   className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded dark:text-gray-100"
-                  title="Bookmark"
+                  title={t('topbar.bookmark')}
                 >
                   <BookmarkPlus size={20} />
                 </button>
@@ -458,7 +460,7 @@ export default function ChaptursReader({
                   <button
                     onClick={() => handleOpenCommentThread(block.id)}
                     className="absolute -left-10 top-0 p-1.5 text-blue-600 hover:bg-blue-50 rounded-full transition-opacity opacity-0 group-hover:opacity-100 dark:text-blue-400"
-                    title={`${blockCommentCount} comment${blockCommentCount > 1 ? 's' : ''}`}
+                    title={blockCommentCount > 1 ? t('extra.commentCountTitle', { n: blockCommentCount }) : t('extra.commentCountOne')}
                   >
                     <MessageSquare size={16} />
                     <span className="absolute -top-1 -right-1 bg-blue-600 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
@@ -494,16 +496,16 @@ export default function ChaptursReader({
       <div className="max-w-4xl mx-auto px-6 py-8 border-t border-gray-200">
         <div className="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
           <div>
-            Published on {new Date(document.metadata.created).toLocaleDateString()}
+            {t('extra.publishedOn', { n: new Date(document.metadata.created).toLocaleDateString() })}
           </div>
           <div className="flex items-center gap-4">
-            <button className="hover:text-gray-900 dark:text-gray-100">Report Issue</button>
+            <button className="hover:text-gray-900 dark:text-gray-100">{t('extra.reportIssue')}</button>
             {enableTranslation && (
               <button 
                 onClick={() => setShowTranslationPanel(true)}
                 className="hover:text-gray-900 dark:text-gray-100"
               >
-                Suggest Translation
+                {t('reader.suggestTranslation')}
               </button>
             )}
           </div>
@@ -589,8 +591,8 @@ export default function ChaptursReader({
           <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-600 p-4 text-gray-900 dark:text-gray-100">
             <div className="flex items-start justify-between mb-3">
               <div>
-                <h3 className="text-base font-semibold text-gray-900 dark:text-white">Choose Character</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-300">Select who this fan art is for.</p>
+                <h3 className="text-base font-semibold text-gray-900 dark:text-white">{t('reader.chooseCharacter')}</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-300">{t('reader.selectFanArtCharacter')}</p>
               </div>
               <button
                 onClick={() => setFanArtCharacterOptions([])}
@@ -612,7 +614,7 @@ export default function ChaptursReader({
                 >
                   <div className="font-medium text-gray-900 dark:text-gray-100">{character.name}</div>
                   {character.aliases && character.aliases.length > 0 && (
-                    <div className="text-xs text-gray-500 dark:text-gray-400">aka {character.aliases.slice(0, 3).join(', ')}</div>
+                    <div className="text-xs text-gray-500 dark:text-gray-400">{t('extra.aka', { n: character.aliases.slice(0, 3).join(', ') })}</div>
                   )}
                 </button>
               ))}
@@ -665,6 +667,7 @@ function ReadableBlock({
 }: ReadableBlockProps) {
   
   const blockRef = useRef<HTMLDivElement>(null)
+  const { t } = useT()
 
   useEffect(() => {
     const element = blockRef.current
@@ -720,7 +723,7 @@ function ReadableBlock({
             <button
               onClick={onComment}
               className="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded dark:text-gray-400"
-              title="Add comment"
+              title={t('extra.addComment')}
             >
               <MessageSquare size={16} />
             </button>
@@ -729,7 +732,7 @@ function ReadableBlock({
             <button
               onClick={() => onShare((block as ProseBlock).text)}
               className="p-1.5 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded dark:text-gray-400"
-              title="Share quote"
+              title={t('extra.shareQuote')}
             >
               <Share2 size={16} />
             </button>
@@ -738,7 +741,7 @@ function ReadableBlock({
             <button
               onClick={() => onEditSuggestion((block as ProseBlock).text)}
               className="p-1.5 text-gray-500 hover:text-orange-600 hover:bg-orange-50 rounded dark:text-gray-400"
-              title="Suggest edit"
+              title={t('reader.suggestEdit')}
             >
               <Edit3 size={16} />
             </button>
@@ -803,6 +806,7 @@ function ReadableProse({
   translations?: any[]
 }) {
   const proseRef = useRef<HTMLDivElement>(null)
+  const { t } = useT()
   const [proseWidth, setProseWidth] = useState(760)
 
   useEffect(() => {
@@ -842,7 +846,7 @@ function ReadableProse({
       </p>
       {showDualLanguage && translations && translations.length > 0 && (
         <p className="text-gray-600 italic mt-2 text-sm border-l-2 border-blue-300 pl-4 dark:text-gray-400">
-          {translations[0]?.text || 'Translation not available'}
+          {translations[0]?.text || t('extra.translationNotAvailable')}
         </p>
       )}
     </div>

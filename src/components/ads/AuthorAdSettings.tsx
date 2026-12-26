@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import { useT } from '@/components/I18nProvider'
 import { DollarSign, Settings, Eye, EyeOff, BarChart3, Info } from 'lucide-react'
 
 interface AuthorAdSettingsProps {
@@ -47,6 +48,7 @@ export default function AuthorAdSettings({
   initialSettings,
   onSave,
 }: AuthorAdSettingsProps) {
+  const { t } = useT()
   const [settings, setSettings] = useState<AdSettings>(initialSettings)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -81,16 +83,16 @@ export default function AuthorAdSettings({
           </div>
           <div>
             <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-              Monetization Settings
+              {t('tool.adSettings.title')}
             </h3>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              Control how ads appear in your work
+              {t('tool.adSettings.subtitle')}
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
           <BarChart3 className="w-4 h-4" />
-          70% revenue share
+          {t('tool.adSettings.revenueShare70')}
         </div>
       </div>
 
@@ -98,11 +100,9 @@ export default function AuthorAdSettings({
       <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 flex gap-3">
         <Info className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
         <div className="text-sm text-blue-800 dark:text-blue-200">
-          <p className="font-medium">How revenue works</p>
+          <p className="font-medium">{t('tool.adSettings.howRevenueWorks')}</p>
           <p className="mt-1 text-blue-700 dark:text-blue-300">
-            You earn 70% of ad revenue from your work. Sidebar ads are always shown 
-            (platform requirement). Inline and video ads are your choice. More engaged 
-            readers = more revenue.
+            {t('tool.adSettings.howRevenueWorksDesc')}
           </p>
         </div>
       </div>
@@ -111,7 +111,7 @@ export default function AuthorAdSettings({
       <div className="space-y-4">
         <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2">
           <Settings className="w-4 h-4" />
-          Ad Placements
+          {t('dash.tool.ads')}
         </h4>
 
         <div className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
@@ -119,13 +119,13 @@ export default function AuthorAdSettings({
             <Eye className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             <div>
               <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                Sidebar Ads
+                {t('tool.adSettings.sidebarAds')}
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Always shown on chapter pages</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">{t('tool.adSettings.sidebarAdsDesc')}</p>
             </div>
           </div>
           <div className="text-xs text-gray-500 bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded dark:text-gray-400">
-            Required
+            {t('tool.adSettings.required')}
           </div>
         </div>
 
@@ -138,10 +138,10 @@ export default function AuthorAdSettings({
             )}
             <div>
               <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                Inline Ads
+                {t('tool.adSettings.inlineAds')}
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                Ads between scenes/paragraphs based on chapter length
+                {t('tool.adSettings.inlineAdsDesc')}
               </p>
             </div>
           </div>
@@ -170,10 +170,10 @@ export default function AuthorAdSettings({
             )}
             <div>
               <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                "Support Author" Video Ads
+                {t('tool.adSettings.videoAds')}
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                Readers can watch video ads between chapters to support you
+                {t('tool.adSettings.videoAdsDesc')}
               </p>
             </div>
           </div>
@@ -199,16 +199,16 @@ export default function AuthorAdSettings({
       {/* Density Settings */}
       <div className="space-y-4">
         <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">
-          Ad Density
+          {t('tool.adSettings.adDensity')}
         </h4>
 
         <div className="flex items-center justify-between p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
           <div>
             <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
-              Automatic Density
+              {t('tool.adSettings.autoDensity')}
             </p>
             <p className="text-xs text-gray-500 dark:text-gray-400">
-              Platform calculates ads based on chapter word count (1 per 1000 words, max 5)
+              {t('tool.adSettings.autoDensityDesc')}
             </p>
           </div>
           <button
@@ -228,7 +228,7 @@ export default function AuthorAdSettings({
         {!settings.autoDensity && (
           <div className="p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
             <label className="text-sm font-medium text-gray-900 dark:text-gray-100">
-              Max Ads Per Chapter: {settings.maxAdsPerChapter}
+              {t('tool.adSettings.maxAdsPerChapter', { n: settings.maxAdsPerChapter })}
             </label>
             <input
               type="range"
@@ -241,8 +241,8 @@ export default function AuthorAdSettings({
               className="w-full mt-2 accent-green-600"
             />
             <div className="flex justify-between text-xs text-gray-500 mt-1 dark:text-gray-400">
-              <span>1 (minimal)</span>
-              <span>5 (maximum)</span>
+              <span>{t('tool.adSettings.minOption')}</span>
+              <span>{t('tool.adSettings.maxOption')}</span>
             </div>
           </div>
         )}
@@ -251,19 +251,19 @@ export default function AuthorAdSettings({
       {/* Creator Cross-Promotion */}
       <div className="space-y-4">
         <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300">
-          Creator Cross-Promotion
+          {t('tool.adSettings.crossPromo')}
         </h4>
         <p className="text-xs text-gray-500 dark:text-gray-400">
-          Promote other creators&apos; work (free, no revenue earned from these)
+          {t('tool.adSettings.crossPromoDesc')}
         </p>
 
         <div className="flex items-center justify-between p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-lg transition-colors">
           <div>
             <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
-              Show Creator Recommendations
+              {t('tool.adSettings.showCreatorRecs')}
             </p>
             <p className="text-xs text-gray-500 dark:text-gray-400">
-              Display other creators&apos; works in your chapters
+              {t('tool.adSettings.showCreatorRecsDesc')}
             </p>
           </div>
           <button
@@ -287,7 +287,7 @@ export default function AuthorAdSettings({
         {settings.showCreatorPromos && (
           <div className="p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
             <label className="text-sm font-medium text-gray-900 dark:text-gray-100">
-              Promo Slots: {settings.creatorPromoSlots}
+              {t('tool.adSettings.promoSlots', { n: settings.creatorPromoSlots })}
             </label>
             <input
               type="range"
@@ -301,7 +301,7 @@ export default function AuthorAdSettings({
             />
             <div className="flex justify-between text-xs text-gray-500 mt-1 dark:text-gray-400">
               <span>0</span>
-              <span>2 (max)</span>
+              <span>{t('tool.adSettings.maxSlots')}</span>
             </div>
           </div>
         )}
@@ -311,7 +311,7 @@ export default function AuthorAdSettings({
       <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
         {saved && (
           <p className="text-sm text-green-600 dark:text-green-400">
-            Settings saved!
+            {t('tool.adSettings.saved')}
           </p>
         )}
         <div className="flex-1" />
@@ -320,7 +320,7 @@ export default function AuthorAdSettings({
           disabled={saving}
           className="px-6 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
-          {saving ? 'Saving...' : 'Save Settings'}
+          {saving ? t('monet.saving') : t('monet.saveSettings')}
         </button>
       </div>
     </div>

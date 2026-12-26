@@ -2,6 +2,7 @@
 
 import { PlusIcon } from '@heroicons/react/24/outline'
 import { getBlockComponent, BlockType } from './blocks'
+import { useT } from '@/components/I18nProvider'
 
 interface ProfileBlock {
   id: string
@@ -36,16 +37,17 @@ export default function BlockGrid({
   onDeleteBlock,
   onExpandBlock
 }: BlockGridProps) {
+  const { t } = useT()
   // Empty state for owners
   if (blocks.length === 0 && isOwner) {
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-gray-100">Blocks</h3>
+          <h3 className="text-lg font-semibold text-gray-100">{t('prof.blocks')}</h3>
           <button
             onClick={onAddBlock}
             className="p-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors"
-            title="Add block"
+            title={t('prof.addBlock')}
           >
             <PlusIcon className="w-5 h-5" />
           </button>
@@ -59,10 +61,10 @@ export default function BlockGrid({
             <PlusIcon className="w-12 h-12 text-gray-600 group-hover:text-blue-500 transition-colors dark:text-gray-400" />
             <div className="text-center">
               <p className="text-sm font-medium text-gray-300 mb-1">
-                Add Your First Block
+                {t('prof.addFirstBlock')}
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                Showcase works, social links, or custom content
+                {t('prof.addFirstBlockHint')}
               </p>
             </div>
           </button>
@@ -71,13 +73,13 @@ export default function BlockGrid({
         {/* Ghost Area Hint */}
         <div className="p-4 bg-gray-800/30 border border-gray-700 rounded-lg">
           <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">
-            <span className="font-semibold text-gray-300">Ghost Area:</span> This space is yours to customize
+            <span className="font-semibold text-gray-300">{t('prof.ghostArea')}</span> {t('prof.ghostAreaDesc')}
           </p>
           <ul className="text-xs text-gray-500 space-y-1 dark:text-gray-400">
-            <li>• Add work cards to showcase your portfolio</li>
-            <li>• Embed social media feeds</li>
-            <li>• Add custom text blocks</li>
-            <li>• Feature favorite authors</li>
+            <li>• {t('prof.ghostBulletPortfolio')}</li>
+            <li>• {t('prof.ghostBulletSocial')}</li>
+            <li>• {t('prof.ghostBulletText')}</li>
+            <li>• {t('prof.ghostBulletAuthors')}</li>
           </ul>
         </div>
       </div>
@@ -89,7 +91,7 @@ export default function BlockGrid({
     return (
       <div className="min-h-[400px] flex items-center justify-center">
         <div className="text-center text-gray-500 dark:text-gray-400">
-          <p className="text-sm">No blocks added yet</p>
+          <p className="text-sm">{t('prof.noBlocksYet')}</p>
         </div>
       </div>
     )
@@ -99,12 +101,12 @@ export default function BlockGrid({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-100">Blocks</h3>
+        <h3 className="text-lg font-semibold text-gray-100">{t('prof.blocks')}</h3>
         {isOwner && (
           <button
             onClick={onAddBlock}
             className="p-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors"
-            title="Add block"
+            title={t('prof.addBlock')}
           >
             <PlusIcon className="w-5 h-5" />
           </button>
@@ -122,7 +124,7 @@ export default function BlockGrid({
                 key={block.id}
                 className="aspect-[3/4] bg-gray-800 border border-gray-700 rounded-lg flex items-center justify-center"
               >
-                <p className="text-gray-500 text-sm dark:text-gray-400">Unknown block type</p>
+                <p className="text-gray-500 text-sm dark:text-gray-400">{t('prof.unknownBlockType')}</p>
               </div>
             )
           }

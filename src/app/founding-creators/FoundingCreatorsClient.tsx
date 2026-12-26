@@ -3,6 +3,8 @@
 import { useSession, signIn } from 'next-auth/react'
 import { useState } from 'react'
 import { Check, Sparkles, DollarSign, Users, Zap, ArrowRight } from 'lucide-react'
+import { useT } from '@/components/I18nProvider'
+import type { TranslationKey } from '@/lib/i18n'
 
 interface Props {
   spotsTaken: number
@@ -25,17 +27,58 @@ const featureTooltips: Record<string, string> = {
   'No exclusivity lock-in': 'Publish anywhere else. Chapturs does not require exclusivity — unlike Kindle Unlimited.',
 }
 
+const featureKeys: Record<string, string> = {
+  'Revenue share': 'pages.fc.cmp1',
+  'Serial chapter publishing': 'pages.fc.cmp2',
+  'AI quality assessment': 'pages.fc.cmp3',
+  'Built-in translations': 'pages.fc.cmp4',
+  'Co-author collaboration': 'pages.fc.cmp5',
+  'Smart paste from Google Docs': 'pages.fc.cmp6',
+  'Achievement system': 'pages.fc.cmp7',
+  'Cross-story promotion': 'pages.fc.cmp8',
+  'Direct dev access': 'pages.fc.cmp9',
+  'Founding creator badge': 'pages.fc.cmp10',
+  'Free to publish': 'pages.fc.cmp11',
+  'Built-in reader audience': 'pages.fc.cmp12',
+  'No exclusivity lock-in': 'pages.fc.cmp13',
+}
+
+const tooltipKeys: Record<string, string> = {
+  'Revenue share': 'pages.fc.tip1',
+  'Serial chapter publishing': 'pages.fc.tip2',
+  'AI quality assessment': 'pages.fc.tip3',
+  'Built-in translations': 'pages.fc.tip4',
+  'Co-author collaboration': 'pages.fc.tip5',
+  'Smart paste from Google Docs': 'pages.fc.tip6',
+  'Achievement system': 'pages.fc.tip7',
+  'Cross-story promotion': 'pages.fc.tip8',
+  'Direct dev access': 'pages.fc.tip9',
+  'Founding creator badge': 'pages.fc.tip10',
+  'Free to publish': 'pages.fc.tip11',
+  'Built-in reader audience': 'pages.fc.tip12',
+  'No exclusivity lock-in': 'pages.fc.tip13',
+}
+
+const valueKeys: Record<string, string> = {
+  'Ad share only': 'pages.fc.valAdShareOnly',
+  'Limited': 'pages.fc.valLimited',
+  'varies': 'pages.fc.valVaries',
+  'KU lock-in': 'pages.fc.valKuLockIn',
+}
+
 function TooltipRow({ feature, chapturs, rr, wattpad, kdp, patreon }: {
   feature: string; chapturs: string | boolean; rr: string | boolean
   wattpad: string | boolean; kdp: string | boolean; patreon: string | boolean
 }) {
-  const tooltip = featureTooltips[feature]
+  const { t } = useT()
+  const tooltip = tooltipKeys[feature] ? t(tooltipKeys[feature] as TranslationKey) : undefined
+  const label = featureKeys[feature] ? t(featureKeys[feature] as TranslationKey) : feature
   const [showTooltip, setShowTooltip] = useState(false)
 
   const renderCell = (val: string | boolean) => {
     if (val === true) return <Check size={16} className="text-green-600 dark:text-green-400 mx-auto" />
     if (val === false) return <span className="text-gray-300 dark:text-gray-600">&mdash;</span>
-    return <span className="font-medium text-indigo-600 dark:text-indigo-400">{val}</span>
+    return <span className="font-medium text-indigo-600 dark:text-indigo-400">{typeof val === 'string' && valueKeys[val] ? t(valueKeys[val] as TranslationKey) : val}</span>
   }
 
   return (
@@ -47,7 +90,7 @@ function TooltipRow({ feature, chapturs, rr, wattpad, kdp, patreon }: {
             onMouseEnter={() => setShowTooltip(true)}
             onMouseLeave={() => setShowTooltip(false)}
           >
-            {feature}
+            {label}
             {showTooltip && (
               <span className="absolute left-4 bottom-full mb-2 w-64 px-3 py-2 bg-gray-900 dark:bg-gray-700 text-white text-xs rounded-lg shadow-xl z-10 pointer-events-none">
                 {tooltip}
@@ -56,7 +99,7 @@ function TooltipRow({ feature, chapturs, rr, wattpad, kdp, patreon }: {
             )}
           </span>
         ) : (
-          feature
+          label
         )}
       </td>
       <td className="p-4 text-center">{renderCell(chapturs)}</td>
@@ -71,6 +114,7 @@ function TooltipRow({ feature, chapturs, rr, wattpad, kdp, patreon }: {
 function GlossaryDemoRow({ chapturs, rr, wattpad, kdp, patreon }: {
   chapturs: boolean; rr: boolean; wattpad: boolean; kdp: boolean; patreon: boolean
 }) {
+  const { t } = useT()
   const [showGlossary, setShowGlossary] = useState(false)
   const [showTooltips, setShowTooltips] = useState(false)
 
@@ -88,10 +132,10 @@ function GlossaryDemoRow({ chapturs, rr, wattpad, kdp, patreon }: {
           onMouseEnter={() => setShowGlossary(true)}
           onMouseLeave={() => setShowGlossary(false)}
         >
-          Glossary
+          {t('pages.fc.glossary')}
           {showGlossary && (
             <span className="absolute left-4 bottom-full mb-2 w-56 px-3 py-2 bg-gray-900 dark:bg-gray-700 text-white text-xs rounded-lg shadow-xl z-10 pointer-events-none">
-              Define terms, places, and lore. Readers see definitions on hover while reading your story.
+              {t('pages.fc.glossaryTip')}
               <span className="absolute top-full left-6 border-4 border-transparent border-t-gray-900 dark:border-t-gray-700" />
             </span>
           )}
@@ -102,10 +146,10 @@ function GlossaryDemoRow({ chapturs, rr, wattpad, kdp, patreon }: {
           onMouseEnter={() => setShowTooltips(true)}
           onMouseLeave={() => setShowTooltips(false)}
         >
-          tooltips
+          {t('pages.fc.tooltips')}
           {showTooltips && (
             <span className="absolute left-4 bottom-full mb-2 w-56 px-3 py-2 bg-gray-900 dark:bg-gray-700 text-white text-xs rounded-lg shadow-xl z-10 pointer-events-none">
-              Character names, aliases, and profiles appear as hover tooltips — readers never lose track of who&apos;s who.
+              {t('pages.fc.tooltipsTip')}
               <span className="absolute top-full left-6 border-4 border-transparent border-t-gray-900 dark:border-t-gray-700" />
             </span>
           )}
@@ -121,40 +165,41 @@ function GlossaryDemoRow({ chapturs, rr, wattpad, kdp, patreon }: {
 }
 
 export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: Props) {
+  const { t } = useT()
   const { data: session } = useSession()
 
   const benefits = [
     {
       icon: DollarSign,
-      title: '70% Revenue Share',
-      desc: 'Keep 70% of all subscription and ad revenue from your works — for the first 12 months. No upfront fees, no hosting costs.',
+      title: t('pages.fc.b1t'),
+      desc: t('pages.fc.b1d'),
     },
     {
       icon: Sparkles,
-      title: 'Founding Creator Badge',
-      desc: 'A permanent badge on your profile and every story page. Readers know you were here from the start.',
+      title: t('pages.fc.b2t'),
+      desc: t('pages.fc.b2d'),
     },
     {
       icon: Users,
-      title: 'Built-in Audience',
-      desc: 'Gutenberg classics bring readers to the platform. Your original works get prime placement in discovery and recommendations.',
+      title: t('pages.fc.b3t'),
+      desc: t('pages.fc.b3d'),
     },
     {
       icon: Zap,
-      title: 'Direct Dev Access',
-      desc: 'You talk directly to the builders. Feature requests, bug reports, feedback — all go straight to the team. No support tickets, no waiting.',
+      title: t('pages.fc.b4t'),
+      desc: t('pages.fc.b4d'),
     },
   ]
 
   const features = [
-    'AI-powered quality assessment that scores your writing across 6 dimensions',
-    'Translation system supporting 20+ languages with community voting',
-    'Glossary and character profile system with hover tooltips in the reader',
-    'Collaborative editing with co-authors, role-based permissions, and chapter locking',
-    'Series and volume grouping with one-click series subscription',
-    'Smart paste from Google Docs or Word — your formatting survives',
-    'Achievement system with reader engagement badges and milestone tracking',
-    'Internal story promotion — cross-promote your works across ad slots',
+    t('pages.fc.f1'),
+    t('pages.fc.f2'),
+    t('pages.fc.f3'),
+    t('pages.fc.f4'),
+    t('pages.fc.f5'),
+    t('pages.fc.f6'),
+    t('pages.fc.f7'),
+    t('pages.fc.f8'),
   ]
 
   return (
@@ -165,23 +210,22 @@ export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: P
         <div className="relative max-w-4xl mx-auto px-6 pt-20 pb-12 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 text-sm font-medium mb-6">
             <Sparkles size={14} />
-            Founding Creators Program
+            {t('pages.fc.badge')}
           </div>
 
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Be one of the first 100 authors on Chapturs
+            {t('pages.fc.title')}
           </h1>
 
           <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
-            We&apos;re building a creator-first webnovel platform. No ads cluttering your chapters.
-            No algorithms burying your work. Just readers, writers, and the tools to connect them.
+            {t('pages.fc.sub')}
           </p>
 
           {/* Spots counter */}
           <div className="inline-flex flex-col items-center gap-2 px-8 py-4 bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 mb-8">
             <div className="flex items-center gap-3">
               <span className="text-3xl font-bold text-indigo-600 dark:text-indigo-400">{spotsRemaining}</span>
-              <span className="text-gray-500 dark:text-gray-400">spots remaining</span>
+              <span className="text-gray-500 dark:text-gray-400">{t('pages.fc.spotsRemaining')}</span>
             </div>
             <div className="w-48 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
               <div
@@ -189,7 +233,7 @@ export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: P
                 style={{ width: `${spotsTaken}%` }}
               />
             </div>
-            <span className="text-xs text-gray-500 dark:text-gray-400">{spotsTaken} / 100 claimed</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">{t('pages.fc.claimed', { n: spotsTaken })}</span>
           </div>
 
           <div className="flex gap-4 justify-center">
@@ -198,7 +242,7 @@ export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: P
                 href="/creator/dashboard"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-medium"
               >
-                Go to Creator Dashboard
+                {t('pages.fc.goDashboard')}
                 <ArrowRight size={16} />
               </a>
             ) : (
@@ -206,7 +250,7 @@ export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: P
                 onClick={() => signIn('google', { callbackUrl: '/creator/dashboard' })}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-medium"
               >
-                Sign In & Start Publishing
+                {t('pages.fc.signInStart')}
                 <ArrowRight size={16} />
               </button>
             )}
@@ -214,7 +258,7 @@ export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: P
               href="#benefits"
               className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors font-medium"
             >
-              Learn More
+              {t('pages.fc.learnMore')}
             </a>
           </div>
         </div>
@@ -223,7 +267,7 @@ export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: P
       {/* Benefits */}
       <div id="benefits" className="max-w-4xl mx-auto px-6 py-16">
         <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-          What Founding Creators Get
+          {t('pages.fc.benefitsHeading')}
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
           {benefits.map((b) => (
@@ -244,7 +288,7 @@ export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: P
       {/* Platform Features */}
       <div className="max-w-4xl mx-auto px-6 py-16">
         <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-          Tools You Won&apos;t Find Anywhere Else
+          {t('pages.fc.toolsHeading')}
         </h2>
         <div className="grid md:grid-cols-2 gap-3">
           {features.map((f) => (
@@ -261,13 +305,13 @@ export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: P
       {/* Comparison */}
       <div className="max-w-5xl mx-auto px-6 py-16">
         <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-          How We Compare
+          {t('pages.fc.compareHeading')}
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
             <thead>
               <tr className="bg-gray-50 dark:bg-gray-800">
-                <th className="text-left p-4 font-medium text-gray-700 dark:text-gray-300">Feature</th>
+                <th className="text-left p-4 font-medium text-gray-700 dark:text-gray-300">{t('pages.fc.colFeature')}</th>
                 <th className="text-center p-4 font-semibold text-indigo-600 dark:text-indigo-400">Chapturs</th>
                 <th className="text-center p-4 font-medium text-gray-500 dark:text-gray-400">Royal Road</th>
                 <th className="text-center p-4 font-medium text-gray-500 dark:text-gray-400">Wattpad</th>
@@ -295,26 +339,24 @@ export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: P
           </table>
         </div>
         <p className="text-xs text-gray-400 dark:text-gray-400 mt-4 text-center max-w-2xl mx-auto">
-          KDP = Amazon Kindle Direct Publishing. KU = Kindle Unlimited (requires exclusivity).
-          Patreon is a tipping/membership model, not a publishing platform &mdash; included as a revenue comparison.
+          {t('pages.fc.footnote')}
         </p>
       </div>
 
       {/* CTA */}
       <div className="max-w-4xl mx-auto px-6 py-20 text-center">
         <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-          Ready to build something?
+          {t('pages.fc.readyTitle')}
         </h2>
         <p className="text-gray-600 dark:text-gray-400 mb-8 max-w-xl mx-auto">
-          The first 100 authors who publish a chapter get the Founding Creator badge — permanently.
-          After that, it&apos;s gone forever.
+          {t('pages.fc.readySub')}
         </p>
         {session?.user ? (
           <a
             href="/creator/dashboard"
             className="inline-flex items-center gap-2 px-8 py-4 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-semibold text-lg"
           >
-            Start Publishing
+            {t('pages.fc.startPublishing')}
             <ArrowRight size={20} />
           </a>
         ) : (
@@ -322,7 +364,7 @@ export default function FoundingCreatorsClient({ spotsTaken, spotsRemaining }: P
             onClick={() => signIn('google', { callbackUrl: '/creator/dashboard' })}
             className="inline-flex items-center gap-2 px-8 py-4 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-semibold text-lg"
           >
-            Sign In & Claim Your Spot
+            {t('pages.fc.signInClaim')}
             <ArrowRight size={20} />
           </button>
         )}

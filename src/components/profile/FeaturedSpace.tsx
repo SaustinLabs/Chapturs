@@ -3,6 +3,7 @@
 import { BookOpenIcon, PencilIcon } from '@heroicons/react/24/outline'
 import { getBlockComponent } from '@/components/profile/blocks'
 import { resolveCoverSrc } from '@/lib/images'
+import { useT } from '@/components/I18nProvider'
 
 interface FeaturedSpaceProps {
   type: 'work' | 'block' | 'none'
@@ -37,6 +38,7 @@ export default function FeaturedSpace({
   onEdit,
   onSelect
 }: FeaturedSpaceProps) {
+  const { t } = useT()
   // Empty state for owners
   if (type === 'none' && isOwner) {
     return (
@@ -48,10 +50,10 @@ export default function FeaturedSpace({
           <BookOpenIcon className="w-16 h-16 text-gray-600 group-hover:text-blue-500 transition-colors dark:text-gray-400" />
           <div className="text-center">
             <p className="text-lg font-medium text-gray-300 mb-1">
-              No Featured Content
+              {t('prof.noFeaturedContent')}
             </p>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              Click to select a work or block to feature
+              {t('prof.selectFeaturedHint')}
             </p>
           </div>
         </button>
@@ -65,7 +67,7 @@ export default function FeaturedSpace({
       <div className="h-full min-h-[500px] flex items-center justify-center">
         <div className="text-center text-gray-500 dark:text-gray-400">
           <BookOpenIcon className="w-16 h-16 mx-auto mb-3 opacity-30" />
-          <p>No featured content</p>
+          <p>{t('prof.noFeaturedContentLower')}</p>
         </div>
       </div>
     )
@@ -120,10 +122,10 @@ export default function FeaturedSpace({
               href={`/story/${workData.id}`}
               className="flex-1 px-6 py-3 bg-blue-600 text-white text-center rounded-lg hover:bg-blue-700 transition-colors font-medium"
             >
-              Read Now
+              {t('prof.readNow')}
             </a>
             <button className="px-6 py-3 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors font-medium">
-              Bookmark
+              {t('topbar.bookmark')}
             </button>
           </div>
         </div>
@@ -133,7 +135,7 @@ export default function FeaturedSpace({
           <button
             onClick={onEdit}
             className="absolute top-2 right-2 p-2 bg-gray-900/80 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
-            title="Change featured content"
+            title={t('prof.changeFeatured')}
           >
             <PencilIcon className="w-4 h-4 text-gray-300" />
           </button>
@@ -149,7 +151,7 @@ export default function FeaturedSpace({
     if (!BlockComponent) {
       return (
         <div className="h-full min-h-[500px] flex items-center justify-center">
-          <p className="text-gray-500 dark:text-gray-400">Unknown block type: {blockData.type}</p>
+          <p className="text-gray-500 dark:text-gray-400">{t('prof.unknownBlockTypeColon', { type: blockData.type })}</p>
         </div>
       )
     }
@@ -178,7 +180,7 @@ export default function FeaturedSpace({
           <button
             onClick={onEdit}
             className="absolute top-2 right-2 p-2 bg-gray-900/80 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity z-10"
-            title="Change featured content"
+            title={t('prof.changeFeatured')}
           >
             <PencilIcon className="w-4 h-4 text-gray-300" />
           </button>

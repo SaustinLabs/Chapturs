@@ -29,6 +29,7 @@ import {
 import Modal from '@/components/ui/Modal'
 import { useDroppable } from '@dnd-kit/core'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 /**
  * Internal: FeaturedDropZone component to handle droppable featured area and confirmation modal
@@ -49,6 +50,7 @@ function FeaturedDropZone({
   onConfirmFeatured: (blockId: string) => void
 }) {
   const { isOver, setNodeRef } = useDroppable({ id: 'featured-dropzone' })
+  const { t } = useT()
   const [showFeaturedConfirm, setShowFeaturedConfirm] = useState(false)
   const [pendingFeaturedBlockId, setPendingFeaturedBlockId] = useState<string | null>(null)
 
@@ -90,12 +92,12 @@ function FeaturedDropZone({
         onEditFeatured={onEditFeatured}
       />
       {showFeaturedConfirm && (
-        <Modal isOpen={true} onClose={cancelFeaturedBlock} title="Feature this block?">
+        <Modal isOpen={true} onClose={cancelFeaturedBlock} title={t('prof.featureThisBlock')}>
           <div className="p-6">
-            <p className="mb-4">Are you sure you want to feature this block in your profile's featured area?</p>
+            <p className="mb-4">{t('prof.featureBlockConfirm')}</p>
             <div className="flex gap-4 justify-end">
-              <button className="px-4 py-2 bg-gray-700 rounded" onClick={cancelFeaturedBlock}>Cancel</button>
-              <button className="px-4 py-2 bg-blue-600 text-white rounded" onClick={confirmFeaturedBlock}>Confirm</button>
+              <button className="px-4 py-2 bg-gray-700 rounded" onClick={cancelFeaturedBlock}>{t('canvas.cancel')}</button>
+              <button className="px-4 py-2 bg-blue-600 text-white rounded" onClick={confirmFeaturedBlock}>{t('prof.confirm')}</button>
             </div>
           </div>
         </Modal>
@@ -137,6 +139,7 @@ interface ConfigModalState {
 export default function ProfileEditorWYSIWYG() {
   const router = useRouter()
   const { toast } = useToast()
+  const { t } = useT()
   const [isSaving, setIsSaving] = useState(false)
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false)
   const [availableWorks, setAvailableWorks] = useState<any[]>([])
@@ -337,11 +340,11 @@ export default function ProfileEditorWYSIWYG() {
         }
       } else {
         console.error('Failed to save profile')
-        toast.error('Failed to save profile. Please try again.')
+        toast.error(t('prof.saveProfileFailed'))
       }
     } catch (error) {
       console.error('Save error:', error)
-      toast.error('Failed to save profile. Please try again.')
+      toast.error(t('prof.saveProfileFailed'))
     } finally {
       setIsSaving(false)
     }
@@ -384,15 +387,15 @@ export default function ProfileEditorWYSIWYG() {
           <button
             onClick={() => router.push('/creator/dashboard')}
             className="p-2 hover:bg-gray-700 rounded-lg transition-colors"
-            title="Back to dashboard"
+            title={t('prof.backToDashboard')}
           >
             <ArrowLeftIcon className="w-5 h-5 text-gray-300" />
           </button>
           <h1 className="text-lg font-bold text-gray-100">
-            Edit Profile
+            {t('prof.editProfile')}
           </h1>
           {hasUnsavedChanges && (
-            <span className="text-xs text-yellow-500">• Unsaved changes</span>
+            <span className="text-xs text-yellow-500">{t('prof.unsavedChanges')}</span>
           )}
         </div>
 
@@ -402,14 +405,14 @@ export default function ProfileEditorWYSIWYG() {
             className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
           >
             <Cog6ToothIcon className="w-4 h-4" />
-            Settings
+            {t('nav.settings')}
           </button>
           <button
             onClick={() => handleSave(false)}
             className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm font-medium transition-colors"
             disabled={isSaving || !hasUnsavedChanges}
           >
-            {isSaving ? 'Saving...' : 'Save Draft'}
+            {isSaving ? t('prof.saving') : t('prof.saveDraft')}
           </button>
           <button
             onClick={() => handleSave(true)}
@@ -417,7 +420,7 @@ export default function ProfileEditorWYSIWYG() {
             disabled={isSaving}
           >
             <CheckIcon className="w-4 h-4" />
-            {profileData.isPublished ? 'Update & View' : 'Publish'}
+            {profileData.isPublished ? t('prof.updateAndView') : t('canvas.publish')}
           </button>
         </div>
       </div>
@@ -440,11 +443,11 @@ export default function ProfileEditorWYSIWYG() {
             blockData={getFeaturedBlockData()}
             onSelectFeatured={() => {
               // TODO: Open featured selection modal
-              toast.info('Featured selection coming soon!')
+              toast.info(t('prof.featuredComingSoon'))
             }}
             onEditFeatured={() => {
               // TODO: Open featured selection modal
-              toast.info('Featured selection coming soon!')
+              toast.info(t('prof.featuredComingSoon'))
             }}
             onConfirmFeatured={(blockId: string) => {
               setProfileData(prev => ({ ...prev, featuredType: 'block', featuredBlockId: blockId }))
@@ -471,7 +474,7 @@ export default function ProfileEditorWYSIWYG() {
         <Modal
           isOpen={showSettings}
           onClose={() => setShowSettings(false)}
-          title="Profile Settings"
+          title={t('prof.profileSettings')}
           size="lg"
         >
           <BasicInfoEditor
@@ -498,7 +501,7 @@ export default function ProfileEditorWYSIWYG() {
             setShowBlockPicker(false)
             setPendingSlotPosition(null)
           }}
-          title="Choose Block Type"
+          title={t('prof.chooseBlockType')}
           size="lg"
         >
           <BlockPicker

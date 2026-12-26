@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react'
 import { CheckIcon } from '@heroicons/react/24/solid'
 import { ArrowRightIcon, ArrowLeftIcon, SparklesIcon } from '@heroicons/react/24/outline'
 import type { SampleWork } from '@/app/api/user/taste-profile/samples/route'
+import { useT } from '@/components/I18nProvider'
+import type { TranslationKey } from '@/lib/i18n'
 
 // === FORMAT ICONS & GENRE GRADIENTS ===
 
@@ -51,20 +53,20 @@ function getGenreGradient(genre?: string): string {
 const PACE_OPTIONS = [
   {
     key: 'deep',
-    label: 'Deep Dives',
-    description: 'I lose myself in long stories for hours — or days',
+    label: 'onb.paceDeepLabel',
+    description: 'onb.paceDeepDesc',
     icon: '🐋',
   },
   {
     key: 'varied',
-    label: 'It Depends on My Mood',
-    description: 'Long sagas or quick reads — whatever I feel like',
+    label: 'onb.paceMoodLabel',
+    description: 'onb.paceMoodDesc',
     icon: '🦋',
   },
   {
     key: 'snack',
-    label: 'Quick Hits',
-    description: 'Short, punchy pieces I can finish in one sitting',
+    label: 'onb.paceQuickLabel',
+    description: 'onb.paceQuickDesc',
     icon: '⚡',
   },
 ] as const
@@ -74,20 +76,20 @@ type PaceKey = typeof PACE_OPTIONS[number]['key']
 const DISCOVERY_OPTIONS = [
   {
     key: 'familiar',
-    label: 'Stay in My Lane',
-    description: 'Give me more of what I already know I love',
+    label: 'onb.discFamiliarLabel',
+    description: 'onb.discFamiliarDesc',
     icon: '🏡',
   },
   {
     key: 'mixed',
-    label: 'Mostly Familiar, Some Surprises',
-    description: 'Keep it comfortable with the occasional curveball',
+    label: 'onb.discMixedLabel',
+    description: 'onb.discMixedDesc',
     icon: '🎲',
   },
   {
     key: 'adventurous',
-    label: 'Take Me Somewhere New',
-    description: "Show me things I'd never have thought to pick myself",
+    label: 'onb.discNewLabel',
+    description: 'onb.discNewDesc',
     icon: '🧭',
   },
 ] as const
@@ -201,6 +203,7 @@ function OptionSelector<T extends string>({
   value: T | null
   onChange: (key: T) => void
 }) {
+  const { t } = useT()
   return (
     <div className="flex flex-col gap-3">
       {options.map(option => {
@@ -220,7 +223,7 @@ function OptionSelector<T extends string>({
               <div className="flex-1">
                 <div className="flex items-center justify-between">
                   <span className={`font-semibold text-gray-900 dark:text-white ${selected ? 'text-blue-700 dark:text-blue-300' : ''}`}>
-                    {option.label}
+                    {t(option.label as TranslationKey)}
                   </span>
                   {selected && (
                     <div className="w-5 h-5 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
@@ -229,7 +232,7 @@ function OptionSelector<T extends string>({
                   )}
                 </div>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                  {option.description}
+                  {t(option.description as TranslationKey)}
                 </p>
               </div>
             </div>
@@ -243,6 +246,7 @@ function OptionSelector<T extends string>({
 // === MAIN SURVEY ===
 
 export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyProps) {
+  const { t } = useT()
   const [step, setStep] = useState(0)
   const [selections, setSelections] = useState<SurveySelections>({
     selectedWorkIds: [],
@@ -302,7 +306,7 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
       if (!res.ok) throw new Error('Save failed')
       setStep(4)
     } catch {
-      setError("Couldn't save preferences — your feed will still work. Try again later.")
+      setError(t('onb.saveError'))
       // Auto-close after 3 s so the user isn't stuck
       setTimeout(() => onComplete(), 3000)
     } finally {
@@ -341,25 +345,25 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
             </div>
             <div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                Tell us what you like
+                {t('onb.introTitle')}
               </h2>
               <p className="text-gray-500 dark:text-gray-400 max-w-md text-sm leading-relaxed">
-                Three quick questions and your feed will be tuned to exactly what you love — fiction, poetry, science, news, whatever it is.
+                {t('onb.introBody')}
               </p>
             </div>
-            <p className="text-xs text-gray-400 dark:text-gray-400">Takes about 30 seconds</p>
+            <p className="text-xs text-gray-400 dark:text-gray-400">{t('onb.takes30')}</p>
             <div className="flex flex-col sm:flex-row gap-3 w-full max-w-sm mt-2">
               <button
                 onClick={() => setStep(1)}
                 className="flex-1 py-3 px-6 bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white font-semibold rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"
               >
-                Get Started <ArrowRightIcon className="w-4 h-4" />
+                {t('onb.getStarted')} <ArrowRightIcon className="w-4 h-4" />
               </button>
               <button
                 onClick={handleSkip}
                 className="flex-1 py-3 px-6 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors border border-gray-200 dark:border-gray-700 rounded-xl"
               >
-                Skip for now
+                {t('onb.skipForNow')}
               </button>
             </div>
           </div>
@@ -369,12 +373,12 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
         {step === 1 && (
           <div className="flex flex-col flex-1 overflow-hidden">
             <div className="p-6 pb-3 flex-shrink-0">
-              <p className="text-xs font-medium text-blue-500 uppercase tracking-wider mb-1">Step 1 of 3</p>
+              <p className="text-xs font-medium text-blue-500 uppercase tracking-wider mb-1">{t('onb.stepOf3', { n: 1 })}</p>
               <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-                Tap anything that looks interesting
+                {t('onb.step1Title')}
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                Mix freely — novels, articles, poetry, news. No right or wrong answers.
+                {t('onb.step1Sub')}
               </p>
             </div>
 
@@ -385,8 +389,8 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
                 </div>
               ) : samples.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-48 text-center text-gray-400 dark:text-gray-600">
-                  <p className="text-sm">No published content yet.</p>
-                  <p className="text-xs mt-1">We'll personalize as you explore!</p>
+                  <p className="text-sm">{t('onb.noContent')}</p>
+                  <p className="text-xs mt-1">{t('onb.personalizeHint')}</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -405,14 +409,14 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
             <div className="p-6 pt-4 border-t border-gray-100 dark:border-gray-800 flex-shrink-0 flex items-center justify-between">
               <span className="text-xs text-gray-500 dark:text-gray-400">
                 {selections.selectedWorkIds.length === 0
-                  ? 'Select anything — or skip'
-                  : `${selections.selectedWorkIds.length} selected`}
+                  ? t('onb.selectAnything')
+                  : t('onb.nSelected', { n: selections.selectedWorkIds.length })}
               </span>
               <button
                 onClick={() => setStep(2)}
                 className="py-2 px-5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all flex items-center gap-2 text-sm"
               >
-                Next <ArrowRightIcon className="w-4 h-4" />
+                {t('reader.next')} <ArrowRightIcon className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -422,10 +426,10 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
         {step === 2 && (
           <div className="flex flex-col flex-1 overflow-hidden">
             <div className="p-6 pb-4 flex-shrink-0">
-              <p className="text-xs font-medium text-blue-500 uppercase tracking-wider mb-1">Step 2 of 3</p>
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">How do you like to read?</h2>
+              <p className="text-xs font-medium text-blue-500 uppercase tracking-wider mb-1">{t('onb.stepOf3', { n: 2 })}</p>
+              <h2 className="text-xl font-bold text-gray-900 dark:text-white">{t('onb.paceTitle')}</h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                Helps us match content length and format to your style.
+                {t('onb.paceSub')}
               </p>
             </div>
             <div className="flex-1 overflow-y-auto px-6 pb-2">
@@ -440,14 +444,14 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
                 onClick={() => setStep(1)}
                 className="py-2 px-4 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 border border-gray-200 dark:border-gray-700 rounded-xl transition-colors flex items-center gap-2 text-sm"
               >
-                <ArrowLeftIcon className="w-4 h-4" /> Back
+                <ArrowLeftIcon className="w-4 h-4" /> {t('reader.back')}
               </button>
               <button
                 onClick={() => setStep(3)}
                 disabled={!canProceed()}
                 className="flex-1 py-2 px-5 bg-blue-600 hover:bg-blue-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-2 text-sm"
               >
-                Next <ArrowRightIcon className="w-4 h-4" />
+                {t('reader.next')} <ArrowRightIcon className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -457,10 +461,10 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
         {step === 3 && (
           <div className="flex flex-col flex-1 overflow-hidden">
             <div className="p-6 pb-4 flex-shrink-0">
-              <p className="text-xs font-medium text-blue-500 uppercase tracking-wider mb-1">Step 3 of 3</p>
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">How adventurous are you?</h2>
+              <p className="text-xs font-medium text-blue-500 uppercase tracking-wider mb-1">{t('onb.stepOf3', { n: 3 })}</p>
+              <h2 className="text-xl font-bold text-gray-900 dark:text-white">{t('onb.discoveryTitle')}</h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                Should we stick close to what you love, or push your boundaries?
+                {t('onb.discoverySub')}
               </p>
             </div>
             <div className="flex-1 overflow-y-auto px-6 pb-2">
@@ -482,7 +486,7 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
                 onClick={() => setStep(2)}
                 className="py-2 px-4 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 border border-gray-200 dark:border-gray-700 rounded-xl transition-colors flex items-center gap-2 text-sm"
               >
-                <ArrowLeftIcon className="w-4 h-4" /> Back
+                <ArrowLeftIcon className="w-4 h-4" /> {t('reader.back')}
               </button>
               <button
                 onClick={handleSubmit}
@@ -495,10 +499,10 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                     </svg>
-                    Building your feed…
+                    {t('onb.buildingFeed')}
                   </span>
                 ) : (
-                  <>Build My Feed <SparklesIcon className="w-4 h-4" /></>
+                  <>{t('onb.buildFeed')} <SparklesIcon className="w-4 h-4" /></>
                 )}
               </button>
             </div>
@@ -513,10 +517,10 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
             </div>
             <div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                Your feed is ready!
+                {t('onb.feedReadyTitle')}
               </h2>
               <p className="text-gray-500 dark:text-gray-400 max-w-md text-sm leading-relaxed">
-                We've tuned Chapturs to your taste. The more you read, the better it gets.
+                {t('onb.feedReadyBody')}
               </p>
               {selectedGenres.length > 0 && (
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -532,7 +536,7 @@ export default function TasteProfileSurvey({ onComplete }: TasteProfileSurveyPro
               onClick={onComplete}
               className="py-3 px-8 bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white font-semibold rounded-xl transition-all shadow-md hover:shadow-lg mt-2"
             >
-              Start Reading
+              {t('story.startReading')}
             </button>
           </div>
         )}

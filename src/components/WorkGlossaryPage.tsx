@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import GlossaryTermModal from './GlossaryTermModal'
+import { useT } from '@/components/I18nProvider'
 
 interface GlossaryTerm {
   id: string
@@ -33,6 +34,7 @@ export default function WorkGlossaryPage() {
   const params = useParams()
   const router = useRouter()
   const { toast } = useToast()
+  const { t } = useT()
   const { isAuthenticated, isLoading: userLoading } = useUser()
   const [work, setWork] = useState<Work | null>(null)
   const [terms, setTerms] = useState<GlossaryTerm[]>([])
@@ -66,14 +68,14 @@ export default function WorkGlossaryPage() {
       setTerms(termsData.entries || termsData.terms || [])
     } catch (error) {
       console.error('Failed to fetch:', error)
-      toast.error('Failed to load glossary terms.')
+      toast.error(t('extra.loadGlossaryFailed'))
     } finally {
       setLoading(false)
     }
   }
 
   const handleDelete = async (termId: string) => {
-    if (!confirm('Are you sure you want to delete this term?')) return
+    if (!confirm(t('extra.confirmDeleteTerm'))) return
 
     try {
       const res = await fetch(`/api/works/${workId}/glossary/${termId}`, {
@@ -83,10 +85,10 @@ export default function WorkGlossaryPage() {
       
       // Refresh list
       await fetchWorkAndTerms()
-      toast.success('Glossary term deleted.')
+      toast.success(t('extra.termDeleted'))
     } catch (error) {
       console.error('Failed to delete term:', error)
-      toast.error('Failed to delete term.')
+      toast.error(t('extra.deleteTermFailed'))
     }
   }
 
@@ -116,8 +118,8 @@ export default function WorkGlossaryPage() {
       <div className="max-w-7xl mx-auto p-6">
         <div className="text-center py-12">
           <FileText className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Unauthorized</h2>
-          <p className="text-gray-600 dark:text-gray-400">Please sign in to manage glossary terms.</p>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{t('dash.unauthorized')}</h2>
+          <p className="text-gray-600 dark:text-gray-400">{t('extra.signInManageGlossary')}</p>
         </div>
       </div>
     )
@@ -132,16 +134,16 @@ export default function WorkGlossaryPage() {
           className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:underline mb-4"
         >
           <ArrowLeft size={20} />
-          Back to Stories
+          {t('extra.backToStories')}
         </Link>
         
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-              {work?.title || 'Loading...'} - Glossary
+              {t('extra.glossaryTitle', { title: work?.title || t('comments.loading') })}
             </h1>
             <p className="text-gray-600 dark:text-gray-400">
-              Manage chapter-aware definitions for this story
+              {t('extra.glossarySubtitle')}
             </p>
           </div>
           <button
@@ -149,7 +151,7 @@ export default function WorkGlossaryPage() {
             className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
           >
             <Plus size={20} />
-            Add Term
+            {t('social.addTerm')}
           </button>
         </div>
       </div>
@@ -159,7 +161,7 @@ export default function WorkGlossaryPage() {
         <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Total Terms</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">{t('extra.totalTerms')}</p>
               <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{terms.length}</p>
             </div>
             <FileText className="text-blue-500" size={24} />
@@ -168,7 +170,7 @@ export default function WorkGlossaryPage() {
         <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Categories</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">{t('extra.categories')}</p>
               <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">{categories.length - 1}</p>
             </div>
             <Hash className="text-purple-500" size={24} />
@@ -177,7 +179,7 @@ export default function WorkGlossaryPage() {
         <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Avg per Chapter</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">{t('extra.avgPerChapter')}</p>
               <p className="text-2xl font-bold text-green-600 dark:text-green-400">
                 {work ? Math.round(terms.length / Math.max(1, terms.length)) : 0}
               </p>
@@ -195,7 +197,7 @@ export default function WorkGlossaryPage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400" size={20} />
             <input
               type="text"
-              placeholder="Search terms or definitions..."
+              placeholder={t('extra.searchTermsDefs')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
@@ -211,7 +213,7 @@ export default function WorkGlossaryPage() {
             >
               {categories.map(cat => (
                 <option key={cat} value={cat}>
-                  {cat === 'all' ? 'All Categories' : cat}
+                  {cat === 'all' ? t('extra.allCategories') : cat}
                 </option>
               ))}
             </select>
@@ -224,12 +226,12 @@ export default function WorkGlossaryPage() {
         <div className="bg-white dark:bg-gray-800 rounded-lg p-12 text-center border border-gray-200 dark:border-gray-700">
           <FileText className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-            {terms.length === 0 ? 'No Terms Yet' : 'No Results Found'}
+            {terms.length === 0 ? t('extra.noTermsYet') : t('extra.noResultsFound')}
           </h3>
           <p className="text-gray-600 dark:text-gray-400 mb-4">
             {terms.length === 0 
-              ? 'Start adding glossary terms to help readers understand your world.'
-              : 'Try adjusting your search or filter.'}
+              ? t('extra.noTermsDesc')
+              : t('extra.tryAdjustSearch')}
           </p>
           {terms.length === 0 && (
             <button
@@ -237,7 +239,7 @@ export default function WorkGlossaryPage() {
               className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
             >
               <Plus size={16} />
-              Add First Term
+              {t('extra.addFirstTerm')}
             </button>
           )}
         </div>
@@ -262,7 +264,7 @@ export default function WorkGlossaryPage() {
                     {term.firstMentionedChapter && (
                       <span className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
                         <BookOpen size={12} />
-                        Chapter {term.firstMentionedChapter}
+                        {t('editor.chapterN', { n: term.firstMentionedChapter })}
                       </span>
                     )}
                   </div>
@@ -270,9 +272,9 @@ export default function WorkGlossaryPage() {
                     {term.definition}
                   </p>
                   <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400">
-                    <span>Added {new Date(term.createdAt).toLocaleDateString()}</span>
+                    <span>{t('extra.addedOn', { n: new Date(term.createdAt).toLocaleDateString() })}</span>
                     {term.updatedAt !== term.createdAt && (
-                      <span>Updated {new Date(term.updatedAt).toLocaleDateString()}</span>
+                      <span>{t('extra.updatedOn', { n: new Date(term.updatedAt).toLocaleDateString() })}</span>
                     )}
                   </div>
                 </div>
@@ -282,14 +284,14 @@ export default function WorkGlossaryPage() {
                   <button
                     onClick={() => setEditingTerm(term)}
                     className="p-2 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors dark:text-blue-400"
-                    title="Edit"
+                    title={t('dash.edit')}
                   >
                     <Edit2 size={18} />
                   </button>
                   <button
                     onClick={() => handleDelete(term.id)}
                     className="p-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors dark:text-red-400"
-                    title="Delete"
+                    title={t('monet.delete')}
                   >
                     <Trash2 size={18} />
                   </button>

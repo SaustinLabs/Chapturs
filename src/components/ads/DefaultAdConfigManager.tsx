@@ -7,6 +7,8 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+import { useT } from '@/components/I18nProvider'
+import type { TranslationKey } from '@/lib/i18n'
 import { 
   Settings,
   DollarSign,
@@ -37,6 +39,7 @@ export default function DefaultAdConfigManager({
   hasCustomPlacements,
   onConfigUpdate
 }: DefaultAdConfigManagerProps) {
+  const { t } = useT()
   const [config, setConfig] = useState<DefaultAdConfiguration>({
     workId,
     hasCustomPlacements,
@@ -129,13 +132,23 @@ export default function DefaultAdConfigManager({
   }
 
   const getPlacementDescription = (placement: keyof typeof config.defaultPlacements) => {
-    const descriptions = {
-      sidebarRight: "Appears on the right side of content. Less intrusive and maintains reading flow.",
-      sidebarLeft: "Left sidebar placement. May interfere with navigation on some devices.",
-      chapterEnd: "Shows at the end of each chapter. Natural stopping point for readers.",
-      betweenChapters: "Appears between chapter transitions. Can be disruptive to binge readers."
+    const descriptions: Record<string, TranslationKey> = {
+      sidebarRight: 'tool.adDefaults.pdSidebarRight',
+      sidebarLeft: 'tool.adDefaults.pdSidebarLeft',
+      chapterEnd: 'tool.adDefaults.pdChapterEnd',
+      betweenChapters: 'tool.adDefaults.pdBetweenChapters'
     }
-    return descriptions[placement]
+    return t(descriptions[placement])
+  }
+
+  const getPlacementName = (placement: keyof typeof config.defaultPlacements) => {
+    const names: Record<string, TranslationKey> = {
+      sidebarRight: 'tool.adDefaults.phSidebarRight',
+      sidebarLeft: 'tool.adDefaults.phSidebarLeft',
+      chapterEnd: 'tool.adDefaults.phChapterEnd',
+      betweenChapters: 'tool.adDefaults.phBetweenChapters'
+    }
+    return t(names[placement])
   }
 
   if (isLoading) {
@@ -158,12 +171,12 @@ export default function DefaultAdConfigManager({
         <div>
           <h3 className="text-lg font-semibold text-gray-900 flex items-center space-x-2 dark:text-gray-100">
             <Settings size={20} />
-            <span>Default Ad Settings</span>
+            <span>{t('tool.adDefaults.title')}</span>
           </h3>
           <p className="text-sm text-gray-600 mt-1 dark:text-gray-400">
             {hasCustomPlacements 
-              ? "Custom placements override these defaults"
-              : "These settings apply since no custom ad placements are configured"}
+              ? t('tool.adDefaults.customOverride')
+              : t('tool.adDefaults.noCustom')}
           </p>
         </div>
         
@@ -171,7 +184,7 @@ export default function DefaultAdConfigManager({
           <div className="text-2xl font-bold text-green-600 dark:text-green-400">
             ${estimateMonthlyRevenue().toFixed(0)}
           </div>
-          <div className="text-sm text-gray-500 dark:text-gray-400">Est. monthly revenue</div>
+          <div className="text-sm text-gray-500 dark:text-gray-400">{t('tool.adDefaults.estMonthly')}</div>
         </div>
       </div>
 
@@ -180,10 +193,9 @@ export default function DefaultAdConfigManager({
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-start space-x-3">
           <AlertCircle className="text-blue-600 flex-shrink-0 mt-0.5 dark:text-blue-400" size={18} />
           <div>
-            <h4 className="font-medium text-blue-900">Using Default Ad Placements</h4>
+            <h4 className="font-medium text-blue-900">{t('tool.adDefaults.usingDefaults')}</h4>
             <p className="text-sm text-blue-800 mt-1 dark:text-blue-200">
-              Since you haven't set up custom ad placements, we're using these default settings to ensure 
-              your content is monetized. You can customize placements in the Ads tab for more control.
+              {t('tool.adDefaults.usingDefaultsDesc')}
             </p>
           </div>
         </div>
@@ -193,23 +205,23 @@ export default function DefaultAdConfigManager({
       <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
         <h4 className="font-medium text-gray-900 mb-3 flex items-center space-x-2 dark:text-gray-100">
           <DollarSign size={18} />
-          <span>Revenue Sharing</span>
+          <span>{t('tool.adDefaults.revenueSharing')}</span>
         </h4>
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-gray-700 dark:text-gray-300">Your share:</span>
+            <span className="text-sm text-gray-700 dark:text-gray-300">{t('tool.adDefaults.yourShare')}</span>
             <span className="font-semibold text-green-600 dark:text-green-400">
               {Math.round(config.creatorRevenueShare * 100)}%
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-sm text-gray-700 dark:text-gray-300">Platform share:</span>
+            <span className="text-sm text-gray-700 dark:text-gray-300">{t('tool.adDefaults.platformShare')}</span>
             <span className="font-semibold text-gray-600 dark:text-gray-400">
               {Math.round(config.platformRevenueShare * 100)}%
             </span>
           </div>
           <div className="text-xs text-gray-500 dark:text-gray-400">
-            Revenue sharing covers platform maintenance, hosting, and payment processing.
+            {t('tool.adDefaults.revenueSharingNote')}
           </div>
         </div>
       </div>
@@ -218,7 +230,7 @@ export default function DefaultAdConfigManager({
       <div>
         <h4 className="font-medium text-gray-900 mb-4 flex items-center space-x-2 dark:text-gray-100">
           <Target size={18} />
-          <span>Default Ad Placements</span>
+          <span>{t('tool.adDefaults.defaultPlacements')}</span>
         </h4>
         
         <div className="space-y-4">
@@ -239,7 +251,7 @@ export default function DefaultAdConfigManager({
                   
                   <div>
                     <h5 className="font-medium text-gray-900 capitalize dark:text-gray-100">
-                      {placement.replace(/([A-Z])/g, ' $1').toLowerCase()}
+                      {getPlacementName(placement as keyof typeof config.defaultPlacements)}
                     </h5>
                     <p className="text-sm text-gray-600 mt-1 dark:text-gray-400">
                       {getPlacementDescription(placement as keyof typeof config.defaultPlacements)}
@@ -250,9 +262,9 @@ export default function DefaultAdConfigManager({
               
               <div className="text-right ml-4">
                 <div className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                  ${enabled ? '15' : '0'}/month
+                  {t('tool.adDefaults.perMonth', { amount: enabled ? '15' : '0' })}
                 </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">estimated</div>
+                <div className="text-xs text-gray-500 dark:text-gray-400">{t('tool.adDefaults.estimated')}</div>
               </div>
             </div>
           ))}
@@ -263,14 +275,14 @@ export default function DefaultAdConfigManager({
       <div>
         <h4 className="font-medium text-gray-900 mb-4 flex items-center space-x-2 dark:text-gray-100">
           <Eye size={18} />
-          <span>Content Preferences</span>
+          <span>{t('tool.adDefaults.contentPrefs')}</span>
         </h4>
         
         <div className="space-y-3">
           <label className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700">
             <div>
-              <span className="font-medium text-gray-900 dark:text-gray-100">External Advertiser Ads</span>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Third-party advertisements from external companies</p>
+              <span className="font-medium text-gray-900 dark:text-gray-100">{t('tool.adDefaults.extAds')}</span>
+              <p className="text-sm text-gray-600 dark:text-gray-400">{t('tool.adDefaults.extAdsDesc')}</p>
             </div>
             <button
               onClick={() => updateSetting('allowExternalAds', !config.allowExternalAds)}
@@ -285,8 +297,8 @@ export default function DefaultAdConfigManager({
           
           <label className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700">
             <div>
-              <span className="font-medium text-gray-900 dark:text-gray-100">Creator Recommendations</span>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Story recommendations from fellow creators</p>
+              <span className="font-medium text-gray-900 dark:text-gray-100">{t('tool.adDefaults.creatorRecs')}</span>
+              <p className="text-sm text-gray-600 dark:text-gray-400">{t('tool.adDefaults.creatorRecsDesc')}</p>
             </div>
             <button
               onClick={() => updateSetting('allowCreatorRecommendations', !config.allowCreatorRecommendations)}
@@ -301,8 +313,8 @@ export default function DefaultAdConfigManager({
           
           <label className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700">
             <div>
-              <span className="font-medium text-gray-900 dark:text-gray-100">Platform Promoted Content</span>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Platform-curated story recommendations and features</p>
+              <span className="font-medium text-gray-900 dark:text-gray-100">{t('tool.adDefaults.platformPromos')}</span>
+              <p className="text-sm text-gray-600 dark:text-gray-400">{t('tool.adDefaults.platformPromosDesc')}</p>
             </div>
             <button
               onClick={() => updateSetting('allowPlatformAds', !config.allowPlatformAds)}
@@ -321,7 +333,7 @@ export default function DefaultAdConfigManager({
       <div className="bg-green-50 border border-green-200 rounded-lg p-4">
         <h4 className="font-medium text-green-900 mb-3 flex items-center space-x-2">
           <BarChart3 size={18} />
-          <span>Performance Estimate</span>
+          <span>{t('tool.adDefaults.perfEstimate')}</span>
         </h4>
         
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
@@ -329,24 +341,24 @@ export default function DefaultAdConfigManager({
             <div className="font-semibold text-green-800 dark:text-green-200">
               {Object.values(config.defaultPlacements).filter(Boolean).length}
             </div>
-            <div className="text-green-600 dark:text-green-400">Active placements</div>
+            <div className="text-green-600 dark:text-green-400">{t('tool.adDefaults.activePlacements')}</div>
           </div>
           
           <div className="text-center">
             <div className="font-semibold text-green-800 dark:text-green-200">~2,000</div>
-            <div className="text-green-600 dark:text-green-400">Monthly impressions</div>
+            <div className="text-green-600 dark:text-green-400">{t('tool.adDefaults.monthlyImpressions')}</div>
           </div>
           
           <div className="text-center">
             <div className="font-semibold text-green-800 dark:text-green-200">~4%</div>
-            <div className="text-green-600 dark:text-green-400">Expected CTR</div>
+            <div className="text-green-600 dark:text-green-400">{t('tool.adDefaults.expectedCtr')}</div>
           </div>
           
           <div className="text-center">
             <div className="font-semibold text-green-800 dark:text-green-200">
               ${estimateMonthlyRevenue().toFixed(0)}
             </div>
-            <div className="text-green-600 dark:text-green-400">Monthly revenue</div>
+            <div className="text-green-600 dark:text-green-400">{t('tool.adDefaults.monthlyRevenue')}</div>
           </div>
         </div>
       </div>
@@ -361,12 +373,12 @@ export default function DefaultAdConfigManager({
           {isSaving ? (
             <>
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-              <span>Saving...</span>
+              <span>{t('monet.saving')}</span>
             </>
           ) : (
             <>
               <CheckCircle size={16} />
-              <span>Save Configuration</span>
+              <span>{t('tool.adDefaults.saveConfig')}</span>
             </>
           )}
         </button>
@@ -375,9 +387,7 @@ export default function DefaultAdConfigManager({
       {/* Info Footer */}
       <div className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3 dark:text-gray-400">
         <Clock size={14} className="inline mr-1" />
-        All content on Chapturs includes ads to support creators and platform operations. 
-        Creators enrolled in our monetization program receive revenue share from ads on their content.
-        You can upgrade to custom ad placements anytime for more control and potentially higher earnings.
+        {t('tool.adDefaults.footer')}
       </div>
     </div>
   )

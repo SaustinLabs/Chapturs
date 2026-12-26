@@ -1,41 +1,56 @@
 import { Metadata } from 'next'
+import { getServerT } from '@/lib/i18n-server'
+import { alternateLanguages, translate } from '@/lib/i18n'
+import { getServerLocale } from '@/lib/i18n-server'
+import { OG_LOCALES } from '@/lib/metadata-i18n'
 
-export const metadata: Metadata = {
-  title: 'About | Chapturs',
-  description: 'Learn about Chapturs - the platform connecting creators and readers through webnovels.',
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getServerLocale()
+  return {
+    title: translate(locale, 'meta.about.title'),
+    description: translate(locale, 'meta.about.description'),
+    alternates: { canonical: 'https://chapturs.com/about', languages: alternateLanguages('/about') },
+    openGraph: {
+      title: translate(locale, 'meta.about.title'),
+      description: translate(locale, 'meta.about.description'),
+      url: 'https://chapturs.com/about',
+      locale: OG_LOCALES[locale],
+    },
+  }
 }
 
-export default function About() {
+export default async function About() {
+  const t = await getServerT()
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 prose dark:prose-invert">
-      <h1>About Chapturs</h1>
+      <h1>{t('hero.about')}</h1>
       
-      <h2>Our Mission</h2>
+      <h2>{t('pages.about.mission')}</h2>
       <p>
-        Chapturs connects creators and readers through the power of serialized storytelling. We believe every story deserves an audience, and every creator deserves to be fairly compensated for their work.
+        {t('pages.about.missionBody')}
       </p>
 
-      <h2>For Readers</h2>
+      <h2>{t('pages.about.forReaders')}</h2>
       <p>
-        Discover new stories across genres—from fantasy and romance to sci-fi and horror. Follow your favorite creators, get notified when new chapters drop, and support the authors you love.
+        {t('pages.about.forReadersBody')}
       </p>
 
-      <h2>For Creators</h2>
+      <h2>{t('pages.about.forCreators')}</h2>
       <p>
-        Publish your work, build your audience, and earn revenue through our creator monetization program. With transparent revenue sharing and powerful analytics, Chapturs gives you the tools to turn your passion into a sustainable creative career.
+        {t('pages.about.forCreatorsBody')}
       </p>
 
-      <h2>Our Values</h2>
+      <h2>{t('pages.about.values')}</h2>
       <ul>
-        <li><strong>Creator-first:</strong> 70% of ad revenue goes directly to creators.</li>
-        <li><strong>Quality content:</strong> We invest in content moderation and quality tools.</li>
-        <li><strong>Community:</strong> Stories bring people together. We build for connection.</li>
-        <li><strong>Transparency:</strong> Clear policies, fair terms, honest communication.</li>
+        <li><strong>{t('pages.about.v1Title')}</strong> {t('pages.about.v1Body')}</li>
+        <li><strong>{t('pages.about.v2Title')}</strong> {t('pages.about.v2Body')}</li>
+        <li><strong>{t('pages.about.v3Title')}</strong> {t('pages.about.v3Body')}</li>
+        <li><strong>{t('pages.about.v4Title')}</strong> {t('pages.about.v4Body')}</li>
       </ul>
 
-      <h2>Contact</h2>
+      <h2>{t('pages.about.contact')}</h2>
       <p>
-        Questions? Visit our <a href="/contact">contact page</a> to reach the right team.
+        {t('pages.about.contactPre')}<a href="/contact">{t('pages.about.contactLink')}</a>{t('pages.about.contactPost')}
       </p>
     </div>
   )

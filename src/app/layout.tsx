@@ -5,7 +5,9 @@ import './globals.css'
 import { AuthProvider } from '@/components/AuthProvider'
 import { ToastProvider } from '@/components/ui/Toast'
 import { I18nProvider } from '@/components/I18nProvider'
-import { LOCALE_COOKIE, isLocale, DEFAULT_LOCALE, alternateLanguages } from '@/lib/i18n'
+import { LOCALE_COOKIE, isLocale, DEFAULT_LOCALE, alternateLanguages, translate } from '@/lib/i18n'
+import { getServerLocale } from '@/lib/i18n-server'
+import { OG_LOCALES } from '@/lib/metadata-i18n'
 import { validateEnvironment } from '@/lib/config'
 import { auth } from '@/auth-edge'
 import ChunkRecovery from '@/components/ChunkRecovery'
@@ -21,59 +23,63 @@ const inter = localFont({
 })
 
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://chapturs.com'),
-  title: {
-    template: '%s | Chapturs',
-    default: 'Chapturs - Connect with creators and stories',
-  },
-  description: 'Read and write webnovels on Chapturs — the creator-first platform where 70% of ad revenue goes directly to authors. Discover your next favourite story today.',
-  icons: {
-    icon: '/logo.png',
-    apple: '/logo.png',
-  },
-  openGraph: {
-    title: 'Chapturs',
-    description: 'Read and write webnovels on Chapturs — the creator-first platform where 70% of ad revenue goes directly to authors.',
-    url: 'https://chapturs.com',
-    siteName: 'Chapturs',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Chapturs — Read and write webnovels',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Chapturs — Read & Write Webnovels',
-    description: 'Read and write webnovels on Chapturs — the creator-first platform where 70% of ad revenue goes directly to authors.',
-    images: ['/og-image.jpg'],
-  },
-  alternates: {
-    canonical: 'https://chapturs.com',
-    languages: alternateLanguages('/'),
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getServerLocale()
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key)
+  return {
+    metadataBase: new URL('https://chapturs.com'),
+    title: {
+      template: '%s | Chapturs',
+      default: t('meta.home.title'),
+    },
+    description: t('meta.home.description'),
+    icons: {
+      icon: '/logo.png',
+      apple: '/logo.png',
+    },
+    openGraph: {
+      title: 'Chapturs',
+      description: t('meta.home.ogDescription'),
+      url: 'https://chapturs.com',
+      siteName: 'Chapturs',
+      images: [
+        {
+          url: '/og-image.jpg',
+          width: 1200,
+          height: 630,
+          alt: t('meta.home.ogImageAlt'),
+        },
+      ],
+      locale: OG_LOCALES[locale],
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: t('meta.home.twitterTitle'),
+      description: t('meta.home.ogDescription'),
+      images: ['/og-image.jpg'],
+    },
+    alternates: {
+      canonical: 'https://chapturs.com',
+      languages: alternateLanguages('/'),
+    },
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
     },
-  },
-  verification: {
-    other: {
-      'google-adsense-account': 'ca-pub-5320775955237091',
+    verification: {
+      other: {
+        'google-adsense-account': 'ca-pub-5320775955237091',
+      },
     },
-  },
+  }
 }
 
 // Validate environment on startup
