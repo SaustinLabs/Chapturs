@@ -1958,12 +1958,44 @@ model AdImpression {
   @@map("ad_impressions")
 }
 
+// Daily roll-ups written by the retention job (/api/cron/retention) before raw
+// ad_impressions / reading_sessions rows older than the window are pruned.
+// Keeps long-term totals without keeping every event row forever.
+model AdDailyRollup {
+  day         DateTime // UTC midnight
+  workId      String
+  language    String   @default("en")
+  impressions Int      @default(0)
+  clicks      Int      @default(0)
+  revenue     Float    @default(0)
+
+  @@id([day, workId, language])
+  @@index([workId, day])
+  @@map("ad_daily_rollups")
+}
+
+model ReadingDailyRollup {
+  day             DateTime // UTC midnight
+  userId          String
+  workId          String
+  sessions        Int      @default(0)
+  durationSeconds Int      @default(0)
+  wordsRead       Int      @default(0)
+
+  @@id([day, userId, workId])
+  @@index([userId, day])
+  @@index([workId, day])
+  @@map("reading_daily_rollups")
+}
+
 // Per-impression revenue split ledger: who got paid what from each settled impression.
 // Owner = the work's author; collaborators = active WorkCollaborator rows with a revenueShare;
 // translator = the user credited with the fan translation in the language being read.
 model RevenueSplit {
-  id            String   @id @default(cuid())
-  impressionId  String
+  id            String    @id @default(cuid())
+  // Nullable + ON DELETE SET NULL: the retention job prunes raw ad_impressions
+  // after rolling them up, and the money ledger must outlive the event row.
+  impressionId  String?
   workId        String
   sectionId     String
   payeeUserId   String
@@ -1971,9 +2003,9 @@ model RevenueSplit {
   role          String // 'owner' | 'collaborator' | 'translator'
   sharePct      Float // percent of this impression's creator pool
   amount        Float // USD credited to the payee (sum of amounts + platform share = impression.revenue)
-  createdAt     DateTime @default(now())
+  createdAt     DateTime  @default(now())
 
-  impression  AdImpression @relation(fields: [impressionId], references: [id], onDelete: Cascade)
+  impression  AdImpression? @relation(fields: [impressionId], references: [id], onDelete: SetNull)
   payeeUser   User         @relation("RevenueSplitPayeeUser", fields: [payeeUserId], references: [id], onDelete: Cascade)
   payeeAuthor Author       @relation("RevenueSplitPayeeAuthor", fields: [payeeAuthorId], references: [id], onDelete: Cascade)
 

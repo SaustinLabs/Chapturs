@@ -35,6 +35,18 @@ export async function GET(req: NextRequest) {
       _count: true,
     })
 
+    // Rolled-up history from the retention job (raw sessions older than the
+    // retention window are deleted after being aggregated into these rows).
+    const rollupAgg = await prisma.readingDailyRollup.aggregate({
+      where: { userId },
+      _sum: { sessions: true, durationSeconds: true, wordsRead: true },
+    })
+    const rollupDaily = await prisma.readingDailyRollup.groupBy({
+      by: ['day'],
+      where: { userId, day: { gte: ninetyDaysAgo } },
+      _sum: { sessions: true, durationSeconds: true, wordsRead: true },
+    })
+
     // ── 2. Distinct works read ──
     const worksRead = await prisma.readingHistory.count({
       where: { userId },
@@ -54,6 +66,9 @@ export async function GET(req: NextRequest) {
     const readingDays = new Set<string>()
     recentSessions.forEach(s => {
       readingDays.add(s.sessionStart.toISOString().slice(0, 10))
+    })
+    rollupDaily.forEach(r => {
+      readingDays.add(r.day.toISOString().slice(0, 10))
     })
 
     // Calculate streak: count backward from today
@@ -93,6 +108,15 @@ export async function GET(req: NextRequest) {
       existing.minutes += Math.round((row._sum.durationSeconds || 0) / 60)
       existing.words += row._sum.wordsRead || 0
       existing.sessions += row._count
+      heatmapMap.set(day, existing)
+    })
+
+    rollupDaily.forEach(row => {
+      const day = row.day.toISOString().slice(0, 10)
+      const existing = heatmapMap.get(day) || { minutes: 0, words: 0, sessions: 0 }
+      existing.minutes += Math.round((row._sum.durationSeconds || 0) / 60)
+      existing.words += row._sum.wordsRead || 0
+      existing.sessions += row._sum.sessions || 0
       heatmapMap.set(day, existing)
     })
 
@@ -157,8 +181,11 @@ export async function GET(req: NextRequest) {
     }))
 
     // ── 7. Compose response ──
-    const totalMinutes = Math.round((sessionAgg._sum.durationSeconds || 0) / 60)
-    const totalWords = sessionAgg._sum.wordsRead || 0
+    const totalDurationSeconds =
+      (sessionAgg._sum.durationSeconds || 0) + (rollupAgg._sum.durationSeconds || 0)
+    const totalMinutes = Math.round(totalDurationSeconds / 60)
+    const totalWords = (sessionAgg._sum.wordsRead || 0) + (rollupAgg._sum.wordsRead || 0)
+    const totalSessions = sessionAgg._count + (rollupAgg._sum.sessions || 0)
 
     return NextResponse.json({
       success: true,
@@ -167,7 +194,7 @@ export async function GET(req: NextRequest) {
         totalMinutes,
         totalHours: Math.round(totalMinutes / 60 * 10) / 10,
         totalWords,
-        totalSessions: sessionAgg._count,
+        totalSessions,
         currentStreak: streak,
         longestStreak: streak, // Would need separate logic for all-time; using current for MVP
         heatmap,
