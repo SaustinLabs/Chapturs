@@ -4,6 +4,7 @@ import HomeHero from '@/components/HomeHero'
 import HomeWelcome from '@/components/HomeWelcome'
 import NewAndPromisingSection from '@/components/NewAndPromisingSection'
 import InfiniteFeed from '@/components/InfiniteFeed'
+import ClassicsShelf from '@/components/ClassicsShelf'
 import ErrorBoundary from '@/components/ErrorBoundary'
 import { getServerT } from '@/lib/i18n-server'
 import Link from 'next/link'
@@ -55,6 +56,12 @@ export default async function Home() {
         {/* Infinite Feed — client component, hydrates after server render */}
         <ErrorBoundary name="Feed">
           <InfiniteFeed hubMode="reader" />
+        </ErrorBoundary>
+
+        {/* Classics shelf — separate row of public-domain classics (demoted out
+            of the main feed but kept on the page so a small catalog still feels full) */}
+        <ErrorBoundary name="ClassicsShelf">
+          <ClassicsShelf />
         </ErrorBoundary>
       </div>
     </AppLayout>

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { saveFeedSnapshot, getFeedSnapshot } from '@/lib/feedCache'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import { FeedItem } from '@/types'
 import FeedCard from './FeedCard'
@@ -513,6 +514,9 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
             <FeedCard item={item} recommendationRank={index + 1} />
           </div>
         ))}
+        {!loading && !hasMore && hubMode === 'reader' && items.length > 0 && items.length < 12 && (
+          <FeedFillerCards />
+        )}
       </div>
 
       {loading && (
@@ -546,5 +550,44 @@ export default function InfiniteFeed({ hubMode }: InfiniteFeedProps) {
 
       {hasMore && <div ref={sentinelRef} className="h-px" aria-hidden="true" />}
     </div>
+  )
+}
+
+
+/**
+ * Sparse-catalog filler: when the real feed runs out early the grid would end
+ * in a small empty page. These cards fill the remaining slots with honest CTAs
+ * ("your story here", Living Worlds, the Classics library, contests) instead
+ * of fake content or dead space.
+ */
+function FeedFillerCards() {
+  const { t } = useT()
+  const cards = [
+    { key: 'write', emoji: '\u270D\uFE0F', href: '/creator', title: t('filler.writeTitle'), desc: t('filler.writeDesc'), cta: t('filler.writeCta') },
+    { key: 'worlds', emoji: '\uD83C\uDF0D', href: '/worlds', title: t('filler.worldTitle'), desc: t('filler.worldDesc'), cta: t('filler.worldCta') },
+    { key: 'classics', emoji: '\uD83D\uDCDA', href: '/classics', title: t('filler.classicsTitle'), desc: t('filler.classicsDesc'), cta: t('filler.classicsCta') },
+    { key: 'contests', emoji: '\uD83C\uDFC6', href: '/contests', title: t('filler.contestsTitle'), desc: t('filler.contestsDesc'), cta: t('filler.contestsCta') },
+  ]
+  return (
+    <>
+      {cards.map((c) => (
+        <Link
+          key={c.key}
+          href={c.href}
+          className="group flex flex-col justify-between rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 bg-gray-50/70 dark:bg-gray-900/40 p-5 min-h-[220px] hover:border-blue-500 dark:hover:border-blue-400 transition-colors"
+        >
+          <div>
+            <div className="text-3xl mb-3" aria-hidden>{c.emoji}</div>
+            <h3 className="text-base font-bold text-gray-900 dark:text-white mb-1.5 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+              {c.title}
+            </h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{c.desc}</p>
+          </div>
+          <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-blue-600 dark:text-blue-400">
+            {c.cta} <span aria-hidden>→</span>
+          </span>
+        </Link>
+      ))}
+    </>
   )
 }
