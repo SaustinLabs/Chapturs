@@ -1,6 +1,7 @@
 export const runtime = 'nodejs'
 
 import { NextResponse } from 'next/server'
+import { penNameOf } from '@/lib/penName'
 import { prisma } from '@/lib/database/PrismaService'
 
 export interface SampleWork {
@@ -46,7 +47,7 @@ export async function GET() {
       })(),
       formatType: w.formatType,
       authorName:
-        w.author?.user?.displayName ||
+        penNameOf(w.author) ||
         w.author?.user?.username ||
         'Unknown',
     }))

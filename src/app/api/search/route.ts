@@ -1,5 +1,6 @@
 import { workStatistics } from '@/lib/workStats'
 import { CLASSICS_AUTHOR_EMAIL } from '@/lib/classics'
+import { penNameOf } from '@/lib/penName'
 export const runtime = 'nodejs'
 
 import { NextRequest } from 'next/server'
@@ -102,7 +103,7 @@ export async function GET(request: NextRequest) {
           author: {
             id: work.author.id,
             username: work.author.user.username,
-            displayName: work.author.user.displayName,
+            displayName: penNameOf(work.author, work.author.user.username),
             avatar: work.author.user.avatar,
             verified: work.author.verified,
           },

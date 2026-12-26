@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { penNameOf } from '@/lib/penName'
 import { useParams, useRouter } from 'next/navigation'
 import AppLayout from '@/components/AppLayout'
 import { useUser } from '@/hooks/useUser'
@@ -450,7 +451,7 @@ export default function EditWorkPage() {
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">{p.title}</p>
                       <p className="text-xs text-gray-500 truncate dark:text-gray-400">
-                        {p.author?.user?.displayName ?? p.author?.user?.username ?? ''}
+                        {penNameOf(p.author, p.author?.user?.username ?? '')}
                       </p>
                     </div>
                     <button
@@ -693,7 +694,7 @@ function PromotionSection({ workId }: { workId: string }) {
             {t('work.promoting', { n: promoWork.title })}
           </p>
           <p className="text-xs text-gray-500 dark:text-gray-400">
-            {promoWork.authorProfile?.user?.displayName || promoWork.author?.user?.displayName || t('work.unknownAuthor')}
+            {penNameOf(promoWork.authorProfile || promoWork.author, t('work.unknownAuthor'))}
           </p>
           <textarea
             value={promoBlurb}
@@ -747,7 +748,7 @@ function PromotionSection({ workId }: { workId: string }) {
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">{w.title}</p>
                   <p className="text-xs text-gray-500 truncate dark:text-gray-400">
-                    {w.author?.user?.displayName || w.author?.user?.username || w.authorName || ''}
+                    {penNameOf(w.author, w.authorName || '')}
                   </p>
                 </div>
                 <span className="text-xs text-indigo-500 font-medium flex-shrink-0">{t('work.promote')}</span>

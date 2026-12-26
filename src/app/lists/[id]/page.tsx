@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { penNameOf } from '@/lib/penName'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -160,7 +161,7 @@ export default async function ReadingListPage({ params }: Props) {
 
               const coverSrc = work.coverImage ? resolveCoverSrc(work.id, work.coverImage) : null
               const authorName =
-                work.author?.user?.displayName || work.author?.user?.username || ''
+                penNameOf(work.author, work.author?.user?.username || '')
 
               return (
                 <Link key={item.id} href={`/story/${work.id}`} className="group">

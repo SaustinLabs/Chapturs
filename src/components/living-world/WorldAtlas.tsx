@@ -1,6 +1,7 @@
 'use client'
 
 import { useT } from '@/components/I18nProvider'
+import { penNameOf } from '@/lib/penName'
 
 interface Work {
   id: string
@@ -76,7 +77,7 @@ export default function WorldAtlas({ world, works }: Props) {
                   {work.title}
                 </p>
                 <p className="text-xs text-gray-500 mt-1 line-clamp-1 dark:text-gray-400">
-                  {work.author.user.displayName ?? work.author.user.username}
+                  {penNameOf(work.author, work.author.user.username)}
                 </p>
                 {genres.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1">
