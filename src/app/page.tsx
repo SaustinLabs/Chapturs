@@ -5,8 +5,11 @@ import HomeWelcome from '@/components/HomeWelcome'
 import NewAndPromisingSection from '@/components/NewAndPromisingSection'
 import InfiniteFeed from '@/components/InfiniteFeed'
 import ErrorBoundary from '@/components/ErrorBoundary'
+import { getServerT } from '@/lib/i18n-server'
+import Link from 'next/link'
 
 export default async function Home() {
+  const t = await getServerT()
   const session = await auth()
   const isAuthenticated = !!session?.user
   const userName =
@@ -29,6 +32,22 @@ export default async function Home() {
         ) : (
           <HomeHero />
         )}
+
+        {/* Living Worlds promo strip */}
+        <Link
+          href="/worlds"
+          className="group mt-6 mb-2 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 rounded-xl border border-indigo-800 bg-gradient-to-r from-indigo-950 via-gray-900 to-gray-900 px-5 py-4 hover:border-indigo-500 transition-colors"
+        >
+          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-indigo-300 shrink-0">
+            <span aria-hidden>🌍</span> {t('wv.badge')}
+          </span>
+          <span className="text-sm text-gray-200 leading-relaxed flex-1">
+            {t('wv.featureLivingDesc')}
+          </span>
+          <span className="text-sm font-medium text-indigo-300 group-hover:text-indigo-200 shrink-0">
+            {t('wv.browseWorlds')} →
+          </span>
+        </Link>
 
         {/* New & Promising — horizontal scroll strip of recent works */}
         <NewAndPromisingSection />

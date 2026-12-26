@@ -13,6 +13,11 @@ export const WORLD_SELECT = {
   coverImage: true,
   status: true,
   founderId: true,
+  openForRequests: true,
+  maxChapterChars: true,
+  minChapterChars: true,
+  maxChaptersPerWeek: true,
+  maxWorksPerWriter: true,
   createdAt: true,
   updatedAt: true,
   founder: {

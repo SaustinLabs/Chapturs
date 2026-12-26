@@ -148,6 +148,8 @@ model User {
   contradictionsResolved LoreContradictionFlag[] @relation("ContradictionResolver")
   worldCouncilMemberships WorldCouncilMember[] @relation("WorldCouncilMember")
   worldCouncilVotes    WorldCouncilVote[]     @relation("WorldCouncilVoter")
+  worldJoinRequests    WorldJoinRequest[]     @relation("WorldJoinRequester")
+  worldJoinReviews     WorldJoinRequest[]     @relation("WorldJoinReviewer")
 
   @@map("users")
 }
@@ -337,6 +339,7 @@ model Work {
   canonEntriesSourced   CanonEntry[]            @relation("CanonEntryWork")
   contradictionsSourced LoreContradictionFlag[] @relation("ContradictionWork")
   canonCharactersFirstAppearance CanonCharacter[] @relation("CanonCharacterFirstWork")
+  joinRequests          WorldJoinRequest[]      @relation("WorldJoinWork")
 
   @@index([authorId])
   @@index([livingWorldId])
@@ -2346,6 +2349,13 @@ model LivingWorld {
   status       String  @default("active") // 'active' | 'archived'
   founderId    String  // References User.id
 
+  // World rules (enforced on publish/attach — see src/lib/living-world/limits.ts)
+  openForRequests    Boolean @default(true)
+  maxChapterChars    Int     @default(15000)
+  minChapterChars    Int     @default(1500)
+  maxChaptersPerWeek Int     @default(1)
+  maxWorksPerWriter  Int     @default(2)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -2356,6 +2366,7 @@ model LivingWorld {
   contradictions LoreContradictionFlag[]
   councilVotes   WorldCouncilVote[]
   councilMembers WorldCouncilMember[]
+  joinRequests   WorldJoinRequest[]
 
   @@index([founderId])
   @@map("living_worlds")
@@ -2482,6 +2493,32 @@ model WorldCouncilVote {
   @@index([worldId, targetType, targetId])
   @@index([voterId])
   @@map("world_council_votes")
+}
+
+// A writer's request to join a Living World with a specific work. Approved by
+// the world founder/council, which admits them as a 'contributor' member and
+// attaches the work to the world.
+model WorldJoinRequest {
+  id           String    @id @default(cuid())
+  worldId      String
+  userId       String
+  workId       String?
+  message      String?
+  status       String    @default("pending") // 'pending' | 'approved' | 'rejected'
+  reviewedById String?
+  reviewedAt   DateTime?
+  reviewNote   String?
+  createdAt    DateTime  @default(now())
+
+  world      LivingWorld @relation(fields: [worldId], references: [id], onDelete: Cascade)
+  user       User        @relation("WorldJoinRequester", fields: [userId], references: [id], onDelete: Cascade)
+  work       Work?       @relation("WorldJoinWork", fields: [workId], references: [id], onDelete: SetNull)
+  reviewedBy User?       @relation("WorldJoinReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([worldId, status])
+  @@index([userId])
+  @@index([workId])
+  @@map("world_join_requests")
 }
 
 model TrendingMetric {

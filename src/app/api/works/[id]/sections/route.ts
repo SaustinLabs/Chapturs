@@ -1,11 +1,12 @@
 export const runtime = 'nodejs'
 
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse, after } from 'next/server'
 import { auth } from '@/auth'
 import DatabaseService, { prisma } from '../../../../../lib/database/PrismaService'
 import { ContentValidationService } from '../../../../../lib/ContentValidationService'
 import { logCollaborationActivity } from '../../../../../lib/collaborationActivity'
 import { checkChapterMilestones, openFirstReaderWindow, checkAndAwardFoundingCreator } from '@/lib/achievements/points'
+import { runLivingWorldPostPublish } from '@/lib/living-world/contradiction-scanner'
 
 interface RouteParams {
   params: Promise<{
@@ -143,6 +144,25 @@ export async function POST(request: NextRequest, props: RouteParams) {
       }
     }
 
+    // Living World rules: chapter length + weekly quota (server-side, never UI-only)
+    if (status === 'published' && work.livingWorldId) {
+      const { limitsFromWorld, validateWorldChapterLength, validateWorldWeeklyQuota } = await import('@/lib/living-world/limits')
+      const { extractPlainText } = await import('@/lib/content-hash')
+      const world = await prisma.livingWorld.findUnique({
+        where: { id: work.livingWorldId },
+        select: { openForRequests: true, maxChapterChars: true, minChapterChars: true, maxChaptersPerWeek: true, maxWorksPerWriter: true },
+      })
+      const limits = limitsFromWorld(world)
+      const lengthCheck = validateWorldChapterLength(limits, extractPlainText(content).length)
+      if (!lengthCheck.ok) {
+        return NextResponse.json({ error: lengthCheck.error, code: lengthCheck.code, ...lengthCheck.details }, { status: 400 })
+      }
+      const quotaCheck = await validateWorldWeeklyQuota(work.livingWorldId, limits, dbUserId)
+      if (!quotaCheck.ok) {
+        return NextResponse.json({ error: quotaCheck.error, code: quotaCheck.code, ...quotaCheck.details }, { status: 429 })
+      }
+    }
+
     // Create section using DatabaseService
     const sectionData = {
       title,
@@ -192,6 +212,14 @@ export async function POST(request: NextRequest, props: RouteParams) {
       checkChapterMilestones(dbUserId, section.id).catch(() => {})
       // #101: Open first reader window (5-min claim period)
       openFirstReaderWindow(section.id).catch(() => {})
+
+      // Living World: contradiction scan + lore extraction run after the response
+      // (advisory only — flags/entries land in the world console for the council).
+      if (work.livingWorldId) {
+        after(async () => {
+          await runLivingWorldPostPublish(section.id)
+        })
+      }
     }
 
     return NextResponse.json({

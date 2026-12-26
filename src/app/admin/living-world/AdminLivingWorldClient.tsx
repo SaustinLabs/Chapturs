@@ -29,9 +29,19 @@ interface Contradiction {
   flaggedSection?: { id: string; title: string } | null
 }
 
+interface JoinRequest {
+  id: string
+  message: string | null
+  createdAt: string
+  world: { id: string; slug: string; title: string }
+  user: { username: string; displayName?: string | null; avatar?: string | null }
+  work: { id: string; title: string; status: string } | null
+}
+
 interface Props {
   worlds: AdminWorld[]
   openContradictions: Contradiction[]
+  joinRequests: JoinRequest[]
 }
 
 const STATUS_BADGE: Record<string, string> = {
@@ -47,9 +57,48 @@ const SEVERITY_BADGE: Record<string, string> = {
   critical: 'bg-red-700 text-red-100',
 }
 
-export default function AdminLivingWorldClient({ worlds, openContradictions }: Props) {
-  const [activeTab, setActiveTab] = useState<'worlds' | 'contradictions'>('worlds')
+export default function AdminLivingWorldClient({ worlds, openContradictions, joinRequests }: Props) {
+  const [activeTab, setActiveTab] = useState<'worlds' | 'requests' | 'contradictions'>('worlds')
   const [search, setSearch] = useState('')
+  const [showCreate, setShowCreate] = useState(false)
+  const [creating, setCreating] = useState(false)
+  const [createError, setCreateError] = useState<string | null>(null)
+  const [form, setForm] = useState({ title: '', slug: '', description: '', theBeginning: '', theEnd: '' })
+
+  const reviewRequest = async (worldId: string, requestId: string, action: 'approve' | 'reject') => {
+    await fetch(`/api/living-world/${worldId}/join-requests/${requestId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action }),
+    })
+    window.location.reload()
+  }
+
+  const createWorld = async () => {
+    setCreating(true)
+    setCreateError(null)
+    try {
+      const res = await fetch('/api/living-world', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: form.title,
+          slug: form.slug,
+          description: form.description || undefined,
+          theBeginning: form.theBeginning || undefined,
+          theEnd: form.theEnd || undefined,
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setCreateError(typeof data.error === 'string' ? data.error : 'Failed to create world')
+        return
+      }
+      window.location.reload()
+    } finally {
+      setCreating(false)
+    }
+  }
 
   const filteredWorlds = worlds.filter(
     (w) =>
@@ -103,7 +152,7 @@ export default function AdminLivingWorldClient({ worlds, openContradictions }: P
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-gray-800 mb-6">
+        <div className="flex border-b border-gray-800 mb-6 flex-wrap">
           <button
             onClick={() => setActiveTab('worlds')}
             className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
@@ -111,6 +160,14 @@ export default function AdminLivingWorldClient({ worlds, openContradictions }: P
             }`}
           >
             Worlds ({worlds.length})
+          </button>
+          <button
+            onClick={() => setActiveTab('requests')}
+            className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
+              activeTab === 'requests' ? 'border-amber-500 text-amber-400' : 'border-transparent text-gray-500 hover:text-gray-300'
+            }`}
+          >
+            Join Requests ({joinRequests.length})
           </button>
           <button
             onClick={() => setActiveTab('contradictions')}
@@ -124,6 +181,65 @@ export default function AdminLivingWorldClient({ worlds, openContradictions }: P
 
         {activeTab === 'worlds' && (
           <>
+            <div className="mb-4 flex items-center gap-3">
+              <button
+                onClick={() => setShowCreate((v) => !v)}
+                className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition-colors"
+              >
+                {showCreate ? 'Close' : '+ Found a Living World'}
+              </button>
+              <span className="text-xs text-gray-500 dark:text-gray-400">
+                Worlds are invite-only in v1 — admins found the world, writers apply to join.
+              </span>
+            </div>
+
+            {showCreate && (
+              <div className="mb-6 rounded-xl border border-gray-800 bg-gray-900 p-5 space-y-3">
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <input
+                    placeholder="Title"
+                    value={form.title}
+                    onChange={(e) => setForm({ ...form, title: e.target.value, slug: form.slug || e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') })}
+                    className="rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-sm text-gray-100 placeholder-gray-500"
+                  />
+                  <input
+                    placeholder="URL slug (a-z, 0-9, hyphens)"
+                    value={form.slug}
+                    onChange={(e) => setForm({ ...form, slug: e.target.value })}
+                    className="rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-sm text-gray-100 placeholder-gray-500"
+                  />
+                </div>
+                <input
+                  placeholder="Short description shown on the world card"
+                  value={form.description}
+                  onChange={(e) => setForm({ ...form, description: e.target.value })}
+                  className="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-sm text-gray-100 placeholder-gray-500"
+                />
+                <textarea
+                  placeholder="The Beginning — immutable canonical opening (a short event, ~500-800 words)"
+                  value={form.theBeginning}
+                  onChange={(e) => setForm({ ...form, theBeginning: e.target.value })}
+                  rows={4}
+                  className="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-sm text-gray-100 placeholder-gray-500"
+                />
+                <textarea
+                  placeholder="The End — immutable canonical ending / last known record"
+                  value={form.theEnd}
+                  onChange={(e) => setForm({ ...form, theEnd: e.target.value })}
+                  rows={4}
+                  className="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-sm text-gray-100 placeholder-gray-500"
+                />
+                {createError && <p className="text-sm text-red-300">{createError}</p>}
+                <button
+                  onClick={createWorld}
+                  disabled={creating || !form.title || !form.slug}
+                  className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-medium"
+                >
+                  {creating ? 'Creating…' : 'Create world'}
+                </button>
+              </div>
+            )}
+
             <div className="mb-4">
               <input
                 type="text"
@@ -211,6 +327,70 @@ export default function AdminLivingWorldClient({ worlds, openContradictions }: P
               </table>
             </div>
           </>
+        )}
+
+        {activeTab === 'requests' && (
+          <div className="space-y-3">
+            {joinRequests.length === 0 ? (
+              <p className="text-center text-gray-500 text-sm py-8 dark:text-gray-400">No pending join requests.</p>
+            ) : (
+              joinRequests.map((r) => (
+                <div key={r.id} className="rounded-xl border border-gray-800 bg-gray-900 p-4 flex items-start justify-between gap-4">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                      <Link
+                        href={`/worlds/${r.world.slug}`}
+                        target="_blank"
+                        className="text-xs font-medium text-indigo-400 hover:text-indigo-300"
+                      >
+                        {r.world.title}
+                      </Link>
+                      <span className="text-sm font-medium text-gray-100">
+                        {r.user.displayName ?? r.user.username}
+                      </span>
+                      {r.work && (
+                        <Link
+                          href={`/story/${r.work.id}`}
+                          target="_blank"
+                          className="text-xs text-gray-400 hover:text-gray-200 underline"
+                        >
+                          {r.work.title} ({r.work.status})
+                        </Link>
+                      )}
+                      {!r.work && <span className="text-xs text-gray-500">no work attached</span>}
+                      <Link
+                        href={`/profile/${r.user.username}`}
+                        target="_blank"
+                        className="text-xs text-gray-500 hover:text-gray-300 underline"
+                      >
+                        profile
+                      </Link>
+                    </div>
+                    {r.message && (
+                      <p className="text-sm text-gray-300 whitespace-pre-wrap break-words">{r.message}</p>
+                    )}
+                    <p className="text-xs text-gray-600 mt-1.5 dark:text-gray-400">
+                      {new Date(r.createdAt).toLocaleString()}
+                    </p>
+                  </div>
+                  <div className="flex-shrink-0 flex flex-col gap-2">
+                    <button
+                      onClick={() => reviewRequest(r.world.id, r.id, 'approve')}
+                      className="rounded-lg bg-green-700 hover:bg-green-600 text-white text-xs px-3 py-1.5 transition-colors"
+                    >
+                      Approve
+                    </button>
+                    <button
+                      onClick={() => reviewRequest(r.world.id, r.id, 'reject')}
+                      className="rounded-lg bg-gray-800 hover:bg-red-900 text-gray-300 hover:text-red-200 text-xs px-3 py-1.5 transition-colors"
+                    >
+                      Reject
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
         )}
 
         {activeTab === 'contradictions' && (

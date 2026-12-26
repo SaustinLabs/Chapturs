@@ -20,11 +20,17 @@ export async function GET(req: NextRequest) {
   }
 }
 
-// POST /api/living-world  — create a new world (auth required)
+// POST /api/living-world  — create a new world (admin only in v1: worlds are curated)
 export async function POST(req: NextRequest) {
   const session = await auth()
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+  if ((session.user as { role?: string }).role !== 'admin') {
+    return NextResponse.json(
+      { error: 'Founding a Living World is invite-only right now. Contact the Chapturs team.' },
+      { status: 403 },
+    )
   }
 
   let body: { slug?: string; title?: string; description?: string; theBeginning?: string; theEnd?: string; coverImage?: string }

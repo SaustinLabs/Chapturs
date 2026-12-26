@@ -1,4 +1,8 @@
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import { auth } from '@/auth'
+import { resolveDbUserId } from '@/lib/resolveDbUserId'
+import { getWorldRole, limitsFromWorld } from '@/lib/living-world/limits'
 import { prisma } from '@/lib/database/PrismaService'
 import { getServerT } from '@/lib/i18n-server'
 import WorldAtlas from '@/components/living-world/WorldAtlas'
@@ -25,6 +29,11 @@ export default async function WorldPage({ params }: Props) {
       coverImage: true,
       status: true,
       founderId: true,
+      openForRequests: true,
+      maxChapterChars: true,
+      minChapterChars: true,
+      maxChaptersPerWeek: true,
+      maxWorksPerWriter: true,
       createdAt: true,
       founder: { select: { id: true, username: true, displayName: true, avatar: true } },
       _count: { select: { works: true, canonEntries: true, characters: true, councilMembers: true } },
@@ -34,6 +43,23 @@ export default async function WorldPage({ params }: Props) {
   if (!world || world.status === 'archived') {
     notFound()
   }
+
+  // Membership / application state (drives the CTA in the header)
+  const session = await auth()
+  let myRole: string | null = null
+  let pendingRequest = false
+  if (session?.user?.id) {
+    const dbUserId = await resolveDbUserId(session)
+    myRole = await getWorldRole(world.id, dbUserId)
+    if (!myRole) {
+      const pending = await prisma.worldJoinRequest.findFirst({
+        where: { worldId: world.id, userId: dbUserId, status: 'pending' },
+        select: { id: true },
+      })
+      pendingRequest = !!pending
+    }
+  }
+  const limits = limitsFromWorld(world)
 
   // Load canon entries for the lore index + timeline
   const canonEntries = await prisma.canonEntry.findMany({
@@ -107,6 +133,42 @@ export default async function WorldPage({ params }: Props) {
             <span>{t('world.characterCount', { n: world._count.characters })}</span>
             <span>·</span>
             <span>{t('world.foundedBy', { n: world.founder.displayName ?? world.founder.username })}</span>
+          </div>
+
+          {/* Join / member CTA */}
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            {myRole ? (
+              <>
+                <span className="text-sm text-emerald-300">{t('wv.youreMember')}</span>
+                <Link
+                  href={`/creator/living-world/${world.id}`}
+                  className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-colors"
+                >
+                  {t('wv.openConsole')}
+                </Link>
+              </>
+            ) : pendingRequest ? (
+              <span className="px-4 py-2 rounded-lg border border-amber-700 bg-amber-950/50 text-amber-200 text-sm">
+                {t('wv.joinPending')}
+              </span>
+            ) : limits.openForRequests ? (
+              <Link
+                href={session?.user?.id ? `/worlds/${world.slug}/join` : `/auth/signin?callbackUrl=${encodeURIComponent(`/worlds/${world.slug}/join`)}`}
+                className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-colors"
+              >
+                {t('wv.requestJoin')}
+              </Link>
+            ) : (
+              <span className="text-sm text-gray-400">{t('wv.ruleRequestsClosed')}</span>
+            )}
+          </div>
+
+          {/* World rules */}
+          <div className="mt-6 rounded-xl border border-gray-800 bg-gray-900/70 p-4 text-xs text-gray-400 space-y-1">
+            <p className="font-semibold uppercase tracking-wider text-gray-500 mb-1.5">{t('wv.worldRules')}</p>
+            <p>· {t('wv.ruleChapterLength', { min: limits.minChapterChars, max: limits.maxChapterChars })}</p>
+            <p>· {t('wv.ruleChaptersPerWeek', { n: limits.maxChaptersPerWeek })}</p>
+            <p>· {t('wv.ruleWorksPerWriter', { n: limits.maxWorksPerWriter })}</p>
           </div>
         </div>
       </div>

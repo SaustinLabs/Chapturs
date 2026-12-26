@@ -72,4 +72,4 @@ jobs:
           print('ok: no .js/.ts shadowing pairs in src')
           PY
       - name: Integration tests (revenue engine + import pipeline)
-        run: npx tsx --test tests/integration/revenue.test.ts tests/integration/import.test.ts
+        run: npx tsx --test --test-concurrency=1 tests/integration/*.test.ts

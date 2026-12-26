@@ -1,6 +1,6 @@
 export const runtime = 'nodejs'
 
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse , after } from 'next/server'
 import { auth } from '@/auth'
 import DatabaseService, { prisma } from '../../../../../../lib/database/PrismaService'
 import { resolveDbUserId } from '@/lib/resolveDbUserId'
@@ -12,6 +12,7 @@ import { awardPoints, checkAndAwardFoundingCreator, checkChapterMilestones, open
 import { recordSectionVersion } from '@/lib/sectionVersioning'
 import { publishSectionEvent } from '@/lib/realtime'
 import { logCollaborationActivity } from '../../../../../../lib/collaborationActivity'
+import { runLivingWorldPostPublish } from '@/lib/living-world/contradiction-scanner'
 
 function parseCollaboratorPermissions(raw: string | null | undefined) {
   if (!raw) return { canEdit: false, canPublish: false }
@@ -181,6 +182,28 @@ export async function PATCH(request: NextRequest, props: RouteParams) {
     const normalizedPreviousContent = normalizeContentForStorage(previousContent)
     const contentChanged = normalizedIncomingContent !== null && normalizedIncomingContent !== normalizedPreviousContent
 
+    // Living World rules: chapter length + weekly quota (server-side, never UI-only)
+    if (status === 'published' && work.livingWorldId) {
+      const { limitsFromWorld, validateWorldChapterLength, validateWorldWeeklyQuota } = await import('@/lib/living-world/limits')
+      const { extractPlainText } = await import('@/lib/content-hash')
+      const world = await prisma.livingWorld.findUnique({
+        where: { id: work.livingWorldId },
+        select: { openForRequests: true, maxChapterChars: true, minChapterChars: true, maxChaptersPerWeek: true, maxWorksPerWriter: true },
+      })
+      const limits = limitsFromWorld(world)
+      const lengthCheck = validateWorldChapterLength(limits, extractPlainText(content !== undefined ? content : section.content).length)
+      if (!lengthCheck.ok) {
+        return NextResponse.json({ error: lengthCheck.error, code: lengthCheck.code, ...lengthCheck.details }, { status: 400 })
+      }
+      // Only a chapter newly becoming published consumes weekly quota.
+      if (section.status !== 'published') {
+        const quotaCheck = await validateWorldWeeklyQuota(work.livingWorldId, limits, dbUserId, sectionId)
+        if (!quotaCheck.ok) {
+          return NextResponse.json({ error: quotaCheck.error, code: quotaCheck.code, ...quotaCheck.details }, { status: 429 })
+        }
+      }
+    }
+
     // Update the section
     const { computeContentHash } = await import('@/lib/content-hash')
     const updatedSection = await prisma.section.update({
@@ -288,6 +311,15 @@ export async function PATCH(request: NextRequest, props: RouteParams) {
       // (the editor publishes via PATCH, so these never fired before).
       checkChapterMilestones(dbUserId, sectionId).catch(() => {})
       openFirstReaderWindow(sectionId).catch(() => {})
+
+      // Living World: contradiction scan + lore extraction after the response
+      // (advisory; runs only on the draft→published transition so edits are free).
+      if (work.livingWorldId && section.status !== 'published') {
+        const sectionIdForScan = sectionId
+        after(async () => {
+          await runLivingWorldPostPublish(sectionIdForScan)
+        })
+      }
 
       // First published chapter takes a draft work live (mirrors POST /sections).
       // The editor creates chapters as drafts and PATCHes them to published, so

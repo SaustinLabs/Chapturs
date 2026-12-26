@@ -184,6 +184,65 @@ export default async function FeaturesPage() {
           </div>
         </div>
 
+        {/* ── HIGHLIGHTS ──────────────────────────────── */}
+        <section className="py-12 border-b border-gray-700">
+          <div className="mb-8">
+            <p className="text-sm font-semibold uppercase tracking-widest mb-2 text-emerald-400">{t('wv.highlightsEyebrow')}</p>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-100 mb-3">{t('wv.highlightsTitle')}</h2>
+            <p className="text-gray-500 max-w-2xl dark:text-gray-400">{t('wv.highlightsSub')}</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <FeatureCard
+              icon={<GlobeAltIcon className="w-5 h-5" />}
+              title={t('wv.featureImportTitle')}
+              description={t('wv.featureImportDesc')}
+              badge={t('pages.features.badgeNew')}
+            />
+            <FeatureCard
+              icon={<DocumentTextIcon className="w-5 h-5" />}
+              title={t('wv.featureUploadTitle')}
+              description={t('wv.featureUploadDesc')}
+            />
+            <FeatureCard
+              icon={<GlobeAltIcon className="w-5 h-5" />}
+              title={t('wv.featureTranslateTitle')}
+              description={t('wv.featureTranslateDesc')}
+            />
+            <FeatureCard
+              icon={<SparklesIcon className="w-5 h-5" />}
+              title={t('wv.featureLivingTitle')}
+              description={t('wv.featureLivingDesc')}
+              badge={t('pages.features.badgeNew')}
+            />
+          </div>
+        </section>
+
+        {/* ── LIVING WORLDS BAND ───────────────────────── */}
+        <section className="py-12 border-b border-gray-700">
+          <div className="rounded-2xl border border-indigo-800 bg-gradient-to-br from-indigo-950 via-gray-900 to-gray-900 p-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-900/50 border border-indigo-700 rounded-full text-indigo-300 text-xs font-medium mb-4">
+              <SparklesIcon className="w-3.5 h-3.5" />
+              {t('wv.badge')}
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-3 max-w-2xl">{t('wv.title')}</h2>
+            <p className="text-gray-300 max-w-2xl leading-relaxed mb-6">{t('wv.intro')}</p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="/worlds"
+                className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition-colors"
+              >
+                {t('wv.browseWorlds')}
+              </a>
+              <a
+                href="/worlds"
+                className="px-5 py-2.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 font-medium text-sm transition-colors"
+              >
+                {t('wv.requestJoin')}
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* ── SCREENSHOTS (only renders when files are present) ─────── */}
         <ShowcaseSection availableFiles={availableFiles} />
 
