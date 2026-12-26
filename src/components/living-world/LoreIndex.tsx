@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import { useT } from '@/components/I18nProvider'
+import type { TranslationKey } from '@/lib/i18n'
 
 interface CanonEntry {
   id: string
@@ -26,6 +28,14 @@ interface Props {
   characters: CanonCharacter[]
 }
 
+const ENTRY_TYPE_KEYS: Record<string, TranslationKey> = {
+  fact: 'world.typeFact',
+  event: 'world.typeEvent',
+  location: 'world.typeLocation',
+  rule: 'world.typeRule',
+  character_fact: 'world.typeCharacterFact',
+}
+
 const ENTRY_TYPE_ICONS: Record<string, string> = {
   fact: '📖',
   event: '⚡',
@@ -35,6 +45,7 @@ const ENTRY_TYPE_ICONS: Record<string, string> = {
 }
 
 export default function LoreIndex({ worldId: _worldId, canonEntries, characters }: Props) {
+  const { t } = useT()
   const [activeTab, setActiveTab] = useState<'entries' | 'characters'>('entries')
   const [search, setSearch] = useState('')
   const [typeFilter, setTypeFilter] = useState('all')
@@ -59,7 +70,7 @@ export default function LoreIndex({ worldId: _worldId, canonEntries, characters 
   return (
     <section>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-bold text-white">Lore Index</h2>
+        <h2 className="text-xl font-bold text-white">{t('world.loreIndex')}</h2>
       </div>
 
       {/* Search + filters */}
@@ -68,7 +79,7 @@ export default function LoreIndex({ worldId: _worldId, canonEntries, characters 
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search lore…"
+          placeholder={t('world.searchLore')}
           className="flex-1 min-w-40 rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
         <div className="flex rounded-lg overflow-hidden border border-gray-700">
@@ -76,13 +87,13 @@ export default function LoreIndex({ worldId: _worldId, canonEntries, characters 
             onClick={() => setActiveTab('entries')}
             className={`px-4 py-2 text-sm transition-colors ${activeTab === 'entries' ? 'bg-indigo-700 text-white' : 'bg-gray-800 text-gray-400 hover:text-gray-200'}`}
           >
-            Entries ({canonEntries.length})
+            {t('world.entriesCount', { n: canonEntries.length })}
           </button>
           <button
             onClick={() => setActiveTab('characters')}
             className={`px-4 py-2 text-sm transition-colors ${activeTab === 'characters' ? 'bg-indigo-700 text-white' : 'bg-gray-800 text-gray-400 hover:text-gray-200'}`}
           >
-            Characters ({characters.length})
+            {t('world.charactersTabCount', { n: characters.length })}
           </button>
         </div>
       </div>
@@ -96,7 +107,7 @@ export default function LoreIndex({ worldId: _worldId, canonEntries, characters 
                 onClick={() => setTypeFilter('all')}
                 className={`rounded-full px-3 py-1 text-xs font-medium border transition-colors ${typeFilter === 'all' ? 'bg-indigo-700 border-indigo-500 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-500'}`}
               >
-                All
+                {t('library.allTab')}
               </button>
               {entryTypes.map((type) => (
                 <button
@@ -104,14 +115,14 @@ export default function LoreIndex({ worldId: _worldId, canonEntries, characters 
                   onClick={() => setTypeFilter(type)}
                   className={`rounded-full px-3 py-1 text-xs font-medium border transition-colors ${typeFilter === type ? 'bg-indigo-700 border-indigo-500 text-white' : 'bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-500'}`}
                 >
-                  {ENTRY_TYPE_ICONS[type] ?? '📄'} {type}
+                  {ENTRY_TYPE_ICONS[type] ?? '📄'} {ENTRY_TYPE_KEYS[type] ? t(ENTRY_TYPE_KEYS[type]) : type}
                 </button>
               ))}
             </div>
           )}
 
           {filteredEntries.length === 0 ? (
-            <p className="text-gray-500 text-sm py-8 text-center dark:text-gray-400">No lore entries found.</p>
+            <p className="text-gray-500 text-sm py-8 text-center dark:text-gray-400">{t('world.noLoreEntries')}</p>
           ) : (
             <div className="space-y-2">
               {filteredEntries.map((entry) => (
@@ -142,7 +153,7 @@ export default function LoreIndex({ worldId: _worldId, canonEntries, characters 
                           href={`/story/${entry.sourceWork.id}`}
                           className="mt-2 inline-block text-xs text-indigo-400 hover:text-indigo-300"
                         >
-                          Source: {entry.sourceWork.title} →
+                          {t('world.sourceLabel', { n: entry.sourceWork.title })} →
                         </a>
                       )}
                     </div>
@@ -157,7 +168,7 @@ export default function LoreIndex({ worldId: _worldId, canonEntries, characters 
       {activeTab === 'characters' && (
         <>
           {filteredCharacters.length === 0 ? (
-            <p className="text-gray-500 text-sm py-8 text-center dark:text-gray-400">No characters found.</p>
+            <p className="text-gray-500 text-sm py-8 text-center dark:text-gray-400">{t('world.noCharacters')}</p>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredCharacters.map((char) => {
@@ -179,7 +190,7 @@ export default function LoreIndex({ worldId: _worldId, canonEntries, characters 
                       </span>
                     </div>
                     {aliases.length > 0 && (
-                      <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">Also known as: {aliases.join(', ')}</p>
+                      <p className="text-xs text-gray-500 mb-2 dark:text-gray-400">{t('world.alsoKnownAs', { n: aliases.join(', ') })}</p>
                     )}
                     {char.description && (
                       <p className="text-sm text-gray-500 line-clamp-3 dark:text-gray-400">{char.description}</p>

@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import { useT } from '@/components/I18nProvider'
+import type { TranslationKey } from '@/lib/i18n'
 
 interface CanonEntry {
   id: string
@@ -20,12 +22,12 @@ interface Props {
 }
 
 const ENTRY_TYPES = ['fact', 'event', 'location', 'rule', 'character_fact'] as const
-const TYPE_LABELS: Record<string, string> = {
-  fact: 'Fact',
-  event: 'Event',
-  location: 'Location',
-  rule: 'Rule',
-  character_fact: 'Character Fact',
+const TYPE_LABELS: Record<string, TranslationKey> = {
+  fact: 'world.typeFact',
+  event: 'world.typeEvent',
+  location: 'world.typeLocation',
+  rule: 'world.typeRule',
+  character_fact: 'world.typeCharacterFact',
 }
 const TYPE_COLORS: Record<string, string> = {
   fact: 'bg-blue-900 text-blue-200 border-blue-700',
@@ -44,6 +46,7 @@ const STATUS_COLORS: Record<string, string> = {
 type FilterType = 'all' | typeof ENTRY_TYPES[number]
 
 export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Props) {
+  const { t } = useT()
   const [filter, setFilter] = useState<FilterType>('all')
   const [statusFilter, setStatusFilter] = useState<string>('all')
   const [showAddForm, setShowAddForm] = useState(false)
@@ -96,7 +99,7 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
                   : 'bg-gray-800 border-gray-700 text-gray-300 hover:border-gray-500'
               }`}
             >
-              {type === 'all' ? 'All' : TYPE_LABELS[type]}
+              {type === 'all' ? t('library.allTab') : t(TYPE_LABELS[type])}
               {type !== 'all' && (
                 <span className="ml-1.5 text-gray-500 dark:text-gray-400">
                   {entries.filter((e) => e.entryType === type).length}
@@ -111,18 +114,18 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
             onChange={(e) => setStatusFilter(e.target.value)}
             className="rounded bg-gray-800 border border-gray-700 px-2 py-1 text-xs text-gray-300 focus:outline-none"
           >
-            <option value="all">All statuses</option>
-            <option value="proposed">Proposed</option>
-            <option value="canon">Canon</option>
-            <option value="disputed">Disputed</option>
-            <option value="retconned">Retconned</option>
+            <option value="all">{t('world.allStatuses')}</option>
+            <option value="proposed">{t('world.statusProposed')}</option>
+            <option value="canon">{t('world.statusCanon')}</option>
+            <option value="disputed">{t('world.statusDisputed')}</option>
+            <option value="retconned">{t('world.statusRetconned')}</option>
           </select>
           {canAdd && (
             <button
               onClick={() => setShowAddForm((prev) => !prev)}
               className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
             >
-              + Add Entry
+              {t('world.addEntry')}
             </button>
           )}
         </div>
@@ -131,47 +134,47 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
       {/* Add form */}
       {showAddForm && canAdd && (
         <div className="rounded-xl border border-indigo-700 bg-gray-900 p-5 space-y-4">
-          <h3 className="text-sm font-semibold text-indigo-300">New Canon Entry</h3>
+          <h3 className="text-sm font-semibold text-indigo-300">{t('world.newCanonEntry')}</h3>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs text-gray-500 mb-1 dark:text-gray-400">Type</label>
+              <label className="block text-xs text-gray-500 mb-1 dark:text-gray-400">{t('monet.type')}</label>
               <select
                 value={addForm.entryType}
                 onChange={(e) => setAddForm((f) => ({ ...f, entryType: e.target.value as typeof ENTRY_TYPES[number] }))}
                 className="w-full rounded bg-gray-800 border border-gray-700 px-2 py-1.5 text-sm text-gray-100 focus:outline-none"
               >
-                {ENTRY_TYPES.map((t) => (
-                  <option key={t} value={t}>{TYPE_LABELS[t]}</option>
+                {ENTRY_TYPES.map((type) => (
+                  <option key={type} value={type}>{t(TYPE_LABELS[type])}</option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1 dark:text-gray-400">Source Work ID (optional)</label>
+              <label className="block text-xs text-gray-500 mb-1 dark:text-gray-400">{t('world.sourceWorkIdOptional')}</label>
               <input
                 type="text"
                 value={addForm.sourceWorkId}
                 onChange={(e) => setAddForm((f) => ({ ...f, sourceWorkId: e.target.value }))}
-                placeholder="work ID"
+                placeholder={t('world.workIdPlaceholder')}
                 className="w-full rounded bg-gray-800 border border-gray-700 px-2 py-1.5 text-sm text-gray-100 placeholder-gray-500 focus:outline-none"
               />
             </div>
           </div>
           <div>
-            <label className="block text-xs text-gray-500 mb-1 dark:text-gray-400">Title</label>
+            <label className="block text-xs text-gray-500 mb-1 dark:text-gray-400">{t('work.title')}</label>
             <input
               type="text"
               value={addForm.title}
               onChange={(e) => setAddForm((f) => ({ ...f, title: e.target.value }))}
-              placeholder="e.g., The Fold collapses every 1,000 years"
+              placeholder={t('world.titleExamplePlaceholder')}
               className="w-full rounded bg-gray-800 border border-gray-700 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs text-gray-500 mb-1 dark:text-gray-400">Content</label>
+            <label className="block text-xs text-gray-500 mb-1 dark:text-gray-400">{t('world.content')}</label>
             <textarea
               value={addForm.content}
               onChange={(e) => setAddForm((f) => ({ ...f, content: e.target.value }))}
-              placeholder="Detailed description of this canon fact…"
+              placeholder={t('world.contentPlaceholder')}
               rows={4}
               className="w-full rounded bg-gray-800 border border-gray-700 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:outline-none resize-none"
             />
@@ -182,13 +185,13 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
               disabled={adding || !addForm.title.trim() || !addForm.content.trim()}
               className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
             >
-              {adding ? 'Adding…' : 'Add to Canon'}
+              {adding ? t('world.adding') : t('world.addToCanon')}
             </button>
             <button
               onClick={() => setShowAddForm(false)}
               className="text-sm text-gray-500 hover:text-gray-200 px-2 dark:text-gray-400"
             >
-              Cancel
+              {t('canvas.cancel')}
             </button>
           </div>
         </div>
@@ -196,7 +199,7 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
 
       {/* Canon entries — grouped by type */}
       {filtered.length === 0 ? (
-        <p className="text-gray-500 text-center py-12 text-sm dark:text-gray-400">No canon entries yet.</p>
+        <p className="text-gray-500 text-center py-12 text-sm dark:text-gray-400">{t('world.noCanonEntries')}</p>
       ) : filter === 'all' ? (
         <div className="space-y-8">
           {ENTRY_TYPES.map((type) => {
@@ -205,7 +208,7 @@ export default function CanonGraph({ worldId, entries, canAdd, onAddEntry }: Pro
             return (
               <section key={type}>
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3 dark:text-gray-400">
-                  {TYPE_LABELS[type]}
+                  {t(TYPE_LABELS[type])}
                 </h3>
                 <CanonEntryList entries={items} expanded={expanded} onExpand={setExpanded} />
               </section>
@@ -228,6 +231,7 @@ function CanonEntryList({
   expanded: string | null
   onExpand: (id: string | null) => void
 }) {
+  const { t } = useT()
   return (
     <div className="space-y-3">
       {entries.map((entry) => (
@@ -251,7 +255,7 @@ function CanonEntryList({
             <div className="px-4 pb-4 text-sm text-gray-300 border-t border-gray-800 pt-3">
               <p className="leading-relaxed">{entry.content}</p>
               {entry.sourceWorkId && (
-                <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">Source work: {entry.sourceWorkId}</p>
+                <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">{t('world.sourceWork', { n: entry.sourceWorkId })}</p>
               )}
             </div>
           )}

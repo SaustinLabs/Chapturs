@@ -1,5 +1,7 @@
 'use client'
 
+import { useT } from '@/components/I18nProvider'
+
 interface TimelineEntry {
   id: string
   title: string
@@ -21,11 +23,12 @@ const STATUS_COLORS = {
 }
 
 export default function TimelineView({ entries }: Props) {
+  const { t } = useT()
   if (entries.length === 0) {
     return (
       <section>
-        <h2 className="text-xl font-bold text-white mb-4">Timeline</h2>
-        <p className="text-gray-500 text-sm dark:text-gray-400">No events have been added to the timeline yet.</p>
+        <h2 className="text-xl font-bold text-white mb-4">{t('world.timeline')}</h2>
+        <p className="text-gray-500 text-sm dark:text-gray-400">{t('world.noTimelineEvents')}</p>
       </section>
     )
   }
@@ -33,8 +36,8 @@ export default function TimelineView({ entries }: Props) {
   return (
     <section>
       <h2 className="text-xl font-bold text-white mb-6">
-        Timeline
-        <span className="ml-2 text-sm font-normal text-gray-500 dark:text-gray-400">({entries.length} events)</span>
+        {t('world.timeline')}
+        <span className="ml-2 text-sm font-normal text-gray-500 dark:text-gray-400">{t('world.eventsCount', { n: entries.length })}</span>
       </h2>
 
       <div className="relative">
@@ -65,13 +68,13 @@ export default function TimelineView({ entries }: Props) {
                     <div className="flex items-center gap-2 mb-1">
                       <span className="text-xs text-gray-500 font-mono dark:text-gray-400">#{idx + 1}</span>
                       {entry.status === 'canon' && (
-                        <span className="text-xs text-indigo-400 font-medium">Canon</span>
+                        <span className="text-xs text-indigo-400 font-medium">{t('world.statusCanon')}</span>
                       )}
                       {entry.status === 'proposed' && (
-                        <span className="text-xs text-yellow-400 font-medium">Proposed</span>
+                        <span className="text-xs text-yellow-400 font-medium">{t('world.statusProposed')}</span>
                       )}
                       {entry.status === 'disputed' && (
-                        <span className="text-xs text-orange-400 font-medium">Disputed</span>
+                        <span className="text-xs text-orange-400 font-medium">{t('world.statusDisputed')}</span>
                       )}
                     </div>
                     <h3 className="font-semibold text-gray-100 mb-2">{entry.title}</h3>
@@ -81,7 +84,7 @@ export default function TimelineView({ entries }: Props) {
                         href={`/story/${entry.sourceWork.id}`}
                         className="mt-2 inline-block text-xs text-indigo-400 hover:text-indigo-300"
                       >
-                        First seen in: {entry.sourceWork.title} →
+                        {t('world.firstSeenIn', { n: entry.sourceWork.title })} →
                       </a>
                     )}
                   </div>
@@ -93,7 +96,7 @@ export default function TimelineView({ entries }: Props) {
       </div>
 
       <p className="mt-6 text-xs text-gray-600 text-center dark:text-gray-400">
-        Events are listed in the order they were added to canon, not necessarily chronological world order.
+        {t('world.timelineNote')}
       </p>
     </section>
   )

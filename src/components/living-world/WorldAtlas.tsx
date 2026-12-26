@@ -1,5 +1,7 @@
 'use client'
 
+import { useT } from '@/components/I18nProvider'
+
 interface Work {
   id: string
   title: string
@@ -20,11 +22,12 @@ interface Props {
 }
 
 export default function WorldAtlas({ world, works }: Props) {
+  const { t } = useT()
   if (works.length === 0) {
     return (
       <section>
-        <h2 className="text-xl font-bold text-white mb-6">Stories in this World</h2>
-        <p className="text-gray-500 text-sm dark:text-gray-400">No stories have been added to this world yet.</p>
+        <h2 className="text-xl font-bold text-white mb-6">{t('world.storiesInWorld')}</h2>
+        <p className="text-gray-500 text-sm dark:text-gray-400">{t('world.noStories')}</p>
       </section>
     )
   }
@@ -32,7 +35,7 @@ export default function WorldAtlas({ world, works }: Props) {
   return (
     <section>
       <h2 className="text-xl font-bold text-white mb-6">
-        Stories in {world.title}
+        {t('world.storiesIn', { n: world.title })}
         <span className="ml-2 text-sm font-normal text-gray-500 dark:text-gray-400">({works.length})</span>
       </h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">

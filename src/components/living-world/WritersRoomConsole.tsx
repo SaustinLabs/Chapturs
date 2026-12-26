@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useT } from '@/components/I18nProvider'
 import WorldDefinitionForm from './WorldDefinitionForm'
 import CanonGraph from './CanonGraph'
 
@@ -34,6 +35,7 @@ interface Props {
 type Tab = 'overview' | 'canon' | 'contradictions' | 'council'
 
 export default function WritersRoomConsole({ world: initialWorld, canonEntries: initialEntries, councilRole }: Props) {
+  const { t } = useT()
   const [world, setWorld] = useState(initialWorld)
   const [canonEntries, setCanonEntries] = useState(initialEntries)
   const [activeTab, setActiveTab] = useState<Tab>('overview')
@@ -54,12 +56,12 @@ export default function WritersRoomConsole({ world: initialWorld, canonEntries: 
       })
       if (!res.ok) {
         const data = await res.json()
-        throw new Error(data.error ?? 'Failed to save')
+        throw new Error(data.error ?? t('world.saveFailed'))
       }
       const data = await res.json()
       setWorld(data.world)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Save failed')
+      setError(err instanceof Error ? err.message : t('world.saveFailed'))
     } finally {
       setSaving(false)
     }
@@ -80,20 +82,20 @@ export default function WritersRoomConsole({ world: initialWorld, canonEntries: 
       })
       if (!res.ok) {
         const data = await res.json()
-        throw new Error(data.error ?? 'Failed to add entry')
+        throw new Error(data.error ?? t('world.addEntryFailed'))
       }
       const data = await res.json()
       setCanonEntries((prev) => [...prev, data.entry])
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to add canon entry')
+      setError(err instanceof Error ? err.message : t('world.addCanonEntryFailed'))
     }
   }
 
   const tabs: { id: Tab; label: string }[] = [
-    { id: 'overview', label: 'World Overview' },
-    { id: 'canon', label: `Canon (${canonEntries.length})` },
-    { id: 'contradictions', label: 'Contradictions' },
-    { id: 'council', label: 'Council' },
+    { id: 'overview', label: t('world.tabOverview') },
+    { id: 'canon', label: t('world.tabCanon', { n: canonEntries.length }) },
+    { id: 'contradictions', label: t('world.tabContradictions') },
+    { id: 'council', label: t('world.tabCouncil') },
   ]
 
   return (
@@ -104,7 +106,7 @@ export default function WritersRoomConsole({ world: initialWorld, canonEntries: 
           <div>
             <h1 className="text-xl font-bold text-white">{world.title}</h1>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              Writers Room
+              {t('world.writersRoom')}
               {councilRole && (
                 <span className="ml-2 rounded-full bg-indigo-900 px-2 py-0.5 text-xs text-indigo-300 capitalize">
                   {councilRole}
@@ -112,7 +114,7 @@ export default function WritersRoomConsole({ world: initialWorld, canonEntries: 
               )}
             </p>
           </div>
-          {saving && <span className="text-sm text-gray-500 animate-pulse dark:text-gray-400">Saving…</span>}
+          {saving && <span className="text-sm text-gray-500 animate-pulse dark:text-gray-400">{t('work.saving')}</span>}
         </div>
       </div>
 
@@ -179,6 +181,7 @@ export default function WritersRoomConsole({ world: initialWorld, canonEntries: 
 // ── Inline sub-panels ─────────────────────────────────────────────────────────
 
 function ContradictionsPanel({ worldId, canResolve }: { worldId: string; canResolve: boolean }) {
+  const { t } = useT()
   const [flags, setFlags] = useState<{
     id: string
     description: string
@@ -205,34 +208,34 @@ function ContradictionsPanel({ worldId, canResolve }: { worldId: string; canReso
     return (
       <div className="text-center py-12">
         <button onClick={load} className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500">
-          Load Contradictions
+          {t('world.loadContradictions')}
         </button>
       </div>
     )
   }
 
   if (flags.length === 0) {
-    return <p className="text-gray-500 text-center py-12 dark:text-gray-400">No open contradictions. The lore is consistent ✓</p>
+    return <p className="text-gray-500 text-center py-12 dark:text-gray-400">{t('world.noContradictions')}</p>
   }
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold text-white">Open Contradictions</h2>
+      <h2 className="text-lg font-semibold text-white">{t('world.openContradictions')}</h2>
       {flags.map((flag) => (
         <div key={flag.id} className="rounded-lg border border-gray-700 bg-gray-900 p-4">
           <p className="text-sm text-gray-200">{flag.description}</p>
           {flag.canonEntry && (
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">Related canon: {flag.canonEntry.title}</p>
+            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{t('world.relatedCanon', { n: flag.canonEntry.title })}</p>
           )}
           {flag.sourceWork && (
-            <p className="text-xs text-gray-500 dark:text-gray-400">Source: {flag.sourceWork.title}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">{t('world.sourceLabel', { n: flag.sourceWork.title })}</p>
           )}
           {canResolve && resolving === flag.id ? (
             <div className="mt-3 space-y-2">
               <textarea
                 value={resolution}
                 onChange={(e) => setResolution(e.target.value)}
-                placeholder="Explain how this is resolved…"
+                placeholder={t('world.resolvePlaceholder')}
                 rows={2}
                 className="w-full rounded bg-gray-800 border border-gray-600 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
               />
@@ -251,7 +254,7 @@ function ContradictionsPanel({ worldId, canResolve }: { worldId: string; canReso
                   }}
                   className="rounded bg-green-700 px-3 py-1 text-xs text-white hover:bg-green-600"
                 >
-                  Resolve
+                  {t('world.resolve')}
                 </button>
                 <button
                   onClick={async () => {
@@ -265,10 +268,10 @@ function ContradictionsPanel({ worldId, canResolve }: { worldId: string; canReso
                   }}
                   className="rounded bg-gray-600 px-3 py-1 text-xs text-white hover:bg-gray-500"
                 >
-                  Dismiss
+                  {t('world.dismiss')}
                 </button>
                 <button onClick={() => setResolving(null)} className="text-xs text-gray-500 hover:text-gray-200 px-2 dark:text-gray-400">
-                  Cancel
+                  {t('canvas.cancel')}
                 </button>
               </div>
             </div>
@@ -278,7 +281,7 @@ function ContradictionsPanel({ worldId, canResolve }: { worldId: string; canReso
                 onClick={() => setResolving(flag.id)}
                 className="mt-2 text-xs text-indigo-400 hover:text-indigo-300"
               >
-                Resolve →
+                {t('world.resolve')} →
               </button>
             )
           )}
@@ -289,6 +292,7 @@ function ContradictionsPanel({ worldId, canResolve }: { worldId: string; canReso
 }
 
 function CouncilPanel({ worldId, isFounder }: { worldId: string; isFounder: boolean }) {
+  const { t } = useT()
   const [userId, setUserId] = useState('')
   const [role, setRole] = useState<'council' | 'contributor'>('contributor')
   const [status, setStatus] = useState<'idle' | 'saving' | 'done' | 'error'>('idle')
@@ -305,27 +309,27 @@ function CouncilPanel({ worldId, isFounder }: { worldId: string; isFounder: bool
     })
     if (res.ok) {
       setStatus('done')
-      setMsg('Member added.')
+      setMsg(t('world.memberAdded'))
       setUserId('')
     } else {
       const data = await res.json()
       setStatus('error')
-      setMsg(data.error ?? 'Failed')
+      setMsg(data.error ?? t('world.failed'))
     }
   }
 
   return (
     <div className="space-y-6">
-      <h2 className="text-lg font-semibold text-white">World Council</h2>
+      <h2 className="text-lg font-semibold text-white">{t('world.worldCouncil')}</h2>
       {isFounder && (
         <div className="rounded-lg border border-gray-700 bg-gray-900 p-4 space-y-3">
-          <p className="text-sm font-medium text-gray-200">Add Council Member</p>
+          <p className="text-sm font-medium text-gray-200">{t('world.addCouncilMember')}</p>
           <div className="flex gap-3 flex-wrap">
             <input
               type="text"
               value={userId}
               onChange={(e) => setUserId(e.target.value)}
-              placeholder="User ID"
+              placeholder={t('world.userId')}
               className="flex-1 min-w-0 rounded bg-gray-800 border border-gray-600 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
             />
             <select
@@ -333,15 +337,15 @@ function CouncilPanel({ worldId, isFounder }: { worldId: string; isFounder: bool
               onChange={(e) => setRole(e.target.value as 'council' | 'contributor')}
               className="rounded bg-gray-800 border border-gray-600 px-3 py-2 text-sm text-gray-100 focus:outline-none"
             >
-              <option value="council">Council</option>
-              <option value="contributor">Contributor</option>
+              <option value="council">{t('world.tabCouncil')}</option>
+              <option value="contributor">{t('nav.contributor')}</option>
             </select>
             <button
               onClick={addMember}
               disabled={status === 'saving'}
               className="rounded bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
             >
-              Add
+              {t('work.add')}
             </button>
           </div>
           {msg && (
@@ -350,7 +354,7 @@ function CouncilPanel({ worldId, isFounder }: { worldId: string; isFounder: bool
         </div>
       )}
       {!isFounder && (
-        <p className="text-gray-500 text-sm dark:text-gray-400">Only the world founder can manage council membership.</p>
+        <p className="text-gray-500 text-sm dark:text-gray-400">{t('world.founderOnlyCouncil')}</p>
       )}
     </div>
   )

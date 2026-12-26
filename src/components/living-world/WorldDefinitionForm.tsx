@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useT } from '@/components/I18nProvider'
 
 interface LivingWorld {
   id: string
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive }: Props) {
+  const { t } = useT()
   const [form, setForm] = useState({
     title: world.title,
     description: world.description ?? '',
@@ -49,7 +51,7 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
   }
 
   async function handleArchive() {
-    if (!confirm('Archive this world? It will no longer appear in the public feed.')) return
+    if (!confirm(t('world.archiveConfirm'))) return
     setSaving(true)
     await onSave({ status: 'archived' })
     setSaving(false)
@@ -62,16 +64,16 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
         <div className="w-24 h-32 rounded-lg overflow-hidden bg-gray-800 flex-shrink-0">
           {form.coverImage ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={form.coverImage} alt="World cover" className="w-full h-full object-cover" />
+            <img src={form.coverImage} alt={t('world.coverAlt')} className="w-full h-full object-cover" />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-gray-600 text-xs text-center p-2 dark:text-gray-400">
-              No cover
+              {t('world.noCover')}
             </div>
           )}
         </div>
         <div className="flex-1 space-y-3">
           <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1 dark:text-gray-400">World Title</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1 dark:text-gray-400">{t('world.titleLabel')}</label>
             <input
               type="text"
               value={form.title}
@@ -82,7 +84,7 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
           </div>
           {canEdit && (
             <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1 dark:text-gray-400">Cover Image URL</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1 dark:text-gray-400">{t('world.coverImageUrl')}</label>
               <input
                 type="url"
                 value={form.coverImage}
@@ -93,20 +95,20 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
             </div>
           )}
           <p className="text-xs text-gray-500 dark:text-gray-400">
-            Status: <span className="capitalize text-gray-300">{world.status}</span>
+            {t('world.statusLabel')} <span className="capitalize text-gray-300">{world.status}</span>
           </p>
         </div>
       </div>
 
       {/* Description */}
       <div>
-        <label className="block text-sm font-medium text-gray-300 mb-2">Description</label>
+        <label className="block text-sm font-medium text-gray-300 mb-2">{t('creator.description')}</label>
         <textarea
           value={form.description}
           onChange={(e) => update('description', e.target.value)}
           disabled={!canEdit}
           rows={3}
-          placeholder="A shared universe where…"
+          placeholder={t('world.descriptionPlaceholder')}
           className="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-60 resize-none"
         />
       </div>
@@ -114,15 +116,15 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
       {/* The Beginning */}
       <div>
         <label className="block text-sm font-medium text-gray-300 mb-1">
-          The Beginning
-          <span className="ml-2 text-xs font-normal text-gray-500 dark:text-gray-400">Canon origin event — the moment this universe was created</span>
+          {t('world.theBeginning')}
+          <span className="ml-2 text-xs font-normal text-gray-500 dark:text-gray-400">{t('world.theBeginningHint')}</span>
         </label>
         <textarea
           value={form.theBeginning}
           onChange={(e) => update('theBeginning', e.target.value)}
           disabled={!canEdit}
           rows={4}
-          placeholder="In the year 3042, the Fold collapsed…"
+          placeholder={t('world.theBeginningPlaceholder')}
           className="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-60 resize-none"
         />
       </div>
@@ -130,15 +132,15 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
       {/* The End */}
       <div>
         <label className="block text-sm font-medium text-gray-300 mb-1">
-          The End
-          <span className="ml-2 text-xs font-normal text-gray-500 dark:text-gray-400">Optional — canonical destiny for this universe</span>
+          {t('world.theEnd')}
+          <span className="ml-2 text-xs font-normal text-gray-500 dark:text-gray-400">{t('world.theEndHint')}</span>
         </label>
         <textarea
           value={form.theEnd}
           onChange={(e) => update('theEnd', e.target.value)}
           disabled={!canEdit}
           rows={4}
-          placeholder="The universe collapses back into the Fold when…"
+          placeholder={t('world.theEndPlaceholder')}
           className="w-full rounded-lg bg-gray-800 border border-gray-700 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-60 resize-none"
         />
       </div>
@@ -152,7 +154,7 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
               disabled={!dirty || saving}
               className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50 transition-colors"
             >
-              {saving ? 'Saving…' : 'Save Changes'}
+              {saving ? t('work.saving') : t('work.saveChanges')}
             </button>
             {dirty && (
               <button
@@ -168,7 +170,7 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
                 }}
                 className="rounded-lg border border-gray-600 px-4 py-2 text-sm text-gray-300 hover:text-gray-100 transition-colors"
               >
-                Discard
+                {t('world.discard')}
               </button>
             )}
           </div>
@@ -178,7 +180,7 @@ export default function WorldDefinitionForm({ world, onSave, canEdit, canArchive
               disabled={saving}
               className="text-sm text-red-400 hover:text-red-300 transition-colors"
             >
-              Archive world
+              {t('world.archiveWorld')}
             </button>
           )}
         </div>

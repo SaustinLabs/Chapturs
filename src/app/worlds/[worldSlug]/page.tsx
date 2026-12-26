@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { prisma } from '@/lib/database/PrismaService'
+import { getServerT } from '@/lib/i18n-server'
 import WorldAtlas from '@/components/living-world/WorldAtlas'
 import LoreIndex from '@/components/living-world/LoreIndex'
 import TimelineView from '@/components/living-world/TimelineView'
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export default async function WorldPage({ params }: Props) {
+  const t = await getServerT()
   const { worldSlug } = await params
 
   const world = await prisma.livingWorld.findUnique({
@@ -91,20 +93,20 @@ export default async function WorldPage({ params }: Props) {
       >
         <div className="mx-auto max-w-5xl px-6 py-16">
           <p className="text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-2">
-            Living World
+            {t('world.livingWorld')}
           </p>
           <h1 className="text-4xl font-bold text-white mb-4">{world.title}</h1>
           {world.description && (
             <p className="text-lg text-gray-300 max-w-2xl leading-relaxed">{world.description}</p>
           )}
           <div className="mt-6 flex flex-wrap gap-4 text-sm text-gray-500 dark:text-gray-400">
-            <span>{world._count.works} stories</span>
+            <span>{t('world.storiesCount', { n: world._count.works })}</span>
             <span>·</span>
-            <span>{world._count.canonEntries} canon entries</span>
+            <span>{t('world.canonEntriesCount', { n: world._count.canonEntries })}</span>
             <span>·</span>
-            <span>{world._count.characters} characters</span>
+            <span>{t('world.characterCount', { n: world._count.characters })}</span>
             <span>·</span>
-            <span>Founded by {world.founder.displayName ?? world.founder.username}</span>
+            <span>{t('world.foundedBy', { n: world.founder.displayName ?? world.founder.username })}</span>
           </div>
         </div>
       </div>
@@ -152,12 +154,12 @@ export default async function WorldPage({ params }: Props) {
         {/* Canon Beginning & End */}
         {(world.theBeginning || world.theEnd) && (
           <section>
-            <h2 className="text-xl font-bold text-white mb-6">The Canon</h2>
+            <h2 className="text-xl font-bold text-white mb-6">{t('world.theCanon')}</h2>
             <div className="grid md:grid-cols-2 gap-6">
               {world.theBeginning && (
                 <div className="rounded-xl border border-gray-800 bg-gray-900 p-6">
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-indigo-400 mb-3">
-                    The Beginning
+                    {t('world.theBeginning')}
                   </h3>
                   <p className="text-gray-300 text-sm leading-relaxed">{world.theBeginning}</p>
                 </div>
@@ -165,7 +167,7 @@ export default async function WorldPage({ params }: Props) {
               {world.theEnd && (
                 <div className="rounded-xl border border-gray-800 bg-gray-900 p-6">
                   <h3 className="text-sm font-semibold uppercase tracking-wider text-purple-400 mb-3">
-                    The End
+                    {t('world.theEnd')}
                   </h3>
                   <p className="text-gray-300 text-sm leading-relaxed">{world.theEnd}</p>
                 </div>
@@ -179,6 +181,7 @@ export default async function WorldPage({ params }: Props) {
 }
 
 export async function generateMetadata({ params }: Props) {
+  const t = await getServerT()
   const { worldSlug } = await params
   const world = await prisma.livingWorld.findUnique({
     where: { slug: worldSlug },
@@ -187,7 +190,7 @@ export async function generateMetadata({ params }: Props) {
   if (!world) return {}
   return {
     title: world.title,
-    description: world.description ?? `Explore the ${world.title} universe on Chapturs`,
+    description: world.description ?? t('world.metaDescription', { n: world.title }),
     openGraph: { title: world.title, description: world.description ?? '' },
   }
 }

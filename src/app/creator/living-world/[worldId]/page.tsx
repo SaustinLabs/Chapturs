@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/database/PrismaService'
+import { getServerT } from '@/lib/i18n-server'
 import WritersRoomConsole from '@/components/living-world/WritersRoomConsole'
 
 interface Props {
@@ -65,12 +66,13 @@ export default async function WritersRoomPage({ params }: Props) {
 }
 
 export async function generateMetadata({ params }: Props) {
+  const t = await getServerT()
   const { worldId } = await params
   const world = await prisma.livingWorld.findUnique({
     where: { id: worldId },
     select: { title: true },
   })
   return {
-    title: world ? `Writers Room — ${world.title}` : 'Writers Room',
+    title: world ? t('world.writersRoomTitle', { n: world.title }) : t('world.writersRoom'),
   }
 }
