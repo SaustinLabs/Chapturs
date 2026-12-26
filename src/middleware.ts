@@ -14,7 +14,13 @@ export default auth(function middleware(req) {
   let localePrefix: string | null = null
   let routePath = pathname
   const prefixMatch = pathname.match(/^\/(es|pt|fr|de|ja|zh)(?=\/|$)/)
-  if (prefixMatch) {
+  // Next re-enters middleware for the rewritten route — on that second pass the
+  // locale already travelled in x-chapturs-locale, so don't match a prefix or
+  // canonicalize again (doing so loops: /ja -> / -> /ja ...).
+  const alreadyRewritten = req.headers.get('x-chapturs-locale')
+  if (alreadyRewritten) {
+    routePath = pathname
+  } else if (prefixMatch) {
     localePrefix = prefixMatch[1]
     routePath = pathname.slice(localePrefix.length + 1) || '/'
   } else if (req.method === 'GET') {
