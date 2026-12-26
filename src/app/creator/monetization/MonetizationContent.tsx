@@ -5,6 +5,7 @@ import { DollarSign, Sparkles, AlertCircle, TrendingUp, Clock, CheckCircle } fro
 import AuthorAdSettings, { type AdSettings } from '@/components/ads/AuthorAdSettings'
 import { resolveCoverSrc } from '@/lib/images'
 import Image from 'next/image'
+import { useT } from '@/components/I18nProvider'
 
 interface Work {
   id: string
@@ -71,6 +72,7 @@ const defaultSettings: AdSettings = {
 }
 
 export default function MonetizationContent({ works }: MonetizationContentProps) {
+  const { t } = useT()
   const [savingStates, setSavingStates] = useState<Record<string, boolean>>({})
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [earningsData, setEarningsData] = useState<EarningsData | null>(null)
@@ -110,7 +112,7 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
       console.error('Failed to save ad settings:', error)
       setErrors(prev => ({
         ...prev,
-        [workId]: 'Failed to save settings. Please try again.'
+        [workId]: t('monet.saveFailed')
       }))
       throw error // Re-throw so AuthorAdSettings can handle it
     } finally {
@@ -139,10 +141,10 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
             </div>
             <div>
               <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                Monetization
+                {t('monet.title')}
               </h1>
               <p className="text-gray-600 dark:text-gray-400">
-                Configure ad settings and revenue preferences for your works
+                {t('monet.emptySubtitle')}
               </p>
             </div>
           </div>
@@ -154,18 +156,17 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
             <Sparkles className="w-8 h-8 text-gray-500 dark:text-gray-400" />
           </div>
           <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
-            No Published Works Yet
+            {t('monet.noWorks')}
           </h3>
           <p className="text-gray-500 dark:text-gray-400 mb-6 max-w-md mx-auto">
-            Create and publish your first work to start earning revenue from ads.
-            Only published works are eligible for monetization.
+            {t('monet.noWorksHint')}
           </p>
           <a
             href="/creator/upload"
             className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors"
           >
             <Sparkles className="w-4 h-4" />
-            Create Your First Work
+            {t('monet.createFirstWork')}
           </a>
         </div>
       </div>
@@ -182,10 +183,10 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
           </div>
           <div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-              Monetization
+              {t('monet.title')}
             </h1>
             <p className="text-gray-600 dark:text-gray-400">
-              Earnings, payouts, and ad settings for your works
+              {t('monet.subtitle')}
             </p>
           </div>
         </div>
@@ -200,7 +201,7 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
             }`}
             onClick={() => setActiveTab('earnings')}
           >
-            Earnings
+            {t('monet.earnings')}
           </button>
           <button
             className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${
@@ -210,7 +211,7 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
             }`}
             onClick={() => setActiveTab('settings')}
           >
-            Ad Settings
+            {t('monet.adSettings')}
           </button>
         </div>
       </div>
@@ -222,32 +223,32 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
               {
-                label: 'Total Earned',
+                label: t('monet.totalEarned'),
                 value: `$${(earningsData?.earnings.totalRevenue ?? 0).toFixed(2)}`,
                 icon: <TrendingUp className="w-5 h-5 text-green-500" />,
-                sub: 'lifetime',
+                sub: t('monet.lifetime'),
               },
               {
-                label: 'Tips Received',
+                label: t('monet.tipsReceived'),
                 value: `$${(earningsData?.earnings.tipRevenue ?? 0).toFixed(2)}`,
                 icon: <Sparkles className="w-5 h-5 text-pink-500" />,
                 sub: (earningsData?.earnings.contestRevenue ?? 0) > 0
-                  ? `+ $${(earningsData?.earnings.contestRevenue ?? 0).toFixed(2)} contest prizes`
-                  : 'from readers (95% to you)',
+                  ? t('monet.contestPrizes', { amount: (earningsData?.earnings.contestRevenue ?? 0).toFixed(2) })
+                  : t('monet.fromReaders'),
               },
               {
-                label: 'Pending Payout',
+                label: t('monet.pendingPayout'),
                 value: `$${(earningsData?.earnings.pendingPayout ?? 0).toFixed(2)}`,
                 icon: <Clock className="w-5 h-5 text-yellow-500" />,
                 sub: earningsData && earningsData.earnings.pendingPayout >= earningsData.minimumPayout
-                  ? 'eligible for payout'
-                  : `min. $${earningsData?.minimumPayout ?? 10}`,
+                  ? t('monet.eligibleForPayout')
+                  : t('monet.minPayoutAmount', { amount: `${earningsData?.minimumPayout ?? 10}` }),
               },
               {
-                label: 'Ad Impressions',
+                label: t('monet.adImpressions'),
                 value: (earningsData?.earnings.totalImpressions ?? 0).toLocaleString(),
                 icon: <DollarSign className="w-5 h-5 text-blue-500" />,
-                sub: `${(earningsData?.earnings.totalClicks ?? 0).toLocaleString()} clicks`,
+                sub: t('monet.clicks', { count: (earningsData?.earnings.totalClicks ?? 0).toLocaleString() }),
               },
             ].map((card) => (
               <div
@@ -265,24 +266,24 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
           {earningsData?.statement && earningsData.statement.length > 0 && (
             <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Earnings statement</h3>
+                <h3 className="text-sm font-semibold text-gray-900 dark:text-white">{t('monet.earningsStatement')}</h3>
                 <a
                   href="/api/creator/earnings?format=csv"
                   className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
                 >
-                  Export CSV
+                  {t('monet.exportCsv')}
                 </a>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm text-left">
                   <thead className="text-xs uppercase text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
                     <tr>
-                      <th className="py-2 pr-3">Month</th>
-                      <th className="py-2 pr-3 text-right">Ads</th>
-                      <th className="py-2 pr-3 text-right">Tips</th>
-                      <th className="py-2 pr-3 text-right">Premium</th>
-                      <th className="py-2 pr-3 text-right">Contests</th>
-                      <th className="py-2 text-right">Total</th>
+                      <th className="py-2 pr-3">{t('monet.month')}</th>
+                      <th className="py-2 pr-3 text-right">{t('monet.ads')}</th>
+                      <th className="py-2 pr-3 text-right">{t('monet.tips')}</th>
+                      <th className="py-2 pr-3 text-right">{t('monet.premium')}</th>
+                      <th className="py-2 pr-3 text-right">{t('monet.contests')}</th>
+                      <th className="py-2 text-right">{t('monet.total')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -305,7 +306,7 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
           {/* Recent tips */}
           {earningsData?.tips && earningsData.tips.length > 0 && (
             <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-              <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Recent tips</h3>
+              <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">{t('monet.recentTips')}</h3>
               <div className="divide-y divide-gray-100 dark:divide-gray-800">
                 {earningsData.tips.map((tip) => (
                   <div key={tip.id} className="py-2 flex items-start gap-3 text-sm">
@@ -315,7 +316,7 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
                     <div className="min-w-0 flex-1">
                       <span className="text-gray-700 dark:text-gray-300">{tip.from}</span>
                       {tip.work?.title ? (
-                        <span className="text-gray-400"> on {tip.work.title}</span>
+                        <span className="text-gray-400"> {t('monet.tipOn', { title: tip.work.title })}</span>
                       ) : null}
                       {tip.message ? (
                         <p className="text-gray-500 dark:text-gray-400 text-xs mt-0.5 break-words">“{tip.message}”</p>
@@ -333,7 +334,7 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
           {/* Monthly Earnings */}
           {earningsData && earningsData.monthlyEarnings.length > 0 && (
             <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">Monthly Revenue</h3>
+              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">{t('monet.monthlyRevenue')}</h3>
               <div className="flex items-end gap-2 h-24">
                 {earningsData.monthlyEarnings.map(({ month, revenue }) => {
                   const max = Math.max(...earningsData.monthlyEarnings.map((e) => e.revenue), 0.01)
@@ -357,10 +358,9 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
               <div className="flex items-start gap-3">
                 <DollarSign className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
                 <div className="text-sm text-blue-800 dark:text-blue-200">
-                  <p className="font-medium mb-1">Revenue Share: 70% to creators</p>
+                  <p className="font-medium mb-1">{t('monet.revenueShareTitle')}</p>
                   <p className="text-blue-700 dark:text-blue-300">
-                    You earn 70% of ad revenue generated from your works. Payments are processed monthly
-                    for accounts with $10+ earnings. Enable ads in the <button className="underline" onClick={() => setActiveTab('settings')}>Ad Settings tab</button> to start earning.
+                    {t('monet.revenueShareBody')}{' '}<button className="underline" onClick={() => setActiveTab('settings')}>{t('monet.adSettingsTabLink')}</button>{' '}{t('monet.revenueShareBodyEnd')}
                   </p>
                 </div>
               </div>
@@ -370,12 +370,12 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
           {/* Payout History */}
           <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700">
             <div className="px-5 py-4 border-b border-gray-200 dark:border-gray-700">
-              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Payout History</h3>
+              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">{t('monet.payoutHistory')}</h3>
             </div>
             {earningsLoading ? (
-              <div className="p-8 text-center text-sm text-gray-500 dark:text-gray-400">Loading...</div>
+              <div className="p-8 text-center text-sm text-gray-500 dark:text-gray-400">{t('comments.loading')}</div>
             ) : !earningsData?.payouts.length ? (
-              <div className="p-8 text-center text-sm text-gray-500 dark:text-gray-400">No payouts yet. Earn $10+ to request your first payout.</div>
+              <div className="p-8 text-center text-sm text-gray-500 dark:text-gray-400">{t('monet.noPayoutsHint')}</div>
             ) : (
               <div className="divide-y divide-gray-100 dark:divide-gray-800">
                 {earningsData.payouts.map((payout) => (
@@ -418,12 +418,12 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
               <div className="p-4 bg-gray-100 dark:bg-gray-800 rounded-full inline-block mb-4">
                 <Sparkles className="w-8 h-8 text-gray-500 dark:text-gray-400" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">No Published Works Yet</h3>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">{t('monet.noWorks')}</h3>
               <p className="text-gray-500 dark:text-gray-400 mb-6 max-w-md mx-auto">
-                Publish your first work to configure ad settings and start earning revenue.
+                {t('monet.noWorksSettingsHint')}
               </p>
               <a href="/creator/upload" className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors">
-                <Sparkles className="w-4 h-4" />Create Your First Work
+                <Sparkles className="w-4 h-4" />{t('monet.createFirstWork')}
               </a>
             </div>
           )}
@@ -445,7 +445,7 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
                   <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mt-1">
                     <span className="capitalize">{work.status}</span>
                     <span>•</span>
-                    <span>{work._count.sections} chapters</span>
+                    <span>{t('monet.chaptersCount', { count: work._count.sections })}</span>
                   </div>
                 </div>
                 <div className={`px-3 py-1 rounded-full text-xs font-medium ${
@@ -455,7 +455,7 @@ export default function MonetizationContent({ works }: MonetizationContentProps)
                     ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
                     : 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400'
                 }`}>
-                  {work.status === 'published' ? 'Earning Revenue' : 'No Revenue'}
+                  {work.status === 'published' ? t('monet.earningRevenue') : t('monet.noRevenue')}
                 </div>
               </div>
 

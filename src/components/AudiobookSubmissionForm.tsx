@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react'
 import { XMarkIcon, CloudArrowUpIcon } from '@heroicons/react/24/outline'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface AudiobookSubmissionFormProps {
   workId: string
@@ -17,6 +18,7 @@ export default function AudiobookSubmissionForm({
   onClose,
   onSuccess,
 }: AudiobookSubmissionFormProps) {
+  const { t } = useT()
   const [audioFile, setAudioFile] = useState<File | null>(null)
   const [durationSeconds, setDurationSeconds] = useState(0)
   const { toast } = useToast()
@@ -34,14 +36,14 @@ export default function AudiobookSubmissionForm({
 
     // Validate file type
     if (!file.type.startsWith('audio/')) {
-      setError('Please select a valid audio file')
+      setError(t('social.invalidAudio'))
       return
     }
 
     // Validate file size (max 500MB)
     const maxSize = 500 * 1024 * 1024 // 500MB
     if (file.size > maxSize) {
-      setError('File size must be less than 500MB')
+      setError(t('social.fileTooLarge'))
       return
     }
 
@@ -61,12 +63,12 @@ export default function AudiobookSubmissionForm({
     e.preventDefault()
 
     if (!audioFile) {
-      setError('Please select an audio file')
+      setError(t('social.selectAudio'))
       return
     }
 
     if (durationSeconds === 0) {
-      setError('Could not determine audio duration')
+      setError(t('social.durationFailed'))
       return
     }
 
@@ -96,11 +98,11 @@ export default function AudiobookSubmissionForm({
         onClose()
       } else {
         const data = await response.json()
-        setError(data.error || 'Failed to submit audiobook')
+        setError(data.error || t('social.audiobookFailed'))
       }
     } catch (error) {
       console.error('Failed to submit audiobook:', error)
-      setError('Failed to submit audiobook. Please try again.')
+      setError(t('social.audiobookFailedRetry'))
     } finally {
       setIsSubmitting(false)
       setUploadProgress(0)
@@ -135,10 +137,10 @@ export default function AudiobookSubmissionForm({
         <div className="sticky top-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-6 flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-              Submit Audiobook (Tier 3)
+              {t('social.submitAudiobook')}
             </h2>
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-              Upload your professional narration of this chapter
+              {t('social.submitAudiobookDesc')}
             </p>
           </div>
           <button
@@ -160,7 +162,7 @@ export default function AudiobookSubmissionForm({
           {/* File Upload */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Audio File *
+              {t('social.audioFile')}
             </label>
             <div
               onClick={() => fileInputRef.current?.click()}
@@ -195,16 +197,16 @@ export default function AudiobookSubmissionForm({
                     }}
                     className="mt-2 text-xs text-red-500 hover:text-red-600 dark:text-red-400"
                   >
-                    Remove file
+                    {t('social.removeFile')}
                   </button>
                 </div>
               ) : (
                 <div>
                   <p className="text-sm text-gray-700 dark:text-gray-300 mb-1">
-                    Click to upload or drag and drop
+                    {t('social.clickUpload')}
                   </p>
                   <p className="text-xs text-gray-500 dark:text-gray-400">
-                    MP3, WAV, M4A, or other audio formats (max 500MB)
+                    {t('social.audioFormats')}
                   </p>
                 </div>
               )}
@@ -216,7 +218,7 @@ export default function AudiobookSubmissionForm({
             <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-4">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Duration:
+                  {t('social.duration')}
                 </span>
                 <span className="text-sm text-gray-900 dark:text-white">
                   {formatDuration(durationSeconds)}
@@ -228,12 +230,12 @@ export default function AudiobookSubmissionForm({
           {/* Narrator Notes */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Narrator Notes (Optional)
+              {t('social.narratorNotes')}
             </label>
             <textarea
               value={narratorNotes}
               onChange={(e) => setNarratorNotes(e.target.value)}
-              placeholder="Add notes about your recording setup, accent, character voice choices, etc..."
+              placeholder={t('social.narratorNotesPlaceholder')}
               rows={4}
               className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
@@ -244,7 +246,7 @@ export default function AudiobookSubmissionForm({
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm text-gray-700 dark:text-gray-300">
-                  Uploading...
+                  {t('social.uploading')}
                 </span>
                 <span className="text-sm font-medium text-blue-600 dark:text-blue-400">
                   {uploadProgress}%
@@ -262,14 +264,14 @@ export default function AudiobookSubmissionForm({
           {/* Info Box */}
           <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
             <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-2">
-              💡 Audiobook Guidelines
+              {t('social.audiobookGuidelines')}
             </h3>
             <ul className="text-xs text-blue-700 dark:text-blue-300 space-y-1">
-              <li>• Your audiobook will appear immediately in the narrator selector</li>
-              <li>• Ensure good audio quality (clear, minimal background noise)</li>
-              <li>• Readers will rate your narration on clarity, pacing, and production quality</li>
-              <li>• You may earn revenue share if the creator has enabled monetization</li>
-              <li>• Use a consistent style across chapters for the best experience</li>
+              <li>• {t('social.audioGuideline1')}</li>
+              <li>• {t('social.audioGuideline2')}</li>
+              <li>• {t('social.audioGuideline3')}</li>
+              <li>• {t('social.audioGuideline4')}</li>
+              <li>• {t('social.audioGuideline5')}</li>
             </ul>
           </div>
 
@@ -281,14 +283,14 @@ export default function AudiobookSubmissionForm({
               disabled={isSubmitting}
               className="px-6 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors disabled:opacity-50"
             >
-              Cancel
+              {t('translation.cancel')}
             </button>
             <button
               type="submit"
               disabled={isSubmitting || !audioFile || durationSeconds === 0}
               className="px-6 py-2 text-sm font-medium text-white bg-blue-500 hover:bg-blue-600 rounded-lg transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
             >
-              {isSubmitting ? 'Uploading...' : 'Submit Audiobook'}
+              {isSubmitting ? t('social.uploading') : t('social.submitAudiobookButton')}
             </button>
           </div>
         </form>

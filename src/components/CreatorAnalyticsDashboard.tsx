@@ -14,6 +14,7 @@ import {
 } from 'chart.js';
 import { Line, Bar } from 'react-chartjs-2';
 import DataService from '@/lib/api/DataService';
+import { useT } from '@/components/I18nProvider';
 
 // Register Chart.js components
 ChartJS.register(
@@ -62,6 +63,7 @@ interface AnalyticsResponse {
 const CreatorAnalyticsDashboard: React.FC = () => {
   const [data, setData] = useState<AnalyticsResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const { t } = useT();
 
   useEffect(() => {
     DataService.getCreatorAnalytics().then((res: AnalyticsResponse) => {
@@ -73,15 +75,15 @@ const CreatorAnalyticsDashboard: React.FC = () => {
     });
   }, []);
 
-  if (loading) return <div>Loading analytics...</div>;
-  if (!data) return <div>No analytics data available.</div>;
+  if (loading) return <div>{t('dash.analytics.loading')}</div>;
+  if (!data) return <div>{t('dash.analytics.none')}</div>;
 
   // Example: Drop-off chart for first chapter
   const dropoffChart = {
-    labels: data.chapterDropoff[0]?.dropoff.map((_: number, i: number) => `Section ${i + 1}`),
+    labels: data.chapterDropoff[0]?.dropoff.map((_: number, i: number) => t('dash.analytics.section', { n: i + 1 })),
     datasets: [
       {
-        label: 'Reader Retention (%)',
+        label: t('dash.analytics.readerRetention'),
         data: data.chapterDropoff[0]?.dropoff,
         fill: false,
         borderColor: 'rgb(75, 192, 192)',
@@ -92,20 +94,20 @@ const CreatorAnalyticsDashboard: React.FC = () => {
 
   // Example: Engagement hotspots for first chapter
   const engagementChart = {
-    labels: data.engagementHotspots[0]?.likes.map((_: number, i: number) => `Section ${i + 1}`),
+    labels: data.engagementHotspots[0]?.likes.map((_: number, i: number) => t('dash.analytics.section', { n: i + 1 })),
     datasets: [
       {
-        label: 'Likes',
+        label: t('dash.analytics.likes'),
         data: data.engagementHotspots[0]?.likes,
         backgroundColor: 'rgba(255, 99, 132, 0.5)',
       },
       {
-        label: 'Bookmarks',
+        label: t('story.bookmarks'),
         data: data.engagementHotspots[0]?.bookmarks,
         backgroundColor: 'rgba(54, 162, 235, 0.5)',
       },
       {
-        label: 'Subscriptions',
+        label: t('subs.title'),
         data: data.engagementHotspots[0]?.subscriptions,
         backgroundColor: 'rgba(255, 206, 86, 0.5)',
       },
@@ -114,10 +116,10 @@ const CreatorAnalyticsDashboard: React.FC = () => {
 
   // Example: Ad revenue chart for first chapter
   const adRevenueChart = {
-    labels: data.adRevenue[0]?.revenue.map((_: number, i: number) => `Section ${i + 1}`),
+    labels: data.adRevenue[0]?.revenue.map((_: number, i: number) => t('dash.analytics.section', { n: i + 1 })),
     datasets: [
       {
-        label: 'Ad Revenue ($)',
+        label: t('dash.analytics.adRevenueAxis'),
         data: data.adRevenue[0]?.revenue,
         backgroundColor: 'rgba(75, 192, 192, 0.5)',
       },
@@ -126,28 +128,28 @@ const CreatorAnalyticsDashboard: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      <h2 className="text-2xl font-bold">Content Analytics</h2>
+      <h2 className="text-2xl font-bold">{t('dash.analytics.title')}</h2>
 
       {/* Overview Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
         <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
-          <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">Total Works</h3>
+          <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">{t('dash.totalWorks')}</h3>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{data.overview.totalWorks}</p>
         </div>
         <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
-          <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">Total Chapters</h3>
+          <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">{t('dash.totalChapters')}</h3>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{data.overview.totalChapters}</p>
         </div>
         <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
-          <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">Total Likes</h3>
+          <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">{t('dash.totalLikes')}</h3>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{data.overview.totalLikes}</p>
         </div>
         <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
-          <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">Total Bookmarks</h3>
+          <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">{t('dash.totalBookmarks')}</h3>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{data.overview.totalBookmarks}</p>
         </div>
         <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
-          <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">Subscriptions</h3>
+          <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400">{t('subs.title')}</h3>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{data.overview.totalSubscriptions}</p>
         </div>
       </div>
@@ -155,34 +157,34 @@ const CreatorAnalyticsDashboard: React.FC = () => {
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-          <h3 className="font-semibold mb-4 text-gray-900 dark:text-white">Reader Drop-off</h3>
+          <h3 className="font-semibold mb-4 text-gray-900 dark:text-white">{t('dash.analytics.dropoff')}</h3>
           <Line data={dropoffChart} />
         </div>
         <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-          <h3 className="font-semibold mb-4 text-gray-900 dark:text-white">Engagement Hotspots</h3>
+          <h3 className="font-semibold mb-4 text-gray-900 dark:text-white">{t('dash.analytics.hotspots')}</h3>
           <Bar data={engagementChart} />
         </div>
       </div>
 
       <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-        <h3 className="font-semibold mb-4 text-gray-900 dark:text-white">Ad Revenue by Section</h3>
+        <h3 className="font-semibold mb-4 text-gray-900 dark:text-white">{t('dash.analytics.adRevenueBySection')}</h3>
         <Bar data={adRevenueChart} />
       </div>
 
       {/* Consumption Stats */}
       <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
-        <h3 className="font-semibold mb-4 text-gray-900 dark:text-white">Content Consumption Stats</h3>
+        <h3 className="font-semibold mb-4 text-gray-900 dark:text-white">{t('dash.analytics.consumption')}</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <p className="text-sm text-gray-500 dark:text-gray-400">Total Reads</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">{t('dash.totalReads')}</p>
             <p className="text-xl font-bold text-gray-900 dark:text-white">{data.consumptionStats.totalReads}</p>
           </div>
           <div>
-            <p className="text-sm text-gray-500 dark:text-gray-400">Average Read Time</p>
-            <p className="text-xl font-bold text-gray-900 dark:text-white">{data.consumptionStats.avgReadTime} min</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">{t('dash.analytics.avgReadTime')}</p>
+            <p className="text-xl font-bold text-gray-900 dark:text-white">{t('dash.analytics.minutes', { n: data.consumptionStats.avgReadTime })}</p>
           </div>
           <div>
-            <p className="text-sm text-gray-500 dark:text-gray-400">Completion Rate</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">{t('dash.analytics.completionRate')}</p>
             <p className="text-xl font-bold text-gray-900 dark:text-white">{Math.round(data.consumptionStats.completionRate * 100)}%</p>
           </div>
         </div>
@@ -192,9 +194,9 @@ const CreatorAnalyticsDashboard: React.FC = () => {
       {data.chapterCompletions && data.chapterCompletions.some((w) => w.chapters.length > 0) && (
         <div className="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700 space-y-6">
           <div>
-            <h3 className="font-semibold text-gray-900 dark:text-white">Chapter completion</h3>
+            <h3 className="font-semibold text-gray-900 dark:text-white">{t('dash.analytics.chapterCompletion')}</h3>
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-              From recorded reading sessions: how far readers get and how many finish each chapter.
+              {t('dash.analytics.chapterCompletionDesc')}
             </p>
           </div>
           {data.chapterCompletions.map((work) => (
@@ -204,13 +206,13 @@ const CreatorAnalyticsDashboard: React.FC = () => {
                 <table className="w-full text-sm text-left">
                   <thead className="text-xs uppercase text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
                     <tr>
-                      <th className="py-2 pr-3">Ch.</th>
-                      <th className="py-2 pr-3">Title</th>
-                      <th className="py-2 pr-3 text-right">Views</th>
-                      <th className="py-2 pr-3 text-right">Sessions</th>
-                      <th className="py-2 pr-3 text-right">Avg depth</th>
-                      <th className="py-2 pr-3 text-right">Avg time</th>
-                      <th className="py-2 text-right">Finished</th>
+                      <th className="py-2 pr-3">{t('dash.analytics.colChapter')}</th>
+                      <th className="py-2 pr-3">{t('dash.analytics.colTitle')}</th>
+                      <th className="py-2 pr-3 text-right">{t('story.views')}</th>
+                      <th className="py-2 pr-3 text-right">{t('dash.analytics.colSessions')}</th>
+                      <th className="py-2 pr-3 text-right">{t('dash.analytics.colAvgDepth')}</th>
+                      <th className="py-2 pr-3 text-right">{t('dash.analytics.colAvgTime')}</th>
+                      <th className="py-2 text-right">{t('dash.analytics.colFinished')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -222,7 +224,7 @@ const CreatorAnalyticsDashboard: React.FC = () => {
                         <td className="py-2 pr-3 text-right">{ch.sessions.toLocaleString()}</td>
                         <td className="py-2 pr-3 text-right">{ch.sessions > 0 ? `${Math.round(ch.avgScrollDepth * 100)}%` : '—'}</td>
                         <td className="py-2 pr-3 text-right">
-                          {ch.sessions > 0 ? `${Math.floor(ch.avgDurationSeconds / 60)}m ${ch.avgDurationSeconds % 60}s` : '—'}
+                          {ch.sessions > 0 ? t('dash.analytics.duration', { m: Math.floor(ch.avgDurationSeconds / 60), s: ch.avgDurationSeconds % 60 }) : '—'}
                         </td>
                         <td className="py-2 text-right">{ch.sessions > 0 ? `${Math.round(ch.completionRate * 100)}%` : '—'}</td>
                       </tr>

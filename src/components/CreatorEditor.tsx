@@ -9,6 +9,7 @@ import Link from '@tiptap/extension-link'
 import ExperimentalEditor from './ExperimentalEditor'
 import { ContentFormat } from '@/types'
 import { Save, Upload, Bold, Italic, Sparkles, X } from 'lucide-react'
+import { useT } from '@/components/I18nProvider'
 
 interface CreatorEditorProps {
   workId?: string
@@ -30,6 +31,7 @@ export default function CreatorEditor(props: CreatorEditorProps) {
     )
   }
 
+  const { t } = useT()
   const [title, setTitle] = useState('')
   const [selectedText, setSelectedText] = useState('')
   const [showGlossaryModal, setShowGlossaryModal] = useState(false)
@@ -37,7 +39,7 @@ export default function CreatorEditor(props: CreatorEditorProps) {
   const editor = useEditor({
     extensions: [
       StarterKit,
-      Placeholder.configure({ placeholder: 'Start writing...' }),
+      Placeholder.configure({ placeholder: t('editor.writePlaceholder') }),
       Image.configure({ inline: true, allowBase64: true }),
       Link.configure({ openOnClick: false, autolink: true, defaultProtocol: 'https' }),
     ],
@@ -74,21 +76,21 @@ export default function CreatorEditor(props: CreatorEditorProps) {
         </div>
 
         <div className="flex items-center space-x-2">
-          <span className="text-sm">{editor?.storage?.characterCount?.words?.() || 0} words</span>
-          <button onClick={handleAutoSave} className="px-3 py-1 bg-gray-100 rounded"> <Save size={14} /> Save</button>
-          <button onClick={handlePublish} className="px-3 py-1 bg-blue-500 text-white rounded"> <Upload size={14} /> Publish</button>
+          <span className="text-sm">{t('reader.words', { count: editor?.storage?.characterCount?.words?.() || 0 })}</span>
+          <button onClick={handleAutoSave} className="px-3 py-1 bg-gray-100 rounded"> <Save size={14} /> {t('editor.save')}</button>
+          <button onClick={handlePublish} className="px-3 py-1 bg-blue-500 text-white rounded"> <Upload size={14} /> {t('editor.publish')}</button>
         </div>
       </div>
     </div>
-  ), [editor, handleAutoSave, handlePublish])
+  ), [editor, handleAutoSave, handlePublish, t])
 
-  if (!editor) return <div className="p-6">Loading editor...</div>
+  if (!editor) return <div className="p-6">{t('editor.loadingEditor')}</div>
 
   return (
     <div className="h-full flex flex-col">
       {EditorToolbar}
       <div className="p-6">
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Chapter title" className="w-full text-2xl mb-4" />
+        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('editor.chapterTitlePlaceholder')} className="w-full text-2xl mb-4" />
 
         <div>
           <EditorContent editor={editor} />
@@ -104,14 +106,14 @@ export default function CreatorEditor(props: CreatorEditorProps) {
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
             <div className="bg-white dark:bg-gray-800 dark:text-gray-100 p-6 rounded">
               <div className="flex justify-between items-center mb-4">
-                <h3 className="text-lg">Add Glossary Entry</h3>
+                <h3 className="text-lg">{t('editor.addGlossaryEntry')}</h3>
                 <button onClick={() => setShowGlossaryModal(false)}><X size={16} /></button>
               </div>
               <div>
-                <p>Term: {selectedText}</p>
-                <textarea placeholder="Definition" className="w-full p-2 border" />
+                <p>{t('editor.termLabel', { term: selectedText })}</p>
+                <textarea placeholder={t('editor.definitionPlaceholder')} className="w-full p-2 border" />
                 <div className="mt-4 text-right">
-                  <button onClick={() => setShowGlossaryModal(false)} className="px-3 py-1 bg-blue-500 text-white rounded">Save</button>
+                  <button onClick={() => setShowGlossaryModal(false)} className="px-3 py-1 bg-blue-500 text-white rounded">{t('editor.save')}</button>
                 </div>
               </div>
             </div>

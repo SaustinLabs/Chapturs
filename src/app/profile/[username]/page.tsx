@@ -13,8 +13,10 @@ import ProfileSidebar from '@/components/profile/ProfileSidebar'
 import FeaturedSpace from '@/components/profile/FeaturedSpace'
 import BlockGrid from '@/components/profile/BlockGrid'
 import AchievementsBlock from '@/components/AchievementsBlock'
+import { useT } from '@/components/I18nProvider'
 
 export default function ProfilePage() {
+  const { t } = useT()
   const { username } = useParams<{ username: string }>()
   const { data: session } = useSession()
   const [data, setData] = useState<any>(null)
@@ -59,8 +61,8 @@ export default function ProfilePage() {
         <div className="max-w-7xl mx-auto p-6">
           <EmptyState
             icon={<UserIcon className="w-16 h-16" />}
-            title="User Not Found"
-            description="This user doesn't exist."
+            title={t('pub.profileUserNotFound')}
+            description={t('pub.profileUserNotFoundDesc')}
           />
         </div>
       </AppLayout>
@@ -73,8 +75,8 @@ export default function ProfilePage() {
         <div className="max-w-7xl mx-auto p-6">
           <EmptyState
             icon={<UserIcon className="w-16 h-16" />}
-            title="Error"
-            description="Failed to load profile. Please try again."
+            title={t('pub.profileErrorTitle')}
+            description={t('pub.profileErrorDesc')}
           />
         </div>
       </AppLayout>
@@ -175,7 +177,7 @@ export default function ProfilePage() {
           <TipButton
             authorId={user.id}
             authorName={user.displayName || user.username}
-            label={`Support ${user.displayName || user.username}`}
+            label={t('pub.supportUser', { name: user.displayName || user.username })}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-pink-500 text-pink-500 text-sm hover:bg-pink-50 dark:hover:bg-pink-900/20 transition-colors"
           />
         </div>
@@ -187,7 +189,7 @@ export default function ProfilePage() {
       {works && works.length > 1 && (
         <div className="max-w-7xl mx-auto px-6 py-8">
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-            More from {user.displayName || user.username}
+            {t('pub.moreFrom', { name: user.displayName || user.username })}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {works.slice(1).map((work: any) => (
@@ -199,8 +201,8 @@ export default function ProfilePage() {
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-1">{work.title}</h3>
                 <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mb-2">{work.description}</p>
                 <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
-                  <span>{work.statistics.sections} chapters</span>
-                  <span>{work.statistics.likes} likes</span>
+                  <span>{t('pub.chaptersCount', { n: work.statistics.sections })}</span>
+                  <span>{t('pub.likesCount', { n: work.statistics.likes })}</span>
                   <span className="capitalize">{work.status}</span>
                 </div>
               </a>

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { StarIcon, PlayIcon } from '@heroicons/react/24/solid'
 import { CheckIcon } from '@heroicons/react/24/outline'
+import { useT } from '@/components/I18nProvider'
 
 interface Audiobook {
   id: string
@@ -29,6 +30,7 @@ export default function AudiobookSelectorMenu({
   onClose,
   onAudiobookSelect,
 }: AudiobookSelectorMenuProps) {
+  const { t } = useT()
   const [audiobooks, setAudiobooks] = useState<Audiobook[]>([])
   const [loading, setLoading] = useState(true)
   const [isFetching, setIsFetching] = useState(false)
@@ -92,7 +94,7 @@ export default function AudiobookSelectorMenu({
       <div className="sticky top-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4">
         <div className="flex items-center justify-between mb-2">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-            Audiobook Selection
+            {t('social.audiobookSelection')}
           </h3>
           <button
             onClick={onClose}
@@ -102,7 +104,7 @@ export default function AudiobookSelectorMenu({
           </button>
         </div>
         <p className="text-xs text-gray-500 dark:text-gray-400">
-          Choose a narrator for this chapter
+          {t('social.chooseNarrator')}
         </p>
       </div>
 
@@ -118,7 +120,7 @@ export default function AudiobookSelectorMenu({
             {groupedAudiobooks.tier1.length > 0 && (
               <div className="mb-6">
                 <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
-                  Tier 1 (Official House)
+                  {t('social.tier1')}
                 </h4>
                 {groupedAudiobooks.tier1.map((a) => (
                   <AudiobookItem
@@ -135,7 +137,7 @@ export default function AudiobookSelectorMenu({
             {groupedAudiobooks.tier3.length > 0 && (
               <div className="mb-6">
                 <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
-                  Tier 3 (Professional Narrators)
+                  {t('social.tier3')}
                 </h4>
                 {groupedAudiobooks.tier3.map((a) => (
                   <AudiobookItem
@@ -150,7 +152,7 @@ export default function AudiobookSelectorMenu({
 
             {audiobooks.length === 0 && (
               <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-                No audiobooks available for this chapter yet.
+                {t('social.noAudiobooks')}
               </div>
             )}
           </>
@@ -161,10 +163,10 @@ export default function AudiobookSelectorMenu({
       <div className="sticky bottom-0 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 p-4">
         <div className="flex items-center justify-between">
           <button className="text-sm text-blue-500 hover:text-blue-600 font-medium dark:text-blue-400">
-            + Submit Audiobook
+            {t('social.submitAudiobookPlus')}
           </button>
           <button className="text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400">
-            + Report Issue
+            {t('social.reportIssuePlus')}
           </button>
         </div>
       </div>
@@ -181,6 +183,7 @@ function AudiobookItem({
   formatDuration: (seconds: number) => string
   onSelect: () => void
 }) {
+  const { t } = useT()
   return (
     <button
       onClick={onSelect}
@@ -204,7 +207,7 @@ function AudiobookItem({
             )}
           </div>
           <div className="text-xs text-gray-500 dark:text-gray-400 mb-2">
-            Duration: {formatDuration(audiobook.durationSeconds)}
+            {t('social.durationValue', { n: formatDuration(audiobook.durationSeconds) })}
           </div>
           <div className="flex items-center space-x-1">
             <StarIcon className="w-4 h-4 text-yellow-400" />
@@ -212,7 +215,7 @@ function AudiobookItem({
               {audiobook.qualityOverall.toFixed(1)}/5
             </span>
             <span className="text-xs text-gray-500 dark:text-gray-400">
-              ({audiobook.ratingCount} votes)
+              {t('social.votes', { count: audiobook.ratingCount })}
             </span>
           </div>
         </div>

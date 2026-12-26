@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, useMemo } from 'react'
 import { Send, Smile } from 'lucide-react'
 import EmojiPicker from './EmojiPicker'
 import { measureTextRows } from '@/hooks/usePretext'
+import { useT } from '@/components/I18nProvider'
 
 interface CommentFormProps {
   workId: string
@@ -21,9 +22,10 @@ export default function CommentForm({
   parentId,
   onCommentAdded,
   onCancel,
-  placeholder = 'Write a comment...',
+  placeholder,
   autoFocus = false
 }: CommentFormProps) {
+  const { t } = useT()
   const [content, setContent] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -62,12 +64,12 @@ export default function CommentForm({
     e.preventDefault()
 
     if (!content.trim()) {
-      setError('Comment cannot be empty')
+      setError(t('social.commentEmpty'))
       return
     }
 
     if (content.length > 5000) {
-      setError('Comment is too long (max 5000 characters)')
+      setError(t('social.commentTooLong'))
       return
     }
 
@@ -94,11 +96,11 @@ export default function CommentForm({
         setContent('')
         onCancel?.()
       } else {
-        setError(data.error || 'Failed to post comment')
+        setError(data.error || t('social.postFailed'))
       }
     } catch (error) {
       console.error('Error posting comment:', error)
-      setError('Failed to post comment. Please try again.')
+      setError(t('social.postFailedRetry'))
     } finally {
       setLoading(false)
     }
@@ -111,7 +113,7 @@ export default function CommentForm({
           ref={textareaRef}
           value={content}
           onChange={(e) => setContent(e.target.value)}
-          placeholder={placeholder}
+          placeholder={placeholder || t('social.commentPlaceholder')}
           autoFocus={autoFocus}
           rows={commentRows}
           maxLength={5000}
@@ -122,7 +124,7 @@ export default function CommentForm({
             type="button"
             onClick={() => setShowEmojiPicker(!showEmojiPicker)}
             className={`p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 ${showEmojiPicker ? 'bg-gray-200 dark:bg-gray-600' : ''}`}
-            title="Add emoji"
+            title={t('social.addEmoji')}
           >
             <Smile className="w-5 h-5 text-gray-500 dark:text-gray-400" />
           </button>
@@ -152,7 +154,7 @@ export default function CommentForm({
         </div>
         <div className="flex items-center justify-between mt-1">
           <span className="text-xs text-gray-500 dark:text-gray-400">
-            {content.length}/5000 characters
+            {t('social.charCount', { count: content.length })}
           </span>
           {error && (
             <span className="text-xs text-red-600 dark:text-red-400">{error}</span>
@@ -167,7 +169,7 @@ export default function CommentForm({
             onClick={onCancel}
             className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100"
           >
-            Cancel
+            {t('translation.cancel')}
           </button>
         )}
         <button
@@ -176,7 +178,7 @@ export default function CommentForm({
           className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Send className="w-4 h-4" />
-          {loading ? 'Posting...' : parentId ? 'Reply' : 'Comment'}
+          {loading ? t('reader.posting') : parentId ? t('social.reply') : t('reader.comment')}
         </button>
       </div>
     </form>

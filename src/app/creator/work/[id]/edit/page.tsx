@@ -8,6 +8,7 @@ import ImageUpload from '@/components/upload/ImageUpload'
 import { useToast } from '@/components/ui/Toast'
 import { Edit3, Search, X, BookOpen, Sparkles } from 'lucide-react'
 import { resolveCoverSrc } from '@/lib/images'
+import { useT } from '@/components/I18nProvider'
 
 interface RecommendedWork {
   id: string
@@ -21,6 +22,7 @@ export default function EditWorkPage() {
   const params = useParams()
   const router = useRouter()
   const { toast } = useToast()
+  const { t } = useT()
   const workId = params?.id as string
   const { userId, isAuthenticated, isLoading: userLoading } = useUser()
   
@@ -73,7 +75,7 @@ export default function EditWorkPage() {
         }
       } catch (error) {
         console.error('Failed to fetch work:', error)
-        toast.error('Failed to load work details.')
+        toast.error(t('work.failedLoadDetails'))
       } finally {
         setLoading(false)
       }
@@ -126,16 +128,16 @@ export default function EditWorkPage() {
 
       if (response.ok) {
         const result = await response.json()
-        toast.success('Work updated successfully.')
+        toast.success(t('work.updated'))
         router.push('/creator/works')
       } else {
         const error = await response.json()
         console.error('Save failed:', error)
-        toast.error(`Failed to update work: ${error.error || 'Unknown error'}`)
+        toast.error(t('work.updateFailedDetail', { n: error.error || t('work.unknownError') }))
       }
     } catch (error) {
       console.error('Error saving work:', error)
-      toast.error('Failed to save changes.')
+      toast.error(t('work.saveFailed'))
     } finally {
       setSaving(false)
     }
@@ -149,7 +151,7 @@ export default function EditWorkPage() {
         body: JSON.stringify({ recommendedWorkIds: newPicks.map(p => p.id) }),
       })
     } catch {
-      toast.error('Failed to save recommendations.')
+      toast.error(t('work.recommendationsSaveFailed'))
     }
   }
 
@@ -205,15 +207,15 @@ export default function EditWorkPage() {
     return (
       <AppLayout>
         <div className="max-w-4xl mx-auto p-6 text-center">
-          <h1 className="text-2xl font-bold mb-4">Work Not Found</h1>
+          <h1 className="text-2xl font-bold mb-4">{t('work.notFound')}</h1>
           <p className="text-gray-600 dark:text-gray-400 mb-6">
-            The work you're looking for doesn't exist or has been removed.
+            {t('work.notFoundDesc')}
           </p>
           <button
             onClick={() => router.push('/creator/works')}
             className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
           >
-            Back to Manage Stories
+            {t('work.backToManageStories')}
           </button>
         </div>
       </AppLayout>
@@ -225,10 +227,10 @@ export default function EditWorkPage() {
       <div className="max-w-4xl mx-auto p-6">
         <div className="mb-6">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-            Edit Work
+            {t('work.editTitle')}
           </h1>
           <p className="text-gray-600 dark:text-gray-400">
-            Update your work's metadata and settings
+            {t('work.editSubtitle')}
           </p>
         </div>
 
@@ -236,7 +238,7 @@ export default function EditWorkPage() {
           {/* Title */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Title
+              {t('work.title')}
             </label>
             <input
               type="text"
@@ -249,7 +251,7 @@ export default function EditWorkPage() {
           {/* Description */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Description
+              {t('creator.description')}
             </label>
             <textarea
               value={formData.description}
@@ -262,7 +264,7 @@ export default function EditWorkPage() {
           {/* Cover Image */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Cover Image
+              {t('work.coverImage')}
             </label>
             <ImageUpload
               entityType="cover"
@@ -276,24 +278,24 @@ export default function EditWorkPage() {
               }}
               onUploadError={(error) => {
                 console.error('Cover upload error:', error)
-                toast.error(`Failed to upload cover: ${error}`)
+                toast.error(t('work.coverUploadFailed', { n: String(error) }))
               }}
-              label="Book Cover"
-              hint="Recommended: 640×1024px (portrait) or similar book cover ratio"
+              label={t('work.bookCover')}
+              hint={t('work.coverHint')}
             />
           </div>
 
           {/* Genres */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Genres
+              {t('creator.genres')}
             </label>
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
-              Current: {formData.genres.join(', ') || 'None'}
+              {t('work.currentWith', { n: formData.genres.join(', ') || t('work.none') })}
             </p>
             <input
               type="text"
-              placeholder="Enter genres separated by commas"
+              placeholder={t('work.genresPlaceholder')}
               onBlur={(e) => {
                 const value = e.target.value
                 if (value) {
@@ -308,14 +310,14 @@ export default function EditWorkPage() {
           {/* Tags */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Tags
+              {t('creator.tags')}
             </label>
             <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
-              Current: {formData.tags.join(', ') || 'None'}
+              {t('work.currentWith', { n: formData.tags.join(', ') || t('work.none') })}
             </p>
             <input
               type="text"
-              placeholder="Enter tags separated by commas"
+              placeholder={t('work.tagsPlaceholder')}
               onBlur={(e) => {
                 const value = e.target.value
                 if (value) {
@@ -330,34 +332,34 @@ export default function EditWorkPage() {
           {/* Maturity Rating */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Maturity Rating
+              {t('work.maturityRating')}
             </label>
             <select
               value={formData.maturityRating}
               onChange={(e) => setFormData({ ...formData, maturityRating: e.target.value })}
               className="w-full px-4 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
-              <option value="G">G - General Audiences</option>
-              <option value="PG">PG - Parental Guidance</option>
-              <option value="PG-13">PG-13 - Parents Strongly Cautioned</option>
-              <option value="R">R - Restricted</option>
-              <option value="NC-17">NC-17 - Adults Only</option>
+              <option value="G">{t('work.ratingG')}</option>
+              <option value="PG">{t('work.ratingPG')}</option>
+              <option value="PG-13">{t('work.ratingPG13')}</option>
+              <option value="R">{t('work.ratingR')}</option>
+              <option value="NC-17">{t('work.ratingNC17')}</option>
             </select>
           </div>
 
           {/* AI Use Disclosure */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              AI Use Disclosure
+              {t('work.aiDisclosure')}
             </label>
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
-              Help readers make informed choices by disclosing how AI tools were used in creating this work.
+              {t('work.aiDisclosureHelp')}
             </p>
             <div className="space-y-2">
               {([
-                { value: 'none', label: 'No AI use', desc: 'Entirely human-written — no AI tools used' },
-                { value: 'assisted', label: 'AI-Assisted', desc: 'Human-written with AI tools for editing, grammar, or suggestions' },
-                { value: 'generated', label: 'AI-Generated', desc: 'Substantially or fully produced by AI' },
+                { value: 'none', label: t('work.aiNone'), desc: t('work.aiNoneDesc') },
+                { value: 'assisted', label: t('work.aiAssisted'), desc: t('work.aiAssistedDesc') },
+                { value: 'generated', label: t('work.aiGenerated'), desc: t('work.aiGeneratedDesc') },
               ] as const).map(({ value, label, desc }) => (
                 <label
                   key={value}
@@ -395,10 +397,10 @@ export default function EditWorkPage() {
               />
               <div>
                 <span className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Allow Crowdsourced Translations
+                  {t('work.allowTranslations')}
                 </span>
                 <span className="block text-xs text-gray-500 dark:text-gray-400">
-                  Let the community submit and vote on translation improvements for this story.
+                  {t('work.allowTranslationsDesc')}
                 </span>
               </div>
             </label>
@@ -407,18 +409,18 @@ export default function EditWorkPage() {
           {/* Status */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Status
+              {t('work.status')}
             </label>
             <select
               value={formData.status}
               onChange={(e) => setFormData({ ...formData, status: e.target.value })}
               className="w-full px-4 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
-              <option value="draft">Draft</option>
-              <option value="published">Published</option>
-              <option value="ongoing">Ongoing</option>
-              <option value="completed">Completed</option>
-              <option value="hiatus">Hiatus</option>
+              <option value="draft">{t('story.draft')}</option>
+              <option value="published">{t('story.published')}</option>
+              <option value="ongoing">{t('browse.ongoing')}</option>
+              <option value="completed">{t('browse.completed')}</option>
+              <option value="hiatus">{t('browse.hiatus')}</option>
             </select>
           </div>
 
@@ -427,11 +429,11 @@ export default function EditWorkPage() {
             <div className="flex items-center gap-2 mb-1">
               <Sparkles className="w-4 h-4 text-purple-400" />
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Readers Also Enjoyed
+                {t('story.readersAlsoEnjoyed')}
               </label>
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
-              Curate up to 4 works to recommend to readers who finish this story. Your picks appear first in the "Readers Also Enjoyed" block.
+              {t('work.recommendHelp')}
             </p>
 
             {/* Current picks */}
@@ -454,7 +456,7 @@ export default function EditWorkPage() {
                     <button
                       onClick={() => removePick(p.id)}
                       className="p-1 rounded hover:bg-red-100 dark:hover:bg-red-900/30 text-gray-500 hover:text-red-500 transition-colors dark:text-gray-400"
-                      aria-label={`Remove ${p.title}`}
+                      aria-label={t('work.removeTitle', { n: p.title })}
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -473,7 +475,7 @@ export default function EditWorkPage() {
                     value={searchQ}
                     onChange={e => handleSearchChange(e.target.value)}
                     onFocus={() => searchResults.length > 0 && setShowDropdown(true)}
-                    placeholder="Search for a work to add..."
+                    placeholder={t('work.searchWorkAdd')}
                     className="w-full pl-9 pr-4 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                   />
                   {searchLoading && (
@@ -499,7 +501,7 @@ export default function EditWorkPage() {
                           <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">{w.title}</p>
                           <p className="text-xs text-gray-500 truncate dark:text-gray-400">{w.genres?.slice(0, 2).join(', ')}</p>
                         </div>
-                        <span className="text-xs text-purple-500 font-medium flex-shrink-0">Add</span>
+                        <span className="text-xs text-purple-500 font-medium flex-shrink-0">{t('work.add')}</span>
                       </button>
                     ))}
                   </div>
@@ -507,14 +509,14 @@ export default function EditWorkPage() {
 
                 {showDropdown && searchResults.length === 0 && searchQ.trim() && !searchLoading && (
                   <div className="absolute z-50 mt-1 w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl px-4 py-3 text-sm text-gray-500 dark:text-gray-400">
-                    No published works found for &ldquo;{searchQ}&rdquo;
+                    {t('work.noWorksFound', { n: searchQ })}
                   </div>
                 )}
               </div>
             )}
 
             {picks.length >= 4 && (
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Maximum 4 picks reached — remove one to add another.</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{t('work.maxPicks')}</p>
             )}
           </div>
 
@@ -523,11 +525,11 @@ export default function EditWorkPage() {
             <div className="flex items-center gap-2 mb-1">
               <span className="text-sm">📢</span>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                Ad Promotion
+                {t('work.adPromotion')}
               </label>
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
-              Promote another work across your chapters. Internal promos replace ~30% of ad slots on your story — no extra ad load, just a recommendation card instead of a regular ad.
+              {t('work.adPromotionDesc')}
             </p>
             <PromotionSection workId={workId} />
           </div>
@@ -539,20 +541,20 @@ export default function EditWorkPage() {
               disabled={saving}
               className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
             >
-              {saving ? 'Saving...' : 'Save Changes'}
+              {saving ? t('work.saving') : t('work.saveChanges')}
             </button>
             <button
               onClick={() => router.push(`/creator/work/${workId}/chapters`)}
               className="flex-1 px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
             >
-              Manage Chapters
+              {t('work.manageChapters')}
             </button>
             <button
               onClick={() => router.push(`/creator/work/${workId}/suggestions`)}
               className="flex-1 relative px-6 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2"
             >
               <Edit3 size={16} />
-              Suggestions Inbox
+              {t('work.suggestionsInbox')}
               {pendingSuggestions > 0 && (
                 <span className="absolute -top-2 -right-2 min-w-[1.25rem] h-5 flex items-center justify-center text-xs font-bold bg-red-500 text-white rounded-full px-1">
                   {pendingSuggestions}
@@ -563,13 +565,13 @@ export default function EditWorkPage() {
               onClick={() => router.push(`/creator/works/${workId}/collaborators`)}
               className="flex-1 px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
             >
-              Collaborators
+              {t('work.collaborators')}
             </button>
             <button
               onClick={() => router.push('/creator/works')}
               className="px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
             >
-              Cancel
+              {t('translation.cancel')}
             </button>
           </div>
         </div>
@@ -582,6 +584,7 @@ export default function EditWorkPage() {
 
 function PromotionSection({ workId }: { workId: string }) {
   const { toast } = useToast()
+  const { t } = useT()
 
   const [promoWorkId, setPromoWorkId] = useState('')
   const [promoBlurb, setPromoBlurb] = useState('')
@@ -638,9 +641,9 @@ function PromotionSection({ workId }: { workId: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ promotedWorkId: pickedWork.id, promotedBlurb: promoBlurb }),
       })
-      toast.success('Promotion saved.')
+      toast.success(t('work.promoSaved'))
     } catch {
-      toast.error('Failed to save promotion.')
+      toast.error(t('work.promoSaveFailed'))
     }
   }
 
@@ -666,9 +669,9 @@ function PromotionSection({ workId }: { workId: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ promotedWorkId: null, promotedBlurb: null }),
       })
-      toast.success('Promotion removed.')
+      toast.success(t('work.promoRemoved'))
     } catch {
-      toast.error('Failed to remove promotion.')
+      toast.error(t('work.promoRemoveFailed'))
     }
   }
 
@@ -687,15 +690,15 @@ function PromotionSection({ workId }: { workId: string }) {
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate">
-            Promoting: {promoWork.title}
+            {t('work.promoting', { n: promoWork.title })}
           </p>
           <p className="text-xs text-gray-500 dark:text-gray-400">
-            {promoWork.authorProfile?.user?.displayName || promoWork.author?.user?.displayName || 'Unknown author'}
+            {promoWork.authorProfile?.user?.displayName || promoWork.author?.user?.displayName || t('work.unknownAuthor')}
           </p>
           <textarea
             value={promoBlurb}
             onChange={e => updateBlurb(e.target.value)}
-            placeholder="Why should your readers check this out? (auto-saves)"
+            placeholder={t('work.promoBlurbPlaceholder')}
             className="mt-2 w-full p-2 text-xs border rounded bg-white dark:bg-gray-900 resize-none"
             rows={2}
           />
@@ -703,7 +706,7 @@ function PromotionSection({ workId }: { workId: string }) {
             onClick={removePromo}
             className="mt-2 text-xs text-red-500 hover:text-red-700 transition-colors dark:text-red-300"
           >
-            Remove promotion
+            {t('work.removePromotion')}
           </button>
         </div>
       </div>
@@ -719,7 +722,7 @@ function PromotionSection({ workId }: { workId: string }) {
             type="text"
             value={searchQ}
             onChange={e => handleSearch(e.target.value)}
-            placeholder="Search for a work to promote..."
+            placeholder={t('work.searchWorkPromote')}
             className="w-full pl-9 pr-4 py-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
           />
           {searchLoading && (
@@ -747,7 +750,7 @@ function PromotionSection({ workId }: { workId: string }) {
                     {w.author?.user?.displayName || w.author?.user?.username || w.authorName || ''}
                   </p>
                 </div>
-                <span className="text-xs text-indigo-500 font-medium flex-shrink-0">Promote</span>
+                <span className="text-xs text-indigo-500 font-medium flex-shrink-0">{t('work.promote')}</span>
               </button>
             ))}
           </div>
@@ -755,7 +758,7 @@ function PromotionSection({ workId }: { workId: string }) {
 
         {results.length === 0 && searchQ.trim() && !searchLoading && (
           <div className="absolute z-50 mt-1 w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl px-4 py-3 text-sm text-gray-500 dark:text-gray-400">
-            No published works found for &ldquo;{searchQ}&rdquo;
+            {t('work.noWorksFound', { n: searchQ })}
           </div>
         )}
       </div>

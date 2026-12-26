@@ -6,6 +6,7 @@ import { useUser } from '@/hooks/useUser'
 import { useState, useEffect } from 'react'
 import { BookOpen, Search, FileText, Loader2, Plus, TrendingUp } from 'lucide-react'
 import Link from 'next/link'
+import { useT } from '@/components/I18nProvider'
 
 import PretextClampText from './PretextClampText'
 
@@ -22,6 +23,7 @@ interface Work {
 
 export default function CreatorGlossaryPage() {
   const { isAuthenticated, isLoading } = useUser()
+  const { t } = useT()
   const [works, setWorks] = useState<Work[]>([])
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
@@ -68,8 +70,8 @@ export default function CreatorGlossaryPage() {
       <div className="max-w-7xl mx-auto p-6">
         <div className="text-center py-12">
           <FileText className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Unauthorized</h2>
-          <p className="text-gray-600 dark:text-gray-400">Please sign in to manage glossary terms.</p>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{t('dash.unauthorized')}</h2>
+          <p className="text-gray-600 dark:text-gray-400">{t('dash.glossaryPage.signInDesc')}</p>
         </div>
       </div>
     )
@@ -80,10 +82,10 @@ export default function CreatorGlossaryPage() {
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-          Glossary Management
+          {t('dash.glossaryPage.title')}
         </h1>
         <p className="text-gray-600 dark:text-gray-400">
-          Manage chapter-aware definitions for your stories
+          {t('dash.glossaryPage.subtitle')}
         </p>
       </div>
 
@@ -93,7 +95,7 @@ export default function CreatorGlossaryPage() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400" size={20} />
           <input
             type="text"
-            placeholder="Search your stories..."
+            placeholder={t('dash.searchStories')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
@@ -108,27 +110,27 @@ export default function CreatorGlossaryPage() {
             <>
               <BookOpen className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                No Stories Yet
+                {t('dash.noStories')}
               </h3>
               <p className="text-gray-600 dark:text-gray-400 mb-4">
-                Upload your first story to start managing glossary terms.
+                {t('dash.glossaryPage.noStoriesDesc')}
               </p>
               <Link 
                 href="/creator/upload"
                 className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
               >
                 <Plus size={16} />
-                Upload Story
+                {t('dash.uploadStory')}
               </Link>
             </>
           ) : (
             <>
               <Search className="mx-auto mb-4 text-gray-500 dark:text-gray-400" size={48} />
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                No Results Found
+                {t('dash.noResults')}
               </h3>
               <p className="text-gray-600 dark:text-gray-400">
-                Try adjusting your search query.
+                {t('dash.tryAdjustSearch')}
               </p>
             </>
           )}
@@ -169,11 +171,11 @@ export default function CreatorGlossaryPage() {
                   <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
                     <div className="flex items-center gap-1">
                       <BookOpen size={14} />
-                      <span>{work._count?.chapters || 0} chapters</span>
+                      <span>{t('dash.chapters', { count: work._count?.chapters || 0 })}</span>
                     </div>
                     <div className="flex items-center gap-1">
                       <FileText size={14} />
-                      <span>{work._count?.glossaryTerms || 0} terms</span>
+                      <span>{t('dash.glossaryPage.termsCount', { count: work._count?.glossaryTerms || 0 })}</span>
                     </div>
                   </div>
                 </div>

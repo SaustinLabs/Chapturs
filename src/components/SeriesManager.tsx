@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import { toast } from 'sonner'
+import { useT } from '@/components/I18nProvider'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -41,12 +42,6 @@ interface Series {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-const STATUS_LABELS: Record<string, string> = {
-  ongoing: 'Ongoing',
-  completed: 'Completed',
-  hiatus: 'Hiatus',
-}
-
 const STATUS_COLORS: Record<string, string> = {
   ongoing: 'bg-green-500/20 text-green-400',
   completed: 'bg-blue-500/20 text-blue-400',
@@ -60,6 +55,9 @@ interface SeriesManagerProps {
 }
 
 export default function SeriesManager({ authorId }: SeriesManagerProps) {
+  const { t } = useT()
+  const statusLabel = (status: string) =>
+    status === 'ongoing' ? t('browse.ongoing') : status === 'completed' ? t('browse.completed') : status === 'hiatus' ? t('browse.hiatus') : status
   const [series, setSeries] = useState<Series[]>([])
   const [loading, setLoading] = useState(true)
   const [selected, setSelected] = useState<Series | null>(null)
@@ -117,9 +115,9 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
       setFormDesc('')
       setFormStatus('ongoing')
       setShowCreateForm(false)
-      toast.success('Series created')
+      toast.success(t('monet.seriesCreated'))
     } else {
-      toast.error('Failed to create series')
+      toast.error(t('monet.seriesCreateFailed'))
     }
   }
 
@@ -140,24 +138,24 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
       setSeries((prev) => prev.map((s) => (s.id === selected.id ? data.series : s)))
       setSelected(data.series)
       setEditMode(false)
-      toast.success('Series updated')
+      toast.success(t('monet.seriesUpdated'))
     } else {
-      toast.error('Failed to update series')
+      toast.error(t('monet.seriesUpdateFailed'))
     }
   }
 
   // ─── Delete series ──────────────────────────────────────────────────────────
 
   async function handleDeleteSeries(seriesId: string) {
-    if (!confirm('Delete this series? Works will not be deleted.')) return
+    if (!confirm(t('monet.deleteSeriesConfirm'))) return
 
     const res = await fetch(`/api/series/${seriesId}`, { method: 'DELETE' })
     if (res.ok) {
       setSeries((prev) => prev.filter((s) => s.id !== seriesId))
       if (selected?.id === seriesId) setSelected(null)
-      toast.success('Series deleted')
+      toast.success(t('monet.seriesDeleted'))
     } else {
-      toast.error('Failed to delete series')
+      toast.error(t('monet.seriesDeleteFailed'))
     }
   }
 
@@ -180,10 +178,10 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
         setSelected(data.series)
         setSeries((prev) => prev.map((s) => (s.id === selected.id ? data.series : s)))
       }
-      toast.success('Work added to series')
+      toast.success(t('monet.workAdded'))
     } else {
       const data = await res.json()
-      toast.error(data.error ?? 'Failed to add work')
+      toast.error(data.error ?? t('monet.workAddFailed'))
     }
   }
 
@@ -209,9 +207,9 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
             : s,
         ),
       )
-      toast.success('Work removed from series')
+      toast.success(t('monet.workRemoved'))
     } else {
-      toast.error('Failed to remove work')
+      toast.error(t('monet.workRemoveFailed'))
     }
   }
 
@@ -235,7 +233,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
       {/* Left panel — series list */}
       <div className="w-72 flex-shrink-0 flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-white">My Series</h2>
+          <h2 className="text-lg font-semibold text-white">{t('monet.mySeries')}</h2>
           <button
             onClick={() => {
               setShowCreateForm(true)
@@ -246,14 +244,14 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
             }}
             className="text-sm px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition"
           >
-            + New
+            {t('monet.newButton')}
           </button>
         </div>
 
         {loading ? (
-          <div className="text-gray-500 text-sm dark:text-gray-400">Loading…</div>
+          <div className="text-gray-500 text-sm dark:text-gray-400">{t('comments.loading')}</div>
         ) : series.length === 0 ? (
-          <div className="text-gray-500 text-sm dark:text-gray-400">No series yet. Create one to group your works.</div>
+          <div className="text-gray-500 text-sm dark:text-gray-400">{t('monet.noSeriesHint')}</div>
         ) : (
           <div className="flex flex-col gap-2 overflow-y-auto max-h-[calc(100vh-200px)]">
             {series.map((s) => (
@@ -275,9 +273,9 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
                   <span
                     className={`text-xs px-2 py-0.5 rounded-full ${STATUS_COLORS[s.status] ?? 'bg-gray-500/20 text-gray-400'}`}
                   >
-                    {STATUS_LABELS[s.status] ?? s.status}
+                    {statusLabel(s.status)}
                   </span>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">{s._count.works} work{s._count.works !== 1 ? 's' : ''}</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">{t('monet.worksCount', { count: s._count.works })}</span>
                 </div>
               </button>
             ))}
@@ -290,7 +288,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
         {/* Create form */}
         {showCreateForm && (
           <SeriesForm
-            title="Create Series"
+            title={t('monet.createSeries')}
             formTitle={formTitle}
             formDesc={formDesc}
             formStatus={formStatus}
@@ -299,14 +297,14 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
             onChangeStatus={setFormStatus}
             onSubmit={handleCreateSeries}
             onCancel={() => setShowCreateForm(false)}
-            submitLabel="Create"
+            submitLabel={t('monet.create')}
           />
         )}
 
         {/* Edit form */}
         {selected && editMode && (
           <SeriesForm
-            title="Edit Series"
+            title={t('monet.editSeries')}
             formTitle={formTitle}
             formDesc={formDesc}
             formStatus={formStatus}
@@ -315,7 +313,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
             onChangeStatus={setFormStatus}
             onSubmit={handleUpdateSeries}
             onCancel={() => setEditMode(false)}
-            submitLabel="Save Changes"
+            submitLabel={t('monet.saveChanges')}
           />
         )}
 
@@ -331,7 +329,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
                 <span
                   className={`inline-block mt-2 text-xs px-2 py-0.5 rounded-full ${STATUS_COLORS[selected.status] ?? 'bg-gray-500/20 text-gray-400'}`}
                 >
-                  {STATUS_LABELS[selected.status] ?? selected.status}
+                  {statusLabel(selected.status)}
                 </span>
               </div>
               <div className="flex items-center gap-2 flex-shrink-0">
@@ -339,13 +337,13 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
                   onClick={() => openEditForm(selected)}
                   className="text-sm px-3 py-1.5 rounded-lg border border-gray-600 hover:border-gray-400 text-gray-300 hover:text-white transition"
                 >
-                  Edit
+                  {t('monet.edit')}
                 </button>
                 <button
                   onClick={() => handleDeleteSeries(selected.id)}
                   className="text-sm px-3 py-1.5 rounded-lg border border-red-800 hover:border-red-500 text-red-400 hover:text-red-300 transition"
                 >
-                  Delete
+                  {t('monet.delete')}
                 </button>
               </div>
             </div>
@@ -353,10 +351,10 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
             {/* Works in series */}
             <div>
               <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide mb-3">
-                Works in Series ({selected.works.length})
+                {t('monet.worksInSeries', { count: selected.works.length })}
               </h3>
               {selected.works.length === 0 ? (
-                <p className="text-gray-500 text-sm dark:text-gray-400">No works added yet.</p>
+                <p className="text-gray-500 text-sm dark:text-gray-400">{t('monet.noWorksAdded')}</p>
               ) : (
                 <div className="flex flex-col gap-2">
                   {selected.works.map((entry, i) => (
@@ -380,14 +378,14 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
                       <div className="flex-1 min-w-0">
                         <p className="text-white text-sm font-medium truncate">{entry.work.title}</p>
                         {entry.volume && (
-                          <p className="text-gray-500 text-xs truncate dark:text-gray-400">Vol: {entry.volume.title}</p>
+                          <p className="text-gray-500 text-xs truncate dark:text-gray-400">{t('monet.vol', { title: entry.volume.title })}</p>
                         )}
                       </div>
                       <button
                         onClick={() => handleRemoveWork(entry.workId)}
                         className="text-xs text-red-400 hover:text-red-300 transition px-2 py-1 rounded hover:bg-red-900/20"
                       >
-                        Remove
+                        {t('monet.remove')}
                       </button>
                     </div>
                   ))}
@@ -399,7 +397,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
             {availableToAdd.length > 0 && (
               <div>
                 <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wide mb-3">
-                  Add Works
+                  {t('monet.addWorks')}
                 </h3>
                 <div className="flex flex-col gap-2">
                   {availableToAdd.map((w) => (
@@ -422,7 +420,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
                         onClick={() => handleAddWork(w.id)}
                         className="text-xs text-blue-400 hover:text-blue-300 transition px-2 py-1 rounded hover:bg-blue-900/20"
                       >
-                        Add
+                        {t('monet.add')}
                       </button>
                     </div>
                   ))}
@@ -434,7 +432,7 @@ export default function SeriesManager({ authorId }: SeriesManagerProps) {
 
         {!selected && !showCreateForm && (
           <div className="flex items-center justify-center h-48 text-gray-500 text-sm dark:text-gray-400">
-            Select a series or create a new one.
+            {t('monet.selectSeriesHint')}
           </div>
         )}
       </div>
@@ -469,40 +467,41 @@ function SeriesForm({
   onCancel,
   submitLabel,
 }: SeriesFormProps) {
+  const { t } = useT()
   return (
     <form onSubmit={onSubmit} className="bg-gray-800/50 rounded-xl border border-gray-700/50 p-5 mb-6">
       <h3 className="text-lg font-semibold text-white mb-4">{title}</h3>
       <div className="flex flex-col gap-4">
         <div>
-          <label className="block text-sm text-gray-300 mb-1">Title *</label>
+          <label className="block text-sm text-gray-300 mb-1">{t('monet.titleLabel')}</label>
           <input
             value={formTitle}
             onChange={(e) => onChangeTitle(e.target.value)}
             required
-            placeholder="Series title"
+            placeholder={t('monet.seriesTitlePlaceholder')}
             className="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-blue-500"
           />
         </div>
         <div>
-          <label className="block text-sm text-gray-300 mb-1">Description</label>
+          <label className="block text-sm text-gray-300 mb-1">{t('creator.description')}</label>
           <textarea
             value={formDesc}
             onChange={(e) => onChangeDesc(e.target.value)}
             rows={3}
-            placeholder="Optional description"
+            placeholder={t('monet.optionalDescription')}
             className="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-blue-500 resize-none"
           />
         </div>
         <div>
-          <label className="block text-sm text-gray-300 mb-1">Status</label>
+          <label className="block text-sm text-gray-300 mb-1">{t('monet.status')}</label>
           <select
             value={formStatus}
             onChange={(e) => onChangeStatus(e.target.value)}
             className="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-blue-500"
           >
-            <option value="ongoing">Ongoing</option>
-            <option value="completed">Completed</option>
-            <option value="hiatus">Hiatus</option>
+            <option value="ongoing">{t('browse.ongoing')}</option>
+            <option value="completed">{t('browse.completed')}</option>
+            <option value="hiatus">{t('browse.hiatus')}</option>
           </select>
         </div>
         <div className="flex gap-3">
@@ -517,7 +516,7 @@ function SeriesForm({
             onClick={onCancel}
             className="px-4 py-2 border border-gray-600 hover:border-gray-400 text-gray-300 hover:text-white text-sm rounded-lg transition"
           >
-            Cancel
+            {t('translation.cancel')}
           </button>
         </div>
       </div>

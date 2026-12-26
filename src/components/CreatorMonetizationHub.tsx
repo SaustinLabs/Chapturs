@@ -9,6 +9,7 @@ import {
   CreditCardIcon,
   SparklesIcon,
 } from '@heroicons/react/24/outline'
+import { useT } from '@/components/I18nProvider'
 
 interface EarningsPayload {
   earnings: {
@@ -38,6 +39,7 @@ const rowsPerPage = 8
 const MONEY_WITH_WINGS = String.fromCodePoint(0x1f4b8)
 
 export default function CreatorMonetizationHub() {
+  const { t } = useT()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [earnings, setEarnings] = useState<EarningsPayload | null>(null)
@@ -58,11 +60,11 @@ export default function CreatorMonetizationHub() {
         ])
 
         if (!earningsResponse.ok) {
-          throw new Error('Failed to fetch earnings.')
+          throw new Error(t('monet.fetchEarningsFailed'))
         }
 
         if (!premiumResponse.ok) {
-          throw new Error('Failed to fetch premium status.')
+          throw new Error(t('monet.fetchPremiumFailed'))
         }
 
         const [earningsData, premiumData] = await Promise.all([
@@ -77,7 +79,7 @@ export default function CreatorMonetizationHub() {
           !('payouts' in earningsData) ||
           !Array.isArray(earningsData.payouts)
         ) {
-          throw new Error('Unexpected earnings response.')
+          throw new Error(t('monet.unexpectedEarnings'))
         }
 
         if (
@@ -85,14 +87,14 @@ export default function CreatorMonetizationHub() {
           typeof premiumData !== 'object' ||
           typeof premiumData.isPremium !== 'boolean'
         ) {
-          throw new Error('Unexpected premium status response.')
+          throw new Error(t('monet.unexpectedPremium'))
         }
 
         setEarnings(earningsData as EarningsPayload)
         setIsPremium((premiumData as PremiumPayload).isPremium)
       } catch (err) {
         console.error(err)
-        setError(err instanceof Error ? err.message : 'Failed to load monetization data.')
+        setError(err instanceof Error ? err.message : t('monet.loadFailed'))
       } finally {
         setLoading(false)
       }
@@ -124,11 +126,11 @@ export default function CreatorMonetizationHub() {
       const res = await fetch('/api/creator/payouts/request', { method: 'POST' })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
-        setRequestMessage(data?.error || 'Failed to request payout.')
+        setRequestMessage(data?.error || t('monet.requestFailed'))
         return
       }
 
-      setRequestMessage(data?.alreadyRequested ? 'Payout already requested and awaiting processing.' : 'Payout request submitted successfully.')
+      setRequestMessage(data?.alreadyRequested ? t('monet.alreadyRequested') : t('monet.requestSubmitted'))
 
       const earningsResponse = await fetch('/api/creator/earnings')
       if (earningsResponse.ok) {
@@ -138,7 +140,7 @@ export default function CreatorMonetizationHub() {
         }
       }
     } catch {
-      setRequestMessage('Failed to request payout.')
+      setRequestMessage(t('monet.requestFailed'))
     } finally {
       setRequestingPayout(false)
     }
@@ -188,45 +190,45 @@ export default function CreatorMonetizationHub() {
     <div className="max-w-7xl mx-auto p-6 space-y-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-white">Monetization</h1>
+          <h1 className="text-3xl font-bold text-white">{t('monet.title')}</h1>
           <p className="mt-2 text-gray-500 dark:text-gray-400">
-            Track earnings, payout progress, and recent payout history.
+            {t('monet.hubSubtitle')}
           </p>
         </div>
         {isPremium && (
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/40 bg-blue-500/10 px-4 py-2 text-sm font-medium text-blue-300">
             <SparklesIcon className="h-5 w-5" />
-            Premium Status
+            {t('monet.premiumStatus')}
           </div>
         )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <MetricCard
-          title="Current Balance"
+          title={t('monet.currentBalance')}
           value={currencyFormatter.format(currentBalance)}
-          hint="Available across your creator account"
+          hint={t('monet.currentBalanceHint')}
           icon={<BanknotesIcon className="h-6 w-6 text-emerald-300" />}
         />
         <MetricCard
-          title="Pending Payout"
+          title={t('monet.pendingPayout')}
           value={currencyFormatter.format(pendingPayout)}
-          hint="Awaiting payout processing"
+          hint={t('monet.pendingPayoutHint')}
           icon={<ArrowPathIcon className="h-6 w-6 text-amber-300" />}
         />
         <MetricCard
-          title="Lifetime Earnings"
+          title={t('monet.lifetimeEarnings')}
           value={currencyFormatter.format(lifetimeEarnings)}
-          hint="Total creator earnings to date"
+          hint={t('monet.lifetimeEarningsHint')}
           icon={<CreditCardIcon className="h-6 w-6 text-blue-300" />}
         />
       </div>
 
       <div className="rounded-2xl border border-gray-700 bg-gray-800 p-4 md:p-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="text-sm font-semibold text-white">Payout Requests</p>
+          <p className="text-sm font-semibold text-white">{t('monet.payoutRequests')}</p>
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            Minimum request amount is {currencyFormatter.format(10)}. Open requests are processed by admins.
+            {t('monet.minRequestNote', { amount: currencyFormatter.format(10) })}
           </p>
           {requestMessage && <p className="mt-2 text-sm text-blue-300">{requestMessage}</p>}
         </div>
@@ -236,28 +238,28 @@ export default function CreatorMonetizationHub() {
           onClick={requestPayout}
           className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {hasOpenRequest ? 'Request Already Open' : requestingPayout ? 'Requesting...' : 'Request Payout'}
+          {hasOpenRequest ? t('monet.requestAlreadyOpen') : requestingPayout ? t('monet.requesting') : t('monet.requestPayout')}
         </button>
       </div>
 
       <div className="rounded-2xl border border-gray-700 bg-gray-800">
         <div className="flex flex-col gap-3 border-b border-gray-700 px-6 py-5 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 className="text-xl font-semibold text-white">Payout History</h2>
+            <h2 className="text-xl font-semibold text-white">{t('monet.payoutHistory')}</h2>
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-              Recent payout activity across your creator account.
+              {t('monet.payoutHistoryHint')}
             </p>
           </div>
           <div className="text-sm text-gray-500 dark:text-gray-400">
-            {payoutRows.length} total {payoutRows.length === 1 ? 'entry' : 'entries'}
+            {t('monet.payoutsTotal', { count: payoutRows.length })}
           </div>
         </div>
 
         {payoutRows.length === 0 ? (
           <EmptyState
             emoji={MONEY_WITH_WINGS}
-            title="No payouts yet"
-            description="Your payout history will appear here once earnings are processed."
+            title={t('monet.noPayouts')}
+            description={t('monet.noPayoutsDesc')}
           />
         ) : (
           <>
@@ -266,16 +268,16 @@ export default function CreatorMonetizationHub() {
                 <thead className="bg-gray-900/60">
                   <tr>
                     <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                      Date
+                      {t('monet.date')}
                     </th>
                     <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                      Type
+                      {t('monet.type')}
                     </th>
                     <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                      Amount
+                      {t('monet.amount')}
                     </th>
                     <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                      Status
+                      {t('monet.status')}
                     </th>
                   </tr>
                 </thead>
@@ -288,7 +290,7 @@ export default function CreatorMonetizationHub() {
                           {new Date(row.createdAt).toLocaleDateString()}
                         </td>
                         <td className="px-6 py-4 text-sm text-gray-300">
-                          {row.method || 'Payout'}
+                          {row.method || t('monet.payout')}
                         </td>
                         <td className="px-6 py-4 text-sm font-medium text-white">
                           {currencyFormatter.format(row.amount)}
@@ -310,7 +312,7 @@ export default function CreatorMonetizationHub() {
 
             <div className="flex items-center justify-between border-t border-gray-700 px-6 py-4">
               <div className="text-sm text-gray-500 dark:text-gray-400">
-                Page {page} of {pageCount}
+                {t('subs.pageOf', { page, total: pageCount })}
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -319,7 +321,7 @@ export default function CreatorMonetizationHub() {
                   disabled={page === 1}
                   className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-300 transition hover:border-gray-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  Previous
+                  {t('reader.prev')}
                 </button>
                 <button
                   type="button"
@@ -327,7 +329,7 @@ export default function CreatorMonetizationHub() {
                   disabled={page === pageCount}
                   className="rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-300 transition hover:border-gray-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  Next
+                  {t('reader.next')}
                 </button>
               </div>
             </div>

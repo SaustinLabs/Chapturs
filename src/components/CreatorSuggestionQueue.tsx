@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { CheckIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 type Suggestion = {
   id: string
@@ -28,6 +29,7 @@ type SuggestionTab = 'pending' | 'approved' | 'rejected'
 const WRITING_HAND_EMOJI = String.fromCodePoint(0x270d)
 
 export default function CreatorSuggestionQueue() {
+  const { t } = useT()
   const params = useParams()
   const { toast } = useToast()
   const workId = params?.id as string
@@ -47,18 +49,18 @@ export default function CreatorSuggestionQueue() {
         const response = await fetch(`/api/creator/suggestions/queue?workId=${workId}&status=${activeTab}`)
 
         if (!response.ok) {
-          throw new Error('Failed to fetch suggestion queue.')
+          throw new Error(t('monet.fetchQueueFailed'))
         }
 
         const data = await response.json()
         if (!data || typeof data !== 'object' || !Array.isArray(data.groupedBySection)) {
-          throw new Error('Unexpected queue response.')
+          throw new Error(t('monet.unexpectedQueue'))
         }
 
         setGroups(data.groupedBySection as Group[])
       } catch (err) {
         console.error(err)
-        setError(err instanceof Error ? err.message : 'Failed to load suggestion queue.')
+        setError(err instanceof Error ? err.message : t('monet.loadQueueFailed'))
       } finally {
         setLoading(false)
       }
@@ -79,7 +81,7 @@ export default function CreatorSuggestionQueue() {
 
       if (!response.ok) {
         const data = await response.json().catch(() => null)
-        throw new Error(data?.error || `Failed to ${action} suggestion.`)
+        throw new Error(data?.error || (action === 'approve' ? t('monet.approveFailed') : t('monet.rejectFailed')))
       }
 
       setGroups((current) =>
@@ -91,10 +93,10 @@ export default function CreatorSuggestionQueue() {
           }))
           .filter((group) => group.count > 0)
       )
-      toast.success(`Suggestion ${action}d successfully.`)
+      toast.success(action === 'approve' ? t('monet.approveSuccess') : t('monet.rejectSuccess'))
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : `Failed to ${action} suggestion.`)
+      toast.error(err instanceof Error ? err.message : (action === 'approve' ? t('monet.approveFailed') : t('monet.rejectFailed')))
     } finally {
       setProcessingId(null)
     }
@@ -115,9 +117,9 @@ export default function CreatorSuggestionQueue() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 p-6">
       <div>
-        <h1 className="text-3xl font-bold text-white">Suggestion Queue</h1>
+        <h1 className="text-3xl font-bold text-white">{t('monet.suggestionQueue')}</h1>
         <p className="mt-2 text-gray-500 dark:text-gray-400">
-          Review reader-submitted edits grouped by chapter.
+          {t('monet.queueSubtitle')}
         </p>
       </div>
 
@@ -133,7 +135,7 @@ export default function CreatorSuggestionQueue() {
                 : 'border-transparent text-gray-400 hover:text-white'
             }`}
           >
-            {tab.charAt(0).toUpperCase() + tab.slice(1)}
+            {tab === 'pending' ? t('monet.tabPending') : tab === 'approved' ? t('monet.tabApproved') : t('monet.tabRejected')}
           </button>
         ))}
       </div>
@@ -141,8 +143,8 @@ export default function CreatorSuggestionQueue() {
       {groups.length === 0 ? (
         <EmptyState
           emoji={WRITING_HAND_EMOJI}
-          title={`No ${activeTab} suggestions`}
-          description="Suggestions will appear here when readers submit edits for this work."
+          title={activeTab === 'pending' ? t('monet.noPendingSuggestions') : activeTab === 'approved' ? t('monet.noApprovedSuggestions') : t('monet.noRejectedSuggestions')}
+          description={t('monet.suggestionsEmptyHint')}
         />
       ) : (
         <div className="space-y-6">
@@ -151,9 +153,9 @@ export default function CreatorSuggestionQueue() {
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-semibold text-white">
-                    {group.chapterNumber ? `Chapter ${group.chapterNumber}` : 'Chapter'}: {group.sectionTitle}
+                    {group.chapterNumber ? t('monet.chapterLabel', { n: group.chapterNumber }) : t('monet.chapter')}: {group.sectionTitle}
                   </h2>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">{group.count} suggestion(s)</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">{t('monet.suggestionCount', { count: group.count })}</p>
                 </div>
               </div>
 
@@ -173,13 +175,13 @@ export default function CreatorSuggestionQueue() {
                     <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
                       <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4">
                         <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-red-300">
-                          Original Text
+                          {t('monet.originalText')}
                         </div>
                         <p className="text-sm leading-6 text-red-100">{suggestion.originalText}</p>
                       </div>
                       <div className="rounded-xl border border-green-500/20 bg-green-500/10 p-4">
                         <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-green-300">
-                          Suggested Text
+                          {t('monet.suggestedText')}
                         </div>
                         <p className="text-sm leading-6 text-green-100">{suggestion.suggestedText}</p>
                       </div>
@@ -194,7 +196,7 @@ export default function CreatorSuggestionQueue() {
                           className="inline-flex items-center gap-2 rounded-xl border border-green-500/30 bg-green-500/10 px-4 py-2.5 text-sm font-medium text-green-300 transition hover:bg-green-500/20 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <CheckIcon className="h-4 w-4" />
-                          Approve
+                          {t('monet.approve')}
                         </button>
                         <button
                           type="button"
@@ -203,7 +205,7 @@ export default function CreatorSuggestionQueue() {
                           className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm font-medium text-red-300 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <XMarkIcon className="h-4 w-4" />
-                          Reject
+                          {t('monet.reject')}
                         </button>
                       </div>
                     )}

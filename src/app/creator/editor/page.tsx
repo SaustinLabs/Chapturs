@@ -7,6 +7,7 @@ import ConfirmMatureModal from '@/components/ConfirmMatureModal'
 import AdvancedUploader from '@/components/AdvancedUploader'
 import AppLayout from '@/components/AppLayout'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 import { Badge } from '@/components/ui/Badge'
 import { ContentFormat } from '@/types'
 import { ChaptDocument } from '@/types/chapt'
@@ -38,6 +39,7 @@ export default function CreatorEditorPage() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const { toast } = useToast()
+  const { t } = useT()
   
   // URL parameters - with safe fallbacks
   const workId = searchParams?.get('workId') || (params?.workId as string | undefined) || undefined
@@ -54,7 +56,7 @@ export default function CreatorEditorPage() {
         <div className="flex items-center justify-center h-screen">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-            <p className="text-gray-500 dark:text-gray-400">Loading editor...</p>
+            <p className="text-gray-500 dark:text-gray-400">{t('editor.loadingEditor')}</p>
           </div>
         </div>
       </AppLayout>
@@ -215,11 +217,11 @@ export default function CreatorEditorPage() {
           } catch (e) {
           }
         } else {
-          toast.error('Chapter not found.')
+          toast.error(t('editor.chapterNotFound'))
         }
       }
     } catch (error) {
-      toast.error('Failed to load chapter.')
+      toast.error(t('editor.loadChapterFailed'))
     }
   }
 
@@ -297,20 +299,20 @@ export default function CreatorEditorPage() {
           // Update URL with draftId and reload
           const newDraftId = result.draft?.id
           if (newDraftId) {
-            toast.success('Draft created. Reloading to continue editing...')
+            toast.success(t('editor.draftCreated'))
             router.push(`/creator/editor?draftId=${newDraftId}&format=${currentWork.formatType}`)
             return
           }
         } else {
           const error = await response.json()
-          toast.error(`Failed to save draft: ${error.error || 'Unknown error'}`)
+          toast.error(t('editor.saveDraftFailed', { error: error.error || t('editor.unknownError') }))
           return
         }
       } else if (draftId) {
         // Update existing draft - save chapter content
         
         // For now, just show success since we need the sections API
-        toast.info('Chapter content saved. Full draft chapter API integration is still pending.')
+        toast.info(t('editor.chapterSavedPending'))
         setProjectStats(prev => ({
           ...prev,
           lastSaved: new Date(),
@@ -354,11 +356,11 @@ export default function CreatorEditorPage() {
           }
         } else {
           const error = await response.json()
-          toast.error(`Failed to save chapter: ${error.error || 'Unknown error'}`)
+          toast.error(t('editor.saveChapterFailed', { error: error.error || t('editor.unknownError') }))
         }
       }
     } catch (error) {
-      toast.error('Failed to save. Please try again.')
+      toast.error(t('editor.saveFailed'))
     }
     
     setProjectStats(prev => ({
@@ -371,7 +373,7 @@ export default function CreatorEditorPage() {
   const handlePublish = async (data: any) => {
     // Check if work has content before publishing
     if (!currentWork.hasContent) {
-      toast.warning('Cannot publish without content. Add at least one chapter or section first.')
+      toast.warning(t('editor.cannotPublishEmpty'))
       return
     }
 
@@ -406,10 +408,10 @@ export default function CreatorEditorPage() {
 
           // Build success message based on review status
           let successMessage = result.status === 'pending_review'
-            ? 'Work submitted for review!'
-            : 'Work published successfully!'
+            ? t('editor.submittedForReview')
+            : t('editor.publishedSuccess')
           if (result.assessment?.completed) {
-            successMessage += ` Quality: ${result.assessment.tier} (${result.assessment.score}/100)`
+            successMessage += ` ${t('editor.quality', { tier: result.assessment.tier, score: result.assessment.score })}`
           } else if (result.assessment?.rateLimited) {
             successMessage += ` ${result.assessment.message}`
           }
@@ -420,14 +422,14 @@ export default function CreatorEditorPage() {
           router.push(`/story/${result.workId}`)
         } else {
           const error = await response.json()
-          toast.error(`Failed to publish: ${error.error || 'Unknown error'}`)
+          toast.error(t('editor.publishFailed', { error: error.error || t('editor.unknownError') }))
         }
       } catch (error) {
-        toast.error('Failed to publish work. Please try again.')
+        toast.error(t('editor.publishWorkFailed'))
       }
     } else {
       // For existing works, just update the content
-      toast.success('Content saved and updated.')
+      toast.success(t('editor.contentSavedUpdated'))
     }
   }
 
@@ -445,22 +447,22 @@ export default function CreatorEditorPage() {
       })
       if (overrideResp.ok) {
         const final = await overrideResp.json()
-        toast.success('Work published successfully.')
+        toast.success(t('editor.publishedSuccess'))
         router.push(`/story/${final.workId}`)
         return
       } else {
         const err = await overrideResp.json()
-        toast.error(`Failed to publish after confirmation: ${err.error || 'Unknown error'}`)
+        toast.error(t('editor.publishConfirmFailed', { error: err.error || t('editor.unknownError') }))
         return
       }
     } catch (e) {
-      toast.error('Failed to publish after confirmation. Please try again.')
+      toast.error(t('editor.publishConfirmRetry'))
     }
   }
 
   const handleModalCancel = () => {
     setModalState(prev => ({ ...prev, open: false }))
-    toast.info('Publishing cancelled. You can edit content or mark the work as mature in settings.')
+    toast.info(t('editor.publishingCancelled'))
   }
 
   const handleUploadComplete = (results: any[]) => {
@@ -507,19 +509,19 @@ export default function CreatorEditorPage() {
                 </div>
                 <div>
                   <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
-                    {currentWork.title || (mode === 'create' ? `New ${formatType}` : 'Untitled Work')}
+                    {currentWork.title || (mode === 'create' ? t('editor.newFormat', { format: formatType }) : t('editor.untitledWork'))}
                     {currentWork.isDraft && (
-                      <Badge variant="warning" className="ml-2">DRAFT</Badge>
+                      <Badge variant="warning" className="ml-2">{t('story.draft')}</Badge>
                     )}
                   </h1>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
                     {currentWork.title 
-                      ? `${currentWork.chaptersCount} chapters • ${currentWork.wordsCount.toLocaleString()} words`
+                      ? t('editor.statsLine', { chapters: currentWork.chaptersCount, words: currentWork.wordsCount.toLocaleString() })
                       : mode === 'create' 
                         ? currentWork.isDraft 
-                          ? 'Working on draft - not published yet' 
-                          : 'Create your next masterpiece'
-                        : 'Loading...'
+                          ? t('editor.workingOnDraft')
+                          : t('editor.createMasterpiece')
+                        : t('comments.loading')
                     }
                   </p>
                 </div>
@@ -538,7 +540,7 @@ export default function CreatorEditorPage() {
                   }`}
                 >
                   <FileText size={14} className="inline mr-1" />
-                  Editor
+                  {t('editor.editorTab')}
                 </button>
                 <button
                   onClick={() => setEditorMode({ type: 'uploader' })}
@@ -549,7 +551,7 @@ export default function CreatorEditorPage() {
                   }`}
                 >
                   <Upload size={14} className="inline mr-1" />
-                  Upload
+                  {t('nav.upload')}
                 </button>
               </div>
 
@@ -565,14 +567,14 @@ export default function CreatorEditorPage() {
                     className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors flex items-center space-x-1"
                   >
                     <Upload size={16} />
-                    <span>Publish Work</span>
+                    <span>{t('editor.publishWork')}</span>
                   </button>
                 )}
                 
                 {/* Content Warning for empty drafts */}
                 {currentWork.isDraft && !currentWork.hasContent && (
                   <div className="px-3 py-2 bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300 rounded-lg text-sm">
-                    Add content to enable publishing
+                    {t('editor.addContentToPublish')}
                   </div>
                 )}
 
@@ -583,7 +585,7 @@ export default function CreatorEditorPage() {
                       ? 'bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400' 
                       : 'hover:bg-gray-100 dark:hover:bg-gray-700'
                   }`}
-                  title="Auto-save"
+                  title={t('editor.autoSave')}
                 >
                   <Save size={16} />
                 </button>
@@ -595,7 +597,7 @@ export default function CreatorEditorPage() {
                       ? 'bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400' 
                       : 'hover:bg-gray-100 dark:hover:bg-gray-700'
                   }`}
-                  title="Live preview"
+                  title={t('editor.livePreview')}
                 >
                   <Eye size={16} />
                 </button>
@@ -607,7 +609,7 @@ export default function CreatorEditorPage() {
                       ? 'bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-400' 
                       : 'hover:bg-gray-100 dark:hover:bg-gray-700'
                   }`}
-                  title="Toggle Stats Bar"
+                  title={t('editor.toggleStatsBar')}
                 >
                   <Zap size={16} />
                 </button>
@@ -615,7 +617,7 @@ export default function CreatorEditorPage() {
                 <button
                   onClick={() => setShowSettings(!showSettings)}
                   className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
-                  title="Settings"
+                  title={t('nav.settings')}
                 >
                   <Settings size={16} />
                 </button>
@@ -632,7 +634,7 @@ export default function CreatorEditorPage() {
             <div className="mt-4">
               <div className="flex items-center justify-between text-sm mb-1">
                 <span className="text-gray-600 dark:text-gray-400">
-                  Progress: {projectStats.totalWords.toLocaleString()} / {projectStats.targetWords.toLocaleString()} words
+                  {t('editor.progress', { current: projectStats.totalWords.toLocaleString(), target: projectStats.targetWords.toLocaleString() })}
                 </span>
                 <span className="text-gray-600 dark:text-gray-400">
                   {getProgressPercentage().toFixed(1)}%
@@ -655,28 +657,28 @@ export default function CreatorEditorPage() {
             <div className="flex items-center space-x-6">
               <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-400">
                 <BookOpen size={14} />
-                <span>{projectStats.chaptersWritten} chapters</span>
+                <span>{t('editor.chapterCount', { count: projectStats.chaptersWritten })}</span>
               </div>
               <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-400">
                 <FileText size={14} />
-                <span>{projectStats.totalWords.toLocaleString()} words</span>
+                <span>{t('reader.words', { count: projectStats.totalWords.toLocaleString() })}</span>
               </div>
               <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-400">
                 <Users size={14} />
-                <span>{currentWork.subscribers} subscribers</span>
+                <span>{t('editor.subscriberCount', { count: currentWork.subscribers })}</span>
               </div>
               <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-400">
                 <Calendar size={14} />
-                <span>Last saved: {projectStats.lastSaved ? new Date(projectStats.lastSaved).toLocaleTimeString() : 'Never'}</span>
+                <span>{t('editor.lastSavedAt', { time: projectStats.lastSaved ? new Date(projectStats.lastSaved).toLocaleTimeString() : t('editor.never') })}</span>
               </div>
             </div>
             
             <div className="flex items-center space-x-4">
               <div className="text-green-600 dark:text-green-400">
-                Daily goal: {projectStats.dailyGoal} words
+                {t('editor.dailyGoalLine', { count: projectStats.dailyGoal })}
               </div>
               <div className="text-blue-600 dark:text-blue-400">
-                Time: {Math.floor(projectStats.timeSpent / 60)}h {projectStats.timeSpent % 60}m
+                {t('editor.timeLine', { h: Math.floor(projectStats.timeSpent / 60), m: projectStats.timeSpent % 60 })}
               </div>
             </div>
           </div>
@@ -690,10 +692,10 @@ export default function CreatorEditorPage() {
             <div className="flex items-center justify-center h-full bg-gray-50 dark:bg-gray-900 p-6">
               <div className="max-w-lg w-full">
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-white text-center mb-2">
-                  How do you want to start?
+                  {t('editor.startTitle')}
                 </h2>
                 <p className="text-gray-500 dark:text-gray-400 text-center text-sm mb-8">
-                  Choose the fastest path to getting your chapter in.
+                  {t('editor.startSubtitle')}
                 </p>
                 <div className="grid grid-cols-1 gap-4">
                   <button
@@ -702,9 +704,9 @@ export default function CreatorEditorPage() {
                   >
                     <span className="text-3xl flex-shrink-0 mt-0.5">✍️</span>
                     <div>
-                      <p className="font-semibold text-gray-900 dark:text-white">Write from scratch</p>
+                      <p className="font-semibold text-gray-900 dark:text-white">{t('editor.startScratch')}</p>
                       <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                        Open the rich editor and start typing directly.
+                        {t('editor.startScratchDesc')}
                       </p>
                     </div>
                   </button>
@@ -715,9 +717,9 @@ export default function CreatorEditorPage() {
                   >
                     <span className="text-3xl flex-shrink-0 mt-0.5">📄</span>
                     <div>
-                      <p className="font-semibold text-gray-900 dark:text-white">Upload a document</p>
+                      <p className="font-semibold text-gray-900 dark:text-white">{t('editor.startUpload')}</p>
                       <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                        Import a .docx, .txt, or other file and parse it automatically.
+                        {t('editor.startUploadDesc')}
                       </p>
                     </div>
                   </button>
@@ -728,9 +730,9 @@ export default function CreatorEditorPage() {
                   >
                     <span className="text-3xl flex-shrink-0 mt-0.5">📋</span>
                     <div>
-                      <p className="font-semibold text-gray-900 dark:text-white">Paste text</p>
+                      <p className="font-semibold text-gray-900 dark:text-white">{t('editor.startPaste')}</p>
                       <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                        Paste a block of plain text. We'll convert it into editor blocks for you.
+                        {t('editor.startPasteDesc')}
                       </p>
                     </div>
                   </button>
@@ -742,26 +744,26 @@ export default function CreatorEditorPage() {
             <div className="flex flex-col h-full bg-gray-50 dark:bg-gray-900 p-6 overflow-auto">
               <div className="max-w-2xl w-full mx-auto flex flex-col flex-1">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-xl font-bold text-gray-900 dark:text-white">Paste your text</h2>
+                  <h2 className="text-xl font-bold text-gray-900 dark:text-white">{t('editor.pasteTitle')}</h2>
                   <button
                     onClick={() => { setPasteMode(false); setStartPickerDismissed(false) }}
                     className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 dark:text-gray-300"
                   >
-                    ← Back
+                    ← {t('reader.back')}
                   </button>
                 </div>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
-                  Blank lines will become paragraph breaks. Each paragraph becomes an editor block.
+                  {t('editor.pasteHelp')}
                 </p>
                 <textarea
                   value={pasteText}
                   onChange={e => setPasteText(e.target.value)}
-                  placeholder="Paste your chapter text here..."
+                  placeholder={t('editor.pastePlaceholder')}
                   className="flex-1 min-h-64 w-full px-4 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-xl text-sm font-mono resize-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 />
                 <div className="flex items-center justify-between mt-4">
                   <p className="text-xs text-gray-500 dark:text-gray-400">
-                    {pasteText.trim() ? `~${pasteText.trim().split(/\s+/).length} words` : 'Nothing pasted yet'}
+                    {pasteText.trim() ? t('editor.approxWords', { count: pasteText.trim().split(/\s+/).length }) : t('editor.nothingPasted')}
                   </p>
                   <button
                     disabled={!pasteText.trim()}
@@ -795,7 +797,7 @@ export default function CreatorEditorPage() {
                     }}
                     className="px-6 py-2.5 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   >
-                    Import into editor →
+                    {t('editor.importIntoEditor')}
                   </button>
                 </div>
               </div>
@@ -866,15 +868,15 @@ export default function CreatorEditorPage() {
                       }
 
                       // Build success message with assessment info if available
-                      let successMessage = 'Chapter published successfully!'
+                      let successMessage = t('editor.chapterPublished')
                       if (result.assessment?.success) {
                         const { tier, score, feedback } = result.assessment
-                        successMessage += `\n\n✨ Quality Assessment Complete\nTier: ${tier}\nScore: ${score}/100`
+                        successMessage += t('editor.qualityAssessmentComplete', { tier, score })
                         if (feedback) {
-                          successMessage += `\nFeedback: ${feedback}`
+                          successMessage += t('editor.feedbackLine', { feedback })
                         }
                       } else if (result.rateLimited) {
-                        successMessage += '\n\n⏱️ Quality assessment queued for later (rate limited)'
+                        successMessage += t('editor.assessmentQueued')
                       }
 
                       toast.success(successMessage)
@@ -887,17 +889,17 @@ export default function CreatorEditorPage() {
                       if (error.validationErrors && error.details) {
                         
                         const errorDetails = error.validationErrors.join('\n• ')
-                        toast.error(`Failed to publish chapter: ${error.error}. Issues: ${errorDetails}`)
+                        toast.error(t('editor.publishChapterIssues', { error: error.error, issues: errorDetails }))
                       } else {
-                        toast.error(`Failed to publish chapter: ${error.error || 'Unknown error'}`)
+                        toast.error(t('editor.publishChapterFailed', { error: error.error || t('editor.unknownError') }))
                       }
                     }
                   } catch (error) {
-                    toast.error('Failed to publish chapter. Please try again.')
+                    toast.error(t('editor.publishChapterRetry'))
                   }
                 } else {
                   // No workId or draftId - need to create work first
-                  toast.warning('Please save your work as a draft first before publishing.')
+                  toast.warning(t('editor.saveDraftFirst'))
                 }
               }}
             />
@@ -906,10 +908,10 @@ export default function CreatorEditorPage() {
               <div className="max-w-4xl mx-auto">
                 <div className="mb-6">
                   <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                    Upload Content
+                    {t('editor.uploadContent')}
                   </h2>
                   <p className="text-gray-600 dark:text-gray-400">
-                    Upload documents, images, or archives to automatically parse and create {formatType} content
+                    {t('editor.uploadContentDesc', { format: formatType })}
                   </p>
                 </div>
 
@@ -929,7 +931,7 @@ export default function CreatorEditorPage() {
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
             <div className="bg-white dark:bg-gray-800 rounded-lg p-6 w-full max-w-2xl mx-4 max-h-[80vh] overflow-auto">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Project Settings</h3>
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{t('editor.projectSettings')}</h3>
                 <button
                   onClick={() => setShowSettings(false)}
                   className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
@@ -941,11 +943,11 @@ export default function CreatorEditorPage() {
               <div className="space-y-6">
                 {/* Basic Settings */}
                 <div>
-                  <h4 className="text-lg font-medium text-gray-900 dark:text-white mb-4">Basic Information</h4>
+                  <h4 className="text-lg font-medium text-gray-900 dark:text-white mb-4">{t('creator.basicInfo')}</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        Work Title
+                        {t('creator.workTitle')}
                       </label>
                       <input
                         type="text"
@@ -957,24 +959,24 @@ export default function CreatorEditorPage() {
                     
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                        Format Type
+                        {t('editor.formatType')}
                       </label>
                       <select
                         value={currentWork.formatType}
                         onChange={(e) => setCurrentWork(prev => ({ ...prev, formatType: e.target.value as ContentFormat }))}
                         className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700"
                       >
-                        <option value="novel">Novel</option>
-                        <option value="article">Article</option>
-                        <option value="comic">Comic</option>
-                        <option value="hybrid">Hybrid</option>
+                        <option value="novel">{t('search.novel')}</option>
+                        <option value="article">{t('search.article')}</option>
+                        <option value="comic">{t('search.comic')}</option>
+                        <option value="hybrid">{t('search.hybrid')}</option>
                       </select>
                     </div>
                   </div>
                   
                   <div className="mt-4">
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                      Description
+                      {t('creator.description')}
                     </label>
                     <textarea
                       value={currentWork.description}
@@ -989,11 +991,11 @@ export default function CreatorEditorPage() {
                 {/* Writing Goals - only show when goal mode is enabled */}
                 {formatType === 'novel' && quickActions.goalMode && (
                   <div>
-                    <h4 className="text-lg font-medium text-gray-900 dark:text-white mb-4">Writing Goals</h4>
+                    <h4 className="text-lg font-medium text-gray-900 dark:text-white mb-4">{t('editor.writingGoals')}</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                          Target Word Count
+                          {t('editor.targetWordCount')}
                         </label>
                         <input
                           type="number"
@@ -1005,7 +1007,7 @@ export default function CreatorEditorPage() {
                       
                       <div>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                          Daily Word Goal
+                          {t('editor.dailyWordGoal')}
                         </label>
                         <input
                           type="number"
@@ -1020,7 +1022,7 @@ export default function CreatorEditorPage() {
 
                 {/* Editor Preferences */}
                 <div>
-                  <h4 className="text-lg font-medium text-gray-900 dark:text-white mb-4">Editor Preferences</h4>
+                  <h4 className="text-lg font-medium text-gray-900 dark:text-white mb-4">{t('editor.editorPreferences')}</h4>
                   <div className="space-y-3">
                     <label className="flex items-center">
                       <input
@@ -1029,7 +1031,7 @@ export default function CreatorEditorPage() {
                         onChange={(e) => setQuickActions(prev => ({ ...prev, autoSave: e.target.checked }))}
                         className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:text-blue-400"
                       />
-                      <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">Auto-save changes</span>
+                      <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">{t('editor.autoSaveChanges')}</span>
                     </label>
                     
                     <label className="flex items-center">
@@ -1039,7 +1041,7 @@ export default function CreatorEditorPage() {
                         onChange={(e) => setQuickActions(prev => ({ ...prev, livePreview: e.target.checked }))}
                         className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:text-blue-400"
                       />
-                      <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">Live preview mode</span>
+                      <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">{t('editor.livePreviewMode')}</span>
                     </label>
                     
                     <label className="flex items-center">
@@ -1049,7 +1051,7 @@ export default function CreatorEditorPage() {
                         onChange={(e) => setQuickActions(prev => ({ ...prev, focusMode: e.target.checked }))}
                         className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:text-blue-400"
                       />
-                      <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">Focus mode (hide distractions)</span>
+                      <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">{t('editor.focusMode')}</span>
                     </label>
                     
                     <label className="flex items-center">
@@ -1069,7 +1071,7 @@ export default function CreatorEditorPage() {
                         className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:text-blue-400"
                       />
                       <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">
-                        Goal Mode (NaNoWriMo-style progress tracking)
+                        {t('editor.goalMode')}
                       </span>
                     </label>
                   </div>
@@ -1081,7 +1083,7 @@ export default function CreatorEditorPage() {
                   onClick={() => setShowSettings(false)}
                   className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
                 >
-                  Cancel
+                  {t('editor.cancel')}
                 </button>
                 <button
                   onClick={() => {
@@ -1090,7 +1092,7 @@ export default function CreatorEditorPage() {
                   }}
                   className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
                 >
-                  Save Settings
+                  {t('editor.saveSettings')}
                 </button>
               </div>
             </div>

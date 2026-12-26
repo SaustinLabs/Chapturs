@@ -7,6 +7,7 @@ import {
   XMarkIcon,
 } from '@heroicons/react/24/outline'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface Suggestion {
   id: string
@@ -21,6 +22,7 @@ type SuggestionTab = 'pending' | 'approved' | 'rejected'
 const WRITING_HAND_EMOJI = String.fromCodePoint(0x270d)
 
 export default function CreatorSuggestionsHub() {
+  const { t } = useT()
   const params = useParams()
   const { toast } = useToast()
   const workId = params?.id as string
@@ -40,19 +42,19 @@ export default function CreatorSuggestionsHub() {
         const response = await fetch(`/api/edit-suggestions?workId=${workId}&status=${activeTab}`)
 
         if (!response.ok) {
-          throw new Error('Failed to fetch edit suggestions.')
+          throw new Error(t('monet.fetchSuggestionsFailed'))
         }
 
         const data = await response.json()
 
         if (!data || typeof data !== 'object' || !Array.isArray(data.suggestions)) {
-          throw new Error('Unexpected suggestions response.')
+          throw new Error(t('monet.unexpectedSuggestions'))
         }
 
         setSuggestions(data.suggestions as Suggestion[])
       } catch (err) {
         console.error(err)
-        setError(err instanceof Error ? err.message : 'Failed to load suggestions.')
+        setError(err instanceof Error ? err.message : t('monet.loadSuggestionsFailed'))
       } finally {
         setLoading(false)
       }
@@ -77,14 +79,14 @@ export default function CreatorSuggestionsHub() {
           throw new Error(String(data.error))
         }
 
-        throw new Error(`Failed to ${action} suggestion.`)
+        throw new Error(action === 'approve' ? t('monet.approveFailed') : t('monet.rejectFailed'))
       }
 
       setSuggestions((current) => current.filter((suggestion) => suggestion.id !== suggestionId))
-      toast.success(`Suggestion ${action}d successfully.`)
+      toast.success(action === 'approve' ? t('monet.approveSuccess') : t('monet.rejectSuccess'))
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : `Failed to ${action} suggestion.`)
+      toast.error(err instanceof Error ? err.message : (action === 'approve' ? t('monet.approveFailed') : t('monet.rejectFailed')))
     } finally {
       setProcessingId(null)
     }
@@ -105,9 +107,9 @@ export default function CreatorSuggestionsHub() {
   return (
     <div className="max-w-7xl mx-auto p-6 space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-white">Edit Suggestions</h1>
+        <h1 className="text-3xl font-bold text-white">{t('monet.editSuggestions')}</h1>
         <p className="mt-2 text-gray-500 dark:text-gray-400">
-          Review reader-submitted edits and resolve them by status.
+          {t('monet.suggestionsSubtitle')}
         </p>
       </div>
 
@@ -123,7 +125,7 @@ export default function CreatorSuggestionsHub() {
                 : 'border-transparent text-gray-400 hover:text-white'
             }`}
           >
-            {tab.charAt(0).toUpperCase() + tab.slice(1)}
+            {tab === 'pending' ? t('monet.tabPending') : tab === 'approved' ? t('monet.tabApproved') : t('monet.tabRejected')}
           </button>
         ))}
       </div>
@@ -131,8 +133,8 @@ export default function CreatorSuggestionsHub() {
       {suggestions.length === 0 ? (
         <EmptyState
           emoji={WRITING_HAND_EMOJI}
-          title={`No ${activeTab} suggestions`}
-          description="Suggestions will appear here when readers submit edits for this work."
+          title={activeTab === 'pending' ? t('monet.noPendingSuggestions') : activeTab === 'approved' ? t('monet.noApprovedSuggestions') : t('monet.noRejectedSuggestions')}
+          description={t('monet.suggestionsEmptyHint')}
         />
       ) : (
         <div className="space-y-4">
@@ -153,13 +155,13 @@ export default function CreatorSuggestionsHub() {
                   <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
                     <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-4">
                       <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-red-300">
-                        Original Text
+                        {t('monet.originalText')}
                       </div>
                       <p className="text-sm leading-6 text-red-100">{suggestion.originalText}</p>
                     </div>
                     <div className="rounded-xl border border-green-500/20 bg-green-500/10 p-4">
                       <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-green-300">
-                        Suggested Text
+                        {t('monet.suggestedText')}
                       </div>
                       <p className="text-sm leading-6 text-green-100">{suggestion.suggestedText}</p>
                     </div>
@@ -175,7 +177,7 @@ export default function CreatorSuggestionsHub() {
                       className="inline-flex items-center gap-2 rounded-xl border border-green-500/30 bg-green-500/10 px-4 py-2.5 text-sm font-medium text-green-300 transition hover:bg-green-500/20 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <CheckIcon className="h-4 w-4" />
-                      Approve
+                      {t('monet.approve')}
                     </button>
                     <button
                       type="button"
@@ -184,7 +186,7 @@ export default function CreatorSuggestionsHub() {
                       className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm font-medium text-red-300 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <XMarkIcon className="h-4 w-4" />
-                      Reject
+                      {t('monet.reject')}
                     </button>
                   </div>
                 )}

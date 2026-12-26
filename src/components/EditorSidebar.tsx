@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { ChaptDocument } from '@/types/chapt'
 import { FeatureHint } from '@/components/ui/FeatureHint'
+import { useT } from '@/components/I18nProvider'
 
 interface Chapter {
   id: string
@@ -66,6 +67,7 @@ export default function EditorSidebar({
   onCharacterRefresh,
   onNavigateToChapter
 }: EditorSidebarProps) {
+  const { t } = useT()
   const [activeTab, setActiveTab] = useState<SidebarTab>('chapters')
   const [chapters, setChapters] = useState<Chapter[]>([])
   const [glossaryEntries, setGlossaryEntries] = useState<GlossaryEntry[]>([])
@@ -96,7 +98,7 @@ export default function EditorSidebar({
         setChapters(sectionsArray.map((s: any) => ({
           id: s.id,
           number: s.chapterNumber || 0,
-          title: s.title || 'Untitled',
+          title: s.title || t('editor.untitled'),
           wordCount: s.wordCount || 0,
           status: s.status || 'draft'
         })))
@@ -131,7 +133,7 @@ export default function EditorSidebar({
       return (
         <div className="text-center text-gray-500 py-8 dark:text-gray-400">
           <Eye size={48} className="mx-auto mb-4 opacity-50" />
-          <p>No content to preview</p>
+          <p>{t('editor.noContentPreview')}</p>
         </div>
       )
     }
@@ -183,7 +185,7 @@ export default function EditorSidebar({
       {/* Header - Simple without close button since we have the floating toggle */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-gray-300 dark:border-gray-700 bg-gray-800 dark:bg-gray-900">
         <h2 className="text-base font-semibold text-white">
-          Resources
+          {t('editor.resources')}
         </h2>
       </div>
 
@@ -198,7 +200,7 @@ export default function EditorSidebar({
             }`}
           >
             <List size={16} className="inline mr-1" />
-            Chapters
+            {t('reader.chapters')}
           </button>
           <button
             onClick={() => setActiveTab('glossary')}
@@ -209,7 +211,7 @@ export default function EditorSidebar({
             }`}
           >
             <BookOpen size={16} className="inline mr-1" />
-            Glossary
+            {t('reader.glossary')}
           </button>
           <button
             onClick={() => setActiveTab('characters')}
@@ -220,7 +222,7 @@ export default function EditorSidebar({
             }`}
           >
             <Users size={16} className="inline mr-1" />
-            Characters
+            {t('glossary.characters')}
           </button>
           <button
             onClick={() => setActiveTab('preview')}
@@ -231,7 +233,7 @@ export default function EditorSidebar({
             }`}
           >
             <Eye size={16} className="inline mr-1" />
-            Preview
+            {t('editor.preview')}
           </button>
         </div>
 
@@ -249,7 +251,7 @@ export default function EditorSidebar({
                   {chapters.length === 0 ? (
                     <div className="text-center text-gray-500 py-8 dark:text-gray-400">
                       <FileText size={48} className="mx-auto mb-4 opacity-50" />
-                      <p>No chapters yet</p>
+                      <p>{t('story.noChapters')}</p>
                     </div>
                   ) : (
                     chapters.map((chapter) => (
@@ -266,11 +268,11 @@ export default function EditorSidebar({
                           <div className="flex-1">
                             <div className="flex items-center space-x-2 mb-1">
                               <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                                Chapter {chapter.number}
+                                {t('editor.chapterN', { n: chapter.number })}
                               </span>
                               {chapter.status === 'published' && (
                                 <span className="px-2 py-0.5 text-xs bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded-full">
-                                  Published
+                                  {t('story.published')}
                                 </span>
                               )}
                             </div>
@@ -278,7 +280,7 @@ export default function EditorSidebar({
                               {chapter.title}
                             </h4>
                             <p className="text-xs text-gray-500 dark:text-gray-400">
-                              {chapter.wordCount.toLocaleString()} words
+                              {t('reader.words', { count: chapter.wordCount.toLocaleString() })}
                             </p>
                           </div>
                           <ChevronRight size={16} className="text-gray-500 mt-1 dark:text-gray-400" />
@@ -293,22 +295,22 @@ export default function EditorSidebar({
               {activeTab === 'glossary' && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between mb-1">
-                    <p className="text-xs text-gray-500 dark:text-gray-400 leading-snug flex-1">Define world terms — readers hover highlighted words to see your definitions.</p>
-                    <FeatureHint title="About the Glossary" side="left">
-                      <p>Define terms, places, and concepts from your world. When you highlight a word in a chapter and link it to a glossary entry, readers can hover over it while reading to see your definition.</p>
-                      <p>A powerful way to build immersion without breaking the flow of your story.</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 leading-snug flex-1">{t('editor.glossaryHint')}</p>
+                    <FeatureHint title={t('editor.aboutGlossary')} side="left">
+                      <p>{t('editor.aboutGlossaryBody1')}</p>
+                      <p>{t('editor.aboutGlossaryBody2')}</p>
                     </FeatureHint>
                   </div>
                   <button className="w-full px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors flex items-center justify-center">
                     <Plus size={16} className="mr-2" />
-                    Add Term
+                    {t('editor.addTerm')}
                   </button>
                   
                   {glossaryEntries.length === 0 ? (
                     <div className="text-center text-gray-500 py-8 dark:text-gray-400">
                       <BookOpen size={48} className="mx-auto mb-4 opacity-50" />
-                      <p>No glossary entries yet</p>
-                      <p className="text-sm mt-2">Add terms to help readers understand your world</p>
+                      <p>{t('editor.noGlossaryEntries')}</p>
+                      <p className="text-sm mt-2">{t('editor.noGlossaryEntriesHint')}</p>
                     </div>
                   ) : (
                     glossaryEntries.map((entry) => (
@@ -329,7 +331,7 @@ export default function EditorSidebar({
                         </p>
                         {entry.chapterIntroduced && (
                           <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                            Introduced in Chapter {entry.chapterIntroduced}
+                            {t('editor.introducedInChapter', { n: entry.chapterIntroduced })}
                           </p>
                         )}
                       </div>
@@ -342,17 +344,17 @@ export default function EditorSidebar({
               {activeTab === 'characters' && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between mb-1">
-                    <p className="text-xs text-gray-500 dark:text-gray-400 leading-snug flex-1">Build cast profiles &mdash; readers see each character on your story page.</p>
-                    <FeatureHint title="About Characters" side="left">
-                      <p>Create profile cards for your cast &mdash; name, role, appearance, and portrait. Character profiles are visible on your story page so readers always know who&apos;s who.</p>
-                      <p>You can also tag characters within a chapter, and readers can submit fan art linked to specific characters.</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 leading-snug flex-1">{t('editor.charactersHint')}</p>
+                    <FeatureHint title={t('editor.aboutCharacters')} side="left">
+                      <p>{t('editor.aboutCharactersBody1')}</p>
+                      <p>{t('editor.aboutCharactersBody2')}</p>
                     </FeatureHint>
                   </div>
                   {propCharacters.length === 0 ? (
                     <div className="text-center text-gray-500 py-8 dark:text-gray-400">
                       <Users size={48} className="mx-auto mb-4 opacity-50" />
-                      <p>No characters yet</p>
-                      <p className="text-sm mt-2">Select a character name in the editor and click &quot;Character&quot; to add a profile</p>
+                      <p>{t('editor.noCharacters')}</p>
+                      <p className="text-sm mt-2">{t('editor.noCharactersHint')}</p>
                     </div>
                   ) : (
                     propCharacters.map((character) => (
@@ -380,7 +382,7 @@ export default function EditorSidebar({
                             )}
                             {character.firstAppearance && (
                               <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                First appeared: Ch. {character.firstAppearance}
+                                {t('editor.firstAppeared', { n: character.firstAppearance })}
                               </p>
                             )}
                             {character.physicalDescription && (
@@ -400,7 +402,7 @@ export default function EditorSidebar({
               {activeTab === 'preview' && (
                 <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-4 min-h-full">
                   <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">
-                    {document?.metadata?.title || 'Preview'}
+                    {document?.metadata?.title || t('editor.preview')}
                   </h3>
                   {renderPreview()}
                 </div>

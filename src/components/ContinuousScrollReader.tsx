@@ -11,6 +11,7 @@ import CommentSection from '@/components/CommentSection'
 import AdSlot from '@/components/ads/AdSlot'
 import ChapterReactionBar from '@/components/ChapterReactionBar'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 import { useSession } from 'next-auth/react'
 import { Section, Work } from '@/types'
 import DataService from '@/lib/api/DataService'
@@ -66,6 +67,7 @@ export default function ContinuousScrollReader({
   const router = useRouter()
   const { data: session, status: sessionStatus } = useSession()
   const { toast } = useToast()
+  const { t } = useT()
 
   // ── Reader settings ──────────────────────────────────────────────────────
   const [settings, setSettings] = useState<ReaderSettings>(DEFAULT_READER_SETTINGS)
@@ -493,7 +495,7 @@ export default function ContinuousScrollReader({
         if (cancelled || !data || !canResumeBookmark(data, initialChapterId)) return
         target = { frac: data.scrollFraction }
         requestAnimationFrame(tick)
-        toast.info('Resumed where you left off')
+        toast.info(t('social.resumed'))
       })
       .catch(() => {})
       .finally(() => {
@@ -584,13 +586,13 @@ export default function ContinuousScrollReader({
         {/* Mode toggle */}
         <div className="flex items-center justify-between py-3 text-xs text-gray-500 dark:text-gray-400">
           <span className="flex items-center gap-1">
-            📜 Continuous scroll
+            {t('social.continuousScroll')}
           </span>
           <button
             onClick={onTogglePaginated}
             className="text-blue-500 hover:text-blue-600 underline dark:text-blue-400"
           >
-            Switch to paginated
+            {t('social.switchPaginated')}
           </button>
         </div>
 
@@ -605,10 +607,10 @@ export default function ContinuousScrollReader({
               <div className="py-6 border-t border-gray-200 dark:border-gray-700">
                 <div className="text-center">
                   <span className="text-xs font-medium text-gray-500 uppercase tracking-wider dark:text-gray-400">
-                    Chapter {sec.chapterNumber || index + 1}
+                    {t('social.chapterNumber', { n: sec.chapterNumber || index + 1 })}
                   </span>
                   <h2 className="text-xl font-semibold text-gray-900 dark:text-white mt-1">
-                    {section?.title || sec.title || `Chapter ${sec.chapterNumber || index + 1}`}
+                    {section?.title || sec.title || t('social.chapterNumber', { n: sec.chapterNumber || index + 1 })}
                   </h2>
                 </div>
               </div>
@@ -620,7 +622,7 @@ export default function ContinuousScrollReader({
                     {Array.isArray(section.content) && section.content.length > 0 ? (
                       <ChapterBlockRenderer content={section.content as any} />
                     ) : (
-                      <p className="text-gray-500 italic dark:text-gray-400">This chapter has no content yet.</p>
+                      <p className="text-gray-500 italic dark:text-gray-400">{t('social.noContent')}</p>
                     )}
                   </div>
                 ) : (
@@ -650,7 +652,7 @@ export default function ContinuousScrollReader({
         {/* End of story */}
         {allLoaded && (
           <div className="text-center py-12 border-t border-gray-200 dark:border-gray-700">
-            <p className="text-gray-500 text-sm mb-2 dark:text-gray-400">You&apos;ve reached the end</p>
+            <p className="text-gray-500 text-sm mb-2 dark:text-gray-400">{t('social.endOfStory')}</p>
             <ChapterReactionBar {...({workId: storyId, chapterId: allSections[allSections.length - 1]?.id || initialChapterId} as any)} />
           </div>
         )}
@@ -661,7 +663,7 @@ export default function ContinuousScrollReader({
             onClick={() => setShowComments(!showComments)}
             className="text-sm text-blue-500 hover:text-blue-600 underline mb-4 dark:text-blue-400"
           >
-            {showComments ? 'Hide Comments' : 'Show Comments'}
+            {showComments ? t('social.hideComments') : t('social.showComments')}
           </button>
           {showComments && (
             <CommentSection

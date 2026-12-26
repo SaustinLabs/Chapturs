@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
 
 interface TranslationSubmissionFormProps {
   workId: string
@@ -17,6 +18,7 @@ export default function TranslationSubmissionForm({
   onClose,
   onSuccess,
 }: TranslationSubmissionFormProps) {
+  const { t } = useT()
   const [languageCode, setLanguageCode] = useState('es')
   const [translatedTitle, setTranslatedTitle] = useState('')
   const [translatedContent, setTranslatedContent] = useState('')
@@ -29,7 +31,7 @@ export default function TranslationSubmissionForm({
     e.preventDefault()
     
     if (!translatedTitle || !translatedContent) {
-      setError('Title and content are required')
+      setError(t('social.titleContentRequired'))
       return
     }
 
@@ -63,34 +65,34 @@ export default function TranslationSubmissionForm({
 
       if (response.ok) {
         const data = await response.json()
-        toast.success(data.translation?.message || 'Translation submitted successfully.')
+        toast.success(data.translation?.message || t('social.translationSubmitted'))
         onSuccess()
         onClose()
       } else {
         const data = await response.json()
-        setError(data.error || 'Failed to submit translation')
+        setError(data.error || t('social.translationFailed'))
       }
     } catch (error) {
       console.error('Failed to submit translation:', error)
-      setError('Failed to submit translation. Please try again.')
+      setError(t('social.translationFailedRetry'))
     } finally {
       setIsSubmitting(false)
     }
   }
 
   const supportedLanguages = [
-    { code: 'es', name: 'Spanish' },
-    { code: 'fr', name: 'French' },
-    { code: 'de', name: 'German' },
-    { code: 'ja', name: 'Japanese' },
-    { code: 'ko', name: 'Korean' },
-    { code: 'zh-CN', name: 'Chinese (Simplified)' },
-    { code: 'zh-TW', name: 'Chinese (Traditional)' },
-    { code: 'pt', name: 'Portuguese' },
-    { code: 'ru', name: 'Russian' },
-    { code: 'ar', name: 'Arabic' },
-    { code: 'hi', name: 'Hindi' },
-    { code: 'it', name: 'Italian' },
+    { code: 'es', name: t('social.langSpanish') },
+    { code: 'fr', name: t('social.langFrench') },
+    { code: 'de', name: t('social.langGerman') },
+    { code: 'ja', name: t('social.langJapanese') },
+    { code: 'ko', name: t('social.langKorean') },
+    { code: 'zh-CN', name: t('social.langChineseSimplified') },
+    { code: 'zh-TW', name: t('social.langChineseTraditional') },
+    { code: 'pt', name: t('social.langPortuguese') },
+    { code: 'ru', name: t('social.langRussian') },
+    { code: 'ar', name: t('social.langArabic') },
+    { code: 'hi', name: t('social.langHindi') },
+    { code: 'it', name: t('social.langItalian') },
   ]
 
   return (
@@ -100,10 +102,10 @@ export default function TranslationSubmissionForm({
         <div className="sticky top-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-6 flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-              Submit Translation (Tier 3)
+              {t('social.submitTranslation')}
             </h2>
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-              Provide a professional translation of this chapter
+              {t('social.submitTranslationDesc')}
             </p>
           </div>
           <button
@@ -125,7 +127,7 @@ export default function TranslationSubmissionForm({
           {/* Language Selection */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Target Language *
+              {t('social.targetLanguage')}
             </label>
             <select
               value={languageCode}
@@ -144,13 +146,13 @@ export default function TranslationSubmissionForm({
           {/* Translated Title */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Translated Chapter Title *
+              {t('social.translatedTitle')}
             </label>
             <input
               type="text"
               value={translatedTitle}
               onChange={(e) => setTranslatedTitle(e.target.value)}
-              placeholder="Enter chapter title in target language"
+              placeholder={t('social.translatedTitlePlaceholder')}
               className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               required
             />
@@ -159,15 +161,15 @@ export default function TranslationSubmissionForm({
           {/* Translated Content */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Translated Content *
+              {t('social.translatedContent')}
             </label>
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
-              Paste your translated chapter content. You can use plain text or JSON format (Chapt structure).
+              {t('social.translatedContentHelp')}
             </p>
             <textarea
               value={translatedContent}
               onChange={(e) => setTranslatedContent(e.target.value)}
-              placeholder="Paste your translation here..."
+              placeholder={t('social.translatedContentPlaceholder')}
               rows={15}
               className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono text-sm"
               required
@@ -177,12 +179,12 @@ export default function TranslationSubmissionForm({
           {/* Translation Notes */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Translation Notes (Optional)
+              {t('social.translationNotes')}
             </label>
             <textarea
               value={translationNotes}
               onChange={(e) => setTranslationNotes(e.target.value)}
-              placeholder="Add notes about your translation approach, challenges, or style choices..."
+              placeholder={t('social.translationNotesPlaceholder')}
               rows={4}
               className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
@@ -191,13 +193,13 @@ export default function TranslationSubmissionForm({
           {/* Info Box */}
           <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
             <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-2">
-              💡 Translation Guidelines
+              {t('social.translationGuidelines')}
             </h3>
             <ul className="text-xs text-blue-700 dark:text-blue-300 space-y-1">
-              <li>• Your translation will appear immediately in the language selector</li>
-              <li>• Readers will rate your work on Readability, Comprehension, and Polish</li>
-              <li>• High-quality translations may be set as default by the system</li>
-              <li>• You may earn revenue share if the creator has enabled monetization</li>
+              <li>• {t('social.guideline1')}</li>
+              <li>• {t('social.guideline2')}</li>
+              <li>• {t('social.guideline3')}</li>
+              <li>• {t('social.guideline4')}</li>
             </ul>
           </div>
 
@@ -209,14 +211,14 @@ export default function TranslationSubmissionForm({
               disabled={isSubmitting}
               className="px-6 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors disabled:opacity-50"
             >
-              Cancel
+              {t('translation.cancel')}
             </button>
             <button
               type="submit"
               disabled={isSubmitting || !translatedTitle || !translatedContent}
               className="px-6 py-2 text-sm font-medium text-white bg-blue-500 hover:bg-blue-600 rounded-lg transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
             >
-              {isSubmitting ? 'Submitting...' : 'Submit Translation'}
+              {isSubmitting ? t('reader.submitting') : t('social.submitTranslationButton')}
             </button>
           </div>
         </form>

@@ -17,6 +17,7 @@ import {
   FloatingArrow,
 } from '@floating-ui/react'
 import { GlossaryTerm } from '@/types'
+import { useT } from '@/components/I18nProvider'
 
 interface GlossaryTooltipProps {
   term: string
@@ -25,6 +26,7 @@ interface GlossaryTooltipProps {
 }
 
 export function GlossaryTooltip({ term, definition, children }: GlossaryTooltipProps) {
+  const { t } = useT()
   const [open, setOpen] = useState(false)
   const [isTouchDevice, setIsTouchDevice] = useState(false)
   const arrowRef = useRef(null)
@@ -115,7 +117,7 @@ export function GlossaryTooltip({ term, definition, children }: GlossaryTooltipP
                 onClick={(e) => { e.stopPropagation(); openMobileGlossary() }}
                 className="mt-3 text-xs text-amber-400/80 hover:text-amber-300 flex items-center gap-1"
               >
-                See all terms →
+                {t('social.seeAllTerms')}
               </button>
             )}
             <FloatingArrow

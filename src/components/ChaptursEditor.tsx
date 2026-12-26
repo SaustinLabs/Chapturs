@@ -17,6 +17,7 @@ import { measureTextRows } from '@/hooks/usePretext'
 import { buildEditorSelectionActions } from '@/lib/selectionActionRegistry'
 import { useToast } from '@/components/ui/Toast'
 import Modal from '@/components/ui/Modal'
+import { useT } from '@/components/I18nProvider'
 
 interface ChaptursEditorProps {
   workId: string
@@ -35,6 +36,7 @@ export default function ChaptursEditor({
 }: ChaptursEditorProps) {
   const router = useRouter()
   const { toast } = useToast()
+  const { t } = useT()
 
   // Suggest Edit modal state
   const [showSuggestModal, setShowSuggestModal] = useState(false)
@@ -144,15 +146,15 @@ export default function ChaptursEditor({
 
         if (response.status === 423) {
           const data = await response.json().catch(() => null)
-          const holder = data?.lock?.displayName || data?.lock?.username || 'another collaborator'
+          const holder = data?.lock?.displayName || data?.lock?.username || t('canvas.anotherCollaborator')
           setHasChapterLock(false)
-          setLockError(`This chapter is currently locked by ${holder}.`)
+          setLockError(t('canvas.lockedBy', { name: holder }))
           return
         }
 
         if (!response.ok) {
           setHasChapterLock(false)
-          setLockError('Unable to acquire chapter lock right now.')
+          setLockError(t('canvas.lockUnavailable'))
           return
         }
 
@@ -161,7 +163,7 @@ export default function ChaptursEditor({
       } catch {
         if (cancelled) return
         setHasChapterLock(false)
-        setLockError('Unable to acquire chapter lock right now.')
+        setLockError(t('canvas.lockUnavailable'))
       }
     }
 
@@ -176,7 +178,7 @@ export default function ChaptursEditor({
         keepalive: true,
       }).catch(() => {})
     }
-  }, [chapterId, workId])
+  }, [chapterId, workId, t])
 
   // Glossary handlers
   const handleAddToGlossary = () => {
@@ -274,11 +276,11 @@ export default function ChaptursEditor({
         setGlossaryRefreshKey(prev => prev + 1)
       } else {
         const error = await response.json()
-        toast.error(`Failed to save glossary entry: ${error.error || 'Unknown error'}`)
+        toast.error(t('canvas.glossarySaveFailedDetail', { error: error.error || t('canvas.unknownError') }))
       }
     } catch (error) {
       console.error('Error saving glossary:', error)
-      toast.error('Failed to save glossary entry. Please try again.')
+      toast.error(t('canvas.glossarySaveFailed'))
     }
   }
 
@@ -302,7 +304,7 @@ export default function ChaptursEditor({
         setCharacterRefreshKey(prev => prev + 1)
       } else {
         const error = await response.json()
-        throw new Error(error.error || 'Failed to save character')
+        throw new Error(error.error || t('canvas.saveCharacterFailed'))
       }
     } catch (error) {
       console.error('Error saving character:', error)
@@ -346,7 +348,7 @@ export default function ChaptursEditor({
   const handleSave = useCallback(async () => {
     if (!onSave) return
     if (chapterId && !hasChapterLock) {
-      toast.warning('Chapter lock not held. Please reload and try again.')
+      toast.warning(t('canvas.lockNotHeld'))
       return
     }
 
@@ -372,13 +374,13 @@ export default function ChaptursEditor({
       }))
     } catch (error) {
       console.error('Failed to save:', error)
-      toast.error('Failed to save. Please try again.')
+      toast.error(t('canvas.saveFailed'))
     }
-  }, [editorState.document, onSave, toast, chapterId, hasChapterLock])
+  }, [editorState.document, onSave, toast, chapterId, hasChapterLock, t])
 
   const handleRunQualityCheck = async () => {
     if (!chapterId) {
-      toast.warning('Please save the chapter before running an assessment.')
+      toast.warning(t('canvas.saveBeforeAssess'))
       return
     }
     
@@ -398,12 +400,12 @@ export default function ChaptursEditor({
         setAssessmentData(data.assessment)
       } else {
         const err = await response.json()
-        toast.error(`Assessment failed: ${err.error || 'Unknown error'}`)
+        toast.error(t('canvas.assessmentFailedDetail', { error: err.error || t('canvas.unknownError') }))
         setShowQualityModal(false)
       }
     } catch (error) {
       console.error(error)
-      toast.error('Failed to connect to assessment service.')
+      toast.error(t('canvas.assessmentConnectFailed'))
       setShowQualityModal(false)
     } finally {
       setIsAssessing(false)
@@ -541,10 +543,10 @@ export default function ChaptursEditor({
               },
               isDirty: true
             }))}
-            placeholder="Chapter Title"
+            placeholder={t('canvas.chapterTitle')}
             className="text-xl font-semibold border-none outline-none focus:ring-2 focus:ring-blue-500 rounded px-2 py-1 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400"
           />
-          <span className="text-sm text-gray-900 dark:text-gray-100 font-medium">{wordCount} words</span>
+          <span className="text-sm text-gray-900 dark:text-gray-100 font-medium">{t('canvas.wordCount', { n: wordCount })}</span>
           
         </div>
 
@@ -554,9 +556,9 @@ export default function ChaptursEditor({
             className="px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center gap-2 text-gray-900 dark:text-gray-100"
           >
             {editorState.mode === 'edit' ? (
-              <><Eye size={16} /> Preview</>
+              <><Eye size={16} /> {t('canvas.preview')}</>
             ) : (
-              <><Edit3 size={16} /> Edit</>
+              <><Edit3 size={16} /> {t('canvas.edit')}</>
             )}
           </button>
 
@@ -569,21 +571,21 @@ export default function ChaptursEditor({
               true: 'border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
               false: 'border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-gray-700'
             }[String(isSplitPreview) as 'true' | 'false']}`}
-            title="Toggle split live preview"
+            title={t('canvas.toggleSplitPreview')}
           >
             <SplitSquareVertical size={16} />
-            Split
+            {t('canvas.split')}
           </button>
           
 
           <button
             onClick={handleRunQualityCheck}
             disabled={!chapterId || editorState.isDirty}
-            title={editorState.isDirty ? "Save chapter first" : "Assess Quality"}
+            title={editorState.isDirty ? t('canvas.saveChapterFirst') : t('canvas.assessQuality')}
             className="px-3 py-1.5 text-sm bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 rounded hover:bg-indigo-200 dark:hover:bg-indigo-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
           >
             <Activity size={16} />
-            Assess
+            {t('canvas.assess')}
           </button>
 
           {/* Suggest Edit button (only for collaborators with edit but not publish) */}
@@ -592,26 +594,26 @@ export default function ChaptursEditor({
               onClick={() => setShowSuggestModal(true)}
               disabled={suggested}
               className={`px-3 py-1.5 text-sm bg-yellow-500 text-white rounded hover:bg-yellow-600 flex items-center gap-2 ${suggested ? 'opacity-60 cursor-not-allowed' : ''}`}
-              title="Suggest an edit for review"
+              title={t('canvas.suggestEditTitle')}
             >
-              Suggest Edit
-              {suggested && <span className="ml-2 bg-yellow-700 text-xs px-2 py-0.5 rounded">Suggested</span>}
+              {t('canvas.suggestEdit')}
+              {suggested && <span className="ml-2 bg-yellow-700 text-xs px-2 py-0.5 rounded">{t('canvas.suggested')}</span>}
             </button>
           )}
       {/* Suggest Edit Modal */}
-      <Modal isOpen={showSuggestModal} onClose={() => setShowSuggestModal(false)} title="Suggest Edit" size="md">
+      <Modal isOpen={showSuggestModal} onClose={() => setShowSuggestModal(false)} title={t('canvas.suggestEdit')} size="md">
         <div className="mb-3">
-          <label className="block text-sm font-medium text-gray-300 mb-1">Proposed content (read-only):</label>
+          <label className="block text-sm font-medium text-gray-300 mb-1">{t('canvas.proposedContent')}</label>
           <pre className="w-full p-3 bg-gray-900 text-gray-100 rounded border border-gray-700 whitespace-pre-wrap text-sm max-h-64 overflow-y-auto">{JSON.stringify(editorState.document.content, null, 2)}</pre>
         </div>
         <div className="mb-3">
-          <label className="block text-sm font-medium text-gray-300 mb-1">Comment (optional):</label>
+          <label className="block text-sm font-medium text-gray-300 mb-1">{t('canvas.commentOptional')}</label>
           <input
             type="text"
             value={suggestComment}
             onChange={e => setSuggestComment(e.target.value)}
             className="w-full px-3 py-2 border border-gray-600 rounded bg-gray-900 text-gray-100"
-            placeholder="Why this change?"
+            placeholder={t('canvas.suggestCommentPlaceholder')}
             disabled={suggestLoading}
           />
         </div>
@@ -621,7 +623,7 @@ export default function ChaptursEditor({
             onClick={() => setShowSuggestModal(false)}
             className="px-4 py-2 text-sm text-gray-500 hover:text-gray-200 dark:text-gray-400"
             disabled={suggestLoading}
-          >Cancel</button>
+          >{t('canvas.cancel')}</button>
           <button
             onClick={async () => {
               setSuggestLoading(true);
@@ -635,13 +637,13 @@ export default function ChaptursEditor({
                     proposerComment: suggestComment,
                   }),
                 });
-                if (!res.ok) throw new Error("Failed to propose suggestion");
-                toast.success("Suggestion submitted for review");
+                if (!res.ok) throw new Error(t('canvas.proposeFailed'));
+                toast.success(t('canvas.suggestionSubmitted'));
                 setSuggested(true);
                 setShowSuggestModal(false);
                 setSuggestComment("");
               } catch (err) {
-                setSuggestError(err instanceof Error ? err.message : "Failed to propose suggestion");
+                setSuggestError(err instanceof Error ? err.message : t('canvas.proposeFailed'));
               } finally {
                 setSuggestLoading(false);
               }
@@ -649,10 +651,10 @@ export default function ChaptursEditor({
             disabled={suggestLoading}
             className="px-4 py-2 text-sm bg-yellow-500 text-white rounded hover:bg-yellow-600 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {suggestLoading ? 'Proposing...' : 'Propose'}
+            {suggestLoading ? t('canvas.proposing') : t('canvas.propose')}
           </button>
         </div>
-        <p className="text-xs text-gray-500 mt-3 dark:text-gray-400">Your suggestion will be reviewed by the author.</p>
+        <p className="text-xs text-gray-500 mt-3 dark:text-gray-400">{t('canvas.suggestionReviewNote')}</p>
       </Modal>
 
           <button
@@ -661,7 +663,7 @@ export default function ChaptursEditor({
             className="px-4 py-1.5 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center gap-2"
           >
             <Save size={16} />
-            {editorState.isDirty ? 'Save' : 'Saved'}
+            {editorState.isDirty ? t('canvas.save') : t('canvas.saved')}
           </button>
 
           {onPublish && (
@@ -672,10 +674,10 @@ export default function ChaptursEditor({
                   setShowChecklist(true)
                 }}
                 className="px-3 py-1.5 text-sm bg-gray-700 text-gray-300 rounded hover:bg-gray-600 flex items-center gap-2"
-                title="Schedule for later"
+                title={t('canvas.scheduleTitle')}
               >
                 <Clock size={16} />
-                Schedule
+                {t('canvas.schedule')}
               </button>
               <button
                 onClick={() => {
@@ -685,7 +687,7 @@ export default function ChaptursEditor({
                 disabled={Boolean(chapterId && !hasChapterLock)}
                 className="px-4 py-1.5 text-sm bg-green-600 text-white rounded hover:bg-green-700 font-bold"
               >
-                Publish
+                {t('canvas.publish')}
               </button>
             </div>
           )}
@@ -694,7 +696,7 @@ export default function ChaptursEditor({
 
       {chapterId && lockError && (
         <div className="bg-amber-900/50 border-b border-amber-700 px-6 py-3 text-amber-200 text-sm">
-          {lockError} Editing is temporarily disabled for this chapter.
+          {t('canvas.lockBanner', { message: lockError })}
         </div>
       )}
 
@@ -716,11 +718,11 @@ export default function ChaptursEditor({
                 body: JSON.stringify({ scheduledDate })
               })
               if (res.ok) {
-                toast.success(`Scheduled for ${new Date(scheduledDate).toLocaleString()}`)
+                toast.success(t('canvas.scheduledFor', { date: new Date(scheduledDate).toLocaleString() }))
               }
             } catch (e) {
               console.error('Scheduling failed')
-              toast.error('Scheduling failed. Please try again.')
+              toast.error(t('canvas.schedulingFailed'))
             }
           } else if (onPublish) {
             // Immediate publish
@@ -737,7 +739,7 @@ export default function ChaptursEditor({
             ? 'bg-blue-600 text-white' 
             : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
         }`}
-        title={showSidebar ? 'Close Resources' : 'Open Resources'}
+        title={showSidebar ? t('canvas.closeResources') : t('canvas.openResources')}
       >
         <ChevronRight 
           size={20} 
@@ -752,7 +754,7 @@ export default function ChaptursEditor({
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
               {/* Left: TipTap editor */}
               <div className="min-w-0">
-                <div className="mb-3 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Editor</div>
+                <div className="mb-3 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('canvas.editorLabel')}</div>
                 <ChapterEditor
                   initialBlocks={editorState.document.content}
                   chapterKey={chapterId || 'new'}
@@ -769,7 +771,7 @@ export default function ChaptursEditor({
 
               {/* Right: read-only preview */}
               <div ref={previewPaneRef} className="min-w-0 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 max-h-[70vh] overflow-y-auto">
-                <div className="mb-3 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Live Preview</div>
+                <div className="mb-3 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{t('canvas.livePreview')}</div>
                 {editorState.document.content.map((block, index) => (
                   <div
                     key={`preview-${block.id}`}
@@ -813,7 +815,7 @@ export default function ChaptursEditor({
             <>
               {editorState.document.content.length === 0 ? (
                 <div className="text-center py-12">
-                  <p className="text-gray-500 dark:text-gray-400">No content yet.</p>
+                  <p className="text-gray-500 dark:text-gray-400">{t('canvas.noContent')}</p>
                 </div>
               ) : (
                 editorState.document.content.map((block, index) => (
@@ -876,7 +878,7 @@ export default function ChaptursEditor({
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white dark:bg-gray-800 rounded-lg p-6 w-full max-w-lg mx-4">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-medium text-gray-900 dark:text-white">Add Glossary Entry</h3>
+              <h3 className="text-lg font-medium text-gray-900 dark:text-white">{t('canvas.addGlossaryEntry')}</h3>
               <button
                 onClick={() => {
                   setShowGlossaryModal(false)
@@ -892,28 +894,28 @@ export default function ChaptursEditor({
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Term
+                  {t('canvas.term')}
                 </label>
                 <input
                   type="text"
                   value={glossaryTerm}
                   onChange={(e) => setGlossaryTerm(e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-purple-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  placeholder="Enter the term..."
+                  placeholder={t('canvas.termPlaceholder')}
                   autoFocus
                 />
               </div>
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Definition
+                  {t('canvas.definition')}
                 </label>
                 <textarea
                   value={glossaryDefinition}
                   onChange={(e) => setGlossaryDefinition(e.target.value)}
                   rows={glossaryDefinitionRows}
                   className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:ring-2 focus:ring-purple-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  placeholder="Enter the definition..."
+                  placeholder={t('canvas.definitionPlaceholder')}
                 />
               </div>
             </div>
@@ -927,7 +929,7 @@ export default function ChaptursEditor({
                 }}
                 className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
               >
-                Cancel
+                {t('canvas.cancel')}
               </button>
               <button
                 onClick={handleSaveGlossary}
@@ -935,7 +937,7 @@ export default function ChaptursEditor({
                 className="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
               >
                 <Sparkles size={16} />
-                Save Entry
+                {t('canvas.saveEntry')}
               </button>
             </div>
           </div>
@@ -1101,6 +1103,7 @@ function BlockRenderer({
   const [showControls, setShowControls] = useState(false)
   const [showTypeMenu, setShowTypeMenu] = useState(false)
   const [showAlignMenu, setShowAlignMenu] = useState(false)
+  const { t } = useT()
 
   // Show controls when block is active (focused) OR when hovering
   const controlsVisible = (mode === 'edit' && (showControls || isActive))
@@ -1134,7 +1137,7 @@ function BlockRenderer({
               onClick={onMoveUp}
               disabled={!canMoveUp}
               className="p-1 text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400 disabled:opacity-30 font-bold"
-              title="Move up"
+              title={t('canvas.moveUp')}
             >
               ↑
             </button>
@@ -1142,14 +1145,14 @@ function BlockRenderer({
               onClick={onMoveDown}
               disabled={!canMoveDown}
               className="p-1 text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400 disabled:opacity-30 font-bold"
-              title="Move down"
+              title={t('canvas.moveDown')}
             >
               ↓
             </button>
             <button
               onClick={() => setShowAlignMenu(!showAlignMenu)}
               className="p-1 text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-              title="Align block"
+              title={t('canvas.alignBlock')}
             >
               {block.align === 'left' && <AlignLeft size={16} />}
               {block.align === 'right' && <AlignRight size={16} />}
@@ -1159,21 +1162,21 @@ function BlockRenderer({
             <button
               onClick={() => setShowTypeMenu(!showTypeMenu)}
               className="p-1 text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-              title="Change block type"
+              title={t('canvas.changeBlockType')}
             >
               <Edit3 size={16} />
             </button>
             <button
               onClick={onAddBlockAfter}
               className="p-1 text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
-              title="Add block"
+              title={t('canvas.addBlock')}
             >
               <PlusCircle size={16} />
             </button>
             <button
               onClick={onDelete}
               className="p-1 text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 font-bold"
-              title="Delete"
+              title={t('canvas.delete')}
             >
               ×
             </button>
@@ -1183,7 +1186,7 @@ function BlockRenderer({
       {/* Alignment Menu */}
       {showAlignMenu && (
         <div className="absolute -left-48 top-12 w-40 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded shadow-lg p-2 z-30">
-          <div className="text-xs font-medium text-gray-900 dark:text-gray-100 mb-2">Align:</div>
+          <div className="text-xs font-medium text-gray-900 dark:text-gray-100 mb-2">{t('canvas.align')}</div>
           <button
             onClick={() => {
               onUpdate({ align: 'left' })
@@ -1192,7 +1195,7 @@ function BlockRenderer({
             className="w-full text-left px-2 py-1 text-sm text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
           >
             <AlignLeft size={14} className="inline mr-2" />
-            Left
+            {t('canvas.alignLeft')}
           </button>
           <button
             onClick={() => {
@@ -1202,7 +1205,7 @@ function BlockRenderer({
             className="w-full text-left px-2 py-1 text-sm text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
           >
             <AlignCenter size={14} className="inline mr-2" />
-            Center
+            {t('canvas.alignCenter')}
           </button>
           <button
             onClick={() => {
@@ -1212,7 +1215,7 @@ function BlockRenderer({
             className="w-full text-left px-2 py-1 text-sm text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
           >
             <AlignRight size={14} className="inline mr-2" />
-            Right
+            {t('canvas.alignRight')}
           </button>
           <button
             onClick={() => {
@@ -1222,7 +1225,7 @@ function BlockRenderer({
             className="w-full text-left px-2 py-1 text-sm text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
           >
             <Maximize size={14} className="inline mr-2" />
-            Full Width
+            {t('canvas.fullWidth')}
           </button>
         </div>
       )}
@@ -1230,7 +1233,7 @@ function BlockRenderer({
       {/* Block Type Change Menu */}
       {showTypeMenu && (
         <div className="absolute -left-48 top-0 w-40 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded shadow-lg p-2 z-30">
-          <div className="text-xs font-medium text-gray-900 dark:text-gray-100 mb-2">Change to:</div>
+          <div className="text-xs font-medium text-gray-900 dark:text-gray-100 mb-2">{t('canvas.changeTo')}</div>
           <button
             onClick={() => {
               onUpdate(convertBlockType(block, 'prose'))
@@ -1240,7 +1243,7 @@ function BlockRenderer({
             className="w-full text-left px-2 py-1 text-sm text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Type size={14} className="inline mr-2" />
-            Prose
+            {t('canvas.blockProse')}
           </button>
           <button
             onClick={() => {
@@ -1251,7 +1254,7 @@ function BlockRenderer({
             className="w-full text-left px-2 py-1 text-sm text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Type size={14} className="inline mr-2" />
-            Heading
+            {t('canvas.blockHeading')}
           </button>
           <button
             onClick={() => {
@@ -1262,7 +1265,7 @@ function BlockRenderer({
             className="w-full text-left px-2 py-1 text-sm text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <SplitSquareVertical size={14} className="inline mr-2" />
-            Narration Box
+            {t('canvas.blockNarration')}
           </button>
           <button
             onClick={() => {
@@ -1273,7 +1276,7 @@ function BlockRenderer({
             className="w-full text-left px-2 py-1 text-sm text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Users size={14} className="inline mr-2" />
-            Dialogue
+            {t('canvas.blockDialogue')}
           </button>
           <button
             onClick={() => {
@@ -1284,7 +1287,7 @@ function BlockRenderer({
             className="w-full text-left px-2 py-1 text-sm text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <MessageSquare size={14} className="inline mr-2" />
-            Chat
+            {t('canvas.blockChat')}
           </button>
           <button
             onClick={() => {
@@ -1295,7 +1298,7 @@ function BlockRenderer({
             className="w-full text-left px-2 py-1 text-sm text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Smartphone size={14} className="inline mr-2" />
-            Phone UI
+            {t('canvas.blockPhone')}
           </button>
           <button
             onClick={() => {
@@ -1306,14 +1309,14 @@ function BlockRenderer({
             className="w-full text-left px-2 py-1 text-sm text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <ImageIcon size={14} className="inline mr-2" />
-            Image
+            {t('canvas.blockImage')}
           </button>
           <hr className="my-1 border-gray-200 dark:border-gray-700" />
           <button
             onClick={() => setShowTypeMenu(false)}
             className="w-full text-left px-2 py-1 text-xs text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
           >
-            Cancel
+            {t('canvas.cancel')}
           </button>
         </div>
       )}
@@ -1394,6 +1397,7 @@ function HeadingBlockEditor({
   mode: 'edit' | 'preview' | 'translate'
   onUpdate: (updates: Partial<HeadingBlock>) => void
 }) {
+  const { t } = useT()
   const className = "font-bold"
   const textSizeClass = block.level === 1 ? 'text-4xl' : 
                         block.level === 2 ? 'text-3xl' : 
@@ -1416,7 +1420,7 @@ function HeadingBlockEditor({
       type="text"
       value={block.text}
       onChange={(e) => onUpdate({ text: e.target.value })}
-      placeholder={`Heading ${block.level}`}
+      placeholder={t('canvas.headingLevel', { n: block.level })}
       className={`w-full border-none outline-none bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 ${className} ${textSizeClass}`}
     />
   )
@@ -1437,15 +1441,16 @@ function DividerBlockEditor({ block }: { block: DividerBlock; mode: 'edit' | 'pr
 // ============================================================================
 
 function BlockTypeMenu({ onSelectBlock }: { onSelectBlock: (type: BlockType) => void }) {
+  const { t } = useT()
   const blockTypes: Array<{ type: BlockType; label: string; icon: any; description: string }> = [
-    { type: 'prose', label: 'Prose', icon: Type, description: 'Traditional paragraph text' },
-    { type: 'heading', label: 'Heading', icon: Type, description: 'Chapter or section heading' },
-    { type: 'dialogue', label: 'Dialogue', icon: Users, description: 'Character dialogue' },
-    { type: 'chat', label: 'Chat', icon: MessageSquare, description: 'Messaging UI simulation' },
-    { type: 'phone', label: 'Phone UI', icon: Smartphone, description: 'Phone screen interface' },
-    { type: 'narration', label: 'Narration', icon: SplitSquareVertical, description: 'Narrator box' },
-    { type: 'image', label: 'Image', icon: ImageIcon, description: 'Embedded image' },
-    { type: 'divider', label: 'Divider', icon: SplitSquareVertical, description: 'Scene break' },
+    { type: 'prose', label: t('canvas.blockProse'), icon: Type, description: t('canvas.blockProseDesc') },
+    { type: 'heading', label: t('canvas.blockHeading'), icon: Type, description: t('canvas.blockHeadingDesc') },
+    { type: 'dialogue', label: t('canvas.blockDialogue'), icon: Users, description: t('canvas.blockDialogueDesc') },
+    { type: 'chat', label: t('canvas.blockChat'), icon: MessageSquare, description: t('canvas.blockChatDesc') },
+    { type: 'phone', label: t('canvas.blockPhone'), icon: Smartphone, description: t('canvas.blockPhoneDesc') },
+    { type: 'narration', label: t('canvas.blockNarration'), icon: SplitSquareVertical, description: t('canvas.blockNarrationDesc') },
+    { type: 'image', label: t('canvas.blockImage'), icon: ImageIcon, description: t('canvas.blockImageDesc') },
+    { type: 'divider', label: t('canvas.blockDivider'), icon: SplitSquareVertical, description: t('canvas.blockDividerDesc') },
   ]
 
   return (

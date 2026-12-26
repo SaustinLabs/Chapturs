@@ -4,6 +4,7 @@ import { useState, useRef } from 'react'
 import { ChatBlock, ChatMessage, ChatPlatform, DialogueBlock, PhoneBlock, NarrationBlock, ImageBlock } from '@/types/chapt'
 import { MessageCircle, Phone, Users, BookOpen, Plus, Trash2, Image as ImageIcon } from 'lucide-react'
 import RichTextEditor from './RichTextEditor'
+import { useT } from '@/components/I18nProvider'
 
 // ============================================================================
 // CHAT BLOCK EDITOR
@@ -19,6 +20,7 @@ export function ChatBlockEditor({ block, mode, onUpdate }: ChatBlockEditorProps)
   const [newMessage, setNewMessage] = useState({ user: '', text: '' })
   const [editingChannelName, setEditingChannelName] = useState(false)
   const [tempChannelName, setTempChannelName] = useState('')
+  const { t } = useT()
 
   const addMessage = () => {
     if (!newMessage.user || !newMessage.text) return
@@ -68,10 +70,10 @@ export function ChatBlockEditor({ block, mode, onUpdate }: ChatBlockEditorProps)
     const defaults: Record<ChatPlatform, string> = {
       discord: '#general',
       whatsapp: 'WhatsApp',
-      sms: 'Messages',
+      sms: t('canvas.messages'),
       telegram: 'Telegram',
       slack: '#general',
-      generic: 'Chat'
+      generic: t('canvas.chatDefault')
     }
     return defaults[platform]
   }
@@ -105,7 +107,7 @@ export function ChatBlockEditor({ block, mode, onUpdate }: ChatBlockEditorProps)
             ) : (
               <span
                 className={isEditing ? 'cursor-pointer hover:bg-opacity-20 hover:bg-white px-2 py-1 rounded' : 'font-medium'}
-                title={isEditing ? 'Click to edit channel name' : ''}
+                title={isEditing ? t('canvas.clickEditChannelName') : ''}
               >
                 {channelName}
               </span>
@@ -156,7 +158,7 @@ export function ChatBlockEditor({ block, mode, onUpdate }: ChatBlockEditorProps)
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <MessageCircle size={18} className="text-gray-600 dark:text-gray-400" />
-          <span className="font-medium">Chat Block</span>
+          <span className="font-medium">{t('canvas.chatBlock')}</span>
         </div>
         <div className="flex items-center gap-3">
           <select
@@ -169,7 +171,7 @@ export function ChatBlockEditor({ block, mode, onUpdate }: ChatBlockEditorProps)
             <option value="sms">SMS</option>
             <option value="telegram">Telegram</option>
             <option value="slack">Slack</option>
-            <option value="generic">Generic</option>
+            <option value="generic">{t('canvas.generic')}</option>
           </select>
         </div>
       </div>
@@ -188,7 +190,7 @@ export function ChatBlockEditor({ block, mode, onUpdate }: ChatBlockEditorProps)
             })}
             className="rounded"
           />
-          <span>Show Avatars</span>
+          <span>{t('canvas.showAvatars')}</span>
         </label>
         <label className="flex items-center gap-2 cursor-pointer">
           <input
@@ -202,7 +204,7 @@ export function ChatBlockEditor({ block, mode, onUpdate }: ChatBlockEditorProps)
             })}
             className="rounded"
           />
-          <span>Show Timestamps</span>
+          <span>{t('canvas.showTimestamps')}</span>
         </label>
       </div>
 
@@ -220,13 +222,13 @@ export function ChatBlockEditor({ block, mode, onUpdate }: ChatBlockEditorProps)
                 type="text"
                 value={message.user}
                 onChange={(e) => updateMessage(message.id, { user: e.target.value })}
-                placeholder="Username"
+                placeholder={t('canvas.username')}
                 className="w-full px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded text-gray-900 dark:text-gray-100 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
               />
               <RichTextEditor
                 value={message.text}
                 onChange={(html) => updateMessage(message.id, { text: html })}
-                placeholder="Message text (supports emojis, images, formatting)"
+                placeholder={t('canvas.messageTextRich')}
                 minHeight="60px"
               />
             </div>
@@ -246,14 +248,14 @@ export function ChatBlockEditor({ block, mode, onUpdate }: ChatBlockEditorProps)
           type="text"
           value={newMessage.user}
           onChange={(e) => setNewMessage({ ...newMessage, user: e.target.value })}
-          placeholder="Username"
+          placeholder={t('canvas.username')}
           className="px-3 py-2 text-sm border border-gray-300 rounded text-gray-900 dark:text-gray-100 dark:bg-gray-800 dark:border-gray-600 placeholder-gray-500 dark:placeholder-gray-400"
         />
         <input
           type="text"
           value={newMessage.text}
           onChange={(e) => setNewMessage({ ...newMessage, text: e.target.value })}
-          placeholder="Message text"
+          placeholder={t('canvas.messageText')}
           className="flex-1 min-w-[200px] px-3 py-2 text-sm border border-gray-300 rounded text-gray-900 dark:text-gray-100 dark:bg-gray-800 dark:border-gray-600 placeholder-gray-500 dark:placeholder-gray-400"
           onKeyDown={(e) => e.key === 'Enter' && addMessage()}
         />
@@ -262,7 +264,7 @@ export function ChatBlockEditor({ block, mode, onUpdate }: ChatBlockEditorProps)
           className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 flex items-center gap-2"
         >
           <Plus size={16} />
-          Add
+          {t('canvas.add')}
         </button>
       </div>
     </div>
@@ -283,6 +285,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
   const [newMessage, setNewMessage] = useState({ user: '', text: '', isOwner: false })
   const [editingField, setEditingField] = useState<string | null>(null)
   const [tempValue, setTempValue] = useState<string>('')
+  const { t } = useT()
 
   // Get unique senders for autocomplete
   const uniqueSenders = Array.from(new Set(block.content.map(m => m.user))).filter(Boolean)
@@ -379,7 +382,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
               <span
                 onClick={() => isEditing && startEditing('time', block.ui?.time || '9:41')}
                 className={isEditing ? 'cursor-pointer hover:bg-gray-800 px-1 rounded' : ''}
-                title={isEditing ? 'Click to edit time' : ''}
+                title={isEditing ? t('canvas.clickEditTime') : ''}
               >
                 {block.ui?.time || '9:41'}
               </span>
@@ -399,15 +402,15 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
                   }}
                   autoFocus
                   className="bg-gray-800 text-white px-1 rounded w-20 outline-none focus:ring-1 focus:ring-blue-500"
-                  placeholder="Carrier"
+                  placeholder={t('canvas.carrier')}
                 />
               ) : (
                 <span
                   onClick={() => isEditing && startEditing('carrier', block.ui?.carrier || 'Carrier')}
                   className={isEditing ? 'cursor-pointer hover:bg-gray-800 px-1 rounded' : ''}
-                  title={isEditing ? 'Click to edit carrier' : ''}
+                  title={isEditing ? t('canvas.clickEditCarrier') : ''}
                 >
-                  {block.ui?.carrier || 'Carrier'}
+                  {block.ui?.carrier || t('canvas.carrier')}
                 </span>
               )}
               
@@ -431,7 +434,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
                 <span
                   onClick={() => isEditing && startEditing('signalStrength', block.ui?.signalStrength || 4)}
                   className={isEditing ? 'cursor-pointer hover:bg-gray-800 px-1 rounded' : ''}
-                  title={isEditing ? 'Click to edit signal (0-5)' : ''}
+                  title={isEditing ? t('canvas.clickEditSignal') : ''}
                 >
                   📶 {block.ui?.signalStrength || 4}/5
                 </span>
@@ -457,7 +460,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
                 <span
                   onClick={() => isEditing && startEditing('batteryLevel', block.ui?.batteryLevel || 85)}
                   className={isEditing ? 'cursor-pointer hover:bg-gray-800 px-1 rounded' : ''}
-                  title={isEditing ? 'Click to edit battery (0-100)' : ''}
+                  title={isEditing ? t('canvas.clickEditBattery') : ''}
                 >
                   🔋 {block.ui?.batteryLevel || 85}%
                 </span>
@@ -474,8 +477,8 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
                   <Phone size={20} />
                 </div>
                 <div>
-                  <div className="font-medium">Messages</div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400">Online</div>
+                  <div className="font-medium">{t('canvas.messages')}</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">{t('canvas.online')}</div>
                 </div>
               </div>
             </div>
@@ -533,7 +536,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Phone size={18} className="text-gray-600 dark:text-gray-400" />
-          <span className="font-medium text-gray-900 dark:text-gray-100">Phone UI Block</span>
+          <span className="font-medium text-gray-900 dark:text-gray-100">{t('canvas.phoneUiBlock')}</span>
         </div>
         <div className="flex gap-2">
           <select
@@ -543,19 +546,19 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
           >
             <option value="ios">iOS</option>
             <option value="android">Android</option>
-            <option value="generic">Generic</option>
+            <option value="generic">{t('canvas.generic')}</option>
           </select>
         </div>
       </div>
 
       {/* Phone Owner Setting */}
       <div className="flex items-center gap-2">
-        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Phone Owner (Perspective):</label>
+        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('canvas.phoneOwner')}</label>
         <input
           type="text"
           value={phoneOwner}
           onChange={(e) => onUpdate({ phoneOwner: e.target.value })}
-          placeholder="You"
+          placeholder={t('canvas.you')}
           className="px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded text-gray-900 dark:text-gray-100 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
           list="phone-owner-suggestions"
         />
@@ -564,7 +567,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
             <option key={sender} value={sender} />
           ))}
         </datalist>
-        <span className="text-xs text-gray-600 dark:text-gray-400">(Their messages appear on the right)</span>
+        <span className="text-xs text-gray-600 dark:text-gray-400">{t('canvas.theirMessagesRight')}</span>
       </div>
 
       {/* Preview */}
@@ -574,7 +577,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
 
       {/* Message Editor */}
       <div className="space-y-2">
-        <div className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Messages:</div>
+        <div className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t('canvas.messagesHeading')}</div>
         {block.content.map((message) => {
           const isSent = message.user === phoneOwner
           return (
@@ -592,7 +595,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
                     }}
                     className="px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded text-gray-900 dark:text-gray-100 dark:bg-gray-700"
                   >
-                    <option value="">Select sender...</option>
+                    <option value="">{t('canvas.selectSender')}</option>
                     {uniqueSenders.map(sender => (
                       <option key={sender} value={sender}>{sender}</option>
                     ))}
@@ -610,7 +613,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
                         )
                       })
                     }}
-                    placeholder="Or type sender name"
+                    placeholder={t('canvas.orTypeSender')}
                     className="flex-1 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded text-gray-900 dark:text-gray-100 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
                     list="message-sender-suggestions"
                   />
@@ -620,7 +623,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
                     ))}
                   </datalist>
                   <span className={`text-xs px-2 py-1 rounded ${isSent ? 'bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'}`}>
-                    {isSent ? '→ Sent' : '← Received'}
+                    {isSent ? t('canvas.sent') : t('canvas.received')}
                   </span>
                 </div>
                 <textarea
@@ -632,7 +635,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
                       )
                     })
                   }}
-                  placeholder="Message text"
+                  placeholder={t('canvas.messageText')}
                   className="w-full px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded resize-none text-gray-900 dark:text-gray-100 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
                   rows={2}
                 />
@@ -640,7 +643,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
               <button
                 onClick={() => removeMessage(message.id)}
                 className="p-1 text-red-500 hover:text-red-700 dark:text-red-300"
-                title="Delete message"
+                title={t('canvas.deleteMessage')}
               >
                 <Trash2 size={16} />
               </button>
@@ -651,15 +654,15 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
 
       {/* Add New Message */}
       <div className="space-y-2 border-t pt-3">
-        <div className="text-sm font-medium text-gray-700 dark:text-gray-300">Add Message:</div>
+        <div className="text-sm font-medium text-gray-700 dark:text-gray-300">{t('canvas.addMessageHeading')}</div>
         <div className="flex flex-wrap gap-2">
           <select
             value={newMessage.user}
             onChange={(e) => setNewMessage({ ...newMessage, user: e.target.value })}
             className="px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded text-gray-900 dark:text-gray-100 dark:bg-gray-700"
           >
-            <option value="">Select sender...</option>
-            <option value={phoneOwner}>{phoneOwner} (Phone Owner)</option>
+            <option value="">{t('canvas.selectSender')}</option>
+            <option value={phoneOwner}>{t('canvas.phoneOwnerOption', { name: phoneOwner })}</option>
             {uniqueSenders.filter(s => s !== phoneOwner).map(sender => (
               <option key={sender} value={sender}>{sender}</option>
             ))}
@@ -668,7 +671,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
             type="text"
             value={newMessage.user}
             onChange={(e) => setNewMessage({ ...newMessage, user: e.target.value })}
-            placeholder="Or type sender name"
+            placeholder={t('canvas.orTypeSender')}
             className="w-32 px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded text-gray-900 dark:text-gray-100 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
             list="new-message-sender-suggestions"
           />
@@ -682,7 +685,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
             type="text"
             value={newMessage.text}
             onChange={(e) => setNewMessage({ ...newMessage, text: e.target.value })}
-            placeholder="Message text"
+            placeholder={t('canvas.messageText')}
             className="flex-1 min-w-[200px] px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded text-gray-900 dark:text-gray-100 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
             onKeyDown={(e) => e.key === 'Enter' && addMessage()}
           />
@@ -692,7 +695,7 @@ export function PhoneBlockEditor({ block, mode, onUpdate }: PhoneBlockEditorProp
             className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2"
           >
             <Plus size={16} />
-            Add
+            {t('canvas.add')}
           </button>
         </div>
       </div>
@@ -711,6 +714,7 @@ interface DialogueBlockEditorProps {
 }
 
 export function DialogueBlockEditor({ block, mode, onUpdate }: DialogueBlockEditorProps) {
+  const { t } = useT()
   const addLine = () => {
     onUpdate({
       lines: [...block.lines, { speaker: '', text: '', emotion: undefined }]
@@ -746,7 +750,7 @@ export function DialogueBlockEditor({ block, mode, onUpdate }: DialogueBlockEdit
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Users size={18} className="text-gray-600 dark:text-gray-400" />
-          <span className="font-medium">Dialogue Block</span>
+          <span className="font-medium">{t('canvas.dialogueBlock')}</span>
         </div>
       </div>
 
@@ -759,21 +763,21 @@ export function DialogueBlockEditor({ block, mode, onUpdate }: DialogueBlockEdit
                   type="text"
                   value={line.speaker}
                   onChange={(e) => updateLine(index, { speaker: e.target.value })}
-                  placeholder="Speaker"
+                  placeholder={t('canvas.speaker')}
                   className="w-40 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded font-medium text-gray-900 dark:text-gray-100 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
                 />
                 <input
                   type="text"
                   value={line.emotion || ''}
                   onChange={(e) => updateLine(index, { emotion: e.target.value || undefined })}
-                  placeholder="Emotion (optional)"
+                  placeholder={t('canvas.emotionOptional')}
                   className="w-32 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded text-gray-700 dark:text-gray-300 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
                 />
               </div>
               <textarea
                 value={line.text}
                 onChange={(e) => updateLine(index, { text: e.target.value })}
-                placeholder="Dialogue text"
+                placeholder={t('canvas.dialogueText')}
                 className="w-full px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded resize-none text-gray-900 dark:text-gray-100 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
                 rows={2}
               />
@@ -793,7 +797,7 @@ export function DialogueBlockEditor({ block, mode, onUpdate }: DialogueBlockEdit
         className="w-full px-4 py-2 border-2 border-dashed border-gray-300 rounded hover:border-gray-400 text-gray-600 flex items-center justify-center gap-2 dark:text-gray-400"
       >
         <Plus size={16} />
-        Add Line
+        {t('canvas.addLine')}
       </button>
     </div>
   )
@@ -810,6 +814,7 @@ interface NarrationBlockEditorProps {
 }
 
 export function NarrationBlockEditor({ block, mode, onUpdate }: NarrationBlockEditorProps) {
+  const { t } = useT()
   const variant = block.style?.variant || 'box'
   const position = block.style?.position || 'center'
 
@@ -828,7 +833,7 @@ export function NarrationBlockEditor({ block, mode, onUpdate }: NarrationBlockEd
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <BookOpen size={18} className="text-gray-600 dark:text-gray-400" />
-          <span className="font-medium">Narration Block</span>
+          <span className="font-medium">{t('canvas.narrationBlock')}</span>
         </div>
         <div className="flex gap-2">
           <select
@@ -838,9 +843,9 @@ export function NarrationBlockEditor({ block, mode, onUpdate }: NarrationBlockEd
             })}
             className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded text-sm text-gray-900 dark:text-gray-100 dark:bg-gray-700"
           >
-            <option value="box">Box</option>
-            <option value="overlay">Overlay</option>
-            <option value="inline">Inline</option>
+            <option value="box">{t('canvas.variantBox')}</option>
+            <option value="overlay">{t('canvas.variantOverlay')}</option>
+            <option value="inline">{t('canvas.variantInline')}</option>
           </select>
           <select
             value={position}
@@ -849,9 +854,9 @@ export function NarrationBlockEditor({ block, mode, onUpdate }: NarrationBlockEd
             })}
             className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded text-sm text-gray-900 dark:text-gray-100 dark:bg-gray-700"
           >
-            <option value="top">Top</option>
-            <option value="center">Center</option>
-            <option value="bottom">Bottom</option>
+            <option value="top">{t('canvas.positionTop')}</option>
+            <option value="center">{t('canvas.positionCenter')}</option>
+            <option value="bottom">{t('canvas.positionBottom')}</option>
           </select>
         </div>
       </div>
@@ -859,7 +864,7 @@ export function NarrationBlockEditor({ block, mode, onUpdate }: NarrationBlockEd
       <textarea
         value={block.text}
         onChange={(e) => onUpdate({ text: e.target.value })}
-        placeholder="Narrator commentary..."
+        placeholder={t('canvas.narrationPlaceholder')}
         className="w-full min-h-[100px] px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded resize-none font-serif text-gray-900 dark:text-gray-100 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
       />
 
@@ -936,10 +941,11 @@ export function ImageBlockEditor({ block, mode, onUpdate }: ImageBlockEditorProp
   const [uploadError, setUploadError] = useState<string | null>(null)
   const [activeTab, setActiveTab] = useState<'url' | 'upload'>('url')
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const { t } = useT()
 
   const handleFileUpload = async (file: File) => {
     if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
-      setUploadError('Only JPEG, PNG, WebP, and GIF images are allowed')
+      setUploadError(t('canvas.imageTypeError'))
       return
     }
     setUploadError(null)
@@ -950,12 +956,12 @@ export function ImageBlockEditor({ block, mode, onUpdate }: ImageBlockEditorProp
       const res = await fetch('/api/upload/cover', { method: 'POST', body: formData })
       if (!res.ok) {
         const err = await res.json()
-        throw new Error(err.message || 'Upload failed')
+        throw new Error(err.message || t('canvas.uploadFailed'))
       }
       const data = await res.json()
       onUpdate({ url: data.imageUrl })
     } catch (err) {
-      setUploadError(err instanceof Error ? err.message : 'Upload failed')
+      setUploadError(err instanceof Error ? err.message : t('canvas.uploadFailed'))
     } finally {
       setUploading(false)
     }
@@ -982,7 +988,7 @@ export function ImageBlockEditor({ block, mode, onUpdate }: ImageBlockEditorProp
           <div className="w-full h-48 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center">
             <div className="text-center text-gray-500 dark:text-gray-400">
               <ImageIcon size={48} className="mx-auto mb-2" />
-              <p>No image URL provided</p>
+              <p>{t('canvas.noImageUrl')}</p>
             </div>
           </div>
         )}
@@ -994,7 +1000,7 @@ export function ImageBlockEditor({ block, mode, onUpdate }: ImageBlockEditorProp
     <div className="border border-gray-300 dark:border-gray-600 rounded-lg p-4 space-y-4 bg-gray-50 dark:bg-gray-800">
       <div className="flex items-center gap-2">
         <ImageIcon size={18} className="text-gray-600 dark:text-gray-400" />
-        <span className="font-medium text-gray-900 dark:text-gray-100">Image Block</span>
+        <span className="font-medium text-gray-900 dark:text-gray-100">{t('canvas.imageBlock')}</span>
       </div>
 
       {/* Source tabs */}
@@ -1009,14 +1015,14 @@ export function ImageBlockEditor({ block, mode, onUpdate }: ImageBlockEditorProp
           onClick={() => setActiveTab('upload')}
           className={`px-4 py-2 text-sm font-medium transition-colors ${activeTab === 'upload' ? 'border-b-2 border-blue-500 text-blue-600 dark:text-blue-400' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}`}
         >
-          Upload to hosting
+          {t('canvas.uploadToHosting')}
         </button>
       </div>
 
       <div className="space-y-3">
         {activeTab === 'url' ? (
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Image URL</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('canvas.imageUrl')}</label>
             <input
               type="text"
               value={block.url}
@@ -1044,7 +1050,7 @@ export function ImageBlockEditor({ block, mode, onUpdate }: ImageBlockEditorProp
                   onClick={() => fileInputRef.current?.click()}
                   className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
                 >
-                  Replace image
+                  {t('canvas.replaceImage')}
                 </button>
               </div>
             ) : (
@@ -1054,8 +1060,8 @@ export function ImageBlockEditor({ block, mode, onUpdate }: ImageBlockEditorProp
                 className="w-full border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-6 flex flex-col items-center gap-2 text-gray-500 dark:text-gray-400 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors disabled:opacity-50"
               >
                 <ImageIcon size={28} />
-                <span className="text-sm font-medium">{uploading ? 'Uploading…' : 'Click to upload image'}</span>
-                <span className="text-xs">JPEG, PNG, WebP, GIF · max 6 MB</span>
+                <span className="text-sm font-medium">{uploading ? t('canvas.uploading') : t('canvas.clickToUpload')}</span>
+                <span className="text-xs">{t('canvas.imageSizeHint')}</span>
               </button>
             )}
             {uploadError && <p className="text-sm text-red-500">{uploadError}</p>}
@@ -1063,45 +1069,45 @@ export function ImageBlockEditor({ block, mode, onUpdate }: ImageBlockEditorProp
         )}
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Alt Text</label>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('canvas.altText')}</label>
           <input
             type="text"
             value={block.alt || ''}
             onChange={(e) => onUpdate({ alt: e.target.value })}
-            placeholder="Describe the image for accessibility"
+            placeholder={t('canvas.altPlaceholder')}
             className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded text-gray-900 dark:text-gray-100 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Caption (optional)</label>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('canvas.captionOptional')}</label>
           <input
             type="text"
             value={block.caption || ''}
             onChange={(e) => onUpdate({ caption: e.target.value })}
-            placeholder="Image caption"
+            placeholder={t('canvas.imageCaption')}
             className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded text-gray-900 dark:text-gray-100 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Max Width</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('canvas.maxWidth')}</label>
             <input
               type="text"
               value={block.width || ''}
               onChange={(e) => onUpdate({ width: e.target.value })}
-              placeholder="e.g., 500px or 100%"
+              placeholder={t('canvas.maxWidthPlaceholder')}
               className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded text-gray-900 dark:text-gray-100 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Max Height</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('canvas.maxHeight')}</label>
             <input
               type="text"
               value={block.height || ''}
               onChange={(e) => onUpdate({ height: e.target.value })}
-              placeholder="e.g., 300px or auto"
+              placeholder={t('canvas.maxHeightPlaceholder')}
               className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded text-gray-900 dark:text-gray-100 dark:bg-gray-700 placeholder-gray-500 dark:placeholder-gray-400"
             />
           </div>
@@ -1110,7 +1116,7 @@ export function ImageBlockEditor({ block, mode, onUpdate }: ImageBlockEditorProp
 
       {block.url && (
         <div className="pt-3 border-t border-gray-200 dark:border-gray-700">
-          <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">Preview:</p>
+          <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">{t('canvas.previewLabel')}</p>
           <img
             src={block.url}
             alt={block.alt || ''}

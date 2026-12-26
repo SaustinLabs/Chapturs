@@ -21,6 +21,7 @@ import EmojiPicker from './EmojiPicker'
 import type { Comment, CommentUser } from '@/types/comment'
 import { measureTextRows } from '@/hooks/usePretext'
 import { Tooltip } from '@/components/ui/Tooltip'
+import { useT } from '@/components/I18nProvider'
 
 interface CommentItemProps {
   comment: Comment
@@ -43,6 +44,7 @@ export default function CommentItem({
   onCommentDeleted,
   onReplyAdded
 }: CommentItemProps) {
+  const { t } = useT()
   const [showReplyForm, setShowReplyForm] = useState(false)
   const [showReplies, setShowReplies] = useState(true)
   const [isEditing, setIsEditing] = useState(false)
@@ -153,7 +155,7 @@ export default function CommentItem({
   }
 
   const handleDelete = async () => {
-    if (!confirm('Are you sure you want to delete this comment?')) return
+    if (!confirm(t('social.confirmDelete'))) return
 
     setLoading(true)
     try {
@@ -256,18 +258,18 @@ export default function CommentItem({
                   {comment.user.displayName || comment.user.username}
                 </span>
                 {comment.user.isPremium && (
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" aria-label="Premium member" />
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" aria-label={t('social.premiumMember')} />
                 )}
                 {comment.isPinned && (
                   <Pin className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 )}
                 {comment.isFeatured && (
-                  <Sparkles className="w-4 h-4 text-amber-500" aria-label="Featured comment" />
+                  <Sparkles className="w-4 h-4 text-amber-500" aria-label={t('story.featuredComment')} />
                 )}
               </div>
               <span className="text-xs text-gray-500 dark:text-gray-400">
                 {formatDistanceToNow(new Date(comment.createdAt), { addSuffix: true })}
-                {comment.isEdited && ' (edited)'}
+                {comment.isEdited && t('social.edited')}
               </span>
             </div>
           </div>
@@ -293,7 +295,7 @@ export default function CommentItem({
                       className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300"
                     >
                       <Edit3 className="w-4 h-4" />
-                      Edit
+                      {t('social.edit')}
                     </button>
                   )}
                   {canDelete && (
@@ -305,12 +307,12 @@ export default function CommentItem({
                       className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-gray-50 dark:text-red-400"
                     >
                       <Trash2 className="w-4 h-4" />
-                      Delete
+                      {t('social.delete')}
                     </button>
                   )}
                   {canModerate && (
                     <>
-                      <Tooltip content="Showcase this comment on the story's main page. The commenter earns a '✦ featured comments' badge on their profile." side="top">
+                      <Tooltip content={t('social.featureTooltip')} side="top">
                       <button
                         onClick={() => {
                           handleFeature()
@@ -319,10 +321,10 @@ export default function CommentItem({
                         className="w-full flex items-center gap-2 px-4 py-2 text-sm text-amber-600 hover:bg-amber-50 dark:text-amber-400"
                       >
                         <Sparkles className="w-4 h-4" />
-                        {comment.isFeatured ? 'Unfeature' : 'Feature'}
+                        {comment.isFeatured ? t('social.unfeature') : t('social.feature')}
                       </button>
                       </Tooltip>
-                      <Tooltip content="Float this comment to the top of this chapter's comment section." side="top">
+                      <Tooltip content={t('social.pinTooltip')} side="top">
                       <button
                         onClick={() => {
                           handlePin()
@@ -331,10 +333,10 @@ export default function CommentItem({
                         className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300"
                       >
                         <Pin className="w-4 h-4" />
-                        {comment.isPinned ? 'Unpin' : 'Pin'}
+                        {comment.isPinned ? t('social.unpin') : t('social.pin')}
                       </button>
                       </Tooltip>
-                      <Tooltip content={comment.isHidden ? 'Make this comment visible again to all readers.' : 'Hide this comment from readers without deleting it. Only you can see it\'s been hidden.'} side="top">
+                      <Tooltip content={comment.isHidden ? t('social.unhideTooltip') : t('social.hideTooltip')} side="top">
                       <button
                         onClick={() => {
                           handleHide()
@@ -345,12 +347,12 @@ export default function CommentItem({
                         {comment.isHidden ? (
                           <>
                             <Eye className="w-4 h-4" />
-                            Show
+                            {t('social.show')}
                           </>
                         ) : (
                           <>
                             <EyeOff className="w-4 h-4" />
-                            Hide
+                            {t('social.hide')}
                           </>
                         )}
                       </button>
@@ -366,7 +368,7 @@ export default function CommentItem({
                       className="w-full flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300"
                     >
                       <Flag className="w-4 h-4" />
-                      Report
+                      {t('social.report')}
                     </button>
                   )}
                 </div>
@@ -390,7 +392,7 @@ export default function CommentItem({
                 disabled={loading}
                 className="px-3 py-1 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700 disabled:opacity-50"
               >
-                Save
+                {t('social.save')}
               </button>
               <button
                 onClick={() => {
@@ -399,7 +401,7 @@ export default function CommentItem({
                 }}
                 className="px-3 py-1 text-sm font-medium text-gray-700 hover:text-gray-900 dark:text-gray-100"
               >
-                Cancel
+                {t('translation.cancel')}
               </button>
             </div>
           </div>
@@ -419,7 +421,7 @@ export default function CommentItem({
                 onClick={() => setIsContentBlurred(false)}
                 className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-200"
               >
-                Show spoiler
+                {t('social.showSpoiler')}
               </button>
             )}
           </>
@@ -440,7 +442,7 @@ export default function CommentItem({
                       ? 'bg-blue-50 border-blue-200 text-blue-700 dark:bg-blue-900/30 dark:border-blue-800 dark:text-blue-300'
                       : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700'
                   }`}
-                  title={`${reaction.userIds.length} reaction${reaction.userIds.length !== 1 ? 's' : ''}`}
+                  title={reaction.userIds.length === 1 ? t('reactions.countOne') : t('reactions.count', { count: reaction.userIds.length })}
                 >
                   <span className="text-base leading-none">{reaction.emoji}</span>
                   <span className="text-xs font-medium ml-1">{reaction.userIds.length}</span>
@@ -469,7 +471,7 @@ export default function CommentItem({
               className="flex items-center gap-1 text-sm text-gray-500 hover:text-blue-600 dark:text-gray-400"
             >
               <Reply className="w-4 h-4" />
-              Reply
+              {t('social.reply')}
             </button>
           )}
 
@@ -478,10 +480,10 @@ export default function CommentItem({
               <button
                 onClick={() => setShowEmojiPicker(!showEmojiPicker)}
                 className="flex items-center gap-1 text-sm text-gray-500 hover:text-blue-600 dark:text-gray-400"
-                title="Add Reaction"
+                title={t('social.addReaction')}
               >
                 <SmilePlus className="w-4 h-4" />
-                React
+                {t('social.react')}
               </button>
 
               {showEmojiPicker && (
@@ -497,7 +499,7 @@ export default function CommentItem({
 
           {comment.replyCount > 0 && !comment.replies && (
             <span className="text-sm text-gray-500 dark:text-gray-400">
-              {comment.replyCount} {comment.replyCount === 1 ? 'reply' : 'replies'}
+              {comment.replyCount === 1 ? t('social.replyOne') : t('social.replyCount', { count: comment.replyCount })}
             </span>
           )}
 
@@ -506,7 +508,7 @@ export default function CommentItem({
               onClick={() => setShowReplies(prev => !prev)}
               className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-300"
             >
-              {showReplies ? 'Hide replies' : `Show replies (${comment.replies.length})`}
+              {showReplies ? t('social.hideReplies') : t('social.showReplies', { count: comment.replies.length })}
             </button>
           )}
         </div>
@@ -523,7 +525,7 @@ export default function CommentItem({
                 setShowReplyForm(false)
               }}
               onCancel={() => setShowReplyForm(false)}
-              placeholder="Write a reply..."
+              placeholder={t('social.replyPlaceholder')}
               autoFocus
             />
           </div>

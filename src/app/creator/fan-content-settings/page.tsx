@@ -3,8 +3,10 @@
 import { useState, useEffect } from 'react'
 import AppLayout from '@/components/AppLayout'
 import { FeatureHint } from '@/components/ui/FeatureHint'
+import { useT } from '@/components/I18nProvider'
 
 export default function FanContentSettingsPage() {
+  const { t } = useT()
   const [settings, setSettings] = useState({
     allowTier3Translations: true,
     allowTier3Audiobooks: true,
@@ -53,14 +55,14 @@ export default function FanContentSettingsPage() {
       })
 
       if (response.ok) {
-        setMessage({ type: 'success', text: 'Settings saved successfully!' })
+        setMessage({ type: 'success', text: t('monet.settingsSaved') })
       } else {
         const data = await response.json()
-        setMessage({ type: 'error', text: data.error || 'Failed to save settings' })
+        setMessage({ type: 'error', text: data.error || t('monet.saveSettingsFailed') })
       }
     } catch (error) {
       console.error('Failed to save settings:', error)
-      setMessage({ type: 'error', text: 'Failed to save settings' })
+      setMessage({ type: 'error', text: t('monet.saveSettingsFailed') })
     } finally {
       setSaving(false)
     }
@@ -81,10 +83,10 @@ export default function FanContentSettingsPage() {
       <div className="max-w-4xl mx-auto py-8 px-4">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-            Fan Content Settings
+            {t('monet.fanContentSettings')}
           </h1>
           <p className="text-gray-600 dark:text-gray-400">
-            Control how fans can contribute translations and audiobooks to your works
+            {t('monet.fanContentSubtitle')}
           </p>
         </div>
 
@@ -104,25 +106,25 @@ export default function FanContentSettingsPage() {
           {/* Tier 3 Toggles */}
           <div>
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-              Allow Tier 3 Contributions
-              <FeatureHint title="How fan contributions work">
-                <p>There are three tiers of fan content on Chapturs:</p>
+              {t('monet.allowTier3')}
+              <FeatureHint title={t('monet.tierHintTitle')}>
+                <p>{t('monet.tierIntro')}</p>
                 <ul className="mt-1 space-y-1 list-none">
-                  <li><strong>Tier 1 — AI:</strong> Instant machine translations and AI-generated narrations. Always available, no approval needed.</li>
-                  <li><strong>Tier 2 — Community:</strong> Reader-submitted translations or recordings reviewed and approved by you.</li>
-                  <li><strong>Tier 3 — Professional:</strong> Contracted contributors who work independently under a custom revenue-share deal you set.</li>
+                  <li><strong>{t('monet.tier1Label')}</strong> {t('monet.tier1Desc')}</li>
+                  <li><strong>{t('monet.tier2Label')}</strong> {t('monet.tier2Desc')}</li>
+                  <li><strong>{t('monet.tier3Label')}</strong> {t('monet.tier3Desc')}</li>
                 </ul>
-                <p className="mt-2">Enabling Tier 3 opens your story to applications from serious translators and narrators.</p>
+                <p className="mt-2">{t('monet.tier3Note')}</p>
               </FeatureHint>
             </h2>
             <div className="space-y-4">
               <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
                 <div>
                   <div className="font-medium text-gray-900 dark:text-white">
-                    Allow Tier 3 Translations
+                    {t('monet.allowTier3Translations')}
                   </div>
                   <div className="text-sm text-gray-500 dark:text-gray-400">
-                    Let fans submit professional translations of your chapters
+                    {t('monet.allowTier3TranslationsDesc')}
                   </div>
                 </div>
                 <input
@@ -138,10 +140,10 @@ export default function FanContentSettingsPage() {
               <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
                 <div>
                   <div className="font-medium text-gray-900 dark:text-white">
-                    Allow Tier 3 Audiobooks
+                    {t('monet.allowTier3Audiobooks')}
                   </div>
                   <div className="text-sm text-gray-500 dark:text-gray-400">
-                    Let fans submit professional narrations of your chapters
+                    {t('monet.allowTier3AudiobooksDesc')}
                   </div>
                 </div>
                 <input
@@ -159,16 +161,16 @@ export default function FanContentSettingsPage() {
           {/* Revenue Share */}
           <div>
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-              Default Revenue Share
-              <FeatureHint title="How revenue sharing works">
-                <p>When a fan translator or narrator has an approved submission, they earn the percentage you set here out of the ad revenue generated by their version of the chapter.</p>
-                <p className="mt-1">You keep the remainder. You can override these defaults on a per-contributor basis if you negotiate a custom Tier 3 deal.</p>
+              {t('monet.defaultRevenueShare')}
+              <FeatureHint title={t('monet.revenueShareHintTitle')}>
+                <p>{t('monet.revenueShareHint1')}</p>
+                <p className="mt-1">{t('monet.revenueShareHint2')}</p>
               </FeatureHint>
             </h2>
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Translation Revenue Share (%)
+                  {t('monet.translationShare')}
                 </label>
                 <input
                   type="number"
@@ -185,13 +187,13 @@ export default function FanContentSettingsPage() {
                   className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
                 />
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Percentage of ad revenue shared with translators (default: 30%)
+                  {t('monet.translationShareHint')}
                 </p>
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Audiobook Revenue Share (%)
+                  {t('monet.audiobookShare')}
                 </label>
                 <input
                   type="number"
@@ -208,7 +210,7 @@ export default function FanContentSettingsPage() {
                   className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500"
                 />
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Percentage of ad revenue shared with narrators (default: 40%)
+                  {t('monet.audiobookShareHint')}
                 </p>
               </div>
             </div>
@@ -217,15 +219,15 @@ export default function FanContentSettingsPage() {
           {/* Custom Deal Approval */}
           <div>
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-              Deal Approval
+              {t('monet.dealApproval')}
             </h2>
             <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
               <div>
                 <div className="font-medium text-gray-900 dark:text-white">
-                  Require Custom Deal Approval
+                  {t('monet.requireDealApproval')}
                 </div>
                 <div className="text-sm text-gray-500 dark:text-gray-400">
-                  If enabled, you must approve each Tier 3 contributor before they can submit content
+                  {t('monet.requireDealApprovalDesc')}
                 </div>
               </div>
               <input
@@ -242,16 +244,16 @@ export default function FanContentSettingsPage() {
           {/* Fan Art Automation */}
           <div>
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-              Fan Art Automation
+              {t('monet.fanArtAutomation')}
             </h2>
             <div className="space-y-4">
               <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
                 <div>
                   <div className="font-medium text-gray-900 dark:text-white">
-                    Auto-confirm provisional characters
+                    {t('monet.autoConfirmChars')}
                   </div>
                   <div className="text-sm text-gray-500 dark:text-gray-400">
-                    When readers submit fan art with new names, auto-confirm those provisional characters.
+                    {t('monet.autoConfirmCharsDesc')}
                   </div>
                 </div>
                 <input
@@ -267,10 +269,10 @@ export default function FanContentSettingsPage() {
               <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
                 <div>
                   <div className="font-medium text-gray-900 dark:text-white">
-                    Auto-approve fan art submissions
+                    {t('monet.autoApproveFanArt')}
                   </div>
                   <div className="text-sm text-gray-500 dark:text-gray-400">
-                    Automatically approve incoming fan art instead of sending it to pending review.
+                    {t('monet.autoApproveFanArtDesc')}
                   </div>
                 </div>
                 <input
@@ -288,15 +290,15 @@ export default function FanContentSettingsPage() {
           {/* Info Box */}
           <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4">
             <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-2">
-              💡 How Fan Content Works
+              {t('monet.howFanContentWorks')}
             </h3>
             <ul className="text-xs text-blue-700 dark:text-blue-300 space-y-1">
-              <li>• <strong>Tier 1 (Official):</strong> LLM translations and AI audiobooks (always available)</li>
-              <li>• <strong>Tier 2 (Community):</strong> Crowdsourced edits on Tier 1 translations</li>
-              <li>• <strong>Tier 3 (Professional):</strong> Fan-submitted complete translations & audiobooks</li>
-              <li>• Fan art can be auto-approved and provisional characters can be auto-confirmed</li>
-              <li>• Contributors earn revenue based on views/listens and your revenue share %</li>
-              <li>• Quality voting helps readers find the best versions</li>
+              <li>• <strong>{t('monet.tier1OfficialLabel')}</strong> {t('monet.tier1OfficialDesc')}</li>
+              <li>• <strong>{t('monet.tier2OfficialLabel')}</strong> {t('monet.tier2OfficialDesc')}</li>
+              <li>• <strong>{t('monet.tier3OfficialLabel')}</strong> {t('monet.tier3OfficialDesc')}</li>
+              <li>• {t('monet.infoFanArt')}</li>
+              <li>• {t('monet.infoContributors')}</li>
+              <li>• {t('monet.infoQuality')}</li>
             </ul>
           </div>
 
@@ -307,7 +309,7 @@ export default function FanContentSettingsPage() {
               disabled={saving}
               className="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-medium transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
             >
-              {saving ? 'Saving...' : 'Save Settings'}
+              {saving ? t('monet.saving') : t('monet.saveSettings')}
             </button>
           </div>
         </div>

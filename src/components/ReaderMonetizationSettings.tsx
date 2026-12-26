@@ -7,12 +7,14 @@ import { useToast } from '@/components/ui/Toast';
 import { useRouter } from 'next/navigation';
 import { signOut } from 'next-auth/react';
 import { ExclamationTriangleIcon } from '@heroicons/react/24/outline';
+import { useT } from '@/components/I18nProvider';
 
 interface Props {
   premiumStatus?: 'success' | 'canceled'
 }
 
 function DeleteAccountSection() {
+  const { t } = useT();
   const [showModal, setShowModal] = useState(false);
   const [confirmText, setConfirmText] = useState('');
   const [loading, setLoading] = useState(false);
@@ -27,7 +29,7 @@ function DeleteAccountSection() {
       // Sign out and redirect after successful deletion
       await signOut({ callbackUrl: '/' });
     } catch {
-      toast.error('Something went wrong. Please try again.');
+      toast.error(t('auth.error'));
       setLoading(false);
     }
   };
@@ -38,10 +40,9 @@ function DeleteAccountSection() {
         <div className="flex items-start gap-3 mb-4">
           <ExclamationTriangleIcon className="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0" />
           <div>
-            <h3 className="font-semibold text-red-700 dark:text-red-400">Danger Zone</h3>
+            <h3 className="font-semibold text-red-700 dark:text-red-400">{t('monet.dangerZone')}</h3>
             <p className="text-sm text-red-600 dark:text-red-500 mt-1">
-              Permanently delete your account and all associated data — bookmarks, reading history,
-              comments, and any stories you've created. This cannot be undone.
+              {t('monet.deleteAccountWarning')}
             </p>
           </div>
         </div>
@@ -49,7 +50,7 @@ function DeleteAccountSection() {
           onClick={() => setShowModal(true)}
           className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-medium transition-colors"
         >
-          Delete my account
+          {t('monet.deleteAccount')}
         </button>
       </div>
 
@@ -58,15 +59,14 @@ function DeleteAccountSection() {
           <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center gap-2">
               <ExclamationTriangleIcon className="w-5 h-5 text-red-500 flex-shrink-0" />
-              <h2 className="text-lg font-bold text-gray-900 dark:text-white">Delete account?</h2>
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white">{t('monet.deleteAccountTitle')}</h2>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              This will permanently erase your account, all your stories, comments, bookmarks, and
-              reading history. There is no recovery.
+              {t('monet.deleteAccountConfirmDesc')}
             </p>
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Type <span className="font-mono font-bold text-red-600 dark:text-red-400">DELETE</span> to confirm
+                {t('monet.type')} <span className="font-mono font-bold text-red-600 dark:text-red-400">DELETE</span> {t('monet.toConfirm')}
               </label>
               <input
                 type="text"
@@ -83,14 +83,14 @@ function DeleteAccountSection() {
                 className="flex-1 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                 disabled={loading}
               >
-                Cancel
+                {t('translation.cancel')}
               </button>
               <button
                 onClick={handleDelete}
                 disabled={confirmText !== 'DELETE' || loading}
                 className="flex-1 py-2 rounded-lg bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-medium transition-colors"
               >
-                {loading ? 'Deleting…' : 'Yes, delete everything'}
+                {loading ? t('monet.deleting') : t('monet.yesDeleteEverything')}
               </button>
             </div>
           </div>
@@ -101,15 +101,16 @@ function DeleteAccountSection() {
 }
 
 const ReaderMonetizationSettings: React.FC<Props> = ({ premiumStatus }) => {
+  const { t } = useT();
   const { toast } = useToast();
   const router = useRouter();
 
   useEffect(() => {
     if (!premiumStatus) return;
     if (premiumStatus === 'success') {
-      toast.success('Welcome to Premium! Ads are now hidden and your subscription supports your favourite authors.');
+      toast.success(t('monet.premiumWelcome'));
     } else if (premiumStatus === 'canceled') {
-      toast.info('Checkout canceled — you can subscribe any time.');
+      toast.info(t('monet.checkoutCanceled'));
     }
     // Strip the query param so a refresh doesn't re-show the toast
     router.replace('/reader/settings', { scroll: false });

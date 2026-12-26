@@ -4,6 +4,8 @@ import type { ReactNode } from 'react'
 import { useEffect, useMemo, useState } from 'react'
 import { signIn, useSession } from 'next-auth/react'
 import AppLayout from '@/components/AppLayout'
+import { useT } from '@/components/I18nProvider'
+import type { TranslationKey } from '@/lib/i18n'
 import {
   CalendarDaysIcon,
   SparklesIcon,
@@ -44,6 +46,7 @@ interface WorkOption {
 const TROPHY_EMOJI = String.fromCodePoint(0x1f3c6)
 
 export default function ContestsPage() {
+  const { t } = useT()
   const { data: session, status } = useSession()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -65,20 +68,20 @@ export default function ContestsPage() {
         const response = await fetch('/api/contests?status=all')
 
         if (!response.ok) {
-          throw new Error('Failed to load contests.')
+          throw new Error(t('pub.contestsLoadFailed'))
         }
 
         const data = await response.json()
         const nextContests = data?.data?.contests
 
         if (!Array.isArray(nextContests)) {
-          throw new Error('Unexpected contests response.')
+          throw new Error(t('pub.contestsBadResponse'))
         }
 
         setContests(nextContests)
       } catch (loadError) {
         console.error(loadError)
-        setError(loadError instanceof Error ? loadError.message : 'Failed to load contests.')
+        setError(loadError instanceof Error ? loadError.message : t('pub.contestsLoadFailed'))
       } finally {
         setLoading(false)
       }
@@ -143,7 +146,7 @@ export default function ContestsPage() {
     }
 
     if (!selectedWorkId) {
-      setError('Select one of your works before entering a contest.')
+      setError(t('pub.contestsSelectWorkFirst'))
       return
     }
 
@@ -162,7 +165,7 @@ export default function ContestsPage() {
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data?.message || data?.error || 'Failed to enter contest.')
+        throw new Error(data?.message || data?.error || t('pub.contestsEnterFailed'))
       }
 
       setOpenContestId(null)
@@ -172,7 +175,7 @@ export default function ContestsPage() {
       setDraftExcerpt('')
     } catch (submitError) {
       console.error(submitError)
-      setError(submitError instanceof Error ? submitError.message : 'Failed to enter contest.')
+      setError(submitError instanceof Error ? submitError.message : t('pub.contestsEnterFailed'))
     } finally {
       setSubmitting(null)
     }
@@ -182,9 +185,9 @@ export default function ContestsPage() {
     <AppLayout>
       <div className="max-w-7xl mx-auto p-6 space-y-8">
         <div>
-          <h1 className="text-3xl font-bold text-white">Contests</h1>
+          <h1 className="text-3xl font-bold text-white">{t('footer.contests')}</h1>
           <p className="mt-2 text-gray-500 dark:text-gray-400">
-            Explore active competitions, review past contests, and submit one of your works to enter.
+            {t('pub.contestsSubtitle')}
           </p>
         </div>
 
@@ -197,10 +200,10 @@ export default function ContestsPage() {
         ) : (
           <>
             <ContestSection
-              title="Active Contests"
+              title={t('pub.contestsActive')}
               contests={activeContests}
-              emptyTitle="No active contests"
-              emptyDescription="New competitions will appear here when they open."
+              emptyTitle={t('pub.contestsNoActive')}
+              emptyDescription={t('pub.contestsNoActiveDesc')}
               openContestId={openContestId}
               setOpenContestId={setOpenContestId}
               works={works}
@@ -219,10 +222,10 @@ export default function ContestsPage() {
             />
 
             <ContestSection
-              title="Past Contests"
+              title={t('pub.contestsPast')}
               contests={pastContests}
-              emptyTitle="No past contests"
-              emptyDescription="Completed contests will appear here once they end."
+              emptyTitle={t('pub.contestsNoPast')}
+              emptyDescription={t('pub.contestsNoPastDesc')}
               openContestId={null}
               setOpenContestId={setOpenContestId}
               works={works}
@@ -294,6 +297,7 @@ function ContestSection({
   onEnterContest: (contestId: string) => void
   readOnly?: boolean
 }) {
+  const { t } = useT()
   return (
     <section className="space-y-4">
       <div className="flex items-center gap-2">
@@ -315,24 +319,24 @@ function ContestSection({
                     <p className="mt-2 text-sm leading-6 text-gray-500 dark:text-gray-400">{contest.description}</p>
                   </div>
                   <span className={statusBadgeClass(contest)}>
-                    {isEnded(contest) ? 'Ended' : 'Active'}
+                    {isEnded(contest) ? t('pub.contestsEnded') : t('pub.contestsActiveBadge')}
                   </span>
                 </div>
 
                 <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
                   <MetaCard
                     icon={<CalendarDaysIcon className="h-5 w-5 text-blue-300" />}
-                    label="Deadline"
+                    label={t('pub.contestsDeadline')}
                     value={new Date(contest.submissionDeadline || contest.endDate).toLocaleDateString()}
                   />
                   <MetaCard
                     icon={<SparklesIcon className="h-5 w-5 text-emerald-300" />}
-                    label="Prize"
-                    value={formatPrizeDescription(contest)}
+                    label={t('pub.contestsPrize')}
+                    value={formatPrizeDescription(contest, t)}
                   />
                   <MetaCard
                     icon={<UsersIcon className="h-5 w-5 text-purple-300" />}
-                    label="Entries"
+                    label={t('pub.contestsEntries')}
                     value={`${contest._count?.entries || 0}`}
                   />
                 </div>
@@ -340,11 +344,11 @@ function ContestSection({
                 {isEnded(contest) && winner?.title && (
                   <div className="mt-5 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3">
                     <div className="text-xs font-semibold uppercase tracking-wide text-emerald-300">
-                      Winner
+                      {t('pub.contestsWinner')}
                     </div>
                     <div className="mt-1 text-sm text-white">
                       {winner.title}
-                      {winner.authorName ? ` by ${winner.authorName}` : ''}
+                      {winner.authorName ? ` ${t('pub.byAuthor', { name: winner.authorName })}` : ''}
                     </div>
                   </div>
                 )}
@@ -358,7 +362,7 @@ function ContestSection({
                       }
                       className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500"
                     >
-                      Enter Contest
+                      {t('pub.contestsEnter')}
                     </button>
 
                     {openContestId === contest.id && (
@@ -366,32 +370,32 @@ function ContestSection({
                         {!sessionReady ? (
                           <div className="space-y-3">
                             <p className="text-sm text-gray-500 dark:text-gray-400">
-                              Sign in to choose one of your works and enter this contest.
+                              {t('pub.contestsSignInHint')}
                             </p>
                             <button
                               type="button"
                               onClick={() => signIn('google', { callbackUrl: '/contests' })}
                               className="rounded-xl border border-gray-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-800"
                             >
-                              {sessionStatus === 'loading' ? 'Loading...' : 'Sign In'}
+                              {sessionStatus === 'loading' ? t('comments.loading') : t('nav.signIn')}
                             </button>
                           </div>
                         ) : works.length === 0 ? (
                           <p className="text-sm text-gray-500 dark:text-gray-400">
-                            You need at least one work before you can enter a contest.
+                            {t('pub.contestsNeedWork')}
                           </p>
                         ) : (
                           <div className="space-y-4">
                             <div className="space-y-2">
                               <label className="block text-sm font-medium text-gray-300">
-                                Select Work
+                                {t('pub.contestsSelectWork')}
                               </label>
                               <select
                                 value={selectedWorkId}
                                 onChange={(event) => setSelectedWorkId(event.target.value)}
                                 className="w-full rounded-xl border border-gray-700 bg-gray-800 px-4 py-3 text-white focus:border-blue-500 focus:outline-none"
                               >
-                                <option value="">Choose a work</option>
+                                <option value="">{t('pub.contestsChooseWork')}</option>
                                 {works.map((work) => (
                                   <option key={work.id} value={work.id}>
                                     {work.title}
@@ -400,21 +404,21 @@ function ContestSection({
                               </select>
                             </div>
 
-                            <ContestField label="Title" value={draftTitle} onChange={setDraftTitle} />
+                            <ContestField label={t('pub.contestsFieldTitle')} value={draftTitle} onChange={setDraftTitle} />
                             <ContestArea
-                              label="Description"
+                              label={t('pub.contestsFieldDescription')}
                               value={draftDescription}
                               onChange={setDraftDescription}
                               rows={3}
                             />
                             <ContestArea
-                              label="Content / Excerpt"
+                              label={t('pub.contestsFieldExcerpt')}
                               value={draftExcerpt}
                               onChange={setDraftExcerpt}
                               rows={5}
                             />
                             <p className="text-xs text-gray-500 dark:text-gray-400">
-                              The current contest entry API registers the selected `workId`; these fields help you review what you are submitting.
+                              {t('pub.contestsApiNote')}
                             </p>
 
                             <button
@@ -423,7 +427,7 @@ function ContestSection({
                               disabled={submitting === contest.id || !selectedWorkId}
                               className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                              {submitting === contest.id ? 'Submitting...' : 'Submit Entry'}
+                              {submitting === contest.id ? t('reader.submitting') : t('pub.contestsSubmitEntry')}
                             </button>
                           </div>
                         )}
@@ -514,19 +518,25 @@ function isEnded(contest: Contest) {
   )
 }
 
-function formatPrizeDescription(contest: Contest) {
+function formatPrizeDescription(
+  contest: Contest,
+  t: (key: TranslationKey, vars?: Record<string, string | number>) => string
+) {
   try {
     const split = contest.prizeSplit ? JSON.parse(contest.prizeSplit) : []
     if (Array.isArray(split) && split.length > 0) {
       const topPrize = split[0]
       if (topPrize?.percent) {
-        return `$${contest.prizePool.toFixed(0)} total, ${topPrize.percent}% for 1st`
+        return t('pub.contestsPrizeTop', {
+          total: contest.prizePool.toFixed(0),
+          percent: topPrize.percent,
+        })
       }
     }
   } catch (error) {
   }
 
-  return `$${contest.prizePool.toFixed(0)} prize pool`
+  return t('pub.contestsPrizePool', { total: contest.prizePool.toFixed(0) })
 }
 
 function statusBadgeClass(contest: Contest) {

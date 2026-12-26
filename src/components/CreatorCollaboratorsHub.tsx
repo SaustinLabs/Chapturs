@@ -9,6 +9,9 @@ import {
 } from '@heroicons/react/24/outline'
 import { useToast } from '@/components/ui/Toast'
 import EditSuggestionsPanel from './EditSuggestionsPanel'
+import { useT } from '@/components/I18nProvider'
+
+type TFunc = ReturnType<typeof useT>['t']
 
 interface ActivityEvent {
   id: string
@@ -62,6 +65,7 @@ export default function CreatorCollaboratorsHub() {
   const [pendingSuggestions, setPendingSuggestions] = useState(0)
   const params = useParams()
   const { toast } = useToast()
+  const { t } = useT()
   const workId = params?.id as string
 
   const [loading, setLoading] = useState(true)
@@ -90,8 +94,8 @@ export default function CreatorCollaboratorsHub() {
 
   const selectedSectionTitle = useMemo(() => {
     if (!selectedSection) return undefined
-    return `${formatSectionLabel(selectedSection, selectedSectionIndex)} • ${formatRole(selectedSection.status)}`
-  }, [selectedSection, selectedSectionIndex])
+    return `${formatSectionLabel(selectedSection, selectedSectionIndex, t)} • ${formatRole(selectedSection.status, t)}`
+  }, [selectedSection, selectedSectionIndex, t])
 
   useEffect(() => {
     if (!workId) return
@@ -104,7 +108,7 @@ export default function CreatorCollaboratorsHub() {
         const response = await fetch(`/api/works/${workId}/collaborators`)
 
         if (!response.ok) {
-          throw new Error('Failed to fetch collaborators.')
+          throw new Error(t('dash.collab.errFetch'))
         }
 
         const data: CollaboratorResponse = await response.json()
@@ -112,14 +116,14 @@ export default function CreatorCollaboratorsHub() {
         const nextIsAuthor = data.data?.isAuthor ?? data.isAuthor ?? false
 
         if (!Array.isArray(nextCollaborators)) {
-          throw new Error('Unexpected collaborators response.')
+          throw new Error(t('dash.collab.errUnexpectedResponse'))
         }
 
         setCollaborators(nextCollaborators)
         setIsAuthor(nextIsAuthor)
       } catch (err) {
         console.error(err)
-        setError(err instanceof Error ? err.message : 'Failed to load collaborators.')
+        setError(err instanceof Error ? err.message : t('dash.collab.errLoad'))
       } finally {
         setLoading(false)
       }
@@ -138,7 +142,7 @@ export default function CreatorCollaboratorsHub() {
       try {
         const response = await fetch(`/api/works/${workId}/sections`)
         if (!response.ok) {
-          throw new Error('Failed to load chapters.')
+          throw new Error(t('dash.collab.errChapters'))
         }
 
         const data = await response.json()
@@ -157,7 +161,7 @@ export default function CreatorCollaboratorsHub() {
         })
       } catch (err) {
         console.error(err)
-        setSectionsError(err instanceof Error ? err.message : 'Failed to load chapters.')
+        setSectionsError(err instanceof Error ? err.message : t('dash.collab.errChapters'))
       } finally {
         setSectionsLoading(false)
       }
@@ -174,14 +178,14 @@ export default function CreatorCollaboratorsHub() {
 
     fetch(`/api/works/${workId}/collaborators/activity`)
       .then(async (res) => {
-        if (!res.ok) throw new Error('Failed to fetch activity log.')
+        if (!res.ok) throw new Error(t('dash.collab.errActivity'))
         const data = await res.json()
-        if (!Array.isArray(data.activity)) throw new Error('Unexpected activity response.')
+        if (!Array.isArray(data.activity)) throw new Error(t('dash.collab.errActivityResponse'))
         setActivity(data.activity)
       })
       .catch((err) => {
         console.error(err)
-        setActivityError(err instanceof Error ? err.message : 'Failed to load activity log.')
+        setActivityError(err instanceof Error ? err.message : t('dash.collab.errLoadActivity'))
       })
       .finally(() => setActivityLoading(false))
   }, [workId])
@@ -268,22 +272,22 @@ export default function CreatorCollaboratorsHub() {
       const data: CollaboratorResponse & { error?: string } = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to add collaborator.')
+        throw new Error(data.error || t('dash.collab.errAdd'))
       }
 
       const createdCollaborator = data.data?.collaborator
       if (!createdCollaborator) {
-        throw new Error('Unexpected collaborator creation response.')
+        throw new Error(t('dash.collab.errUnexpectedCreate'))
       }
 
       setCollaborators((current) => [createdCollaborator, ...current])
       setUsername('')
       setRole('editor')
       setRevenueShare('')
-      toast.success('Collaborator added successfully.')
+      toast.success(t('dash.collab.added'))
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : 'Failed to add collaborator.')
+      toast.error(err instanceof Error ? err.message : t('dash.collab.errAdd'))
     } finally {
       setSubmitting(false)
     }
@@ -307,14 +311,14 @@ export default function CreatorCollaboratorsHub() {
           throw new Error(String(data.error))
         }
 
-        throw new Error('Failed to remove collaborator.')
+        throw new Error(t('dash.collab.errRemove'))
       }
 
       setCollaborators((current) => current.filter((collaborator) => collaborator.userId !== userId))
-      toast.success('Collaborator removed successfully.')
+      toast.success(t('dash.collab.removed'))
     } catch (err) {
       console.error(err)
-      toast.error(err instanceof Error ? err.message : 'Failed to remove collaborator.')
+      toast.error(err instanceof Error ? err.message : t('dash.collab.errRemove'))
     } finally {
       setRemovingId(null)
     }
@@ -339,13 +343,13 @@ export default function CreatorCollaboratorsHub() {
           className={`px-4 py-2 rounded-t-lg font-semibold ${activeTab === 'activity' ? 'bg-gray-800 text-white border-b-2 border-blue-500' : 'bg-gray-700 text-gray-300'}`}
           onClick={() => setActiveTab('activity')}
         >
-          Activity
+          {t('dash.collab.tabActivity')}
         </button>
         <button
           className={`px-4 py-2 rounded-t-lg font-semibold relative ${activeTab === 'suggestions' ? 'bg-gray-800 text-white border-b-2 border-yellow-500' : 'bg-gray-700 text-gray-300'}`}
           onClick={() => setActiveTab('suggestions')}
         >
-          Suggestions
+          {t('dash.collab.tabSuggestions')}
           {pendingSuggestions > 0 && (
             <span className="absolute -top-2 -right-3 bg-yellow-500 text-white text-xs rounded-full px-2 py-0.5">{pendingSuggestions}</span>
           )}
@@ -355,20 +359,20 @@ export default function CreatorCollaboratorsHub() {
       {activeTab === 'activity' ? (
         <>
           <div>
-            <h1 className="text-3xl font-bold text-white">Collaborators</h1>
+            <h1 className="text-3xl font-bold text-white">{t('dash.collab.title')}</h1>
             <p className="mt-2 text-gray-500 dark:text-gray-400">
-              Invite collaborators by username and assign an editor or contributor role.
+              {t('dash.collab.subtitle')}
             </p>
           </div>
 
           <div className="rounded-2xl border border-gray-700 bg-gray-800 p-6">
-            <h2 className="text-lg font-semibold text-white">Add Collaborator</h2>
+            <h2 className="text-lg font-semibold text-white">{t('dash.collab.addTitle')}</h2>
             <form className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-[1fr,200px,140px,auto]" onSubmit={handleAddCollaborator}>
               <input
                 type="text"
                 value={username}
                 onChange={(event) => setUsername(event.target.value)}
-                placeholder="Enter username (e.g. stonecoldsam)"
+                placeholder={t('dash.collab.usernamePlaceholder')}
                 className="rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none dark:text-gray-400"
                 required
               />
@@ -379,7 +383,7 @@ export default function CreatorCollaboratorsHub() {
               >
                 {roles.map((roleOption) => (
                   <option key={roleOption} value={roleOption}>
-                    {formatRole(roleOption)}
+                    {formatRole(roleOption, t)}
                   </option>
                 ))}
               </select>
@@ -390,8 +394,8 @@ export default function CreatorCollaboratorsHub() {
                 step="0.1"
                 value={revenueShare}
                 onChange={(event) => setRevenueShare(event.target.value)}
-                placeholder="Rev % (opt)"
-                title="Percent of this work's ad revenue share paid to this collaborator"
+                placeholder={t('dash.collab.revPlaceholder')}
+                title={t('dash.collab.revTitle')}
                 className="rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 text-white placeholder:text-gray-500 focus:border-blue-500 focus:outline-none"
               />
               <button
@@ -400,23 +404,23 @@ export default function CreatorCollaboratorsHub() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <UserPlusIcon className="h-5 w-5" />
-                Add
+                {t('dash.collab.add')}
               </button>
             </form>
             <p className="mt-2 text-xs text-gray-400">
-              Rev % is the collaborator&apos;s cut of this work&apos;s creator ad-revenue pool (0–100). You can change it anytime after inviting.
+              {t('dash.collab.revHelp')}
             </p>
           </div>
 
           <div className="rounded-2xl border border-gray-700 bg-gray-800">
             <div className="border-b border-gray-700 px-6 py-5">
-              <h2 className="text-lg font-semibold text-white">Current Collaborators</h2>
+              <h2 className="text-lg font-semibold text-white">{t('dash.collab.current')}</h2>
             </div>
             {collaborators.length === 0 ? (
               <EmptyState
                 emoji={HANDSHAKE_EMOJI}
-                title="No collaborators yet"
-                description="Invite someone to start sharing editing and review work."
+                title={t('dash.collab.emptyTitle')}
+                description={t('dash.collab.emptyDesc')}
               />
             ) : (
               <div className="divide-y divide-gray-700">
@@ -455,7 +459,7 @@ export default function CreatorCollaboratorsHub() {
                               disabled={isRowLoading}
                             >
                               {roles.map((roleOption) => (
-                                <option key={roleOption} value={roleOption}>{formatRole(roleOption)}</option>
+                                <option key={roleOption} value={roleOption}>{formatRole(roleOption, t)}</option>
                               ))}
                             </select>
                             <input
@@ -488,7 +492,7 @@ export default function CreatorCollaboratorsHub() {
                                   })
                                   if (!response.ok) {
                                     const data = await response.json().catch(() => null)
-                                    throw new Error(data?.error || 'Failed to update collaborator.')
+                                    throw new Error(data?.error || t('dash.collab.errUpdate'))
                                   }
                                   setCollaborators(current =>
                                     current.map(c => (c.userId === collaborator.userId
@@ -496,25 +500,25 @@ export default function CreatorCollaboratorsHub() {
                                       : c))
                                   )
                                   setEditing(v => ({ ...v, [collaborator.userId]: false }))
-                                  toast.success('Collaborator updated.')
+                                  toast.success(t('dash.collab.updated'))
                                 } catch (err) {
                                   console.error(err)
-                                  toast.error(err instanceof Error ? err.message : 'Failed to update collaborator.')
+                                  toast.error(err instanceof Error ? err.message : t('dash.collab.errUpdate'))
                                 } finally {
                                   setRowLoading(v => ({ ...v, [collaborator.userId]: false }))
                                 }
                               }}
-                            >Save</button>
+                            >{t('dash.save')}</button>
                             <button
                               type="button"
                               className="rounded-xl border border-gray-700 px-3 py-2 text-gray-300 hover:bg-gray-700 disabled:opacity-50"
                               disabled={isRowLoading}
                               onClick={() => setEditing(v => ({ ...v, [collaborator.userId]: false }))}
-                            >Cancel</button>
+                            >{t('translation.cancel')}</button>
                           </>
                         ) : (
                           <>
-                            <span className={roleBadgeClass(collaborator.role)}>{formatRole(collaborator.role)}</span>
+                            <span className={roleBadgeClass(collaborator.role)}>{formatRole(collaborator.role, t)}</span>
                             <span className="ml-2 text-sm text-gray-300 font-mono">
                               {collaborator.revenueShare != null ? `${collaborator.revenueShare.toFixed(2)}%` : '--'}
                             </span>
@@ -534,7 +538,7 @@ export default function CreatorCollaboratorsHub() {
                                 }}
                                 disabled={isRowLoading}
                               >
-                                Edit
+                                {t('dash.edit')}
                               </button>
                             )}
                           </>
@@ -544,7 +548,7 @@ export default function CreatorCollaboratorsHub() {
                           onClick={() => handleDeleteCollaborator(collaborator.userId)}
                           disabled={removingId === collaborator.userId || isRowLoading}
                           className="inline-flex items-center justify-center rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-red-300 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50"
-                          aria-label={`Remove ${collaborator.user.username}`}
+                          aria-label={t('dash.collab.removeAria', { username: collaborator.user.username })}
                         >
                           <TrashIcon className="h-5 w-5" />
                         </button>
@@ -558,7 +562,7 @@ export default function CreatorCollaboratorsHub() {
 
           <div className="rounded-2xl border border-gray-700 bg-gray-800">
             <div className="border-b border-gray-700 px-6 py-5 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-white">Collaboration Activity</h2>
+              <h2 className="text-lg font-semibold text-white">{t('dash.collab.activityTitle')}</h2>
             </div>
             <div className="px-6 py-5">
               {activityLoading ? (
@@ -570,8 +574,8 @@ export default function CreatorCollaboratorsHub() {
               ) : activity.length === 0 ? (
                 <EmptyState
                   emoji="📝"
-                  title="No collaboration activity yet"
-                  description="All collaborator actions will appear here."
+                  title={t('dash.collab.noActivity')}
+                  description={t('dash.collab.noActivityDesc')}
                 />
               ) : (
                 <ul className="divide-y divide-gray-700">
@@ -586,7 +590,7 @@ export default function CreatorCollaboratorsHub() {
                             {event.actor.displayName || event.actor.username}
                           </span>
                           <span className="text-gray-500 text-xs dark:text-gray-400">@{event.actor.username}</span>
-                          <span className="text-gray-500 text-xs dark:text-gray-400">• {formatActionLabel(event.action)}</span>
+                          <span className="text-gray-500 text-xs dark:text-gray-400">• {formatActionLabel(event.action, t)}</span>
                         </div>
                         {event.summary && (
                           <div className="text-gray-300 text-sm mt-1 line-clamp-2">{event.summary}</div>
@@ -603,15 +607,15 @@ export default function CreatorCollaboratorsHub() {
       ) : (
         <>
           <div>
-            <h1 className="text-3xl font-bold text-white">Suggestion Review</h1>
+            <h1 className="text-3xl font-bold text-white">{t('dash.collab.suggestionReview')}</h1>
             <p className="mt-2 text-gray-500 dark:text-gray-400">
-              Review collaborator suggestions chapter by chapter and accept them only when you are ready to apply the change.
+              {t('dash.collab.suggestionReviewDesc')}
             </p>
           </div>
 
           <div className="rounded-2xl border border-gray-700 bg-gray-800 p-6">
             <label className="block text-sm font-medium text-gray-300 mb-2">
-              Choose chapter
+              {t('dash.collab.chooseChapter')}
             </label>
             <div className="relative max-w-xl">
               <select
@@ -621,11 +625,11 @@ export default function CreatorCollaboratorsHub() {
                 className="w-full appearance-none rounded-xl border border-gray-700 bg-gray-900 px-4 py-3 pr-10 text-white focus:border-blue-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {sections.length === 0 ? (
-                  <option value="">No chapters available</option>
+                  <option value="">{t('dash.collab.noChapters')}</option>
                 ) : (
                   sections.map((section, index) => (
                     <option key={section.id} value={section.id}>
-                      {formatSectionLabel(section, index)}
+                      {formatSectionLabel(section, index, t)}
                     </option>
                   ))
                 )}
@@ -634,7 +638,7 @@ export default function CreatorCollaboratorsHub() {
             </div>
             {sectionsError && <div className="mt-3 text-sm text-red-400">{sectionsError}</div>}
             <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
-              Accepting a suggestion still requires holding the chapter lock, so editors cannot overwrite active work in progress.
+              {t('dash.collab.lockNote')}
             </p>
           </div>
 
@@ -646,8 +650,8 @@ export default function CreatorCollaboratorsHub() {
             <div className="rounded-2xl border border-gray-700 bg-gray-800">
               <EmptyState
                 emoji="📚"
-                title="No chapters yet"
-                description="Create a chapter before collaborators can propose edits for it."
+                title={t('story.noChapters')}
+                description={t('dash.collab.noChaptersDesc')}
               />
             </div>
           ) : (
@@ -670,7 +674,9 @@ export default function CreatorCollaboratorsHub() {
   )
 }
 
-function formatRole(role: string) {
+function formatRole(role: string, t: TFunc) {
+  if (role === 'editor') return t('dash.roleEditor')
+  if (role === 'contributor') return t('dash.roleContributor')
   return role
     .split('-')
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
@@ -698,19 +704,19 @@ function roleBadgeClass(role: string) {
   return 'inline-flex items-center rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1 text-xs font-semibold text-purple-300'
 }
 
-function formatActionLabel(action: string) {
+function formatActionLabel(action: string, t: TFunc) {
   switch (action) {
     case 'added_collaborator':
     case 'invited_collaborator':
-      return 'Added collaborator'
+      return t('dash.collab.actAdded')
     case 'removed_collaborator':
-      return 'Removed collaborator'
+      return t('dash.collab.actRemoved')
     case 'changed_role':
-      return 'Changed role'
+      return t('dash.collab.actRole')
     case 'published_chapter':
-      return 'Published chapter'
+      return t('dash.collab.actPublished')
     case 'edited_section':
-      return 'Edited section'
+      return t('dash.collab.actEdited')
     default:
       return action.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
   }
@@ -727,9 +733,9 @@ function formatDateTime(iso: string) {
   })
 }
 
-function formatSectionLabel(section: SectionSummary, index: number) {
+function formatSectionLabel(section: SectionSummary, index: number, t: TFunc) {
   const chapterNumber = section.chapterNumber ?? index + 1
-  return `Chapter ${chapterNumber}: ${section.title || 'Untitled chapter'}`
+  return t('dash.collab.chapterLabel', { n: chapterNumber, title: section.title || t('dash.collab.untitledChapter') })
 }
 
 function EmptyState({

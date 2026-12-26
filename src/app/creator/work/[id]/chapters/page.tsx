@@ -12,6 +12,8 @@ import {
   TrashIcon,
 } from '@heroicons/react/24/outline'
 import { useToast } from '@/components/ui/Toast'
+import { useT } from '@/components/I18nProvider'
+import type { TranslationKey } from '@/lib/i18n'
 
 interface Chapter {
   id: string
@@ -31,6 +33,7 @@ export default function ManageChaptersPage() {
   const params = useParams()
   const router = useRouter()
   const { toast } = useToast()
+  const { t } = useT()
   const workId = params?.id as string
   const { userId, isAuthenticated, isLoading: userLoading } = useUser()
 
@@ -55,7 +58,7 @@ export default function ManageChaptersPage() {
           const workData = await workResponse.json()
           setWork(workData)
         } else {
-          toast.error('Failed to load work details.')
+          toast.error(t('work.failedLoadDetails'))
         }
 
         if (chaptersResponse.ok) {
@@ -65,14 +68,14 @@ export default function ManageChaptersPage() {
           if (Array.isArray(sectionsArray)) {
             setChapters(sectionsArray)
           } else {
-            toast.error('Unexpected chapter response.')
+            toast.error(t('work.unexpectedChapterResponse'))
           }
         } else {
-          toast.error('Failed to load chapter data.')
+          toast.error(t('work.failedLoadChapters'))
         }
       } catch (error) {
         console.error('Failed to fetch data:', error)
-        toast.error('Failed to load chapter data.')
+        toast.error(t('work.failedLoadChapters'))
       } finally {
         setLoading(false)
       }
@@ -82,7 +85,7 @@ export default function ManageChaptersPage() {
   }, [workId, isAuthenticated, toast, userId])
 
   const handleDeleteChapter = async (chapterId: string) => {
-    if (!confirm('Are you sure you want to delete this chapter?')) return
+    if (!confirm(t('work.confirmDeleteChapter'))) return
 
     try {
       const response = await fetch(`/api/works/${workId}/sections/${chapterId}`, {
@@ -91,19 +94,19 @@ export default function ManageChaptersPage() {
 
       if (response.ok) {
         setChapters((current) => current.filter((chapter) => chapter.id !== chapterId))
-        toast.success('Chapter deleted successfully.')
+        toast.success(t('work.chapterDeleted'))
       } else {
-        toast.error('Failed to delete chapter.')
+        toast.error(t('work.chapterDeleteFailed'))
       }
     } catch (error) {
       console.error('Error deleting chapter:', error)
-      toast.error('Failed to delete chapter.')
+      toast.error(t('work.chapterDeleteFailed'))
     }
   }
 
   const handleScheduleChapter = async (chapterId: string) => {
     if (!scheduleValue) {
-      toast.error('Choose a publish date first.')
+      toast.error(t('work.choosePublishDate'))
       return
     }
 
@@ -127,13 +130,13 @@ export default function ManageChaptersPage() {
           throw new Error(String(data.message))
         }
 
-        throw new Error('Failed to schedule chapter.')
+        throw new Error(t('work.chapterScheduleFailed'))
       }
 
       const updatedSection = data?.data?.section || data?.section
 
       if (!updatedSection || typeof updatedSection !== 'object') {
-        throw new Error('Unexpected schedule response.')
+        throw new Error(t('work.unexpectedScheduleResponse'))
       }
 
       setChapters((current) =>
@@ -151,10 +154,10 @@ export default function ManageChaptersPage() {
 
       setOpenSchedulerId(null)
       setScheduleValue('')
-      toast.success('Chapter scheduled successfully.')
+      toast.success(t('work.chapterScheduled'))
     } catch (error) {
       console.error('Error scheduling chapter:', error)
-      toast.error(error instanceof Error ? error.message : 'Failed to schedule chapter.')
+      toast.error(error instanceof Error ? error.message : t('work.chapterScheduleFailed'))
     } finally {
       setSchedulingId(null)
     }
@@ -174,12 +177,12 @@ export default function ManageChaptersPage() {
     return (
       <AppLayout>
         <div className="max-w-6xl mx-auto p-6 text-center">
-          <h1 className="text-2xl font-bold text-white mb-4">Work Not Found</h1>
+          <h1 className="text-2xl font-bold text-white mb-4">{t('work.notFound')}</h1>
           <button
             onClick={() => router.push('/creator/works')}
             className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
           >
-            Back to Manage Stories
+            {t('work.backToManageStories')}
           </button>
         </div>
       </AppLayout>
@@ -190,7 +193,7 @@ export default function ManageChaptersPage() {
     <AppLayout>
       <div className="max-w-6xl mx-auto p-6 space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">Manage Chapters</h1>
+          <h1 className="text-3xl font-bold text-white mb-2">{t('work.manageChapters')}</h1>
           <p className="text-gray-500 dark:text-gray-400">{work.title}</p>
         </div>
 
@@ -200,19 +203,19 @@ export default function ManageChaptersPage() {
             className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
             <PlusIcon className="w-5 h-5" />
-            Add New Chapter
+            {t('work.addNewChapter')}
           </button>
           <button
             onClick={() => router.push(`/creator/work/${workId}/edit`)}
             className="px-6 py-3 bg-gray-800 border border-gray-700 text-white rounded-lg hover:bg-gray-700 transition-colors"
           >
-            Edit Work Details
+            {t('work.editWorkDetails')}
           </button>
           <button
             onClick={() => router.push('/creator/works')}
             className="px-6 py-3 bg-gray-800 border border-gray-700 text-white rounded-lg hover:bg-gray-700 transition-colors"
           >
-            Back to Stories
+            {t('work.backToStories')}
           </button>
         </div>
 
@@ -220,9 +223,9 @@ export default function ManageChaptersPage() {
           {chapters.length === 0 ? (
             <div className="py-16 text-center">
               <div className="text-4xl">{BOOKS_EMOJI}</div>
-              <h3 className="mt-4 text-xl font-semibold text-white">No chapters yet</h3>
+              <h3 className="mt-4 text-xl font-semibold text-white">{t('story.noChapters')}</h3>
               <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                Add your first chapter to start building this story.
+                {t('work.firstChapterHint')}
               </p>
             </div>
           ) : (
@@ -233,19 +236,19 @@ export default function ManageChaptersPage() {
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center gap-3 mb-2">
                         <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
-                          Chapter {index + 1}
+                          {t('work.chapterNumber', { n: index + 1 })}
                         </span>
                         <span className={chapterBadgeClass(chapter)}>
-                          {chapterBadgeLabel(chapter)}
+                          {chapterBadgeLabel(chapter, t)}
                         </span>
                       </div>
                       <h3 className="text-lg font-semibold text-white mb-2">{chapter.title}</h3>
                       <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-                        <span>{chapter.wordCount || 0} words</span>
+                        <span>{t('reader.words', { count: chapter.wordCount || 0 })}</span>
                         <span>
                           {chapter.publishedAt
-                            ? `Published ${new Date(chapter.publishedAt).toLocaleDateString()}`
-                            : `Created ${new Date(chapter.createdAt).toLocaleDateString()}`}
+                            ? t('work.publishedOn', { n: new Date(chapter.publishedAt).toLocaleDateString() })
+                            : t('work.createdOn', { n: new Date(chapter.createdAt).toLocaleDateString() })}
                         </span>
                       </div>
 
@@ -263,7 +266,7 @@ export default function ManageChaptersPage() {
                             disabled={schedulingId === chapter.id}
                             className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-gray-900 transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-100"
                           >
-                            Confirm Schedule
+                            {t('work.confirmSchedule')}
                           </button>
                           <button
                             type="button"
@@ -273,7 +276,7 @@ export default function ManageChaptersPage() {
                             }}
                             className="rounded-lg border border-gray-700 px-4 py-2 text-sm font-semibold text-gray-300 transition hover:bg-gray-800 hover:text-white"
                           >
-                            Cancel
+                            {t('translation.cancel')}
                           </button>
                         </div>
                       )}
@@ -294,7 +297,7 @@ export default function ManageChaptersPage() {
                           className="inline-flex items-center gap-2 rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-sm font-medium text-amber-300 transition hover:bg-amber-500/20"
                         >
                           <ClockIcon className="h-5 w-5" />
-                          Schedule
+                          {t('work.schedule')}
                         </button>
                       )}
                       {chapter.status === 'published' && (
@@ -316,17 +319,17 @@ export default function ManageChaptersPage() {
                               ? 'border-amber-500/40 bg-amber-500/20 text-amber-300 hover:bg-amber-500/30'
                               : 'border-gray-600 bg-gray-800 text-gray-400 hover:bg-gray-700'
                           }`}
-                          title="Early access: premium subscribers see this chapter 7 days before everyone else"
+                          title={t('work.earlyAccessTitle')}
                         >
                           <span className="text-xs">👑</span>
-                          Early Access {chapter.earlyAccessUntil ? 'ON' : 'OFF'}
+                          {t('work.earlyAccess', { n: chapter.earlyAccessUntil ? t('topbar.on') : t('topbar.off') })}
                         </button>
                       )}
                       {chapter.status === 'published' && (
                         <button
                           onClick={() => router.push(`/story/${workId}/chapter/${chapter.id}`)}
                           className="p-2 text-gray-300 hover:bg-gray-700 rounded-lg transition-colors"
-                          title="View Chapter"
+                          title={t('work.viewChapter')}
                         >
                           <EyeIcon className="w-5 h-5" />
                         </button>
@@ -334,14 +337,14 @@ export default function ManageChaptersPage() {
                       <button
                         onClick={() => router.push(`/creator/editor?workId=${workId}&chapterId=${chapter.id}`)}
                         className="p-2 text-blue-400 hover:bg-blue-900/30 rounded-lg transition-colors"
-                        title="Edit Chapter"
+                        title={t('work.editChapter')}
                       >
                         <PencilSquareIcon className="w-5 h-5" />
                       </button>
                       <button
                         onClick={() => handleDeleteChapter(chapter.id)}
                         className="p-2 text-red-400 hover:bg-red-900/30 rounded-lg transition-colors"
-                        title="Delete Chapter"
+                        title={t('work.deleteChapter')}
                       >
                         <TrashIcon className="w-5 h-5" />
                       </button>
@@ -357,16 +360,16 @@ export default function ManageChaptersPage() {
   )
 }
 
-function chapterBadgeLabel(chapter: Chapter) {
+function chapterBadgeLabel(chapter: Chapter, t: (key: TranslationKey, vars?: Record<string, string | number>) => string) {
   if (chapter.status === 'published') {
-    return 'Published'
+    return t('story.published')
   }
 
   if (chapter.scheduledPublishAt) {
-    return `Scheduled: ${new Date(chapter.scheduledPublishAt).toLocaleString()}`
+    return t('work.scheduledOn', { n: new Date(chapter.scheduledPublishAt).toLocaleString() })
   }
 
-  return 'Draft'
+  return t('story.draft')
 }
 
 function chapterBadgeClass(chapter: Chapter) {
