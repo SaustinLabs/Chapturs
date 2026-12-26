@@ -7,6 +7,7 @@ import PrismaService from '@/lib/database/PrismaService'
 import { prisma } from '@/lib/database/PrismaService'
 import { resolveCoverSrc } from '@/lib/images'
 import { getRelatedWorks } from '@/lib/recommendations/similarity'
+import { alternateLanguages } from '@/lib/i18n'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -46,6 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     alternates: {
       canonical: `https://chapturs.com/story/${id}`,
+      languages: alternateLanguages(`/story/${id}`),
     },
   }
 }

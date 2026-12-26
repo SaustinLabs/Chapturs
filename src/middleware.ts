@@ -1,8 +1,44 @@
 import { auth } from './auth-edge'
 import { NextResponse } from 'next/server'
 
+const LOCALE_CODES = new Set(['es', 'pt', 'fr', 'de', 'ja', 'zh'])
+
 export default auth(function middleware(req) {
   const { pathname } = req.nextUrl
+
+  // ---- Locale-prefixed public URLs (/es/story/..., /ja/browse, ...) ----
+  // The prefix is stripped before routing and forwarded as a header; the root
+  // layout reads it to render <html lang> + the right dictionary (also sets
+  // the cookie so following unprefixed links keep the language). Pages carry
+  // hreflang alternates pointing at these prefixed URLs.
+  let localePrefix: string | null = null
+  let routePath = pathname
+  const prefixMatch = pathname.match(/^\/(es|pt|fr|de|ja|zh)(?=\/|$)/)
+  if (prefixMatch) {
+    localePrefix = prefixMatch[1]
+    routePath = pathname.slice(localePrefix.length + 1) || '/'
+  } else if (req.method === 'GET') {
+    // Visitor already picked a non-English language → canonicalize to the
+    // prefixed URL so the address bar / shares / crawls stay consistent.
+    const chosen = req.cookies.get('chapturs_locale')?.value
+    if (chosen && LOCALE_CODES.has(chosen)) {
+      const url = req.nextUrl.clone()
+      url.pathname = `/${chosen}${pathname === '/' ? '' : pathname}`
+      return NextResponse.redirect(url)
+    }
+  }
+  const lp = (p: string) => (localePrefix ? `/${localePrefix}${p === '/' ? '' : p}` : p)
+  const finalize = (headers: Headers) => {
+    if (!localePrefix) return NextResponse.next({ request: { headers } })
+    const url = req.nextUrl.clone()
+    url.pathname = routePath
+    headers.set('x-pathname', routePath)
+    headers.set('x-chapturs-locale', localePrefix)
+    const res = NextResponse.rewrite(url, { request: { headers } })
+    res.cookies.set('chapturs_locale', localePrefix, { path: '/', maxAge: 31536000, sameSite: 'lax' })
+    return res
+  }
+
   const username = (req.auth?.user as any)?.username as string | undefined
   const hasSetUsername = (req.auth?.user as any)?.hasSetUsername as boolean | undefined
   const inferredHasSetUsername =
@@ -14,7 +50,7 @@ export default auth(function middleware(req) {
 
   // /api/admin/* — must be signed in; the route handlers run the full
   // whitelist + emailed-code 2FA gate (DB-backed, see lib/admin/guard.ts).
-  if (pathname === '/api/admin' || pathname.startsWith('/api/admin/')) {
+  if (routePath === '/api/admin' || routePath.startsWith('/api/admin/')) {
     if (!req.auth) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
@@ -24,9 +60,9 @@ export default auth(function middleware(req) {
   // /admin + /admin-verify — must be signed in. The admin layout (and the
   // verify page's own API calls) then enforce the DB whitelist and the emailed
   // code 2FA session before any admin page renders.
-  if (pathname === '/admin-verify' || pathname.startsWith('/admin-verify/') || pathname === '/admin' || pathname.startsWith('/admin/')) {
+  if (routePath === '/admin-verify' || routePath.startsWith('/admin-verify/') || routePath === '/admin' || routePath.startsWith('/admin/')) {
     if (!req.auth) {
-      const url = new URL('/auth/signin', req.url)
+      const url = new URL(lp('/auth/signin'), req.url)
       url.searchParams.set('callbackUrl', pathname)
       return NextResponse.redirect(url)
     }
@@ -35,17 +71,17 @@ export default auth(function middleware(req) {
   // Signed-out visitors hitting account-only areas go to sign-in with a
   // callbackUrl instead of seeing an empty shell.
   const needsAuth =
-    pathname === '/admin-verify' ||
-    pathname.startsWith('/admin-verify/') ||
-    pathname === '/creator' ||
-    pathname.startsWith('/creator/') ||
-    pathname === '/notifications' ||
-    pathname === '/reader' ||
-    pathname.startsWith('/reader/') ||
-    pathname === '/contributor' ||
-    pathname.startsWith('/contributor/')
+    routePath === '/admin-verify' ||
+    routePath.startsWith('/admin-verify/') ||
+    routePath === '/creator' ||
+    routePath.startsWith('/creator/') ||
+    routePath === '/notifications' ||
+    routePath === '/reader' ||
+    routePath.startsWith('/reader/') ||
+    routePath === '/contributor' ||
+    routePath.startsWith('/contributor/')
   if (!req.auth && needsAuth) {
-    const url = new URL('/auth/signin', req.url)
+    const url = new URL(lp('/auth/signin'), req.url)
     url.searchParams.set('callbackUrl', pathname + (req.nextUrl.search || ''))
     return NextResponse.redirect(url)
   }
@@ -54,15 +90,14 @@ export default auth(function middleware(req) {
   // hasSetUsername defaults to true for existing JWTs without the claim, so this only
   // triggers for users who signed in after this feature was deployed.
   if (req.auth && inferredHasSetUsername === false) {
-    if (!pathname.startsWith('/onboarding') && !pathname.startsWith('/auth')) {
-      return NextResponse.redirect(new URL('/onboarding', req.url))
+    if (!routePath.startsWith('/onboarding') && !routePath.startsWith('/auth')) {
+      return NextResponse.redirect(new URL(lp('/onboarding'), req.url))
     }
   }
 
-  // Forward pathname for all passing requests so layouts can read it
-  return NextResponse.next({
-    request: { headers: new Headers({ ...Object.fromEntries(req.headers), 'x-pathname': pathname }) },
-  })
+  // Forward pathname (and any locale header) for all passing requests so
+  // layouts can read them.
+  return finalize(new Headers({ ...Object.fromEntries(req.headers), 'x-pathname': routePath }))
 })
 
 export const config = {

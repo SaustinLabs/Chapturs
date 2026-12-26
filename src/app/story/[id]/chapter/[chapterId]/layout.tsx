@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { prisma } from '@/lib/database/PrismaService'
 import { resolveCoverSrc } from '@/lib/images'
+import { alternateLanguages } from '@/lib/i18n'
 
 const BASE_URL = process.env.NEXTAUTH_URL || 'https://chapturs.com'
 
@@ -44,6 +45,10 @@ export async function generateMetadata({
     return {
       title,
       description,
+      alternates: {
+        canonical: `${BASE_URL}/story/${id}/chapter/${chapterId}`,
+        languages: alternateLanguages(`/story/${id}/chapter/${chapterId}`),
+      },
       openGraph: {
         type: 'article',
         title: `${chapterLabel} — ${work.title}`,

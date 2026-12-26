@@ -2305,6 +2305,30 @@ export function translate(locale: Locale, key: TranslationKey, vars?: Record<str
   return s
 }
 
+/** Locales exposed as URL prefixes (/es, /pt, /fr, /de, /ja, /zh). English is unprefixed. */
+export const LOCALE_PREFIXES: Locale[] = ['es', 'pt', 'fr', 'de', 'ja', 'zh']
+
+/** Prepend the locale prefix to a path ('/' -> '/es', '/story/x' -> '/es/story/x'). */
+export function localizedPath(locale: Locale, path: string): string {
+  if (locale === 'en') return path
+  return `/${locale}${path === '/' ? '' : path}`
+}
+
+/** Strip a locale prefix from a pathname, returning the route path. */
+export function stripLocalePrefix(pathname: string): { locale: Locale | null; path: string } {
+  const m = pathname.match(/^\/(es|pt|fr|de|ja|zh)(?=\/|$)/)
+  if (!m) return { locale: null, path: pathname }
+  return { locale: m[1] as Locale, path: pathname.slice(m[1].length + 1) || '/' }
+}
+
+/** hreflang alternate map for a route path (all locales + x-default). */
+export function alternateLanguages(path: string): Record<string, string> {
+  const out: Record<string, string> = {}
+  for (const l of LOCALES) out[l.code] = `https://chapturs.com${localizedPath(l.code, path)}`
+  out['x-default'] = `https://chapturs.com${path}`
+  return out
+}
+
 /** Map a UI-language select value to a genre key when genres are translated. */
 export const GENRE_KEYS: Record<string, TranslationKey> = {
   Fantasy: 'genre.fantasy',

@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import './globals.css'
 import { AuthProvider } from '@/components/AuthProvider'
 import { ToastProvider } from '@/components/ui/Toast'
 import { I18nProvider } from '@/components/I18nProvider'
-import { LOCALE_COOKIE, isLocale, DEFAULT_LOCALE } from '@/lib/i18n'
+import { LOCALE_COOKIE, isLocale, DEFAULT_LOCALE, alternateLanguages } from '@/lib/i18n'
 import { validateEnvironment } from '@/lib/config'
 import { auth } from '@/auth-edge'
 import ChunkRecovery from '@/components/ChunkRecovery'
@@ -54,6 +54,10 @@ export const metadata: Metadata = {
     description: 'Read and write webnovels on Chapturs — the creator-first platform where 70% of ad revenue goes directly to authors.',
     images: ['/og-image.jpg'],
   },
+  alternates: {
+    canonical: 'https://chapturs.com',
+    languages: alternateLanguages('/'),
+  },
   robots: {
     index: true,
     follow: true,
@@ -81,10 +85,13 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   const session = await auth()
-  // Site language: cookie set by <LocaleSwitcher/>; falls back to English.
+  // Site language: /xx/ URL prefix (set by middleware) wins, then the
+  // cookie set by <LocaleSwitcher/>; falls back to English.
+  const hdrs = await headers()
+  const headerLocale = hdrs.get('x-chapturs-locale')
   const cookieStore = await cookies()
   const cookieLocale = cookieStore.get(LOCALE_COOKIE)?.value
-  const locale = isLocale(cookieLocale) ? cookieLocale : DEFAULT_LOCALE
+  const locale = isLocale(headerLocale) ? headerLocale : isLocale(cookieLocale) ? cookieLocale : DEFAULT_LOCALE
 
   return (
     <html lang={locale} className={`h-full dark ${inter.className}`}>

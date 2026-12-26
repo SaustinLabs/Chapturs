@@ -2,7 +2,7 @@
 
 import { useTransition } from 'react'
 import { useRouter } from 'next/navigation'
-import { LOCALES, LOCALE_COOKIE, type Locale } from '@/lib/i18n'
+import { LOCALES, LOCALE_COOKIE, localizedPath, stripLocalePrefix, type Locale } from '@/lib/i18n'
 import { useT } from '@/components/I18nProvider'
 
 /**
@@ -16,7 +16,14 @@ export default function LocaleSwitcher({ className = '' }: { className?: string 
 
   const onChange = (next: string) => {
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`
-    startTransition(() => router.refresh())
+    // Move to the locale-prefixed URL (or back to the unprefixed English one)
+    // so links, shares and hreflang all stay in sync with the chosen language.
+    const { path } = stripLocalePrefix(window.location.pathname)
+    const target = localizedPath(next as Locale, path)
+    startTransition(() => {
+      router.replace(`${target}${window.location.search}${window.location.hash}`)
+      router.refresh()
+    })
   }
 
   return (
