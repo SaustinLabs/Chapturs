@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next'
 import { prisma } from '@/lib/database/PrismaService'
+import { alternateLanguages } from '@/lib/i18n'
 
 const BASE_URL = process.env.NEXTAUTH_URL || 'https://chapturs.com'
 
@@ -44,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: w.updatedAt,
       changeFrequency: 'weekly',
       priority: 0.8,
+      alternates: { languages: alternateLanguages(`/story/${w.id}`) },
     }))
 
     const profileRoutes: MetadataRoute.Sitemap = users
@@ -60,6 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: s.updatedAt,
       changeFrequency: 'weekly',
       priority: 0.7,
+      alternates: { languages: alternateLanguages(`/story/${s.workId}/chapter/${s.id}`) },
     }))
 
     return [...staticRoutes, ...workRoutes, ...profileRoutes, ...chapterRoutes]
