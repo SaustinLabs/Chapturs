@@ -14,6 +14,8 @@ import TwitchChannelBlock from './TwitchChannelBlock'
 import YouTubeChannelBlock from './YouTubeChannelBlock'
 import TwitterFeedBlock from './TwitterFeedBlock'
 import SupportBlock from './SupportBlock'
+import ScheduleBlock from './ScheduleBlock'
+import FaqBlock from './FaqBlock'
 
 export const BLOCK_TYPES = {
   'work-card': {
@@ -96,6 +98,22 @@ export const BLOCK_TYPES = {
     defaultSize: { width: 2, height: 1 },
     icon: '❤️',
     category: 'social'
+  },
+  'update-schedule': {
+    component: ScheduleBlock,
+    name: 'Update Schedule',
+    description: 'Tell readers when new chapters drop',
+    defaultSize: { width: 2, height: 1 },
+    icon: '🗓️',
+    category: 'content'
+  },
+  'faq': {
+    component: FaqBlock,
+    name: 'Author FAQ',
+    description: 'Answer common reader questions',
+    defaultSize: { width: 1, height: 2 },
+    icon: '❓',
+    category: 'content'
   }
 } as const
 

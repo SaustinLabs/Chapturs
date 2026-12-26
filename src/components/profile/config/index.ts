@@ -13,6 +13,8 @@ export { default as YouTubeChannelConfig } from './YouTubeChannelConfig'
 export { default as TwitterFeedConfig } from './TwitterFeedConfig'
 export { default as FavoriteAuthorConfig } from './FavoriteAuthorConfig'
 export { default as SupportBlockConfig } from './SupportBlockConfig'
+export { default as ScheduleBlockConfig } from './ScheduleBlockConfig'
+export { default as FaqConfig } from './FaqConfig'
 
 // TODO: Add more config modals:
 // - DiscordInviteConfig

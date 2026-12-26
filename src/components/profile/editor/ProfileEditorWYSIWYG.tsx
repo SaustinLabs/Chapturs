@@ -19,7 +19,9 @@ import {
   YouTubeChannelConfig,
   TwitterFeedConfig,
   FavoriteAuthorConfig,
-  SupportBlockConfig
+  SupportBlockConfig,
+  ScheduleBlockConfig,
+  FaqConfig
 } from '@/components/profile/config'
 import { 
   CheckIcon,
@@ -142,6 +144,17 @@ export default function ProfileEditorWYSIWYG() {
   const { t } = useT()
   const [isSaving, setIsSaving] = useState(false)
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false)
+
+  // Warn before closing the tab with unsaved profile edits
+  useEffect(() => {
+    if (!hasUnsavedChanges) return
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault()
+      e.returnValue = ''
+    }
+    window.addEventListener('beforeunload', onBeforeUnload)
+    return () => window.removeEventListener('beforeunload', onBeforeUnload)
+  }, [hasUnsavedChanges])
   const [availableWorks, setAvailableWorks] = useState<any[]>([])
   const [username, setUsername] = useState<string>('')
   const [showSettings, setShowSettings] = useState(false)
@@ -614,6 +627,24 @@ export default function ProfileEditorWYSIWYG() {
           onSave={handleConfigSave}
           initialData={configModal.initialData}
           username={username}
+        />
+      )}
+
+      {configModal.blockType === 'update-schedule' && (
+        <ScheduleBlockConfig
+          isOpen={configModal.isOpen}
+          onClose={() => setConfigModal({ isOpen: false, blockType: null })}
+          onSave={handleConfigSave}
+          initialData={configModal.initialData}
+        />
+      )}
+
+      {configModal.blockType === 'faq' && (
+        <FaqConfig
+          isOpen={configModal.isOpen}
+          onClose={() => setConfigModal({ isOpen: false, blockType: null })}
+          onSave={handleConfigSave}
+          initialData={configModal.initialData}
         />
       )}
     </div>
