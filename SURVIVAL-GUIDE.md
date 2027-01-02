@@ -102,11 +102,13 @@ If you see `TS17004` (Cannot use JSX unless --jsx flag), that's bare tsc lacking
 
 ## Production Access
 
-You can query the production database directly:
+Production credentials live ONLY in `/opt/chapturs/.env.production` on the VPS - never hardcode them in docs.
+Read the URL from the VPS when you need it:
+
 ```bash
+export DATABASE_URL=$(ssh root@104.168.117.163 "grep '^DATABASE_URL=' /opt/chapturs/.env.production" | cut -d= -f2- | tr -d "'\"")
+export DIRECT_URL="$DATABASE_URL"
 cd /home/smccrary/chapturs
-DATABASE_URL="postgresql://postgres.qogwxlvuznejnzhechoi:NHER7WXkTKHE1DDf@aws-1-us-east-2.pooler.supabase.com:5432/postgres" \
-DIRECT_URL="postgresql://postgres.qogwxlvuznejnzhechoi:NHER7WXkTKHE1DDf@aws-1-us-east-2.pooler.supabase.com:5432/postgres" \
 npx tsx -e '
 import { PrismaClient } from "@prisma/client"
 const p = new PrismaClient()
